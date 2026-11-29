@@ -1,0 +1,540 @@
+{
+  "@@locale": "kk",
+  "appTitle": "QURYLYS B2B",
+  "home": "Басты бет",
+  "catalog": "Каталог",
+  "cart": "Себет",
+  "cabinet": "Кабинет",
+  "loading": "Жүктелуде",
+  "retry": "Қайталау",
+  "clear": "Тазалау",
+  "all": "Барлығы",
+  "save": "Сақтау",
+  "saved": "Сақталды",
+  "edit": "Өзгерту",
+  "confirm": "Растау",
+  "accept": "Қабылдау",
+  "decline": "Бас тарту",
+  "required": "Толтырыңыз",
+  "demo": "Демо",
+  "verified": "Тексерілген",
+  "status": "Мәртебе",
+  "history": "Тарих",
+  "you": "сіз",
+  "untitled": "Атауы жоқ",
+  "language": "Тіл",
+  "offlineTitle": "Интернет жоқ",
+  "offlineBody": "Желіге қосылуды тексеріп, қайталап көріңіз.",
+  "sessionExpiredTitle": "Сеанс аяқталды",
+  "sessionExpiredBody": "Қауіпсіздік үшін сеанс аяқталды немесе басқа құрылғыда жабылды. Қайта кіріңіз.",
+  "forbiddenTitle": "Қолжетімсіз",
+  "forbiddenBody": "Бұл бөлім сіздің рөліңізге немесе таңдалған компанияға қолжетімсіз.",
+  "notFoundTitle": "Табылмады",
+  "notFoundBody": "Бет жоқ немесе ол сізге қолжетімсіз.",
+  "errorTitle": "Қате орын алды",
+  "errorGeneric": "Әрекет орындалмады. Кейінірек қайталап көріңіз.",
+  "errInvalidCredentials": "Контакт немесе құпиясөз қате.",
+  "errInvalidCode": "Код қате немесе мерзімі өтті. Жаңа код сұраңыз.",
+  "errWrongPassword": "Ағымдағы құпиясөз қате.",
+  "errInvalidPassword": "Құпиясөз тым қарапайым немесе ұзындығы сәйкес емес.",
+  "errInvalidContact": "Email немесе +7 форматындағы телефонды енгізіңіз.",
+  "errChannelUnavailable": "Бұл контактқа код жіберу әзірге мүмкін емес. Email қолданыңыз.",
+  "errRateLimited": "Әрекет тым жиі. Біраздан соң қайталаңыз.",
+  "errCompanyContext": "Белсенді компания өзгерді. Деректер жаңартылды.",
+  "errCompanySuspended": "Компания тоқтатылған.",
+  "errBinTaken": "Бұл БСН-мен компания тіркелген.",
+  "errInvalidBin": "БСН 12 саннан тұрады.",
+  "errDocumentRequired": "Өтінімге құжаттарды тіркеңіз (веб-нұсқада).",
+  "errCompanyIncomplete": "Компания деректерін толық толтырыңыз.",
+  "errVerificationState": "Тексеру өтінімінің күйі өзгерді. Бетті жаңартыңыз.",
+  "errVersionConflict": "Деректерді басқа біреу өзгертті. Жаңа нұсқаны қараңыз.",
+  "errOfferExists": "Бұл тауарға ұсынысыңыз бар.",
+  "errSkuTaken": "Бұл сатушы артикулы компанияда қолданылады.",
+  "errNotPublishable": "Ұсынысты әзірге жариялау мүмкін емес: себептерін қараңыз.",
+  "errCardUnavailable": "Бұл тауар картасы қолжетімсіз.",
+  "errRequestNotEditable": "Өтінімді қазір өзгерту мүмкін емес.",
+  "errGtinExists": "Мұндай GTIN-мен тауар бар.",
+  "errNotSupplier": "Компанияда «Жеткізуші» бағыты жоқ.",
+  "errAlreadyMember": "Сіз бұл компанияның мүшесісіз.",
+  "errLastOwner": "Соңғы иені алып тастауға болмайды.",
+  "errInvalidInput": "Енгізілген деректерді тексеріңіз.",
+  "heroTitle": "Құрылыс материалдары бір жерде",
+  "heroSubtitle": "Қазақстандағы компанияларға арналған B2B маркетплейс",
+  "searchHint": "Тауарды, брендті іздеу",
+  "categories": "Санаттар",
+  "newProducts": "Жаңа тауарлар",
+  "brands": "Брендтер",
+  "brand": "Бренд",
+  "suppliers": "Жеткізушілер",
+  "supplier": "Жеткізуші",
+  "allProducts": "Барлық тауарлар",
+  "allInCategory": "Осы санаттың барлық тауарлары",
+  "allCategories": "Барлық санаттар",
+  "noCategories": "Санаттар әзірге жоқ",
+  "category": "Санат",
+  "filters": "Сүзгілер",
+  "sort": "Сұрыптау",
+  "sortNewest": "Алдымен жаңалары",
+  "sortPriceAsc": "Арзанынан",
+  "sortPriceDesc": "Қымбатынан",
+  "sortOffers": "Ұсыныс саны бойынша",
+  "resetFilters": "Тазалау",
+  "showResults": "Көрсету",
+  "nothingFound": "Ештеңе табылмады",
+  "nothingFoundBody": "Сұрауды өзгертіп немесе сүзгілерді тазалап көріңіз.",
+  "fromPrice": "Ең төмен баға",
+  "noPublicPrice": "Баға әзірге жоқ",
+  "product": "Тауар",
+  "catalogNo": "Каталог артикулы",
+  "unit": "Өлшем бірлігі",
+  "gtin": "GTIN",
+  "gtinNotConfirmed": "Расталмаған",
+  "characteristics": "Сипаттамалары",
+  "description": "Сипаттамасы",
+  "offers": "Ұсыныстар",
+  "noOffers": "Бұл тауарға ұсыныстар әзірге жоқ.",
+  "retailPriceNote": "Ұсынылатын бөлшек баға (РРЦ), бірлік үшін.",
+  "demoOffersNote": "Бұл демо-ұсыныстар: сатып алуға болмайды. Нақты жеткізушілердің ұсыныстары жариялауды іске қосқаннан кейін пайда болады.",
+  "notEnoughStock": "Қалдық жеткіліксіз",
+  "deliveryAvailable": "Жеткізу бар",
+  "searchBrands": "Брендті іздеу",
+  "noBrands": "Брендтер әзірге жоқ",
+  "noBrandsBody": "Мұнда анықтамалыққа байланған жарияланған тауарлары бар брендтер көрсетіледі.",
+  "searchSuppliers": "Жеткізушіні іздеу",
+  "allCities": "Барлық қалалар",
+  "noSuppliers": "Тексерілген жеткізушілер әзірге жоқ",
+  "noSuppliersBody": "Мұнда тексеруден өткен жеткізуші компаниялар көрсетіледі.",
+  "verifiedMeaning": "Белгі компания тексеруден өткенін білдіреді, бірақ мәмілеге кепілдік емес.",
+  "assortment": "Ассортимент",
+  "assortmentSoon": "Жеткізушінің ұсыныстары жариялау іске қосылғаннан кейін осында көрсетіледі.",
+  "cartSoonTitle": "Себет жақында",
+  "cartSoonBody": "Тапсырыс беру әзірге қолжетімсіз: платформада себет пен тапсырыстар әлі іске қосылмаған.",
+  "cartSoonRules": "Іске қосылғанда: әр сатушыға жеке себет, бір тапсырыс — бір сатушы, бөлшек сауда 50 000 ₸-ден жоғары. Платформа төлем қабылдамайды және жеткізуді ұйымдастырмайды.",
+  "toCatalog": "Каталогқа өту",
+  "ordersSoon": "Тапсырыстар мен көтерме бағалар әзірге қолжетімсіз: олар келесі кезеңдерде іске қосылады.",
+  "signIn": "Кіру",
+  "signInTitle": "Кіру",
+  "signInSubtitle": "Компания кабинетіне email немесе телефон арқылы кіріңіз.",
+  "signOut": "Шығу",
+  "signedOut": "Сіз шықтыңыз",
+  "register": "Тіркелу",
+  "registerTitle": "Тіркелу",
+  "registerSubtitle": "Аккаунт жасаңыз. Растау коды контактіге жіберіледі.",
+  "noAccount": "Аккаунтыңыз жоқ па?",
+  "forgotPassword": "Құпиясөзді ұмыттыңыз ба?",
+  "contact": "Email немесе телефон",
+  "contactHelp": "Мысалы: name@company.kz немесе +7 701 000 00 00",
+  "contactRegisterHelp": "Код осы контактқа жіберіледі. Әзірге тек email арқылы.",
+  "password": "Құпиясөз",
+  "showPassword": "Құпиясөзді көрсету",
+  "hidePassword": "Құпиясөзді жасыру",
+  "passwordRule": "10-нан 128 таңбаға дейін, қарапайым құпиясөздер қабылданбайды.",
+  "fullName": "Аты-жөні",
+  "getCode": "Код алу",
+  "confirmTitle": "Контактіні растаңыз",
+  "code": "Код",
+  "codeHelp": "Хаттағы 6 сан",
+  "codeRule": "6 сан енгізіңіз",
+  "changeContact": "Контактіні өзгерту",
+  "recoveryTitle": "Қолжетімділікті қалпына келтіру",
+  "recoverySubtitle": "Аккаунттың контактісін енгізіңіз. Аккаунт бар болса, код жіберіледі.",
+  "recoveryCodeSent": "Аккаунт бар болса, контактіге код жіберілді. Кодты және жаңа құпиясөзді енгізіңіз. Барлық сеанстар аяқталады.",
+  "newPassword": "Жаңа құпиясөз",
+  "savePassword": "Құпиясөзді сақтау",
+  "passwordResetDone": "Құпиясөз өзгертілді. Жаңа құпиясөзбен кіріңіз.",
+  "guestTitle": "Компания кабинеті",
+  "guestBody": "Ұсыныстарды, өтінімдерді және компания деректерін басқару үшін кіріңіз.",
+  "profile": "Профиль",
+  "company": "Компания",
+  "activeCompany": "Белсенді компания",
+  "switchCompanyHint": "Басқа компанияны таңдау үшін басыңыз",
+  "chooseCompany": "Компанияны таңдау",
+  "chooseCompanyBody": "Компания бөлімдерімен жұмыс істеу үшін белсенді компанияны таңдаңыз.",
+  "noCompanyBody": "Сіз әлі ешбір компанияда емессіз. Компания құрыңыз немесе шақыруды қабылдаңыз.",
+  "createCompany": "Компания құру",
+  "toCabinet": "Кабинетке",
+  "roleOwner": "Иесі",
+  "roleEmployee": "Қызметкер",
+  "directionSupplier": "Жеткізуші",
+  "directionBuyer": "Сатып алушы",
+  "suspended": "Тоқтатылған",
+  "companySections": "Компания бөлімдері",
+  "supplierSections": "Жеткізуші",
+  "buyerSections": "Сатып алушы",
+  "companyData": "Компания деректері",
+  "members": "Құрамы",
+  "verification": "Компанияны тексеру",
+  "myOffers": "Менің ұсыныстарым",
+  "catalogRequests": "Жаңа тауарға өтінімдер",
+  "platformStaff": "Платформа қызметкері",
+  "staffWebOnly": "Тексеру, каталог модерациясы және әкімшілік веб-нұсқада қолжетімді.",
+  "roleMrx": "MRX тексерушісі",
+  "roleAdmin": "Әкімші",
+  "permModerate": "Каталог модерациясы",
+  "permCategories": "Санаттар",
+  "permBrands": "Брендтер",
+  "account": "Аккаунт",
+  "sessions": "Сеанстар",
+  "myInvitations": "Шақырулар",
+  "email": "Email",
+  "phone": "Телефон",
+  "contactsWebOnly": "Контактіні өзгерту веб-нұсқада қолжетімді.",
+  "changePassword": "Құпиясөзді өзгерту",
+  "changePasswordNote": "Басқа құрылғылардағы сеанстар аяқталады.",
+  "currentPassword": "Ағымдағы құпиясөз",
+  "passwordChanged": "Құпиясөз өзгертілді",
+  "sessionsNote": "Аккаунтқа кірген құрылғылар. Таныс емес сеансты аяқтаңыз.",
+  "unknownDevice": "Белгісіз құрылғы",
+  "thisDevice": "Осы құрылғы",
+  "endSession": "Сеансты аяқтау",
+  "endOtherSessions": "Басқа сеанстарды аяқтау",
+  "otherSessionsEnded": "Басқа сеанстар аяқталды",
+  "noInvitations": "Шақырулар жоқ",
+  "noInvitationsBody": "Компания сізді шақырса, ол осында көрсетіледі.",
+  "companyName": "Компания атауы",
+  "editCompany": "Компанияны өзгерту",
+  "bin": "БСН",
+  "city": "Қала",
+  "legalAddress": "Заңды мекенжайы",
+  "actualAddress": "Нақты мекенжайы",
+  "workPhone": "Жұмыс телефоны",
+  "representative": "Өкіл",
+  "directions": "Бағыттар",
+  "directionRequired": "Кемінде бір бағытты таңдаңыз.",
+  "keyFieldsNote": "Атауды, БСН-ді немесе мекенжайды өзгерту компанияны қайта тексеруге жібереді.",
+  "membersWebOnly": "Рөлдерді өзгерту және шақыру веб-нұсқада қолжетімді.",
+  "reviewerComment": "Тексерушінің пікірі",
+  "verificationMeaning": "Тексеру тек мәртебені тіркейді және мәмілеге кепілдік емес.",
+  "startVerification": "Тексеру өтінімін құру",
+  "submitVerification": "Тексеруге жіберу",
+  "documentsWebOnly": "Құжаттарды жүктеу веб-нұсқада қолжетімді. Жүктегеннен кейін өтінімді осы жерден жіберуге болады.",
+  "ownerOnlyActions": "Әрекеттерді тек компания иесі орындайды.",
+  "documents": "Құжаттар",
+  "noDocuments": "Құжаттар жүктелмеген",
+  "docRegistration": "Тіркеу туралы куәлік",
+  "docAuthority": "Өкілеттік",
+  "docOther": "Басқа",
+  "verifNone": "Тексерілмеген",
+  "verifDraft": "Өтінім жобасы",
+  "verifInReview": "Тексерілуде",
+  "verifNeedsChanges": "Түзету қажет",
+  "verifApproved": "Тексерілген",
+  "verifRejected": "Қабылданбады",
+  "verifReverification": "Қайта тексеру",
+  "evCreated": "Құрылды",
+  "evSubmitted": "Жіберілді",
+  "evApproved": "Мақұлданды",
+  "evChangesRequested": "Түзетуге қайтарылды",
+  "evRejected": "Қабылданбады",
+  "evVerificationLost": "Тексеру белгісі алынды",
+  "evGtinConfirmed": "GTIN расталды",
+  "offer": "Ұсыныс",
+  "newOffer": "Жаңа ұсыныс",
+  "editOffer": "Ұсынысты өзгерту",
+  "noOffersYet": "Ұсыныстар әзірге жоқ",
+  "noOffersYetBody": "Ортақ каталогтан тауарды таңдап, баға мен қалдықты көрсетіңіз.",
+  "noOffersEmployee": "Ұсыныстарды компания иесі қосады.",
+  "publishedNotPublicYet": "«Жарияланған» — сіздің таңдауыңыз. Сатып алушыларға көрсету ұсыныстарды жариялау іске қосылғаннан кейін басталады.",
+  "offerDraft": "Жоба",
+  "offerPublished": "Жарияланған",
+  "offerHidden": "Жасырылған",
+  "sellerSku": "Сатушы артикулы",
+  "sellerSkuHelp": "Компаниядағы өз артикулыңыз, каталог артикулынан бөлек.",
+  "priceNotSet": "Баға көрсетілмеген",
+  "cannotPublish": "Жариялау үшін",
+  "publishOffer": "Жариялау",
+  "hideOffer": "Жасыру",
+  "vat": "ҚҚС",
+  "withVat": "ҚҚС-пен",
+  "withoutVat": "ҚҚС-сыз",
+  "packSize": "Қаптамадағы мөлшер",
+  "packSizeHelp": "Қаптамамен сатылса толтырыңыз",
+  "stockLabel": "Қалдық",
+  "levelRetail": "РРЦ (бөлшек)",
+  "levelWholesale": "Көтерме",
+  "levelLargeWholesale": "Ірі көтерме",
+  "wholesalePrivate": "Тек тексерілген сатып алушыларға көрсетіледі",
+  "saleMode": "Сату тәсілі",
+  "byPiece": "Даналап",
+  "byPack": "Қаптамамен",
+  "minQuantityLabel": "Ең аз тапсырыс",
+  "stepQuantityLabel": "Қадам (еселік)",
+  "quantityRule": "Сан, үтірден кейін 3 таңбаға дейін",
+  "priceRule": "Теңгедегі баға, тиынмен 2 таңбаға дейін",
+  "catalogCard": "Каталог картасы",
+  "pickCard": "Тауарды таңдаңыз",
+  "pickCardHelp": "Ортақ каталогтағы карта",
+  "pickCardFirst": "Алдымен каталогтан тауарды таңдаңыз",
+  "searchCards": "Атауы, артикулы немесе GTIN",
+  "cardMissingHint": "Тауар каталогта жоқ па? Жаңа тауарға өтінім жіберіңіз.",
+  "alreadyHasOffer": "ұсыныс бар",
+  "offerSaveNote": "Сақтау ұсынысты жарияламайды. Ережелерді (еселік, бірлік) сервер тексереді.",
+  "reasonCompanySuspended": "Компания тоқтатылған",
+  "reasonCompanyNotSupplier": "Компанияда «Жеткізуші» бағыты жоқ",
+  "reasonCompanyNotVerified": "Компания тексеруден өтуі керек",
+  "reasonCardInactive": "Тауар картасы қолжетімсіз",
+  "reasonCardDemo": "Демо-картаға ұсыныс жариялауға болмайды",
+  "reasonCardNeedsReview": "Картаны модератор тексеруі керек",
+  "reasonCardGtin": "Картаның GTIN-і расталмаған",
+  "reasonPriceMissing": "РРЦ көрсетіңіз",
+  "reasonSkuMissing": "Сатушы артикулын көрсетіңіз",
+  "reasonVatMissing": "ҚҚС белгісін көрсетіңіз",
+  "catalogRequest": "Тауарға өтінім",
+  "newRequest": "Жаңа өтінім",
+  "editRequest": "Өтінімді өзгерту",
+  "noRequests": "Өтінімдер жоқ",
+  "noRequestsBody": "Каталогта жоқ тауарды қосу үшін өтінім жіберіңіз.",
+  "reqDraft": "Жоба",
+  "reqInReview": "Модерацияда",
+  "reqNeedsChanges": "Түзету қажет",
+  "reqApproved": "Мақұлданды",
+  "reqRejected": "Қабылданбады",
+  "moderatorComment": "Модератордың пікірі",
+  "nameKk": "Атауы (қазақша)",
+  "nameRu": "Атауы (орысша)",
+  "descriptionKk": "Сипаттамасы (қазақша)",
+  "descriptionRu": "Сипаттамасы (орысша)",
+  "gtinConfirmed": "расталды",
+  "gtinSource": "GTIN көзі",
+  "gtinSourceKind": "GTIN көзінің түрі",
+  "gtinHelp": "Қаптамадағы 8, 12, 13 немесе 14 сан",
+  "gtinRule": "GTIN 8, 12, 13 немесе 14 саннан тұрады",
+  "srcManufacturer": "Өндіруші",
+  "srcPackaging": "Қаптама",
+  "srcOfficialCatalog": "Ресми каталог",
+  "requestFormNote": "Өтінім жоба ретінде сақталады. Модерацияға жіберу үшін GTIN және оның көзі қажет; модератор GTIN-ді растайды.",
+  "saveDraft": "Жобаны сақтау",
+  "savedDraft": "Жоба сақталды",
+  "submitForModeration": "Модерацияға жіберу",
+  "submitted": "Жіберілді",
+  "unitPiece": "дана",
+  "unitKg": "кг",
+  "unitTonne": "т",
+  "unitBag": "қап",
+  "unitM": "м",
+  "unitM2": "м²",
+  "unitM3": "м³",
+  "unitLitre": "л",
+  "unitPack": "қаптама",
+  "unitRoll": "орам",
+  "unitSheet": "парақ",
+  "unitPallet": "паллет",
+  "productCount": "{count} тауар",
+  "@productCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offerCount": "{count} ұсыныс",
+  "@offerCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foundCount": "Табылды: {count}",
+  "@foundCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "invitationsPending": "Жаңа шақырулар: {count}",
+  "@invitationsPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cannotPublishCount": "Жариялау үшін {count} шарт орындалмаған",
+  "@cannotPublishCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minOrder": "Ең аз тапсырыс: {qty}",
+  "@minOrder": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "inStockQty": "Қалдық: {qty}",
+  "@inStockQty": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "stock": "Қалдық: {qty}",
+  "@stock": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "minQty": "Ең азы: {qty}",
+  "@minQty": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "stepQty": "Қадамы: {qty}",
+  "@stepQty": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "packPrice": "Қаптама бағасы: {price}",
+  "@packPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "minTotal": "Ең аз тапсырыс сомасы: {price}",
+  "@minTotal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerUnit": "Баға, {unit} үшін",
+  "@pricePerUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryDays": "Жеткізу: {min}–{max} күн",
+  "@deliveryDays": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cardCreated": "Карта құрылды: {catalogNo}",
+  "@cardCreated": {
+    "placeholders": {
+      "catalogNo": {
+        "type": "String"
+      }
+    }
+  },
+  "lastActive": "Соңғы белсенділік: {when}",
+  "@lastActive": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "expiresAt": "{when} дейін жарамды",
+  "@expiresAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "codeSent": "{contact} контактісіне 6 таңбалы код жіберілді. Ол 15 минут жарамды.",
+  "@codeSent": {
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "invitedBy": "Шақырған: {name}",
+  "@invitedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errInvalidField": "Өрісті тексеріңіз: {field}",
+  "@errInvalidField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "unsavedTitle": "Сақталмаған өзгерістер",
+  "unsavedBody": "Сақтамай шығасыз ба? Енгізілген өзгерістер жоғалады.",
+  "stay": "Қалу",
+  "leaveWithoutSaving": "Сақтамай шығу",
+  "resetAll": "Барлығын тазалау",
+  "personalSection": "Жеке",
+  "switchCompany": "Ауыстыру",
+  "verifNextNone": "Ұсыныстарды жариялау үшін компанияны тексеруге жіберіңіз.",
+  "verifNextDraft": "Өтінімді аяқтап, тексеруге жіберіңіз.",
+  "verifNextInReview": "Өтінім тексерілуде. Шешімді күтіңіз.",
+  "verifNextNeedsChanges": "Тексерушінің ескертулерін түзетіп, өтінімді қайта жіберіңіз.",
+  "verifNextRejected": "Өтінім қабылданбады. Себебін қарап, жаңа өтінім беріңіз.",
+  "verifNextReverification": "Деректер өзгерді: компанияны қайта тексеруге жіберіңіз.",
+  "verifNextApproved": "Компания тексерілген. Белгі мәмілеге кепілдік бермейді.",
+  "verifNextOwnerOnly": "Өтінімді компания иесі береді.",
+  "openVerification": "Тексеруді ашу",
+  "offerBlockCard": "Тауар",
+  "offerBlockMain": "Негізгі",
+  "offerBlockStock": "Қалдық және қаптама",
+  "offerBlockPrices": "Бағалар",
+  "stockUnitHelp": "Қолда бар мөлшер, өлшем бірлігі: {unit}",
+  "@stockUnitHelp": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "packSizeUnitHelp": "Бір қаптамадағы мөлшер ({unit}). Қаптамамен сатсаңыз толтырыңыз.",
+  "@packSizeUnitHelp": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "moreReasons": "тағы {count}",
+  "@moreReasons": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productDetails": "Тауар туралы",
+  "unitPerPack": "1 қаптама = {qty}",
+  "@unitPerPack": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "packPriceLabel": "Қаптама бағасы",
+  "minTotalLabel": "Ең аз тапсырыс сомасы"
+}
