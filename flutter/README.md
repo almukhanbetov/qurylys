@@ -123,6 +123,8 @@ QURYLYS_ADMIN_PASSWORD_FILE=<файл с паролем, chmod 600> \
 flutter test test/integration/api_smoke_test.dart
 ```
 
+В GitHub Actions (`.github/workflows/ci.yml`) задача `flutter` ставит Flutter 3.44.0 из официального архива с проверкой SHA-256 и выполняет `pub get --enforce-lockfile`, `dart format`, проверку `gen-l10n`, `flutter analyze` и `flutter test` без интеграционных тестов. Задача `flutter-integration` запускает этот тест на временном backend той же ревизии: пустой PostgreSQL, миграции, демо-seed, сгенерированный администратор, `CONTACT_DELIVERY=local`. Production не используется.
+
 Администратор создаётся командой `make admin-create`. Тест выдаёт ему разрешения каталога, чтобы создать категорию, бренд и карточку, и создаёт отдельного пользователя MRX для одобрения компании.
 
 ## Безопасность
