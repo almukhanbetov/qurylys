@@ -79,7 +79,9 @@ class ProductListItem {
       isDemo = flag(j, 'is_demo'),
       category = CategoryRef.fromJson(asJson(j['category'])),
       minPrice = j['min_price'] == null ? null : Money.fromJson(asJson(j['min_price'])),
-      offerCount = integer(j, 'offer_count');
+      offerCount = integer(j, 'offer_count'),
+      demoMinPrice = j['demo_min_price'] == null ? null : Money.fromJson(asJson(j['demo_min_price'])),
+      demoOfferCount = intOrNull(j, 'demo_offer_count') ?? 0;
 
   final int id;
   final String slug;
@@ -99,9 +101,14 @@ class ProductListItem {
   final bool isDemo;
   final CategoryRef category;
 
-  /// Lowest price among publicly available offers (today: demo offers only).
+  /// Lowest retail price (РРЦ, per base unit) among real public offers whose
+  /// retail level is in stock. Demo offers never count (R7).
   final Money? minPrice;
   final int offerCount;
+
+  /// The same over demo offers: shown apart with a "demo price" label.
+  final Money? demoMinPrice;
+  final int demoOfferCount;
 }
 
 class ProductAttribute {
@@ -144,19 +151,46 @@ class ProductPage {
   final int totalPages;
 }
 
-/// A public offer from `GET /products/:id/offers`. Today only demo offers are
-/// public (real ones wait for step 3.4), so the app shows them labelled.
+/// One price level: the price per base unit, how it is sold and the minimum.
+/// Amounts are calculated by the server (half up, once); the pack price is
+/// shown apart from the unit price and never used for comparison.
+class PriceLevel {
+  PriceLevel.fromJson(Json j)
+    : price = Money.fromJson(asJson(j['price'])),
+      saleMode = str(j, 'sale_mode'),
+      minQuantity = str(j, 'min_quantity'),
+      stepQuantity = str(j, 'step_quantity'),
+      packPrice = j['pack_price'] == null ? null : Money.fromJson(asJson(j['pack_price'])),
+      minTotal = j['min_total'] == null ? null : Money.fromJson(asJson(j['min_total'])),
+      inStock = flag(j, 'in_stock');
+
+  final Money price;
+
+  /// `piece` or `pack`.
+  final String saleMode;
+  final String minQuantity;
+  final String stepQuantity;
+  final Money? packPrice;
+  final Money? minTotal;
+
+  /// The shared stock covers this level's minimum.
+  final bool inStock;
+}
+
+/// A public offer from `GET /products/:id/offers`: real offers of verified
+/// suppliers first, then demo offers (labelled, never compared).
 class PublicOffer {
   PublicOffer.fromJson(Json j)
     : id = integer(j, 'id'),
       supplierId = integer(asJson(j['supplier']), 'id'),
       supplierName = str(asJson(j['supplier']), 'name'),
       supplierCity = strOrNull(asJson(j['supplier']), 'city'),
+      supplierVerified = flag(asJson(j['supplier']), 'verified'),
       supplierIsDemo = flag(asJson(j['supplier']), 'is_demo'),
-      price = Money.fromJson(asJson(j['price'])),
+      retail = PriceLevel.fromJson(asJson(j['retail'])),
+      packSize = str(j, 'pack_size'),
+      vatStatus = strOrNull(j, 'vat_status'),
       stockQuantity = str(j, 'stock_quantity'),
-      minOrderQuantity = str(j, 'min_order_quantity'),
-      isAvailable = flag(j, 'is_available'),
       deliveryAvailable = flag(j, 'delivery_available'),
       deliveryDaysMin = intOrNull(j, 'delivery_days_min'),
       deliveryDaysMax = intOrNull(j, 'delivery_days_max'),
@@ -169,13 +203,20 @@ class PublicOffer {
   final int supplierId;
   final String supplierName;
   final String? supplierCity;
+
+  /// Real suppliers shown here are verified; demo companies never are.
+  final bool supplierVerified;
   final bool supplierIsDemo;
 
-  /// Recommended retail price per one unit of the card.
-  final Money price;
+  /// Recommended retail price (РРЦ): public for everyone (N1).
+  final PriceLevel retail;
+
+  /// Base units per pack; empty without a pack.
+  final String packSize;
+
+  /// `with_vat`, `without_vat`; null for demo offers.
+  final String? vatStatus;
   final String stockQuantity;
-  final String minOrderQuantity;
-  final bool isAvailable;
   final bool deliveryAvailable;
   final int? deliveryDaysMin;
   final int? deliveryDaysMax;
@@ -185,6 +226,49 @@ class PublicOffer {
   final bool isDemo;
 
   bool get demo => isDemo || supplierIsDemo;
+}
+
+/// Wholesale levels of the product's public offers for the selected verified
+/// buyer company (`GET /companies/:id/prices`, N1).
+class ClosedPrices {
+  ClosedPrices.fromJson(Json j)
+    : companyId = integer(j, 'company_id'),
+      offers = {
+        for (final o in asJsonList(j['offers']))
+          integer(o, 'offer_id'): (
+            wholesale: o['wholesale'] == null ? null : PriceLevel.fromJson(asJson(o['wholesale'])),
+            largeWholesale: o['large_wholesale'] == null ? null : PriceLevel.fromJson(asJson(o['large_wholesale'])),
+          ),
+      };
+
+  final int companyId;
+  final Map<int, ({PriceLevel? wholesale, PriceLevel? largeWholesale})> offers;
+}
+
+enum PriceTier { retail, wholesale, largeWholesale }
+
+PriceLevel? levelOf(PublicOffer o, PriceTier level, ClosedPrices? closed) => switch (level) {
+  PriceTier.retail => o.retail,
+  PriceTier.wholesale => closed?.offers[o.id]?.wholesale,
+  PriceTier.largeWholesale => closed?.offers[o.id]?.largeWholesale,
+};
+
+/// Real offers compared on one level (S5.3): prices are per base unit of the
+/// same card. In stock by price, then out of stock, then without the level.
+List<({PublicOffer offer, PriceLevel? level})> compareOffers(
+  List<PublicOffer> offers,
+  PriceTier level,
+  ClosedPrices? closed,
+) {
+  final rows = [for (final o in offers) (offer: o, level: levelOf(o, level, closed))];
+  int rank(PriceLevel? l) => l == null ? 2 : (l.inStock ? 0 : 1);
+  rows.sort((a, b) {
+    final r = rank(a.level).compareTo(rank(b.level));
+    if (r != 0) return r;
+    final p = (a.level?.price.amountTiyn ?? 0).compareTo(b.level?.price.amountTiyn ?? 0);
+    return p != 0 ? p : a.offer.id.compareTo(b.offer.id);
+  });
+  return rows;
 }
 
 class PublicBrand {
@@ -236,11 +320,14 @@ extension ProductSortApi on ProductSort {
 /// Filters the API supports for `GET /products`. City, price range and
 /// availability filters do not exist on the server yet, so there are none here.
 class ProductQuery {
-  const ProductQuery({this.q = '', this.category, this.brandId, this.sort = ProductSort.newest});
+  const ProductQuery({this.q = '', this.category, this.brandId, this.supplierId, this.sort = ProductSort.newest});
 
   final String q;
   final String? category;
   final int? brandId;
+
+  /// Cards with a public offer of this supplier, at its own retail prices.
+  final int? supplierId;
   final ProductSort sort;
 
   ProductQuery copyWith({String? q, String? Function()? category, int? Function()? brandId, ProductSort? sort}) =>
@@ -248,6 +335,7 @@ class ProductQuery {
         q: q ?? this.q,
         category: category != null ? category() : this.category,
         brandId: brandId != null ? brandId() : this.brandId,
+        supplierId: supplierId,
         sort: sort ?? this.sort,
       );
 
@@ -255,6 +343,7 @@ class ProductQuery {
     if (q.trim().isNotEmpty) 'q': q.trim(),
     'category': ?category,
     'brand': ?brandId,
+    'supplier': ?supplierId,
     'sort': sort.api,
     'page': page,
     'page_size': pageSize,
@@ -266,8 +355,9 @@ class ProductQuery {
       other.q == q &&
       other.category == category &&
       other.brandId == brandId &&
+      other.supplierId == supplierId &&
       other.sort == sort;
 
   @override
-  int get hashCode => Object.hash(q, category, brandId, sort);
+  int get hashCode => Object.hash(q, category, brandId, supplierId, sort);
 }

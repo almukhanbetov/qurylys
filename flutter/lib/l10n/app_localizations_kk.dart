@@ -258,7 +258,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get fromPrice => 'Ең төмен баға';
 
   @override
-  String get noPublicPrice => 'Баға әзірге жоқ';
+  String get noPublicPrice => 'Нақты ұсыныстар әзірге жоқ';
 
   @override
   String get product => 'Тауар';
@@ -285,14 +285,15 @@ class AppLocalizationsKk extends AppLocalizations {
   String get offers => 'Ұсыныстар';
 
   @override
-  String get noOffers => 'Бұл тауарға ұсыныстар әзірге жоқ.';
+  String get noOffers => 'Бұл тауарға нақты ұсыныстар әзірге жоқ.';
 
   @override
-  String get retailPriceNote => 'Ұсынылатын бөлшек баға (РРЦ), бірлік үшін.';
+  String get retailPriceNote =>
+      'Тексерілген жеткізушілердің бөлшек бағасы (РРЦ), базалық бірлік үшін. Жеткізу бағаға кірмейді.';
 
   @override
   String get demoOffersNote =>
-      'Бұл демо-ұсыныстар: сатып алуға болмайды. Нақты жеткізушілердің ұсыныстары жариялауды іске қосқаннан кейін пайда болады.';
+      'Бұл нақты ұсыныстар емес: олар салыстыруға, ең төмен бағаға және сұрыптауға қатыспайды, сатып алуға болмайды.';
 
   @override
   String get notEnoughStock => 'Қалдық жеткіліксіз';
@@ -328,7 +329,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get assortment => 'Ассортимент';
 
   @override
-  String get assortmentSoon => 'Жеткізушінің ұсыныстары жариялау іске қосылғаннан кейін осында көрсетіледі.';
+  String get assortmentSoon => 'Жеткізуші жариялаған ұсыныстар осында пайда болады.';
 
   @override
   String get cartSoonTitle => 'Себет жақында';
@@ -344,7 +345,8 @@ class AppLocalizationsKk extends AppLocalizations {
   String get toCatalog => 'Каталогқа өту';
 
   @override
-  String get ordersSoon => 'Тапсырыстар мен көтерме бағалар әзірге қолжетімсіз: олар келесі кезеңдерде іске қосылады.';
+  String get ordersSoon =>
+      'Көтерме бағаларды «Сатып алушы» бағыты бар тексерілген компания тауар бетінде көреді. Тапсырыстар келесі кезеңде іске қосылады.';
 
   @override
   String get signIn => 'Кіру';
@@ -713,10 +715,6 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get noOffersEmployee => 'Ұсыныстарды компания иесі қосады.';
-
-  @override
-  String get publishedNotPublicYet =>
-      '«Жарияланған» — сіздің таңдауыңыз. Сатып алушыларға көрсету ұсыныстарды жариялау іске қосылғаннан кейін басталады.';
 
   @override
   String get offerDraft => 'Жоба';
@@ -1159,4 +1157,73 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get minTotalLabel => 'Ең аз тапсырыс сомасы';
+
+  @override
+  String demoPriceFrom(String price) {
+    return 'Демонстрациялық баға: $price бастап';
+  }
+
+  @override
+  String get demoPriceLabel => 'Демонстрациялық баға';
+
+  @override
+  String get demoOffersTitle => 'Демонстрациялық ұсыныстар';
+
+  @override
+  String get priceLevel => 'Баға деңгейі';
+
+  @override
+  String get bestPrice => 'Ең төмен баға';
+
+  @override
+  String get levelUnavailable => 'Бұл деңгей жоқ';
+
+  @override
+  String get verifiedSupplier => 'Тексерілген жеткізуші';
+
+  @override
+  String get wholesaleGuest => 'Көтерме бағаларды тексерілген сатып алушы компаниялардың қызметкерлері көреді.';
+
+  @override
+  String get wholesaleNotAllowed =>
+      'Көтерме бағаларды «Сатып алушы» бағыты бар тексерілген компания көреді. Кабинетте осындай компанияны таңдаңыз немесе тексеруден өтіңіз.';
+
+  @override
+  String wholesaleFor(String company) {
+    return '$company компаниясының көтерме бағалары';
+  }
+
+  @override
+  String get deliveryNotIncluded => 'Жеткізу бағаға кірмейді, сатушымен бөлек келісіледі.';
+
+  @override
+  String get assortmentNote => 'Бағалар — осы жеткізушінің базалық бірлік үшін РРЦ.';
+
+  @override
+  String get assortmentEmpty => 'Жарияланған ұсыныстар әзірге жоқ';
+
+  @override
+  String get offerPublicYes => 'Каталогта көрсетіледі';
+
+  @override
+  String get offerPublicNo => 'Каталогта көрсетілмейді';
+
+  @override
+  String get offerPublicNote =>
+      'Көрсетуді жүйе анықтайды: «Жарияланған» таңдауы, «Жеткізуші» бағыты бар тексерілген компания және расталған, бұғатталмаған карточка. Қалдық тек деңгейдің қолжетімділігіне әсер етеді.';
+
+  @override
+  String get supplierRemovalTitle => '«Жеткізуші» бағытын алып тастау керек пе?';
+
+  @override
+  String get supplierRemovalBody =>
+      'Ұсыныстар мен өтінімдер сақталады, бірақ каталогтан жойылады: жарияланғандары «Жасырылған» күйіне өтеді. Бағытты қайта қосқанда компания қайта тексеруден өтеді, ал ұсыныстарды өзіңіз қайта жариялайсыз.';
+
+  @override
+  String get cancel => 'Бас тарту';
+
+  @override
+  String demoPriceShort(String price) {
+    return 'Демо баға: $price бастап';
+  }
 }

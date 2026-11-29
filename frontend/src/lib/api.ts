@@ -21,6 +21,7 @@ import type {
   RoleDirectory,
   UserFilter,
   CatalogRequest,
+  ClosedPrices,
   CatalogRequestFields,
   CategoryNode,
   CompanyCatalogRequest,
@@ -122,6 +123,8 @@ export type ProductQuery = {
   q?: string;
   category?: string;
   brand?: number;
+  /** Cards with a public offer of this supplier, at its own prices. */
+  supplier?: number;
   sort?: ProductSort;
   page?: number;
   pageSize?: number;
@@ -132,6 +135,7 @@ export function productQueryString(q: ProductQuery): string {
   if (q.q) p.set("q", q.q);
   if (q.category) p.set("category", q.category);
   if (q.brand) p.set("brand", String(q.brand));
+  if (q.supplier) p.set("supplier", String(q.supplier));
   if (q.sort) p.set("sort", q.sort);
   if (q.page && q.page > 1) p.set("page", String(q.page));
   if (q.pageSize) p.set("page_size", String(q.pageSize));
@@ -152,6 +156,18 @@ export const api = {
   suppliers: (q: string, city: string, page: number, signal?: AbortSignal) =>
     request<PublicSupplierPage>(`/suppliers?${new URLSearchParams({ q, city, page: String(page) })}`, { signal }),
   supplier: (id: number, signal?: AbortSignal) => request<PublicSupplier>(`/suppliers/${id}`, { signal }),
+};
+
+/**
+ * Wholesale prices (N1): browser only, after the page has loaded, so they never
+ * reach HTML, SSR data, metadata or a shared cache. The server checks the
+ * selected verified buyer company on every request.
+ */
+export const pricesApi = {
+  /** The visitor's own session (cookie sent by the browser); 401 for a guest. */
+  me: (signal?: AbortSignal) => request<Me>("/me", { signal }),
+  company: (companyId: number, productId: number, signal?: AbortSignal) =>
+    request<ClosedPrices>(`/companies/${companyId}/prices?product_id=${productId}`, { signal }),
 };
 
 const post = <T = void>(path: string, body?: unknown) => request<T>(path, { method: "POST", body });

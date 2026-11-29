@@ -37,11 +37,16 @@ type ListItem struct {
 	Unit     string      `json:"unit"`
 	IsDemo   bool        `json:"is_demo"`
 	Category CategoryRef `json:"category"`
-	// MinPrice is the lowest price among available offers; null when there are none.
-	// The exact rule is documented in docs/catalog.md.
+	// MinPrice is the lowest retail price (РРЦ, per base unit) among real
+	// public offers whose retail level is in stock; null when there are none.
+	// Demo offers never count (C5, R7). Rule: docs/catalog.md.
 	MinPrice *Money `json:"min_price"`
-	// OfferCount counts available offers (same rule as MinPrice).
+	// OfferCount counts the same offers as MinPrice.
 	OfferCount int `json:"offer_count"`
+	// DemoMinPrice and DemoOfferCount: the same over demo offers, shown apart
+	// with a "demo price" label and never compared with real prices.
+	DemoMinPrice   *Money `json:"demo_min_price"`
+	DemoOfferCount int    `json:"demo_offer_count"`
 }
 
 type Attribute struct {
@@ -81,15 +86,19 @@ const (
 
 // ListFilter is the validated input of the list query.
 type ListFilter struct {
-	// Terms are search words; a product matches when every term is found
-	// in its Kazakh name, Russian name or brand.
+	// Terms are search words; a product matches when every term is found in
+	// its Kazakh or Russian name, brand, catalogue article, confirmed GTIN or
+	// the seller article of one of its public offers (C3).
 	Terms        []string
 	CategorySlug string
 	// BrandID: only cards linked to this brand (0 = any).
-	BrandID  int64
-	Sort     Sort
-	Page     int
-	PageSize int
+	BrandID int64
+	// SupplierID: only cards with a public offer of this supplier; price and
+	// count are then that supplier's own (0 = any).
+	SupplierID int64
+	Sort       Sort
+	Page       int
+	PageSize   int
 }
 
 type Page struct {

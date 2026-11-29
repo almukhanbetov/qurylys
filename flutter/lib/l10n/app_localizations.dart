@@ -593,7 +593,7 @@ abstract class AppLocalizations {
   /// No description provided for @noPublicPrice.
   ///
   /// In kk, this message translates to:
-  /// **'Баға әзірге жоқ'**
+  /// **'Нақты ұсыныстар әзірге жоқ'**
   String get noPublicPrice;
 
   /// No description provided for @product.
@@ -647,19 +647,19 @@ abstract class AppLocalizations {
   /// No description provided for @noOffers.
   ///
   /// In kk, this message translates to:
-  /// **'Бұл тауарға ұсыныстар әзірге жоқ.'**
+  /// **'Бұл тауарға нақты ұсыныстар әзірге жоқ.'**
   String get noOffers;
 
   /// No description provided for @retailPriceNote.
   ///
   /// In kk, this message translates to:
-  /// **'Ұсынылатын бөлшек баға (РРЦ), бірлік үшін.'**
+  /// **'Тексерілген жеткізушілердің бөлшек бағасы (РРЦ), базалық бірлік үшін. Жеткізу бағаға кірмейді.'**
   String get retailPriceNote;
 
   /// No description provided for @demoOffersNote.
   ///
   /// In kk, this message translates to:
-  /// **'Бұл демо-ұсыныстар: сатып алуға болмайды. Нақты жеткізушілердің ұсыныстары жариялауды іске қосқаннан кейін пайда болады.'**
+  /// **'Бұл нақты ұсыныстар емес: олар салыстыруға, ең төмен бағаға және сұрыптауға қатыспайды, сатып алуға болмайды.'**
   String get demoOffersNote;
 
   /// No description provided for @notEnoughStock.
@@ -731,7 +731,7 @@ abstract class AppLocalizations {
   /// No description provided for @assortmentSoon.
   ///
   /// In kk, this message translates to:
-  /// **'Жеткізушінің ұсыныстары жариялау іске қосылғаннан кейін осында көрсетіледі.'**
+  /// **'Жеткізуші жариялаған ұсыныстар осында пайда болады.'**
   String get assortmentSoon;
 
   /// No description provided for @cartSoonTitle.
@@ -761,7 +761,7 @@ abstract class AppLocalizations {
   /// No description provided for @ordersSoon.
   ///
   /// In kk, this message translates to:
-  /// **'Тапсырыстар мен көтерме бағалар әзірге қолжетімсіз: олар келесі кезеңдерде іске қосылады.'**
+  /// **'Көтерме бағаларды «Сатып алушы» бағыты бар тексерілген компания тауар бетінде көреді. Тапсырыстар келесі кезеңде іске қосылады.'**
   String get ordersSoon;
 
   /// No description provided for @signIn.
@@ -1495,12 +1495,6 @@ abstract class AppLocalizations {
   /// In kk, this message translates to:
   /// **'Ұсыныстарды компания иесі қосады.'**
   String get noOffersEmployee;
-
-  /// No description provided for @publishedNotPublicYet.
-  ///
-  /// In kk, this message translates to:
-  /// **'«Жарияланған» — сіздің таңдауыңыз. Сатып алушыларға көрсету ұсыныстарды жариялау іске қосылғаннан кейін басталады.'**
-  String get publishedNotPublicYet;
 
   /// No description provided for @offerDraft.
   ///
@@ -2287,6 +2281,126 @@ abstract class AppLocalizations {
   /// In kk, this message translates to:
   /// **'Ең аз тапсырыс сомасы'**
   String get minTotalLabel;
+
+  /// No description provided for @demoPriceFrom.
+  ///
+  /// In kk, this message translates to:
+  /// **'Демонстрациялық баға: {price} бастап'**
+  String demoPriceFrom(String price);
+
+  /// No description provided for @demoPriceLabel.
+  ///
+  /// In kk, this message translates to:
+  /// **'Демонстрациялық баға'**
+  String get demoPriceLabel;
+
+  /// No description provided for @demoOffersTitle.
+  ///
+  /// In kk, this message translates to:
+  /// **'Демонстрациялық ұсыныстар'**
+  String get demoOffersTitle;
+
+  /// No description provided for @priceLevel.
+  ///
+  /// In kk, this message translates to:
+  /// **'Баға деңгейі'**
+  String get priceLevel;
+
+  /// No description provided for @bestPrice.
+  ///
+  /// In kk, this message translates to:
+  /// **'Ең төмен баға'**
+  String get bestPrice;
+
+  /// No description provided for @levelUnavailable.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бұл деңгей жоқ'**
+  String get levelUnavailable;
+
+  /// No description provided for @verifiedSupplier.
+  ///
+  /// In kk, this message translates to:
+  /// **'Тексерілген жеткізуші'**
+  String get verifiedSupplier;
+
+  /// No description provided for @wholesaleGuest.
+  ///
+  /// In kk, this message translates to:
+  /// **'Көтерме бағаларды тексерілген сатып алушы компаниялардың қызметкерлері көреді.'**
+  String get wholesaleGuest;
+
+  /// No description provided for @wholesaleNotAllowed.
+  ///
+  /// In kk, this message translates to:
+  /// **'Көтерме бағаларды «Сатып алушы» бағыты бар тексерілген компания көреді. Кабинетте осындай компанияны таңдаңыз немесе тексеруден өтіңіз.'**
+  String get wholesaleNotAllowed;
+
+  /// No description provided for @wholesaleFor.
+  ///
+  /// In kk, this message translates to:
+  /// **'{company} компаниясының көтерме бағалары'**
+  String wholesaleFor(String company);
+
+  /// No description provided for @deliveryNotIncluded.
+  ///
+  /// In kk, this message translates to:
+  /// **'Жеткізу бағаға кірмейді, сатушымен бөлек келісіледі.'**
+  String get deliveryNotIncluded;
+
+  /// No description provided for @assortmentNote.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бағалар — осы жеткізушінің базалық бірлік үшін РРЦ.'**
+  String get assortmentNote;
+
+  /// No description provided for @assortmentEmpty.
+  ///
+  /// In kk, this message translates to:
+  /// **'Жарияланған ұсыныстар әзірге жоқ'**
+  String get assortmentEmpty;
+
+  /// No description provided for @offerPublicYes.
+  ///
+  /// In kk, this message translates to:
+  /// **'Каталогта көрсетіледі'**
+  String get offerPublicYes;
+
+  /// No description provided for @offerPublicNo.
+  ///
+  /// In kk, this message translates to:
+  /// **'Каталогта көрсетілмейді'**
+  String get offerPublicNo;
+
+  /// No description provided for @offerPublicNote.
+  ///
+  /// In kk, this message translates to:
+  /// **'Көрсетуді жүйе анықтайды: «Жарияланған» таңдауы, «Жеткізуші» бағыты бар тексерілген компания және расталған, бұғатталмаған карточка. Қалдық тек деңгейдің қолжетімділігіне әсер етеді.'**
+  String get offerPublicNote;
+
+  /// No description provided for @supplierRemovalTitle.
+  ///
+  /// In kk, this message translates to:
+  /// **'«Жеткізуші» бағытын алып тастау керек пе?'**
+  String get supplierRemovalTitle;
+
+  /// No description provided for @supplierRemovalBody.
+  ///
+  /// In kk, this message translates to:
+  /// **'Ұсыныстар мен өтінімдер сақталады, бірақ каталогтан жойылады: жарияланғандары «Жасырылған» күйіне өтеді. Бағытты қайта қосқанда компания қайта тексеруден өтеді, ал ұсыныстарды өзіңіз қайта жариялайсыз.'**
+  String get supplierRemovalBody;
+
+  /// No description provided for @cancel.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бас тарту'**
+  String get cancel;
+
+  /// No description provided for @demoPriceShort.
+  ///
+  /// In kk, this message translates to:
+  /// **'Демо баға: {price} бастап'**
+  String demoPriceShort(String price);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

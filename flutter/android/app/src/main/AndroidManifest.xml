@@ -2,10 +2,11 @@
     <!-- The app only talks to the QURYLYS API. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="QURYLYS"
+        android:label="${appLabel}"
         android:allowBackup="false"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round">
         <activity
             android:name=".MainActivity"
             android:exported="true"

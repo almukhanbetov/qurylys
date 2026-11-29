@@ -146,13 +146,13 @@ func TestSellerOfferReferenceExample(t *testing.T) {
 	}
 }
 
-// Published by the owner is not public: nothing about the offer leaves the cabinet yet.
-func TestPublishedOfferIsNotPublicYet(t *testing.T) {
+// A draft never leaves the cabinet: not its price, wholesale or article.
+// Published offers: public_offers_integration_test.go.
+func TestDraftOfferIsNotPublic(t *testing.T) {
 	owner, company := verifiedSupplier(t)
 	card := realCard(t, "piece")
 	f := with(foam("SECRET-SKU-77"), "retail", lvl(1234567, "piece", "1", "1"), "wholesale", lvl(7654321, "pack", "60", "12"))
-	id := owner.newOffer(company, card, f)
-	owner.act(company, id, "publish", 1, 204, "")
+	owner.newOffer(company, card, f)
 	for _, path := range []string{fmt.Sprintf("/products/%d", card), fmt.Sprintf("/products/%d/offers", card), "/products?page_size=48",
 		"/products?q=SECRET-SKU-77", "/products?sort=offers", "/categories/tree"} {
 		for _, c := range []*client{newClient(t), owner} {

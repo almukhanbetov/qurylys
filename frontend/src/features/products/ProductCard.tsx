@@ -40,7 +40,16 @@ export function ProductCard({ product, locale, t }: { product: ProductListItem; 
               </p>
             </>
           ) : (
-            <p className="text-sm font-medium text-ink-400">{t.product.noOffers}</p>
+            <>
+              <p className="text-sm font-medium text-ink-400">{t.product.noOffers}</p>
+              {product.demo_min_price ? (
+                <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-sm text-ink-600">
+                  <Badge tone="demo">{t.common.demo}</Badge>
+                  <span>{format(t.product.demoPriceFrom, { price: formatMoney(product.demo_min_price) })}</span>
+                  <span className="whitespace-nowrap text-xs text-ink-500">{format(t.product.perUnit, { unit })}</span>
+                </p>
+              ) : null}
+            </>
           )}
         </div>
       </div>

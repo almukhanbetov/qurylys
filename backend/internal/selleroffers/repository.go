@@ -12,6 +12,7 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/companies"
 	"github.com/qurylys/qurylys/backend/internal/database"
+	"github.com/qurylys/qurylys/backend/internal/offers"
 	"github.com/qurylys/qurylys/backend/internal/quantity"
 )
 
@@ -22,7 +23,9 @@ func NewRepository(db *sql.DB) *Repository { return &Repository{db: db} }
 // usableCard is a real card that a supplier may offer.
 const usableCard = `p.is_active AND cat.is_active AND NOT p.is_demo AND NOT p.needs_review AND p.gtin IS NOT NULL AND p.blocked_at IS NULL`
 
-// reasonsSQL lists unmet publication conditions. It is the only definition.
+// reasonsSQL lists unmet publication conditions. It is the only definition;
+// offers.PublicView (migration 00013) shows an offer exactly when none is unmet
+// and the owner chose "published" (TestPublicOfferConditions).
 const reasonsSQL = `array_to_string(ARRAY[
 	CASE WHEN c.status <> 'active' THEN 'company_suspended' END,
 	CASE WHEN NOT c.is_supplier THEN 'company_not_supplier' END,
@@ -40,7 +43,8 @@ const offerColumns = `o.id, p.id, p.catalog_no, p.name_kk, p.name_ru, p.unit, CO
 	o.owner_state, COALESCE(o.seller_sku, ''), COALESCE(o.vat_status, ''), COALESCE(trim_scale(o.pack_size)::text, ''),
 	trim_scale(o.stock_quantity)::text, COALESCE(o.city, ''),
 	o.price_tiyn, o.retail_sale_mode, trim_scale(o.min_order_quantity)::text, trim_scale(o.retail_step)::text,
-	o.version, o.updated_at, ` + reasonsSQL
+	o.version, o.updated_at, ` + reasonsSQL + `,
+	EXISTS (SELECT 1 FROM ` + offers.PublicView + ` po WHERE po.id = o.id)`
 
 const offerFrom = ` FROM offers o
 	JOIN products p ON p.id = o.product_id
@@ -60,7 +64,7 @@ func (r *Repository) load(ctx context.Context, q database.Querier, companyID int
 		var reasons string
 		if err := rows.Scan(&o.ID, &o.Card.ID, &o.Card.CatalogNo, &o.Card.NameKK, &o.Card.NameRU, &o.Card.Unit, &o.Card.GTIN,
 			&o.OwnerState, &o.SellerSKU, &o.VAT, &o.PackSize, &o.Stock, &o.City,
-			&o.Retail.PriceTiyn, &o.Retail.SaleMode, &o.Retail.Min, &o.Retail.Step, &o.Version, &o.UpdatedAt, &reasons); err != nil {
+			&o.Retail.PriceTiyn, &o.Retail.SaleMode, &o.Retail.Min, &o.Retail.Step, &o.Version, &o.UpdatedAt, &reasons, &o.Public); err != nil {
 			return nil, err
 		}
 		o.Card.HasOffer, o.Reasons = true, []string{}

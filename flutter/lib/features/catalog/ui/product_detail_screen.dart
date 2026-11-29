@@ -30,6 +30,7 @@ class ProductDetailScreen extends ConsumerWidget {
         AsyncData(:final value) => RefreshIndicator(
           onRefresh: () {
             ref.invalidate(productOffersProvider(id));
+            ref.invalidate(wholesaleProvider(id));
             return ref.refresh(productProvider(id).future);
           },
           child: _Body(product: value),
@@ -133,34 +134,50 @@ class _Body extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: Space.gap),
-        // Price: only when there is a publicly available offer.
+        // Price "from": real offers only; demo prices apart, labelled (R7).
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Space.page),
           child: Panel(
-            child: p.minPrice != null
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l.fromPrice, style: t.bodySmall?.copyWith(color: Neutral.c600)),
-                      Text(
-                        '${p.minPrice!.format()} / $unit',
-                        style: t.headlineMedium?.copyWith(color: Neutral.c900, fontWeight: FontWeight.w800),
-                      ),
-                      if (p.offerCount > 0) ...[
-                        const SizedBox(height: 2),
-                        Text(l.offerCount(p.offerCount), style: t.bodyMedium?.copyWith(color: Brand.c700)),
-                      ],
-                      const SizedBox(height: Space.sm),
-                      Text(l.retailPriceNote, style: t.bodySmall?.copyWith(color: Neutral.c600)),
-                    ],
-                  )
-                : Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (p.minPrice != null) ...[
+                  Text(l.fromPrice, style: t.bodySmall?.copyWith(color: Neutral.c600)),
+                  Text(
+                    '${p.minPrice!.format()} / $unit',
+                    style: t.headlineMedium?.copyWith(color: Neutral.c900, fontWeight: FontWeight.w800),
+                  ),
+                  if (p.offerCount > 0) ...[
+                    const SizedBox(height: 2),
+                    Text(l.offerCount(p.offerCount), style: t.bodyMedium?.copyWith(color: Brand.c700)),
+                  ],
+                  const SizedBox(height: Space.sm),
+                  Text(l.retailPriceNote, style: t.bodySmall?.copyWith(color: Neutral.c600)),
+                ] else
+                  Row(
                     children: [
                       const Icon(Icons.sell_outlined, color: Neutral.c500),
                       const SizedBox(width: Space.md),
                       Expanded(child: Text(l.noPublicPrice, style: t.bodyLarge)),
                     ],
                   ),
+                if (p.demoMinPrice != null) ...[
+                  const Divider(height: Space.xl),
+                  Wrap(
+                    spacing: Space.sm,
+                    runSpacing: Space.xs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      const DemoBadge(),
+                      Text(
+                        '${l.demoPriceFrom(p.demoMinPrice!.format())} / $unit',
+                        style: t.bodyMedium?.copyWith(color: Neutral.c700),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
           ),
         ),
         // Brand and category as links.
@@ -252,39 +269,90 @@ class _Breadcrumbs extends StatelessWidget {
   }
 }
 
-class _Offers extends ConsumerWidget {
+class _Offers extends ConsumerStatefulWidget {
   const _Offers({required this.productId, required this.unit});
 
   final int productId;
   final String unit;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_Offers> createState() => _OffersState();
+}
+
+class _OffersState extends ConsumerState<_Offers> {
+  PriceTier _level = PriceTier.retail;
+
+  @override
+  Widget build(BuildContext context) {
     final l = context.l;
-    final offers = ref.watch(productOffersProvider(productId));
+    final t = Theme.of(context).textTheme;
+    final offers = ref.watch(productOffersProvider(widget.productId));
+    final access = ref.watch(wholesaleProvider(widget.productId));
+    final open = access.value is WholesaleOpen ? access.value! as WholesaleOpen : null;
+    final level = open == null ? PriceTier.retail : _level;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Space.page),
       child: switch (offers) {
-        AsyncData(:final value) when value.isEmpty => Panel(
-          child: Row(
+        AsyncData(:final value) => () {
+          final real = value.where((o) => !o.demo).toList();
+          final demo = value.where((o) => o.demo).toList();
+          final rows = compareOffers(real, level, open?.prices);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Icon(Icons.storefront_outlined, color: Neutral.c500),
-              const SizedBox(width: Space.md),
-              Expanded(child: Text(l.noOffers)),
+              if (real.isEmpty)
+                Panel(
+                  child: Row(
+                    children: [
+                      const Icon(Icons.storefront_outlined, color: Neutral.c500),
+                      const SizedBox(width: Space.md),
+                      Expanded(child: Text(l.noOffers)),
+                    ],
+                  ),
+                )
+              else ...[
+                _LevelPicker(
+                  level: level,
+                  access: access,
+                  onChanged: (v) => setState(() => _level = v),
+                  onRetry: () => ref.invalidate(wholesaleProvider(widget.productId)),
+                ),
+                const SizedBox(height: Space.gap),
+                for (final (i, r) in rows.indexed) ...[
+                  _OfferTile(
+                    offer: r.offer,
+                    level: r.level,
+                    unit: widget.unit,
+                    best: i == 0 && r.level != null && r.level!.inStock,
+                  ),
+                  const SizedBox(height: Space.gap),
+                ],
+                Text(l.deliveryNotIncluded, style: t.bodySmall?.copyWith(color: Neutral.c600)),
+              ],
+              if (demo.isNotEmpty) ...[
+                const SizedBox(height: Space.lg),
+                Row(
+                  children: [
+                    Flexible(child: Text(l.demoOffersTitle, style: t.titleMedium)),
+                    const SizedBox(width: Space.sm),
+                    const DemoBadge(),
+                  ],
+                ),
+                const SizedBox(height: Space.xs),
+                SoonNote(text: l.demoOffersNote),
+                const SizedBox(height: Space.gap),
+                for (final o in demo) ...[
+                  _OfferTile(offer: o, level: o.retail, unit: widget.unit, best: false),
+                  const SizedBox(height: Space.gap),
+                ],
+              ],
             ],
-          ),
-        ),
-        AsyncData(:final value) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (value.any((o) => o.demo)) ...[SoonNote(text: l.demoOffersNote), const SizedBox(height: Space.gap)],
-            for (final o in value) ...[_OfferTile(offer: o, unit: unit), const SizedBox(height: Space.gap)],
-          ],
-        ),
+          );
+        }(),
         AsyncError(:final error) => ErrorView(
           error: error,
           compact: true,
-          onRetry: () => ref.invalidate(productOffersProvider(productId)),
+          onRetry: () => ref.invalidate(productOffersProvider(widget.productId)),
         ),
         _ => const SkeletonBox(width: double.infinity, height: 120, radius: Radii.lg),
       },
@@ -292,17 +360,93 @@ class _Offers extends ConsumerWidget {
   }
 }
 
+/// РРЦ is public; wholesale levels open only for the selected verified buyer
+/// company. The hint says why they are closed.
+class _LevelPicker extends StatelessWidget {
+  const _LevelPicker({required this.level, required this.access, required this.onChanged, required this.onRetry});
+
+  final PriceTier level;
+  final AsyncValue<WholesaleAccess> access;
+  final ValueChanged<PriceTier> onChanged;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final t = Theme.of(context).textTheme;
+    final a = access.value;
+    final open = a is WholesaleOpen;
+    final hint = switch (access) {
+      AsyncError() => null,
+      _ => switch (a) {
+        WholesaleOpen(:final companyName) => l.wholesaleFor(companyName),
+        WholesaleGuest() => l.wholesaleGuest,
+        WholesaleNotAllowed() => l.wholesaleNotAllowed,
+        null => null,
+      },
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.priceLevel, style: t.labelMedium?.copyWith(color: Neutral.c600)),
+        const SizedBox(height: Space.xs),
+        SegmentedButton<PriceTier>(
+          showSelectedIcon: false,
+          // One line per label, scaled down when narrow: a word is never broken
+          // (Kazakh labels are long at large system text).
+          segments: [
+            for (final (v, text) in [
+              (PriceTier.retail, l.levelRetail),
+              (PriceTier.wholesale, l.levelWholesale),
+              (PriceTier.largeWholesale, l.levelLargeWholesale),
+            ])
+              ButtonSegment(
+                value: v,
+                enabled: v == PriceTier.retail || open,
+                label: FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1)),
+              ),
+          ],
+          selected: {level},
+          onSelectionChanged: (v) => onChanged(v.first),
+        ),
+        if (access.hasError) ...[
+          const SizedBox(height: Space.xs),
+          Row(
+            children: [
+              Expanded(
+                child: Text(l.errorTitle, style: t.bodySmall?.copyWith(color: Neutral.c600)),
+              ),
+              TextButton(onPressed: onRetry, child: Text(l.retry)),
+            ],
+          ),
+        ] else if (hint != null) ...[
+          const SizedBox(height: Space.xs),
+          Text(hint, style: t.bodySmall?.copyWith(color: Neutral.c600)),
+          if (a is WholesaleGuest)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(onPressed: () => context.push('/login'), child: Text(l.signIn)),
+            ),
+        ],
+      ],
+    );
+  }
+}
+
 class _OfferTile extends StatelessWidget {
-  const _OfferTile({required this.offer, required this.unit});
+  const _OfferTile({required this.offer, required this.level, required this.unit, required this.best});
 
   final PublicOffer offer;
+  final PriceLevel? level;
   final String unit;
+  final bool best;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
     final t = Theme.of(context).textTheme;
     final o = offer;
+    final lv = level;
     final u = unitLabel(l, unit);
     final terms = pick(context.locale, o.deliveryTermsKk, o.deliveryTermsRu);
     final city = o.city ?? o.supplierCity;
@@ -314,26 +458,57 @@ class _OfferTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(o.supplierName, style: t.titleSmall),
-                    if (city != null) Text(city, style: t.bodySmall?.copyWith(color: Neutral.c600)),
-                  ],
+                child: InkWell(
+                  onTap: o.supplierVerified ? () => context.push('/suppliers/${o.supplierId}') : null,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        o.supplierName,
+                        style: t.titleSmall?.copyWith(color: o.supplierVerified ? Brand.c800 : null),
+                      ),
+                      if (o.supplierVerified) Text(l.verifiedSupplier, style: t.bodySmall?.copyWith(color: Brand.c700)),
+                      if (city != null) Text(city, style: t.bodySmall?.copyWith(color: Neutral.c600)),
+                    ],
+                  ),
                 ),
               ),
-              if (o.demo) const DemoBadge(),
+              if (o.demo) const DemoBadge() else if (best) _BestBadge(text: l.bestPrice),
             ],
           ),
           const SizedBox(height: Space.sm),
-          Text('${o.price.format()} / $u', style: t.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: Space.xs),
-          _Fact(icon: Icons.shopping_bag_outlined, text: l.minOrder('${formatQuantity(o.minOrderQuantity)} $u')),
-          _Fact(
-            icon: o.isAvailable ? Icons.check_circle_outline_rounded : Icons.error_outline_rounded,
-            color: o.isAvailable ? Brand.c700 : Danger.ink,
-            text: o.isAvailable ? l.inStockQty('${formatQuantity(o.stockQuantity)} $u') : l.notEnoughStock,
-          ),
+          if (o.demo) Text(l.demoPriceLabel, style: t.labelSmall?.copyWith(color: Neutral.c600)),
+          if (lv == null)
+            Text(l.levelUnavailable, style: t.bodyLarge?.copyWith(color: Neutral.c600))
+          else ...[
+            Text('${lv.price.format()} / $u', style: t.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+            if (lv.packPrice != null && o.packSize.isNotEmpty)
+              Text(
+                '${l.packPriceLabel} (${formatQuantity(o.packSize)} $u): ${lv.packPrice!.format()}',
+                style: t.bodyMedium?.copyWith(color: Neutral.c700),
+              ),
+            const SizedBox(height: Space.xs),
+            _Fact(
+              icon: Icons.shopping_bag_outlined,
+              text: [
+                l.minOrder('${formatQuantity(lv.minQuantity)} $u'),
+                l.stepQty('${formatQuantity(lv.stepQuantity)} $u'),
+                if (lv.saleMode == 'pack') l.byPack,
+              ].join(' · '),
+            ),
+            if (lv.minTotal != null)
+              _Fact(icon: Icons.calculate_outlined, text: '${l.minTotalLabel}: ${lv.minTotal!.format()}'),
+            _Fact(
+              icon: lv.inStock ? Icons.check_circle_outline_rounded : Icons.error_outline_rounded,
+              color: lv.inStock ? Brand.c700 : Danger.ink,
+              text: lv.inStock ? l.inStockQty('${formatQuantity(o.stockQuantity)} $u') : l.notEnoughStock,
+            ),
+          ],
+          if (o.vatStatus != null)
+            _Fact(
+              icon: Icons.receipt_long_outlined,
+              text: '${l.vat}: ${o.vatStatus == 'with_vat' ? l.withVat : l.withoutVat}',
+            ),
           if (o.deliveryAvailable)
             _Fact(
               icon: Icons.local_shipping_outlined,
@@ -349,6 +524,22 @@ class _OfferTile extends StatelessWidget {
       ),
     );
   }
+}
+
+class _BestBadge extends StatelessWidget {
+  const _BestBadge({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: 2),
+    decoration: BoxDecoration(color: Brand.c50, borderRadius: BorderRadius.circular(Radii.sm)),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Brand.c800, fontWeight: FontWeight.w700),
+    ),
+  );
 }
 
 class _Fact extends StatelessWidget {

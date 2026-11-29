@@ -13,6 +13,8 @@ import '../../core/widgets/state_views.dart';
 import '../../core/widgets/ui.dart';
 import '../catalog/data/catalog_models.dart';
 import '../catalog/data/catalog_repository.dart';
+import '../catalog/ui/product_card.dart';
+import '../catalog/ui/product_list_screen.dart';
 
 typedef SupplierFilter = ({String q, String city});
 
@@ -186,10 +188,95 @@ class SupplierScreen extends ConsumerWidget {
               ),
             ),
             BlockTitle(title: l.assortment, padding: const EdgeInsets.fromLTRB(0, Space.lg, 0, Space.xs)),
-            SoonNote(text: l.assortmentSoon),
+            Text(l.assortmentNote, style: t.bodySmall?.copyWith(color: Neutral.c600)),
+            const SizedBox(height: Space.sm),
+            _AssortmentPreview(supplierId: s.id),
           ],
         ),
       ),
     );
+  }
+}
+
+/// Up to four cards of the supplier's public offers and a link to all of them.
+class _AssortmentPreview extends ConsumerWidget {
+  const _AssortmentPreview({required this.supplierId});
+
+  final int supplierId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    final page = ref.watch(supplierProductsPreviewProvider(supplierId));
+    return switch (page) {
+      AsyncData(:final value) when value.items.isEmpty => EmptyView(
+        icon: Icons.storefront_outlined,
+        title: l.assortmentEmpty,
+        body: l.assortmentSoon,
+      ),
+      AsyncData(:final value) => LayoutBuilder(
+        builder: (context, box) {
+          final columns = productColumns(context, box.maxWidth);
+          final width = (box.maxWidth - Space.gap * (columns - 1)) / columns;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // One column (very large text): natural height, as in the catalogue.
+              if (columns == 1)
+                for (final p in value.items) ...[ProductCard(product: p), const SizedBox(height: Space.gap)]
+              else
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    mainAxisSpacing: Space.gap,
+                    crossAxisSpacing: Space.gap,
+                    mainAxisExtent: productTileExtent(context, width),
+                  ),
+                  itemCount: value.items.length,
+                  itemBuilder: (_, i) => ProductCard(product: value.items[i]),
+                ),
+              if (value.total > value.items.length) ...[
+                const SizedBox(height: Space.md),
+                OutlinedButton(
+                  onPressed: () => context.push('/suppliers/$supplierId/products'),
+                  child: Text('${l.allProducts} (${value.total})'),
+                ),
+              ],
+            ],
+          );
+        },
+      ),
+      AsyncError(:final error) => ErrorView(
+        error: error,
+        compact: true,
+        onRetry: () => ref.invalidate(supplierProductsPreviewProvider(supplierId)),
+      ),
+      _ => const SkeletonBox(width: double.infinity, height: 160, radius: Radii.lg),
+    };
+  }
+}
+
+/// The whole assortment: the catalogue list with the supplier fixed.
+class SupplierProductsScreen extends ConsumerWidget {
+  const SupplierProductsScreen({super.key, required this.id});
+
+  final int id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final supplier = ref.watch(supplierProvider(id));
+    return switch (supplier) {
+      AsyncData(:final value) => ProductListScreen(
+        initial: ProductQuery(supplierId: value.id),
+        title: value.name,
+      ),
+      AsyncError(:final error) => Scaffold(
+        appBar: AppBar(),
+        body: ErrorView(error: error, onRetry: () => ref.invalidate(supplierProvider(id))),
+      ),
+      _ => Scaffold(appBar: AppBar(), body: const LoadingView()),
+    };
   }
 }

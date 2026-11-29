@@ -93,6 +93,14 @@ export default async function ProductPage({ params }: Props) {
             ) : (
               <p className="text-lg font-semibold text-ink-500">{t.product.noOffers}</p>
             )}
+            {product.demo_min_price ? (
+              <p className="mt-3 flex flex-wrap items-center gap-2 border-t border-ink-100 pt-3 text-sm text-ink-600">
+                <Badge tone="demo">{t.product.demoBadge}</Badge>
+                {format(t.product.demoPriceFrom, { price: formatMoney(product.demo_min_price) })}{" "}
+                {format(t.product.perUnit, { unit })}
+              </p>
+            ) : null}
+            <p className="mt-3 text-xs text-ink-500">{t.product.deliveryNote}</p>
           </div>
 
           {description ? (

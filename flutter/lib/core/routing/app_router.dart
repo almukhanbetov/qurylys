@@ -170,6 +170,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,
+        path: '/suppliers/:id/products',
+        builder: (c, s) => _id(s) == null ? _badId(c) : SupplierProductsScreen(id: _id(s)!),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
         path: '/login',
         builder: (_, s) => LoginScreen(from: s.uri.queryParameters['from']),
       ),

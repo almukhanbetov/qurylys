@@ -2,10 +2,9 @@ package offers
 
 import (
 	"context"
-	"errors"
-)
 
-var ErrProductNotFound = errors.New("product not found")
+	"github.com/qurylys/qurylys/backend/internal/auth"
+)
 
 type Service struct {
 	repo *Repository
@@ -20,7 +19,12 @@ func (s *Service) ForProduct(ctx context.Context, productID int64) ([]Offer, err
 		return nil, err
 	}
 	if !ok {
-		return nil, ErrProductNotFound
+		return nil, errProductNotFound
 	}
 	return s.repo.ListByProduct(ctx, productID)
+}
+
+// Prices: wholesale levels for a member of a verified buyer company (N1).
+func (s *Service) Prices(ctx context.Context, p auth.Principal, companyID, productID int64) (*Prices, error) {
+	return s.repo.Prices(ctx, p, companyID, productID)
 }

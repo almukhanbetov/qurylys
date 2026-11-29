@@ -8,6 +8,7 @@ import { useApiQuery } from "@/hooks/useApiQuery";
 import { PRICE_LEVELS } from "@/types/api";
 import { ButtonLink } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Field";
+import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/StateMessage";
 import { NoCompany } from "@/features/account/CompanyView";
 import { useActiveCompany } from "@/features/account/MeContext";
@@ -33,7 +34,7 @@ function List({ id }: { id: number }) {
     <QueryState result={result}>
       {(data) => (
         <>
-          <Alert tone="info">{t.offers.notPublicYet}</Alert>
+          <Alert tone="info">{t.offers.publicNote}</Alert>
           {data.can_create ? <ButtonLink href="/account/offers/new">{t.offers.create}</ButtonLink> : null}
           {data.can_manage ? null : <p className="text-sm text-ink-600">{t.offers.readOnly}</p>}
           {data.items.length === 0 ? (
@@ -49,6 +50,7 @@ function List({ id }: { id: number }) {
                     <CardLine card={o.card} />
                     <p className="flex flex-wrap items-center gap-2 text-sm text-ink-600">
                       <StateBadge state={o.owner_state} />
+                      <Badge tone={o.public ? "brand" : "muted"}>{o.public ? t.offers.publicYes : t.offers.publicNo}</Badge>
                       <span className="wrap-anywhere">{t.offers.sellerSku}: {o.seller_sku || "—"}</span>
                     </p>
                     <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">

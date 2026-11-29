@@ -53,7 +53,10 @@ function Content({ companyId, o, reload }: { companyId: number; o: SellerOfferVi
         <CardLine card={o.card} />
         <p className="mt-3 flex flex-wrap gap-2"><StateBadge state={o.owner_state} /></p>
         <div className="mt-3"><Reasons reasons={o.reasons} /></div>
-        <p className="mt-2 text-sm text-ink-600">{t.offers.notPublicYet}</p>
+        <p className="mt-2 text-sm text-ink-600">
+          <span className={`font-semibold ${o.public ? "text-brand-800" : "text-ink-700"}`}>{o.public ? t.offers.publicYes : t.offers.publicNo}.</span>{" "}
+          {t.offers.publicNote}
+        </p>
         {error ? <div className="mt-3"><Alert>{error}</Alert></div> : null}
         {o.can_manage ? (
           <div className="mt-4 flex flex-wrap items-center gap-3">

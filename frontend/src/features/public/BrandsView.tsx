@@ -80,29 +80,33 @@ export function BrandProducts({ brandId }: { brandId: number }) {
   const query = { brand: brandId, page, pageSize: 12 };
   const result = useApiQuery(`brand-products:${brandId}:${page}`, (signal) => api.products(query, signal));
   return (
-    <BrandProductsGrid
+    <ProductsGrid
       result={result}
       locale={locale}
       t={t}
+      empty={<EmptyState title={t.brandsPage.productsEmpty} />}
       onPage={(p) => router.push(pathname + (p > 1 ? `?page=${p}` : ""), { scroll: true })}
     />
   );
 }
 
-function BrandProductsGrid({
+/** A paged grid of catalogue cards with loading, empty and error states. */
+export function ProductsGrid({
   result,
   locale,
   t,
+  empty,
   onPage,
 }: {
   result: QueryResult<ProductPage>;
   locale: Locale;
   t: Dictionary;
+  empty: React.ReactNode;
   onPage: (p: number) => void;
 }) {
   if (result.status === "error") return <ErrorState onRetry={result.retry} />;
   if (!result.data) return <ProductGridSkeleton count={4} label={t.common.loading} />;
-  if (result.data.items.length === 0) return <EmptyState title={t.brandsPage.productsEmpty} />;
+  if (result.data.items.length === 0) return <>{empty}</>;
   return (
     <div className={result.status === "loading" ? "opacity-60" : ""} aria-busy={result.status === "loading"}>
       <ProductGrid>

@@ -173,10 +173,11 @@ void main() {
       expect((await d.catalog.brand(brandId)).productCount, 1);
     });
 
-    test('public offers are demo only and carry no wholesale data', () async {
+    test('demo offers are labelled, kept apart and carry no wholesale data', () async {
       final d = Device();
-      final page = await d.catalog.products(const ProductQuery(sort: ProductSort.offers));
-      final withOffers = page.items.firstWhere((p) => p.offerCount > 0);
+      final page = await d.catalog.products(const ProductQuery(sort: ProductSort.offers, q: 'цемент'));
+      final withOffers = page.items.firstWhere((p) => p.demoOfferCount > 0);
+      expect(withOffers.minPrice, isNull, reason: 'demo prices never make a real price "from" (R7)');
       final raw = await d.api.get('/products/${withOffers.id}/offers', parse: (x) => x as List);
       expect(raw, isNotEmpty);
       for (final o in raw.cast<Map>()) {
@@ -185,7 +186,7 @@ void main() {
         expect(o.keys, isNot(contains('seller_sku')));
       }
       final offers = await d.catalog.offers(withOffers.id);
-      final available = offers.where((o) => o.isAvailable).map((o) => o.price.amountTiyn).toList();
+      final available = offers.where((o) => o.retail.inStock).map((o) => o.retail.price.amountTiyn).toList();
       expect(available, orderedEquals([...available]..sort()), reason: 'cheapest available first (MP-01)');
     });
 
@@ -423,9 +424,19 @@ void main() {
       await owner.offers.publish(companyId, o.id, o.version);
       final published = await owner.offers.get(companyId, o.id);
       expect(published.state, OfferState.published);
-      // Owner's "published" is not a public listing yet (step 3.4).
+      // Step 3.4: verified supplier + published + confirmed card = public, retail only.
       final pub = await anon.catalog.offers(cardId);
-      expect(pub, isEmpty);
+      expect(pub.single.isDemo, isFalse);
+      expect(pub.single.supplierVerified, isTrue);
+      expect(pub.single.retail.price.amountTiyn, 275050);
+      expect(pub.single.vatStatus, 'with_vat');
+      final raw = await anon.api.get('/products/$cardId/offers', parse: (x) => x as List);
+      expect(raw.toString(), isNot(contains('250000')), reason: 'wholesale never in public answers (N1)');
+      expect((await anon.catalog.product(cardId)).minPrice?.amountTiyn, 275050);
+      // Wholesale: the owner's company is a verified buyer too; a guest is refused.
+      final closed = await owner.catalog.closedPrices(companyId, cardId);
+      expect(closed.offers[o.id]?.wholesale?.price.amountTiyn, 250000);
+      await expectLater(anon.catalog.closedPrices(companyId, cardId), throwsA(apiFailure(ApiFailure.unauthorized)));
       // A stale version is refused.
       await expectLater(owner.offers.hide(companyId, o.id, o.version), throwsA(apiFailure(ApiFailure.conflict)));
     });

@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { EmptyState, ErrorState } from "@/components/ui/StateMessage";
 import { Pagination } from "@/features/catalog/Pagination";
 import { SearchRow } from "./SearchRow";
+import { ProductsGrid } from "./BrandsView";
 
 export function SuppliersView() {
   const { t } = useI18n();
@@ -85,5 +86,26 @@ export function SuppliersView() {
         </div>
       )}
     </div>
+  );
+}
+
+/** The supplier's public offers, one card each, at this supplier's own retail price. */
+export function SupplierProducts({ supplierId }: { supplierId: number }) {
+  const { t, locale } = useI18n();
+  const sp = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const pageRaw = Number(sp.get("page"));
+  const page = Number.isInteger(pageRaw) && pageRaw > 1 ? pageRaw : 1;
+  const query = { supplier: supplierId, page, pageSize: 12 };
+  const result = useApiQuery(`supplier-products:${supplierId}:${page}`, (signal) => api.products(query, signal));
+  return (
+    <ProductsGrid
+      result={result}
+      locale={locale}
+      t={t}
+      empty={<EmptyState title={t.suppliersPage.noAssortmentTitle} text={t.suppliersPage.noAssortment} />}
+      onPage={(p) => router.push(pathname + (p > 1 ? `?page=${p}` : ""), { scroll: true })}
+    />
   );
 }

@@ -85,7 +85,20 @@ adb -s <id> install -r build/app/outputs/flutter-apk/app-release.apk
 # или сразу: flutter run -d <id> --release --dart-define-from-file=config/prod.json
 ```
 
-Release пока подписывается debug-ключом (`android/app/build.gradle.kts`): для публикации в магазине нужен отдельный ключ.
+Release подписывается upload-ключом из `android/key.properties` (вне git); без него release-сборка останавливается. Сборка AAB, ключ и материалы для Google Play — [docs/google-play.md](docs/google-play.md).
+
+### Тестовое приложение для стенда
+
+Отдельное приложение «QURYLYS Стенд» (`kz.qurylys.qurylys_mobile.stand`) ставится рядом с обычным и не трогает его данные и сессию. Свойство Gradle `qurylysStand` задаётся переменной окружения: `flutter build` не передаёт `-P`.
+
+```bash
+cp config/stand.example.json config/stand.json   # адрес стенда, по умолчанию localhost:8096
+adb -s <id> reverse tcp:8096 tcp:8096
+ORG_GRADLE_PROJECT_qurylysStand=true flutter build apk --release --dart-define-from-file=config/stand.json
+adb -s <id> install -r build/app/outputs/flutter-apk/app-release.apk
+```
+
+Без переменной собирается обычное приложение `kz.qurylys.qurylys_mobile`. Не собирайте стендовое приложение с `config/prod.json`. На MIUI первая установка нового пакета требует «Установка через USB» в настройках разработчика.
 
 ### iOS
 
@@ -104,7 +117,7 @@ flutter build apk --release --dart-define=API_BASE_URL=https://<домен>/api/
 flutter build appbundle --release --dart-define=API_BASE_URL=https://<домен>/api/v1
 ```
 
-Release сейчас подписывается debug-ключом шаблона Flutter. Перед публикацией нужен ключ подписи: он хранится вне репозитория.
+Release подписывается upload-ключом (`android/key.properties`, вне git); AAB для Google Play — [docs/google-play.md](docs/google-play.md).
 
 ## Проверки
 

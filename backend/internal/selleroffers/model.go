@@ -1,5 +1,6 @@
 // Package selleroffers is the supplier's cabinet: drafts, prices, stock and the
-// owner's decision to publish. It does not make anything publicly visible.
+// owner's decision to publish. Whether an offer is shown publicly is derived
+// by offers.PublicView; the owner's choice alone does not show it.
 package selleroffers
 
 import (
@@ -85,6 +86,8 @@ type Offer struct {
 	UpdatedAt      time.Time  `json:"updated_at"`
 	// Reasons why the conditions of publication are not met; empty = met.
 	Reasons []string `json:"reasons"`
+	// Public: shown in the public catalogue now (offers.PublicView).
+	Public bool `json:"public"`
 }
 
 type View struct {

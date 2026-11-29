@@ -39,9 +39,15 @@ export type ProductListItem = {
   unit: Unit;
   is_demo: boolean;
   category: CategoryRef;
-  /** Lowest price among available offers, null if none. */
+  /**
+   * Lowest retail price (РРЦ, per base unit) among real public offers whose
+   * retail level is in stock; null if none. Demo offers never count (R7).
+   */
   min_price: Money | null;
   offer_count: number;
+  /** The same over demo offers: shown apart, labelled, never compared. */
+  demo_min_price: Money | null;
+  demo_offer_count: number;
 };
 
 export type ProductAttribute = { key: string; name_kk: string; name_ru: string; value: string };
@@ -65,12 +71,32 @@ export type ProductPage = {
 export type ProductSort = "newest" | "price_asc" | "price_desc" | "offers";
 export const PRODUCT_SORTS: ProductSort[] = ["newest", "price_asc", "price_desc", "offers"];
 
+/** One price level, per base unit; amounts are calculated by the server (half up). */
+export type PublicLevel = {
+  price: Money;
+  sale_mode: SaleMode;
+  /** Decimal strings in base units. */
+  min_quantity: string;
+  step_quantity: string;
+  /** price × pack size; shown apart from the unit price. */
+  pack_price: Money | null;
+  min_total: Money | null;
+  /** The shared stock covers this level's minimum. */
+  in_stock: boolean;
+};
+
 export type Offer = {
   id: number;
-  supplier: { id: number; slug: string; name: string; city: string | null; is_demo: boolean };
-  price: Money;
-  /** Decimal strings, exact (PostgreSQL NUMERIC). */
+  supplier: { id: number; slug: string; name: string; city: string | null; verified: boolean; is_demo: boolean };
+  is_demo: boolean;
+  /** РРЦ: public for everyone (N1). Wholesale only via companyPrices. */
+  retail: PublicLevel;
+  /** Base units per pack; "" without a pack. */
+  pack_size: string;
   stock_quantity: string;
+  vat_status: Exclude<VatStatus, ""> | null;
+  /** Same as retail.price / retail.min_quantity / retail.in_stock (older clients). */
+  price: Money;
   min_order_quantity: string;
   is_available: boolean;
   delivery_available: boolean;
@@ -79,8 +105,14 @@ export type Offer = {
   delivery_terms_kk: string;
   delivery_terms_ru: string;
   city: string | null;
-  is_demo: boolean;
   updated_at: string;
+};
+
+/** Closed prices of the selected verified buyer company (GET /companies/:id/prices). */
+export type ClosedPrices = {
+  company_id: number;
+  product_id: number;
+  offers: { offer_id: number; wholesale: PublicLevel | null; large_wholesale: PublicLevel | null }[];
 };
 
 export type VerificationStatus =
@@ -231,7 +263,7 @@ export type OfferLevelView = OfferLevel & {
 };
 
 export type OfferReason =
-  | "company_suspended" | "company_not_supplier" | "company_not_verified" | "card_inactive" | "card_demo"
+  | "company_suspended" | "company_not_supplier" | "company_not_verified" | "card_inactive" | "card_demo" | "card_blocked"
   | "card_needs_review" | "card_gtin_unconfirmed" | "price_missing" | "seller_sku_missing" | "vat_missing";
 
 export type OfferCard = {
@@ -267,6 +299,8 @@ export type SellerOffer = Omit<SellerOfferInput, PriceLevel> & {
   version: number;
   updated_at: string;
   reasons: OfferReason[];
+  /** Shown in the public catalogue now; derived by the server, not the owner's choice. */
+  public: boolean;
 };
 
 export type SellerOfferView = SellerOffer & { can_manage: boolean };

@@ -71,7 +71,7 @@ class _ProductListScreenState extends ConsumerState<ProductListScreen> {
   void _resetAll() {
     _debounce?.cancel();
     _search.clear();
-    _set(ProductQuery(brandId: widget.initial.brandId));
+    _set(ProductQuery(brandId: widget.initial.brandId, supplierId: widget.initial.supplierId));
   }
 
   Future<void> _pickSort() async {

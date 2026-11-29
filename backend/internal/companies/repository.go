@@ -117,12 +117,8 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, d D
 			return err
 		}
 		if !d.IsSupplier {
-			var has bool
-			if err := tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM offers WHERE supplier_company_id = $1)`, id).Scan(&has); err != nil {
+			if err := supplierRemoved(ctx, tx, p, id); err != nil {
 				return err
-			}
-			if has {
-				return errHasOffers
 			}
 		}
 		if err := keyChange(ctx, tx, p, id, d); err != nil {
@@ -141,6 +137,34 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, d D
 		}
 		return audit.Write(ctx, tx, audit.Event{ActorID: p.UserID, CompanyID: id, Action: "company.updated"})
 	})
+}
+
+// supplierRemoved (C10): the owner may drop the supplier direction while the
+// company has offers, drafts included. Offers and requests stay; published
+// offers become hidden, so a later verification does not publish them again
+// (C8) and the owner publishes them explicitly. The history is written here;
+// the companies_supplier_removed trigger (migration 00013) changes the state.
+func supplierRemoved(ctx context.Context, tx *sql.Tx, p auth.Principal, id int64) error {
+	var wasSupplier bool
+	if err := tx.QueryRowContext(ctx, `SELECT is_supplier FROM companies WHERE id = $1`, id).Scan(&wasSupplier); err != nil {
+		return err
+	}
+	if !wasSupplier {
+		return nil
+	}
+	res, err := tx.ExecContext(ctx, `
+		INSERT INTO offer_events (offer_id, company_id, product_id, actor_user_id, action, version, details)
+		SELECT o.id, o.supplier_company_id, o.product_id, $2, 'hidden_supplier_removed', o.version + 1, '{"from": "published"}'::jsonb
+		FROM offers o WHERE o.supplier_company_id = $1 AND o.owner_state = 'published'`, id, p.UserID)
+	if err != nil {
+		return err
+	}
+	n, err := res.RowsAffected()
+	if err != nil {
+		return err
+	}
+	return audit.Write(ctx, tx, audit.Event{ActorID: p.UserID, CompanyID: id, Action: "company.supplier_removed",
+		Details: map[string]any{"hidden_offers": n}})
 }
 
 // keyChange refuses to change key details during a review and records that a
