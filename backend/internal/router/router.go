@@ -48,7 +48,8 @@ func New(cfg config.Config, db *sql.DB, log *slog.Logger, sender delivery.Sender
 	categoriesHandler := categories.NewHandler(categories.NewService(categories.NewRepository(db)), log)
 	categoriesHandler.Register(v1)
 	products.NewHandler(products.NewService(products.NewRepository(db)), log).Register(v1)
-	offers.NewHandler(offers.NewService(offers.NewRepository(db)), log).Register(v1)
+	offersHandler := offers.NewHandler(offers.NewService(offers.NewRepository(db)), log)
+	offersHandler.Register(v1)
 	suppliers.NewHandler(suppliers.NewRepository(db), log).Register(v1)
 
 	limiter := ratelimit.New(db)
@@ -60,6 +61,9 @@ func New(cfg config.Config, db *sql.DB, log *slog.Logger, sender delivery.Sender
 
 	catalog.NewHandler(catalog.NewService(catalog.NewRepository(db), limiter), log).
 		Register(v1, authHandler.RequireUser, authHandler.RequirePermission(auth.PermCatalogModerate))
+
+	// Closed (wholesale) prices: only for the selected verified buyer company (N1).
+	offersHandler.RegisterPrices(v1, authHandler.RequireUser)
 
 	selleroffers.NewHandler(selleroffers.NewService(selleroffers.NewRepository(db), limiter), log).
 		Register(v1, authHandler.RequireUser)

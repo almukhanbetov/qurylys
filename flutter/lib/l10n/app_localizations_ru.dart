@@ -258,7 +258,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fromPrice => 'Цена от';
 
   @override
-  String get noPublicPrice => 'Цены пока нет';
+  String get noPublicPrice => 'Настоящих предложений пока нет';
 
   @override
   String get product => 'Товар';
@@ -285,14 +285,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get offers => 'Предложения';
 
   @override
-  String get noOffers => 'Предложений на этот товар пока нет.';
+  String get noOffers => 'Настоящих предложений на этот товар пока нет.';
 
   @override
-  String get retailPriceNote => 'Рекомендованная розничная цена (РРЦ) за единицу.';
+  String get retailPriceNote =>
+      'Розничная цена (РРЦ) проверенных поставщиков за базовую единицу. Доставка в цену не входит.';
 
   @override
   String get demoOffersNote =>
-      'Это демо-предложения: купить по ним нельзя. Предложения настоящих поставщиков появятся после запуска публикации.';
+      'Это не настоящие предложения: они не участвуют в сравнении, минимальной цене и сортировке, купить по ним нельзя.';
 
   @override
   String get notEnoughStock => 'Недостаточно остатка';
@@ -328,7 +329,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get assortment => 'Ассортимент';
 
   @override
-  String get assortmentSoon => 'Предложения поставщика появятся здесь после запуска публикации.';
+  String get assortmentSoon => 'Здесь появятся предложения, опубликованные поставщиком.';
 
   @override
   String get cartSoonTitle => 'Корзина скоро';
@@ -344,7 +345,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get toCatalog => 'Перейти в каталог';
 
   @override
-  String get ordersSoon => 'Заказы и оптовые цены пока недоступны: они появятся на следующих этапах.';
+  String get ordersSoon =>
+      'Оптовые цены видны на странице товара, если компания-покупатель проверена. Заказы появятся на следующем этапе.';
 
   @override
   String get signIn => 'Войти';
@@ -713,10 +715,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get noOffersEmployee => 'Предложения добавляет владелец компании.';
-
-  @override
-  String get publishedNotPublicYet =>
-      '«Опубликовано» — это ваш выбор. Показ покупателям начнётся после запуска публикации предложений.';
 
   @override
   String get offerDraft => 'Черновик';
@@ -1180,4 +1178,73 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get minTotalLabel => 'Сумма минимального заказа';
+
+  @override
+  String demoPriceFrom(String price) {
+    return 'Демонстрационная цена: от $price';
+  }
+
+  @override
+  String get demoPriceLabel => 'Демонстрационная цена';
+
+  @override
+  String get demoOffersTitle => 'Демонстрационные предложения';
+
+  @override
+  String get priceLevel => 'Уровень цены';
+
+  @override
+  String get bestPrice => 'Лучшая цена';
+
+  @override
+  String get levelUnavailable => 'Нет этого уровня';
+
+  @override
+  String get verifiedSupplier => 'Проверенный поставщик';
+
+  @override
+  String get wholesaleGuest => 'Оптовые цены видят сотрудники проверенных компаний-покупателей.';
+
+  @override
+  String get wholesaleNotAllowed =>
+      'Оптовые цены видит проверенная компания с направлением «Покупатель». Выберите такую компанию в кабинете или пройдите проверку.';
+
+  @override
+  String wholesaleFor(String company) {
+    return 'Оптовые цены для компании $company';
+  }
+
+  @override
+  String get deliveryNotIncluded => 'Доставка не входит в цену и согласуется с продавцом.';
+
+  @override
+  String get assortmentNote => 'Цены — РРЦ этого поставщика за базовую единицу.';
+
+  @override
+  String get assortmentEmpty => 'Опубликованных предложений пока нет';
+
+  @override
+  String get offerPublicYes => 'Показывается в каталоге';
+
+  @override
+  String get offerPublicNo => 'В каталоге не показывается';
+
+  @override
+  String get offerPublicNote =>
+      'Показ определяет система: выбор «Опубликовано», проверенная компания с направлением «Поставщик» и подтверждённая незаблокированная карточка. Остаток влияет только на доступность уровня.';
+
+  @override
+  String get supplierRemovalTitle => 'Снять направление «Поставщик»?';
+
+  @override
+  String get supplierRemovalBody =>
+      'Предложения и заявки сохранятся, но исчезнут из каталога: опубликованные станут скрытыми. При повторном включении компания снова пройдёт проверку, а предложения нужно будет опубликовать заново.';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String demoPriceShort(String price) {
+    return 'Демо-цена: от $price';
+  }
 }

@@ -124,6 +124,7 @@ class _CompanyFormScreenState extends ConsumerState<CompanyFormScreen> {
   final _rep = TextEditingController();
   bool _buyer = true;
   bool _supplier = false;
+  bool _wasSupplier = false;
   bool _busy = false;
   bool _filled = false;
   String? _error;
@@ -148,6 +149,24 @@ class _CompanyFormScreenState extends ConsumerState<CompanyFormScreen> {
     _rep.text = c.representativeName;
     _buyer = c.isBuyer;
     _supplier = c.isSupplier;
+    _wasSupplier = c.isSupplier;
+  }
+
+  /// C10: dropping the direction keeps the offers but hides published ones.
+  Future<bool> _confirmSupplierRemoval() async {
+    final l = context.l;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.supplierRemovalTitle),
+        content: Text(l.supplierRemovalBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(l.cancel)),
+          TextButton(onPressed: () => Navigator.of(context).pop(true), child: Text(l.confirm)),
+        ],
+      ),
+    );
+    return ok ?? false;
   }
 
   Future<void> _save() async {
@@ -157,6 +176,8 @@ class _CompanyFormScreenState extends ConsumerState<CompanyFormScreen> {
       setState(() => _error = l.directionRequired);
       return;
     }
+    if (widget.edit && _wasSupplier && !_supplier && !await _confirmSupplierRemoval()) return;
+    if (!mounted) return;
     setState(() {
       _busy = true;
       _error = null;

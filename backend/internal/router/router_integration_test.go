@@ -112,7 +112,12 @@ type item struct {
 		AmountTiyn int64  `json:"amount_tiyn"`
 		Currency   string `json:"currency"`
 	} `json:"min_price"`
-	OfferCount int `json:"offer_count"`
+	OfferCount   int `json:"offer_count"`
+	DemoMinPrice *struct {
+		AmountTiyn int64  `json:"amount_tiyn"`
+		Currency   string `json:"currency"`
+	} `json:"demo_min_price"`
+	DemoOfferCount int `json:"demo_offer_count"`
 }
 
 type page struct {
@@ -353,36 +358,41 @@ func TestDatabaseCaseFolding(t *testing.T) {
 	}
 }
 
+// The seed has only demo offers: they never make a real price "from" (C5,
+// R7) and are reported apart as demo_min_price / demo_offer_count. Real
+// offers: TestPublicOffers*.
 func TestMinPriceRule(t *testing.T) {
 	requireDB(t)
 	var d item
 	get(t, "/api/v1/products/"+itoa(productID(t, "portland-cement-m400-50kg")), http.StatusOK, &d)
 
-	// Offers: 2750 ₸ (in stock), 2890 ₸ (in stock), 2690 ₸ (stock 0 < MOQ).
-	if d.MinPrice == nil || d.MinPrice.AmountTiyn != 275000 || d.MinPrice.Currency != "KZT" {
-		t.Errorf("min_price: got %+v, want 275000 tiyn KZT (out-of-stock offer excluded)", d.MinPrice)
+	// Demo offers: 2750 ₸ (in stock), 2890 ₸ (in stock), 2690 ₸ (stock 0 < MOQ).
+	if d.MinPrice != nil || d.OfferCount != 0 {
+		t.Errorf("demo offers must not make a real price: %+v / %d", d.MinPrice, d.OfferCount)
 	}
-	if d.OfferCount != 2 {
-		t.Errorf("offer_count: got %d, want 2 available offers", d.OfferCount)
+	if d.DemoMinPrice == nil || d.DemoMinPrice.AmountTiyn != 275000 || d.DemoMinPrice.Currency != "KZT" || d.DemoOfferCount != 2 {
+		t.Errorf("demo_min_price: got %+v / %d, want 275000 KZT / 2 (out-of-stock offer excluded)", d.DemoMinPrice, d.DemoOfferCount)
 	}
 
-	// Suspending a supplier removes its offers from the min price.
+	// Suspending a supplier removes its offers from the demo price too.
 	if _, err := testDB.Exec("UPDATE companies SET status = 'suspended' WHERE slug = 'demo-supplier-1'"); err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _, _ = testDB.Exec("UPDATE companies SET status = 'active' WHERE slug = 'demo-supplier-1'") })
 	get(t, "/api/v1/products/"+itoa(productID(t, "portland-cement-m400-50kg")), http.StatusOK, &d)
-	if d.MinPrice == nil || d.MinPrice.AmountTiyn != 289000 || d.OfferCount != 1 {
-		t.Errorf("after suspending supplier 1: got %+v count=%d, want 289000 / 1", d.MinPrice, d.OfferCount)
+	if d.DemoMinPrice == nil || d.DemoMinPrice.AmountTiyn != 289000 || d.DemoOfferCount != 1 {
+		t.Errorf("after suspending supplier 1: got %+v count=%d, want 289000 / 1", d.DemoMinPrice, d.DemoOfferCount)
 	}
 
 	var none item
 	get(t, "/api/v1/products/"+itoa(productID(t, "rebar-a500c-10mm")), http.StatusOK, &none)
-	if none.MinPrice != nil || none.OfferCount != 0 {
-		t.Errorf("product without offers: got %+v / %d, want null / 0", none.MinPrice, none.OfferCount)
+	if none.MinPrice != nil || none.OfferCount != 0 || none.DemoMinPrice != nil || none.DemoOfferCount != 0 {
+		t.Errorf("product without offers: got %+v", none)
 	}
 }
 
+// Sorting by price uses real prices only: with demo offers alone every card is
+// unpriced and the order falls back to the id. Real offers: TestPublicOffersSort.
 func TestSortByPrice(t *testing.T) {
 	requireDB(t)
 	for _, sort := range []string{"price_asc", "price_desc"} {
@@ -391,15 +401,12 @@ func TestSortByPrice(t *testing.T) {
 			if p.Total != 17 {
 				t.Fatalf("total: got %d, want 17", p.Total)
 			}
-			last := p.Items[len(p.Items)-1]
-			if last.Slug != "rebar-a500c-10mm" || last.MinPrice != nil {
-				t.Errorf("product without price must be last for %s, got %s", sort, last.Slug)
-			}
-			priced := p.Items[:len(p.Items)-1]
-			for i := 1; i < len(priced); i++ {
-				a, b := priced[i-1].MinPrice.AmountTiyn, priced[i].MinPrice.AmountTiyn
-				if (sort == "price_asc" && a > b) || (sort == "price_desc" && a < b) {
-					t.Fatalf("%s order broken at %d: %d then %d", sort, i, a, b)
+			for i, it := range p.Items {
+				if it.MinPrice != nil {
+					t.Fatalf("%s has a real price from demo offers", it.Slug)
+				}
+				if i > 0 && ((sort == "price_asc" && p.Items[i-1].ID > it.ID) || (sort == "price_desc" && p.Items[i-1].ID < it.ID)) {
+					t.Fatalf("%s: unpriced cards must follow the id", sort)
 				}
 			}
 		})

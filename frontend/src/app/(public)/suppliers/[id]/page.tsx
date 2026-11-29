@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { cache } from "react";
+import { cache, Suspense } from "react";
 import { getI18n } from "@/lib/i18n/server";
 import { api, ApiError } from "@/lib/api";
 import { Badge } from "@/components/ui/Badge";
-import { EmptyState } from "@/components/ui/StateMessage";
 import { Breadcrumbs } from "@/features/public/Breadcrumbs";
+import { SupplierProducts } from "@/features/public/SuppliersView";
 
 export const dynamic = "force-dynamic";
 
@@ -50,8 +50,13 @@ export default async function SupplierPage({ params }: Props) {
         <p className="mt-4 text-xs text-ink-500">{s.publicFields}</p>
       </section>
       <section className="space-y-3">
-        <h2 className="text-lg font-bold">{s.assortment}</h2>
-        <EmptyState title={s.noAssortmentTitle} text={s.noAssortment} />
+        <div>
+          <h2 className="text-lg font-bold">{s.assortment}</h2>
+          <p className="mt-1 text-sm text-ink-500">{s.assortmentText}</p>
+        </div>
+        <Suspense>
+          <SupplierProducts supplierId={supplier.id} />
+        </Suspense>
       </section>
     </div>
   );

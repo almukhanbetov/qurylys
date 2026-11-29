@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/qurylys/qurylys/backend/internal/offers"
+	"github.com/qurylys/qurylys/backend/internal/suppliers"
 )
 
 var ErrNotFound = errors.New("not found")
@@ -28,19 +29,57 @@ var sortClauses = map[Sort]string{
 	SortOffers:    "COALESCE(os.offer_count, 0) DESC, p.id DESC",
 }
 
-// offerStatsJoin computes min price and count over available offers per product.
-// The availability rule lives in offers.AvailableCondition (docs/catalog.md).
 // PublicCardSQL is the single rule for a card shown on public pages (alias p
 // for products, cat for its category). Brand pages use it too.
 const PublicCardSQL = `p.is_active AND p.blocked_at IS NULL AND cat.is_active`
 
-var offerStatsJoin = `
+// statsJoin adds the price "from" and the number of offers per card (os) and
+// the same for demo offers (ds). Real offers come only from offers.PublicView,
+// demo ones only from offers.DemoCondition; both count the retail level in
+// stock (offers.RetailInStock). supplier is a placeholder for a supplier id or
+// "" for all suppliers; a supplier page has no demo offers. docs/catalog.md.
+func statsJoin(supplier string) string {
+	real, demo := "", ""
+	if supplier != "" {
+		real, demo = " AND o.supplier_company_id = "+supplier, " AND FALSE"
+	}
+	return `
 	LEFT JOIN LATERAL (
 		SELECT MIN(o.price_tiyn) AS min_price_tiyn, COUNT(*) AS offer_count
-		FROM offers o
-		JOIN companies s ON s.id = o.supplier_company_id
-		WHERE o.product_id = p.id AND ` + offers.AvailableCondition + `
-	) os ON TRUE`
+		FROM ` + offers.PublicView + ` o
+		WHERE o.product_id = p.id AND ` + offers.RetailInStock + real + `
+	) os ON TRUE
+	LEFT JOIN LATERAL (
+		SELECT MIN(o.price_tiyn) AS min_price_tiyn, COUNT(*) AS offer_count
+		FROM offers o JOIN companies s ON s.id = o.supplier_company_id
+		WHERE o.product_id = p.id AND ` + offers.DemoCondition + ` AND ` + offers.RetailInStock + demo + `
+	) ds ON TRUE`
+}
+
+const statsColumns = `os.min_price_tiyn, COALESCE(os.offer_count, 0), ds.min_price_tiyn, COALESCE(ds.offer_count, 0)`
+
+func setStats(it *ListItem, minPrice, demoMin sql.NullInt64) {
+	if minPrice.Valid {
+		it.MinPrice = &Money{AmountTiyn: minPrice.Int64, Currency: "KZT"}
+	}
+	if demoMin.Valid {
+		it.DemoMinPrice = &Money{AmountTiyn: demoMin.Int64, Currency: "KZT"}
+	}
+}
+
+// gtinTerm returns the 14-digit form of a search word that looks like a GTIN
+// (8, 12, 13 or 14 digits), or "".
+func gtinTerm(w string) string {
+	if n := len(w); n != 8 && n != 12 && n != 13 && n != 14 {
+		return ""
+	}
+	for _, r := range w {
+		if r < '0' || r > '9' {
+			return ""
+		}
+	}
+	return strings.Repeat("0", 14-len(w)) + w
+}
 
 // queryBuilder collects positional arguments so each value gets its own $n.
 type queryBuilder struct {
@@ -77,10 +116,21 @@ func buildWhere(f ListFilter) (cte string, where string, b *queryBuilder) {
 		conds = append(conds, "p.brand_id = "+b.arg(f.BrandID))
 	}
 
+	if f.SupplierID > 0 {
+		conds = append(conds, "EXISTS (SELECT 1 FROM "+offers.PublicView+" so WHERE so.product_id = p.id AND so.supplier_company_id = "+b.arg(f.SupplierID)+")")
+	}
+
+	// Seller articles are searched only among public offers: a hidden offer
+	// changes neither the result nor the total (C3).
 	for _, term := range f.Terms {
 		ph := b.arg("%" + escapeLike(term) + "%")
+		gtin := ""
+		if g := gtinTerm(term); g != "" {
+			gtin = " OR p.gtin = " + b.arg(g)
+		}
 		conds = append(conds, fmt.Sprintf(
-			"(p.name_kk ILIKE %[1]s OR p.name_ru ILIKE %[1]s OR p.brand ILIKE %[1]s)", ph))
+			"(p.name_kk ILIKE %[1]s OR p.name_ru ILIKE %[1]s OR p.brand ILIKE %[1]s OR p.catalog_no ILIKE %[1]s"+
+				" OR EXISTS (SELECT 1 FROM "+offers.PublicView+" so WHERE so.product_id = p.id AND so.seller_sku ILIKE %[1]s)%[2]s)", ph, gtin))
 	}
 
 	return cte, "WHERE " + strings.Join(conds, " AND "), b
@@ -104,13 +154,17 @@ func (r *Repository) List(ctx context.Context, f ListFilter) ([]ListItem, int, e
 		return []ListItem{}, 0, nil
 	}
 
+	supplier := ""
+	if f.SupplierID > 0 {
+		supplier = b.arg(f.SupplierID)
+	}
 	limit := b.arg(f.PageSize)
 	offset := b.arg((f.Page - 1) * f.PageSize)
 	listSQL := cte + `SELECT p.id, p.slug, p.catalog_no, p.gtin, p.name_kk, p.name_ru, p.brand, p.brand_id, p.unit, p.is_demo,
 			cat.id, cat.slug, cat.name_kk, cat.name_ru,
-			os.min_price_tiyn, COALESCE(os.offer_count, 0)
+			` + statsColumns + `
 		FROM products p
-		JOIN categories cat ON cat.id = p.category_id` + offerStatsJoin + `
+		JOIN categories cat ON cat.id = p.category_id` + statsJoin(supplier) + `
 		` + where + `
 		ORDER BY ` + order + `
 		LIMIT ` + limit + ` OFFSET ` + offset
@@ -124,18 +178,28 @@ func (r *Repository) List(ctx context.Context, f ListFilter) ([]ListItem, int, e
 	items := []ListItem{}
 	for rows.Next() {
 		var it ListItem
-		var minPrice sql.NullInt64
+		var minPrice, demoMin sql.NullInt64
 		if err := rows.Scan(&it.ID, &it.Slug, &it.CatalogNo, &it.GTIN, &it.NameKK, &it.NameRU, &it.Brand, &it.BrandID, &it.Unit, &it.IsDemo,
 			&it.Category.ID, &it.Category.Slug, &it.Category.NameKK, &it.Category.NameRU,
-			&minPrice, &it.OfferCount); err != nil {
+			&minPrice, &it.OfferCount, &demoMin, &it.DemoOfferCount); err != nil {
 			return nil, 0, fmt.Errorf("scan product: %w", err)
 		}
-		if minPrice.Valid {
-			it.MinPrice = &Money{AmountTiyn: minPrice.Int64, Currency: "KZT"}
-		}
+		setStats(&it, minPrice, demoMin)
 		items = append(items, it)
 	}
 	return items, total, rows.Err()
+}
+
+// SupplierPublic reports whether the supplier is shown publicly
+// (suppliers.PublicSupplierSQL).
+func (r *Repository) SupplierPublic(ctx context.Context, id int64) (bool, error) {
+	var ok bool
+	err := r.db.QueryRowContext(ctx,
+		`SELECT EXISTS (SELECT 1 FROM companies c WHERE c.id = $1 AND `+suppliers.PublicSupplierSQL+`)`, id).Scan(&ok)
+	if err != nil {
+		return false, fmt.Errorf("check supplier: %w", err)
+	}
+	return ok, nil
 }
 
 // CategoryExists reports whether an active category with the slug exists.
@@ -150,22 +214,22 @@ func (r *Repository) CategoryExists(ctx context.Context, slug string) (bool, err
 }
 
 func (r *Repository) Get(ctx context.Context, id int64) (*Detail, error) {
-	const q = `
+	q := `
 		SELECT p.id, p.slug, p.catalog_no, p.gtin, p.name_kk, p.name_ru, p.brand, p.brand_id, p.unit, p.is_demo,
 			cat.id, cat.slug, cat.name_kk, cat.name_ru,
-			os.min_price_tiyn, COALESCE(os.offer_count, 0),
+			` + statsColumns + `,
 			p.description_kk, p.description_ru, p.attributes, p.updated_at
 		FROM products p
 		JOIN categories cat ON cat.id = p.category_id`
 
 	var d Detail
-	var minPrice sql.NullInt64
+	var minPrice, demoMin sql.NullInt64
 	var attrs []byte
-	err := r.db.QueryRowContext(ctx, q+offerStatsJoin+`
+	err := r.db.QueryRowContext(ctx, q+statsJoin("")+`
 		WHERE p.id = $1 AND `+PublicCardSQL, id).Scan(
 		&d.ID, &d.Slug, &d.CatalogNo, &d.GTIN, &d.NameKK, &d.NameRU, &d.Brand, &d.BrandID, &d.Unit, &d.IsDemo,
 		&d.Category.ID, &d.Category.Slug, &d.Category.NameKK, &d.Category.NameRU,
-		&minPrice, &d.OfferCount,
+		&minPrice, &d.OfferCount, &demoMin, &d.DemoOfferCount,
 		&d.DescriptionKK, &d.DescriptionRU, &attrs, &d.UpdatedAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
@@ -173,9 +237,7 @@ func (r *Repository) Get(ctx context.Context, id int64) (*Detail, error) {
 	if err != nil {
 		return nil, fmt.Errorf("get product: %w", err)
 	}
-	if minPrice.Valid {
-		d.MinPrice = &Money{AmountTiyn: minPrice.Int64, Currency: "KZT"}
-	}
+	setStats(&d.ListItem, minPrice, demoMin)
 	if d.Attributes, err = decodeAttributes(attrs); err != nil {
 		return nil, fmt.Errorf("decode attributes of product %d: %w", id, err)
 	}

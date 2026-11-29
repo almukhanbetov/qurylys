@@ -8,7 +8,7 @@ import 'package:qurylys_mobile/features/catalog/ui/product_card.dart';
 
 import '../support/harness.dart';
 
-ProductListItem product({String name = 'Портландцемент', bool demo = true, int? price = 275000}) =>
+ProductListItem product({String name = 'Портландцемент', bool demo = true, int? price = 275000, int? demoPrice}) =>
     ProductListItem.fromJson({
       'id': 1,
       'slug': 'p',
@@ -23,6 +23,8 @@ ProductListItem product({String name = 'Портландцемент', bool demo
       'category': {'id': 1, 'slug': 'c', 'name_kk': 'Цемент', 'name_ru': 'Цемент и сухие смеси'},
       'min_price': price == null ? null : {'amount_tiyn': price, 'currency': 'KZT'},
       'offer_count': 3,
+      'demo_min_price': demoPrice == null ? null : {'amount_tiyn': demoPrice, 'currency': 'KZT'},
+      'demo_offer_count': demoPrice == null ? 0 : 2,
     });
 
 void main() {
@@ -49,6 +51,24 @@ void main() {
     expect(find.text('Портландцемент'), findsOneWidget);
     expect(find.text('2 750 ₸ / мешок'), findsOneWidget);
     expect(find.text(ru.demo), findsOneWidget);
+  });
+
+  testWidgets('a demo price is never shown as the real price "from" (R7)', (tester) async {
+    await pumpApp(
+      tester,
+      child: Scaffold(
+        body: Builder(
+          builder: (context) => SizedBox(
+            width: 172,
+            height: productTileExtent(context),
+            child: ProductCard(product: product(price: null, demoPrice: 275000)),
+          ),
+        ),
+      ),
+    );
+    expect(find.text(ru.noPublicPrice), findsOneWidget);
+    expect(find.text('2 750 ₸ / мешок'), findsNothing);
+    expect(find.textContaining(ru.demoPriceShort('')), findsOneWidget);
   });
 
   for (final scale in [1.0, 1.25, 1.5, 2.0]) {

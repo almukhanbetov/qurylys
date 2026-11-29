@@ -55,6 +55,8 @@ export function CompanyForm({
         const keyChanged =
           KEY_FIELDS.some((k) => d[k].trim() !== initial[k]) || (d.is_supplier && !initial.is_supplier);
         if (confirmKeyChange && keyChanged && !window.confirm(confirmKeyChange)) return;
+        // C10: offers stay, published ones become hidden; the owner republishes them.
+        if (initial.is_supplier && !d.is_supplier && !window.confirm(a.confirmSupplierRemoval)) return;
         void run(() => onSubmit(d)).then(setSaved);
       }}
     >

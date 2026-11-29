@@ -60,7 +60,7 @@ class OffersScreen extends ConsumerWidget {
                 key: const PageStorageKey('offers'),
                 padding: const EdgeInsets.fromLTRB(Space.page, Space.md, Space.page, 96),
                 children: [
-                  SoonNote(text: l.publishedNotPublicYet),
+                  SoonNote(text: l.offerPublicNote),
                   const SizedBox(height: Space.gap),
                   for (final o in value.items) ...[_OfferTile(offer: o), const SizedBox(height: Space.gap)],
                 ],
@@ -126,11 +126,19 @@ class _OfferTile extends StatelessWidget {
                           '${o.card.catalogNo} · ${l.sellerSku}: ${o.sellerSku.isEmpty ? '—' : o.sellerSku}',
                           style: t.bodySmall?.copyWith(color: Neutral.c600),
                         ),
+                        const SizedBox(height: Space.sm),
+                        // Below the text, so long labels never squeeze the article.
+                        Wrap(
+                          spacing: Space.sm,
+                          runSpacing: Space.xs,
+                          children: [
+                            OfferStatePill(state: o.state),
+                            PublicPill(public: o.public),
+                          ],
+                        ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: Space.sm),
-                  OfferStatePill(state: o.state),
                 ],
               ),
               const Divider(height: Space.xl),
@@ -214,6 +222,20 @@ class OfferStatePill extends StatelessWidget {
     };
     return Pill(label: offerStateLabel(context.l, state), background: bg, foreground: fg);
   }
+}
+
+/// Whether the offer is shown in the public catalogue now (derived by the server).
+class PublicPill extends StatelessWidget {
+  const PublicPill({super.key, required this.public});
+
+  final bool public;
+
+  @override
+  Widget build(BuildContext context) => Pill(
+    label: public ? context.l.offerPublicYes : context.l.offerPublicNo,
+    background: public ? Brand.c50 : Surfaces.field,
+    foreground: public ? Brand.c800 : Neutral.c600,
+  );
 }
 
 class OfferDetailScreen extends ConsumerStatefulWidget {
@@ -333,7 +355,16 @@ class _OfferDetailBody extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text('${l.catalogNo}: ${o.card.catalogNo}', style: t.bodySmall?.copyWith(color: Neutral.c600)),
                       const SizedBox(height: Space.sm),
-                      OfferStatePill(state: o.state),
+                      Wrap(
+                        spacing: Space.sm,
+                        runSpacing: Space.xs,
+                        children: [
+                          OfferStatePill(state: o.state),
+                          PublicPill(public: o.public),
+                        ],
+                      ),
+                      const SizedBox(height: Space.sm),
+                      Text(l.offerPublicNote, style: t.bodySmall?.copyWith(color: Neutral.c600)),
                     ],
                   ),
                 ),
@@ -373,13 +404,6 @@ class _OfferDetailBody extends StatelessWidget {
                 ],
               ),
             ),
-          ),
-        ],
-        if (o.state == OfferState.published) ...[
-          const SizedBox(height: Space.gap),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Space.page),
-            child: SoonNote(text: l.publishedNotPublicYet),
           ),
         ],
         BlockTitle(title: l.offerBlockMain),

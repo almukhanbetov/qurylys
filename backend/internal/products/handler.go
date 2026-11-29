@@ -18,8 +18,9 @@ type Handler struct {
 func NewHandler(svc *Service, log *slog.Logger) *Handler { return &Handler{svc: svc, log: log} }
 
 func (h *Handler) Register(rg *gin.RouterGroup) {
-	rg.GET("/products", h.list)
-	rg.GET("/products/:id", h.get)
+	// no-store: a hidden offer or a blocked card leaves the catalogue at once (C8, R6).
+	rg.GET("/products", httpx.NoStore, h.list)
+	rg.GET("/products/:id", httpx.NoStore, h.get)
 }
 
 func (h *Handler) list(c *gin.Context) {
@@ -27,6 +28,7 @@ func (h *Handler) list(c *gin.Context) {
 		Q:        c.Query("q"),
 		Category: c.Query("category"),
 		Brand:    c.Query("brand"),
+		Supplier: c.Query("supplier"),
 		Sort:     c.Query("sort"),
 		Page:     c.Query("page"),
 		PageSize: c.Query("page_size"),
@@ -66,6 +68,8 @@ func (h *Handler) handleError(c *gin.Context, err error) bool {
 		httpx.NotFound(c, "product_not_found", "Product not found")
 	case errors.Is(err, ErrCategoryNotFound):
 		httpx.NotFound(c, "category_not_found", "Category not found")
+	case errors.Is(err, ErrSupplierNotFound):
+		httpx.NotFound(c, "supplier_not_found", "Supplier not found")
 	default:
 		httpx.Internal(c, h.log, err)
 	}

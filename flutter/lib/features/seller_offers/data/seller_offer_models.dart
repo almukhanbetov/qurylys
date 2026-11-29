@@ -128,6 +128,7 @@ class SellerOffer {
       version = integer(j, 'version'),
       updatedAt = date(j, 'updated_at')!,
       reasons = strings(j, 'reasons'),
+      public = flag(j, 'public'),
       canManage = flag(j, 'can_manage');
 
   final int id;
@@ -151,6 +152,10 @@ class SellerOffer {
 
   /// Why it cannot be published now (server rule `selleroffers.reasonsSQL`).
   final List<String> reasons;
+
+  /// Shown in the public catalogue now (server rule `offers.PublicView`):
+  /// the owner's choice alone does not show it.
+  final bool public;
 
   /// Present on the single-offer response.
   final bool canManage;

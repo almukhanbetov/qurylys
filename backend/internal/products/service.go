@@ -16,7 +16,10 @@ type ValidationError struct {
 
 func (e *ValidationError) Error() string { return e.Field + ": " + e.Message }
 
-var ErrCategoryNotFound = errors.New("category not found")
+var (
+	ErrCategoryNotFound = errors.New("category not found")
+	ErrSupplierNotFound = errors.New("supplier not found")
+)
 
 type Service struct {
 	repo *Repository
@@ -29,6 +32,7 @@ type RawListParams struct {
 	Q        string
 	Category string
 	Brand    string
+	Supplier string
 	Sort     string
 	Page     string
 	PageSize string
@@ -59,6 +63,13 @@ func ParseListParams(raw RawListParams) (ListFilter, error) {
 		f.BrandID = n
 	}
 
+	if s := strings.TrimSpace(raw.Supplier); s != "" {
+		n, err := strconv.ParseInt(s, 10, 64)
+		if err != nil || n < 1 {
+			return f, &ValidationError{Field: "supplier", Message: "must be a supplier id"}
+		}
+		f.SupplierID = n
+	}
 	if s := strings.TrimSpace(raw.Sort); s != "" {
 		if _, ok := sortClauses[Sort(s)]; !ok {
 			return f, &ValidationError{Field: "sort", Message: "must be one of newest, price_asc, price_desc, offers"}
@@ -130,6 +141,15 @@ func (s *Service) List(ctx context.Context, f ListFilter) (*Page, error) {
 		}
 	}
 
+	if f.SupplierID > 0 {
+		ok, err := s.repo.SupplierPublic(ctx, f.SupplierID)
+		if err != nil {
+			return nil, err
+		}
+		if !ok {
+			return nil, ErrSupplierNotFound
+		}
+	}
 	items, total, err := s.repo.List(ctx, f)
 	if err != nil {
 		return nil, err

@@ -466,7 +466,8 @@ func TestCompanyDetails(t *testing.T) {
 	if got["name"] != "Жаңа атау" || got["is_supplier"] != false {
 		t.Fatalf("not updated: %v", got)
 	}
-	// A supplier with offers stays a supplier.
+	// C10: the direction can be dropped with offers, drafts included; the
+	// offers stay (details in TestSupplierDirectionRemoved).
 	upd["is_supplier"] = true
 	c.do("PUT", path, upd, 204, "", nil)
 	if _, err := testDB.Exec(`INSERT INTO offers (product_id, supplier_company_id, price_tiyn, is_active) VALUES ($2, $1, 100, FALSE)`, id, realCard(t, "piece")); err != nil {
@@ -474,7 +475,12 @@ func TestCompanyDetails(t *testing.T) {
 	}
 	defer testDB.Exec(`DELETE FROM offers WHERE supplier_company_id = $1`, id)
 	upd["is_supplier"] = false
-	c.do("PUT", path, upd, 409, "supplier_has_offers", nil)
+	c.do("PUT", path, upd, 204, "", nil)
+	var kept int
+	must(testDB.QueryRow(`SELECT count(*) FROM offers WHERE supplier_company_id = $1`, id).Scan(&kept))
+	if kept != 1 {
+		t.Fatalf("offers after dropping the direction: %d", kept)
+	}
 	if _, err := testDB.Exec(`UPDATE companies SET status = 'suspended' WHERE id = $1`, id); err != nil {
 		t.Fatal(err)
 	}

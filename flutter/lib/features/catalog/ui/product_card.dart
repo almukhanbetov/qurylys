@@ -10,8 +10,8 @@ import '../../../core/widgets/ui.dart';
 import '../data/catalog_models.dart';
 
 /// Product tile of the two-column grid: image area (a neutral placeholder,
-/// the API has no photos), name, catalogue article, the lowest public price
-/// per unit and the number of offers. Nothing is shown that the API does not
+/// the API has no photos), name, catalogue article, the lowest real retail
+/// price per unit and the number of offers; a demo price only apart. Nothing is shown that the API does not
 /// return: no ratings, discounts or "buy" buttons.
 class ProductCard extends StatelessWidget {
   const ProductCard({super.key, required this.product});
@@ -62,7 +62,20 @@ class ProductCard extends StatelessWidget {
                 ),
             ],
           )
-        : Text(l.noPublicPrice, style: t.bodySmall?.copyWith(color: Neutral.c500));
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.noPublicPrice, style: t.bodySmall?.copyWith(color: Neutral.c500)),
+              // Demo price apart and labelled: never a real "from" price (R7).
+              if (product.demoMinPrice != null)
+                Text(
+                  l.demoPriceShort(product.demoMinPrice!.format()),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: t.bodySmall?.copyWith(color: Gold.goldInk, fontWeight: FontWeight.w600),
+                ),
+            ],
+          );
 
     return Semantics(
       container: true,

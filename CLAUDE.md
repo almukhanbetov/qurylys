@@ -2,6 +2,8 @@
 
 B2B-маркетплейс строительных материалов для Казахстана. Несколько поставщиков, основной язык интерфейса — казахский, второй — русский.
 
+**Продолжение работы:** сначала прочитать [docs/current-task.md](docs/current-task.md) — текущая незавершённая задача, следующий шаг и ограничения.
+
 ## Требования (читать перед изменением ролей, доступа и бизнес-логики)
 
 - ТЗ (PDF): `docs/specifications/` (PDF не в git, репозиторий публичный; сверка по SHA-256 из README там же). Роли: `docs/roles-and-permissions.md`. Статус: `docs/requirements-status.md`. Отступления: `docs/spec-deviations.md`. Решения заказчика: `docs/decisions/` (этап 3 — `supplier-stage-3.md`, план — `docs/plans/stage-3-supplier.md`, приёмка — `docs/testing/supplier-stage-3-acceptance.md`; пункты «Доп.» — не требование PDF).
@@ -25,7 +27,7 @@ B2B-маркетплейс строительных материалов для 
 - SQL — только параметры `$n`. Пользовательский ввод никогда не попадает в текст запроса. Имена полей сортировки — только из фиксированной карты (`products.sortClauses`).
 - Ошибки клиенту: `{"error": {"code", "message"}}` через `internal/httpx`. Внутренние ошибки логируются, клиенту — общее сообщение.
 - Конфигурация — только переменные окружения (`internal/config`). Секреты не коммитить; `.env.example` без реальных значений.
-- Межмодульные зависимости — без циклов (сейчас `products` использует `offers.AvailableCondition`, `companies` использует `auth.Principal`, `cards` — `catalog.NormalizeGTIN` и `companies.InvolvedSQL`).
+- Межмодульные зависимости — без циклов (сейчас `products` использует `offers.PublicView`/`RetailInStock`/`DemoCondition` и `suppliers.PublicSupplierSQL`, `offers` — `companies.Authorize`, `selleroffers` — `offers.PublicView`, `companies` использует `auth.Principal`, `cards` — `catalog.NormalizeGTIN` и `companies.InvolvedSQL`).
 - Доступ: сессии — `internal/auth` (HttpOnly-cookie), CSRF — `middleware.CSRF` на всём `/api/v1`. Любой запрос к данным компании проходит через `companies.Authorize` (членство → активная компания → роль). См. `docs/accounts.md`.
 - Статус проверки компании меняется только через `internal/verification` (и триггеры миграции 00008); список ключевых реквизитов — в триггере, `companies.keyChange`, `verification.keyChanged` и `CompanyForm.KEY_FIELDS`, меняются вместе. Файлы — только через обработчики с проверкой прав.
 - `catalog.moderate`, `catalog.categories`, `catalog.brands` — разрешения (`platform_permissions`, `auth.GrantablePermissions`), не роли; каждое проверяется в транзакции действия (`auth.HasPermission`), ни одно не следует из `admin`/`mrx` или из другого. Список меняется вместе с CHECK `platform_permissions_valid`.
@@ -33,7 +35,7 @@ B2B-маркетплейс строительных материалов для 
 - `products.brand` — отображаемый текст; у привязанной карточки его ставит триггер из `brands`. Похожие тексты брендов не объединять автоматически.
 - 19 ролей ТЗ — справочник `system_roles` (только чтение, `internal/roles`): он ничего не выдаёт. Действуют `owner`/`employee`, `admin`, `mrx` и разрешения каталога; `owner` ≠ CA/GD, `admin` ≠ SA. Будущие назначения — только по `system_roles.code`, у ERP-ролей с `organization_id`.
 - Администратор (`internal/admin`) видит пользователей и состав компаний, но не данные компаний; паролей, хешей, токенов и кодов в ответах нет.
-- Деньги и количества предложений — `internal/quantity`, `sale_rule_ok` и `frontend/src/lib/quantity.ts` меняются вместе. Опт (`offer_price_tiers`) не читать в публичных запросах. `owner_state = published` не означает публичный показ (docs/catalog.md).
+- Деньги и количества предложений — `internal/quantity`, `sale_rule_ok` и `frontend/src/lib/quantity.ts` меняются вместе. Опт (`offer_price_tiers`) читает только `offers.Prices` (`GET /companies/:id/prices`, N1); в публичные ответы, SSR и HTML он не попадает. `owner_state = published` не означает публичный показ: показ — только представление `public_offers` (docs/catalog.md).
 - Персональные ответы — `Cache-Control: no-store`. Коды, пароли и токены не попадают в логи, аудит и ответы API.
 
 ## Предметная модель
@@ -42,7 +44,7 @@ B2B-маркетплейс строительных материалов для 
 - Категории — дерево через `parent_id`; циклы запрещены триггером.
 - Компания: покупатель и/или поставщик. Пользователь связан с компанией через членство (`company_members`: owner/employee). Платформенный администратор — отдельный уровень. Права никогда не выдаются по вводимому пользователем «коду роли».
 - **Деньги — целые тиыны (`BIGINT`/`int64`/`amount_tiyn`), никогда float.** См. `docs/money.md`. Количества — `NUMERIC`, в API строкой.
-- Правило «доступного предложения» и минимальной цены — `docs/catalog.md`, код — `offers.AvailableCondition`. Меняются вместе.
+- Публичный показ предложения — представление `public_offers` (миграция 00013, `offers.PublicView`); причины в кабинете — `selleroffers.reasonsSQL`; цена «от» — `offers.RetailInStock`; демо — `offers.DemoCondition`, отдельно от настоящих (R7). Правило описано в `docs/catalog.md`, меняются вместе.
 
 ## Данные
 
