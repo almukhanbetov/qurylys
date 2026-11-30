@@ -38,6 +38,7 @@ readonly LOCK_WAIT=300          # seconds to wait for another deploy to finish
 readonly PULL_TIMEOUT=600
 readonly BACKUP_TIMEOUT=1800
 readonly MIGRATE_TIMEOUT=900
+readonly MIGRATE_KILL_AFTER=30  # seconds after TERM before KILL
 readonly UP_WAIT=180
 readonly CHECK_ATTEMPTS=24      # x CHECK_DELAY seconds
 readonly CHECK_DELAY=5
@@ -56,9 +57,11 @@ EOF
   exit 2
 }
 
+# Compose never reads the terminal: no stdin, no ANSI/TTY progress. A deploy run
+# from an interactive SSH session must not be stopped by SIGTTIN/SIGTTOU.
 compose() {
   local env_file=$1; shift
-  docker compose --project-directory "$ROOT" -f "$COMPOSE_FILE" --env-file "$env_file" "$@"
+  docker compose --ansi never --progress plain --project-directory "$ROOT" -f "$COMPOSE_FILE" --env-file "$env_file" "$@" </dev/null
 }
 
 acquire_lock() {
@@ -90,6 +93,14 @@ check_env_file() {
 preflight() {
   command -v docker >/dev/null || die "docker is not installed"
   docker compose version >/dev/null || die "docker compose plugin is not installed"
+  # Flags the migration relies on to run without a terminal (see migrate step).
+  local run_help top_help
+  run_help=$(docker compose run --help 2>&1); top_help=$(docker compose --help 2>&1)
+  grep -q -- '--no-TTY' <<<"$run_help" || die "docker compose run has no -T/--no-TTY; update the compose plugin"
+  grep -q -- '--interactive' <<<"$run_help" || die "docker compose run has no --interactive; update the compose plugin"
+  grep -q -- '--name' <<<"$run_help" || die "docker compose run has no --name; update the compose plugin"
+  grep -q -- '--progress' <<<"$top_help" || die "docker compose has no --progress; update the compose plugin"
+  timeout --kill-after=1 1 true || die "timeout does not support --kill-after"
   for c in curl flock pg_dump pg_restore psql sha256sum; do
     command -v "$c" >/dev/null || die "$c is not installed"
   done
@@ -230,13 +241,31 @@ cmd_deploy() {
   printf 'BACKEND_IMAGE=%s\nFRONTEND_IMAGE=%s\n' "$backend_ref" "$frontend_ref" > "$release.tmp"
   mv "$release.tmp" "$release"
 
+  # Re-run safety: an older release must not run against a newer schema, and a
+  # schema already at the release level (for example after an interrupted run)
+  # only makes "migrate up" a no-op.
+  local want before
+  want=$(schema_label "$backend_ref"); before=$(db_schema_version)
+  log "schema before migrate: database=$before, release=${want:-unknown}"
+  if [[ $want =~ ^[0-9]+$ && $before =~ ^[0-9]+$ ]] && (( 10#$before > 10#$want )); then
+    die "database schema ($before) is newer than release $sha ($want); refusing to deploy an older release"
+  fi
+
   dump=$(backup "${sha:0:12}")
   log "backup verified: $dump"
 
   log "migrate up"
+  # Without a TTY and without stdin (-T, --interactive=false, </dev/null): under
+  # `timeout` the command runs in a background process group, and touching the
+  # terminal would stop it with SIGTTOU (incident 30.11.2026). `timeout` stops
+  # only the compose CLI, so the named container is removed on failure.
   # `timeout` cannot call the shell function, so the compose command is spelled out.
-  if ! timeout "$MIGRATE_TIMEOUT" docker compose --project-directory "$ROOT" -f "$COMPOSE_FILE" \
-      --env-file "$release" --profile migrate run --rm --no-deps migrate; then
+  local migrate_name="qurylys-migrate-${sha:0:12}-$$"
+  if ! timeout --kill-after="$MIGRATE_KILL_AFTER" "$MIGRATE_TIMEOUT" \
+      docker compose --ansi never --progress plain --project-directory "$ROOT" -f "$COMPOSE_FILE" \
+      --env-file "$release" --profile migrate run --rm --no-deps -T --interactive=false \
+      --name "$migrate_name" migrate </dev/null; then
+    docker rm -f "$migrate_name" >/dev/null 2>&1 || true
     record "FAILED migrate $sha backup=$dump"
     die "migration failed; application containers were not changed. Backup: $dump"
   fi
