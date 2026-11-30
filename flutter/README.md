@@ -98,7 +98,18 @@ ORG_GRADLE_PROJECT_qurylysStand=true flutter build apk --release --dart-define-f
 adb -s <id> install -r build/app/outputs/flutter-apk/app-release.apk
 ```
 
-Без переменной собирается обычное приложение `kz.qurylys.qurylys_mobile`. Не собирайте стендовое приложение с `config/prod.json`. На MIUI первая установка нового пакета требует «Установка через USB» в настройках разработчика.
+Без переменной собирается обычное приложение `kz.qurylys.qurylys_mobile`.
+
+### Тестовое приложение для production
+
+«QURYLYS Тест» (`kz.qurylys.qurylys_mobile.preview`) — новая версия с production-конфигурацией рядом с установленным приложением: его данные и сессия не затрагиваются, вход в «QURYLYS Тест» отдельный. Подпись — upload-ключ, те же проверки, что у release (https, без `AUTH_TRACE`); в AAB не собирается.
+
+```bash
+ORG_GRADLE_PROJECT_qurylysPreview=true flutter build apk --release --dart-define-from-file=config/prod.json
+adb -s <id> install build/app/outputs/flutter-apk/app-release.apk
+```
+
+Удалить: `adb -s <id> uninstall kz.qurylys.qurylys_mobile.preview`. Не собирайте стендовое приложение с `config/prod.json`. На MIUI первая установка нового пакета требует «Установка через USB» в настройках разработчика.
 
 ### iOS
 

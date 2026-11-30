@@ -16,6 +16,9 @@ val keyProperties = Properties().apply {
 }
 val hasUploadKey = listOf("storeFile", "storePassword", "keyAlias", "keyPassword").all { !keyProperties.getProperty(it).isNullOrBlank() }
 val standBuild = project.findProperty("qurylysStand") == "true"
+// Preview app: the production build installed next to the regular app to
+// check a new version against production without touching its data or session.
+val previewBuild = project.findProperty("qurylysPreview") == "true"
 
 android {
     namespace = "kz.qurylys.qurylys_mobile"
@@ -41,6 +44,13 @@ android {
 
     // A separate test app for a local stand: `-PqurylysStand=true` (see README).
     // Another applicationId keeps the regular app, its data and its session.
+    if (standBuild && previewBuild) {
+        throw GradleException("qurylysStand and qurylysPreview cannot be combined.")
+    }
+    if (previewBuild) {
+        defaultConfig.applicationIdSuffix = ".preview"
+        defaultConfig.manifestPlaceholders["appLabel"] = "QURYLYS Тест"
+    }
     if (standBuild) {
         defaultConfig.applicationIdSuffix = ".stand"
         defaultConfig.manifestPlaceholders["appLabel"] = "QURYLYS Стенд"
@@ -83,6 +93,7 @@ gradle.taskGraph.whenReady {
     val release = allTasks.any { it.project == project && it.name.contains("Release") }
     if (!release) return@whenReady
     val bundle = allTasks.any { it.project == project && it.name.startsWith("bundle") }
+    if (previewBuild && bundle) throw GradleException("The preview app (qurylysPreview) must not be built as an App Bundle for Play.")
     if (standBuild) {
         if (bundle) throw GradleException("The stand app (qurylysStand) must not be built as an App Bundle for Play.")
         return@whenReady
