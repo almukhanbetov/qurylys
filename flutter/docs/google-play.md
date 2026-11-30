@@ -98,6 +98,10 @@ flutter build appbundle --release --dart-define-from-file=config/prod.json \
 - iOS: `AppIcon.appiconset` — непрозрачные PNG без скругления (скругляет система), 1024 × 1024 для App Store.
 - Google Play: `store/google-play/icon-512.png`.
 
+## Тестовое приложение для production
+
+«QURYLYS Тест» (`kz.qurylys.qurylys_mobile.preview`, свойство `qurylysPreview`) — та же production-сборка под другим идентификатором, чтобы проверить новую версию на телефоне рядом с установленным приложением. Подписывается upload-ключом, в AAB не собирается (Gradle отказывает). См. [README](../README.md#тестовое-приложение-для-production).
+
 ## Стендовое приложение
 
 «QURYLYS Стенд» (`kz.qurylys.qurylys_mobile.stand`) — только для локальной проверки, подписывается debug-ключом, в AAB не собирается. См. [README](../README.md#тестовое-приложение-для-стенда).
