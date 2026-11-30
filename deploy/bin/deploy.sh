@@ -96,10 +96,13 @@ preflight() {
   # Flags the migration relies on to run without a terminal (see migrate step).
   local run_help top_help
   run_help=$(docker compose run --help 2>&1); top_help=$(docker compose --help 2>&1)
-  grep -q -- '--no-TTY' <<<"$run_help" || die "docker compose run has no -T/--no-TTY; update the compose plugin"
-  grep -q -- '--interactive' <<<"$run_help" || die "docker compose run has no --interactive; update the compose plugin"
-  grep -q -- '--name' <<<"$run_help" || die "docker compose run has no --name; update the compose plugin"
-  grep -q -- '--progress' <<<"$top_help" || die "docker compose has no --progress; update the compose plugin"
+  # Case-insensitive: Compose prints the flag as --no-TTY in some versions and
+  # --no-tty in others (v5.8.0 on the server).
+  grep -qi -- '--no-tty' <<<"$run_help" || die "docker compose run has no -T/--no-tty; update the compose plugin"
+  grep -qi -- '--interactive' <<<"$run_help" || die "docker compose run has no --interactive; update the compose plugin"
+  grep -qi -- '--name' <<<"$run_help" || die "docker compose run has no --name; update the compose plugin"
+  grep -qi -- '--ansi' <<<"$top_help" || die "docker compose has no --ansi; update the compose plugin"
+  grep -qi -- '--progress' <<<"$top_help" || die "docker compose has no --progress; update the compose plugin"
   timeout --kill-after=1 1 true || die "timeout does not support --kill-after"
   for c in curl flock pg_dump pg_restore psql sha256sum; do
     command -v "$c" >/dev/null || die "$c is not installed"
