@@ -39,6 +39,7 @@ flutter build appbundle --release --dart-define-from-file=config/prod.json \
 # результат: build/app/outputs/bundle/release/app-release.aab
 ```
 
+- **Куда класть готовый AAB:** `flutter/release/google-play/<version>/` — AAB, `.sha256`, `BUILD-INFO.txt` (коммит, пакет, версия, отпечаток upload-ключа) и `symbols/`. Папка в `.gitignore`: в git не попадает, хранится локально и в резервной копии вместе с ключом.
 - **Версия** — `version` в `pubspec.yaml` (`1.0.0+1`: имя 1.0.0, versionCode 1). Перед каждой загрузкой увеличивать число после `+`; Play не примет повтор.
 - **Символы** `build/app/outputs/symbols/` нужны, чтобы расшифровать стек сбоя (`flutter symbolize`). Сохранять для каждой загруженной версии вместе с AAB, вне git.
 - **Проверка перед загрузкой:** `jarsigner -verify` и `keytool -printcert -jarfile` — владелец `CN=QURYLYS B2B Upload`; в `libapp.so` есть `https://qurylys-b2b.kz/api/v1` и нет `QURYLYS-AUTH`, `8096`, `10.0.2.2`.
