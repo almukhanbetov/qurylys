@@ -108,7 +108,7 @@ sudo -iu qurylys /opt/qurylys/bin/rehearse-migration.sh /opt/qurylys/backups/<ф
 
 - миграция: `docker compose --ansi never --progress plain … run --rm --no-deps -T --interactive=false --name qurylys-migrate-<sha12>-<pid> migrate </dev/null` под `timeout --kill-after=30 900`; при ошибке или тайм-ауте контейнер миграции удаляется (`timeout` останавливает только CLI);
 - все вызовы `compose` — без stdin и без ANSI-вывода;
-- `preflight` проверяет, что установленная Compose поддерживает `-T/--no-TTY`, `--interactive`, `--name`, `--progress`, а `timeout` — `--kill-after`;
+- `preflight` проверяет, что установленная Compose поддерживает `-T/--no-tty`, `--interactive`, `--name`, `--ansi`, `--progress` (без учёта регистра: Compose v5.8.0 на сервере пишет `--no-tty`, другие версии — `--no-TTY`), а `timeout` — `--kill-after`;
 - сверка схемы до резервной копии: база новее релиза — отказ; равна — `migrate up` ничего не применит (повторный запуск при уже применённой 13);
 - резервная копия, `flock`, проверки ошибок и порядок шагов не изменились.
 
@@ -120,7 +120,7 @@ sudo -iu qurylys /opt/qurylys/bin/rehearse-migration.sh /opt/qurylys/backups/<ф
 
    ```bash
    docker compose version
-   docker compose run --help | grep -E -- '--no-TTY|--interactive|--name '
+   docker compose run --help | grep -iE -- '--no-tty|--interactive|--name '
    docker compose --help | grep -- '--progress'
    timeout --help | grep -- '--kill-after'
    ```
@@ -132,7 +132,7 @@ sudo -iu qurylys /opt/qurylys/bin/rehearse-migration.sh /opt/qurylys/backups/<ф
    ```bash
    scp -P <порт> deploy/bin/deploy.sh <админ>@<сервер>:/tmp/deploy.sh
    # на сервере:
-   echo "1f0abb6d4bf970a27710820a8c9c93b9b2fa1892819b974b121edb449ff7693b  /tmp/deploy.sh" | sha256sum -c -
+   echo "58acccf639a10f45895387cd77e17b755a11a63a7cdced78fafb143a4bc10edf  /tmp/deploy.sh" | sha256sum -c -
    sudo cp -p /opt/qurylys/bin/deploy.sh /opt/qurylys/bin/deploy.sh.bak-20261130
    sudo install -o root -g root -m 0755 /tmp/deploy.sh /opt/qurylys/bin/deploy.sh
    bash -n /opt/qurylys/bin/deploy.sh && echo syntax-ok
