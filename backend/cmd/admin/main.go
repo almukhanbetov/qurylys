@@ -6,6 +6,12 @@
 //	admin revoke -contact <email|phone>
 //	admin catalog-report                                      # read-only: what stage 3 will affect
 //	admin test-email -contact <email>                         # sends one test message over SMTP
+//	admin import-brands -file <brands.jsonl> [-apply] [-include-inactive]   # DIDAR brands, dry run by default
+//	admin import-rollback -batch <id> [-apply]                # undo an applied import through its journal
+//	admin import-report -batch <id>                           # counts and every row that was not added
+//
+// Applying or rolling back an import needs LEGACY_IMPORT_ENABLED=true
+// (docs/migration/didar.md).
 //
 // The password is read from standard input and never from arguments, the
 // environment or the repository.
@@ -26,6 +32,7 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/config"
 	"github.com/qurylys/qurylys/backend/internal/database"
 	"github.com/qurylys/qurylys/backend/internal/delivery"
+	"github.com/qurylys/qurylys/backend/internal/legacyimport"
 	"github.com/qurylys/qurylys/backend/internal/validate"
 )
 
@@ -42,6 +49,9 @@ func run(args []string) error {
 	}
 	if args[0] == "catalog-report" {
 		return catalogReport()
+	}
+	if strings.HasPrefix(args[0], "import-") {
+		return legacyImport(args)
 	}
 	fs := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	contact := fs.String("contact", "", "email or phone")
@@ -131,4 +141,60 @@ func catalogReport() error {
 	}
 	defer db.Close()
 	return catalog.Report(ctx, db, os.Stdout)
+}
+
+// legacyImport runs the DIDAR import commands. Without -apply nothing changes
+// except the journal of the dry run.
+func legacyImport(args []string) error {
+	fs := flag.NewFlagSet(args[0], flag.ContinueOnError)
+	file := fs.String("file", "", "JSON Lines input (import-brands)")
+	batch := fs.Int64("batch", 0, "batch id (import-rollback, import-report)")
+	apply := fs.Bool("apply", false, "write the changes; without it the run is a dry run")
+	inactive := fs.Bool("include-inactive", false, "also import brands that are inactive in the source")
+	if err := fs.Parse(args[1:]); err != nil {
+		return err
+	}
+	dsn := os.Getenv("DATABASE_URL")
+	if dsn == "" {
+		return errors.New("DATABASE_URL is required")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+	defer cancel()
+	db, err := database.Open(ctx, dsn, database.PoolConfig{MaxOpenConns: 2})
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	opt := legacyimport.Options{Apply: *apply, Enabled: os.Getenv("LEGACY_IMPORT_ENABLED") == "true", IncludeInactive: *inactive}
+
+	var b *legacyimport.Batch
+	switch args[0] {
+	case "import-brands":
+		if *file == "" {
+			return errors.New("-file is required")
+		}
+		f, err := os.Open(*file)
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+		if b, err = legacyimport.ImportBrands(ctx, db, f, opt); err != nil {
+			return err
+		}
+	case "import-rollback":
+		if *batch < 1 {
+			return errors.New("-batch is required")
+		}
+		if b, err = legacyimport.RollbackBrands(ctx, db, *batch, opt); err != nil {
+			return err
+		}
+	case "import-report":
+		if *batch < 1 {
+			return errors.New("-batch is required")
+		}
+		return legacyimport.Report(ctx, db, *batch, os.Stdout)
+	default:
+		return fmt.Errorf("unknown command %q", args[0])
+	}
+	return legacyimport.Report(ctx, db, b.ID, os.Stdout)
 }
