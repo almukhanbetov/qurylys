@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { getI18n } from "@/lib/i18n/server";
 import { getMeOrNull } from "@/lib/session";
-import { AuthCard } from "@/features/auth/AuthCard";
-import { RegisterForm } from "@/features/auth/RegisterForm";
+import { BusinessRegistration } from "@/features/registration/BusinessRegistration";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
-  return { title: t.auth.registerTitle };
+  return { title: t.registration.pageTitle };
 }
 
+/**
+ * Business registration (docs/registration/company-registration.md). A guest
+ * creates the account here too (email code); a signed-in user registers one
+ * more company on the existing account.
+ */
 export default async function Page() {
-  const { t } = await getI18n();
-  if (await getMeOrNull()) redirect("/account");
-  return (
-    <AuthCard title={t.auth.registerTitle}>
-      <RegisterForm />
-    </AuthCard>
-  );
+  const me = await getMeOrNull();
+  return <BusinessRegistration me={me ? { full_name: me.full_name, email: me.email } : null} />;
 }

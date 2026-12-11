@@ -16,13 +16,42 @@ const (
 	StatusApproved     = "approved"
 	StatusRejected     = "rejected"
 
-	MaxFileSize = 5 << 20
+	MaxFileSize = 10 << 20
 	// maxDocuments is per submission; maxStored also counts replaced files kept for history.
 	maxDocuments = 10
 	maxStored    = 40
 	maxComment   = 2000
 	pageSize     = 20
 )
+
+// requiredDocuments lists the document kinds a submission must contain for a
+// legal form ("ip", "too"; "" for companies created before 00016). The
+// registration form has its own list (frontend lib/registration.ts,
+// requiredDocuments); both change together, see
+// docs/registration/company-registration.md, «Документ руководителя».
+// Now: only the registration document, for every form.
+var requiredDocuments = map[string][]string{
+	"ip":  {"registration"},
+	"too": {"registration"},
+	"":    {"registration"},
+}
+
+// missingDocument is the error for the first required kind that is absent.
+func missingDocument(legalForm string, have map[string]bool) error {
+	need, ok := requiredDocuments[legalForm]
+	if !ok {
+		need = requiredDocuments[""]
+	}
+	for _, kind := range need {
+		if !have[kind] {
+			if kind == "authority" {
+				return errAuthority
+			}
+			return errDocRequired
+		}
+	}
+	return nil
+}
 
 var (
 	errNotFound    = httpx.NewError(http.StatusNotFound, "not_found", "Not found")
@@ -31,6 +60,7 @@ var (
 	errVerified    = httpx.NewError(http.StatusConflict, "already_verified", "The company is already verified")
 	errIncomplete  = httpx.NewError(http.StatusConflict, "company_incomplete", "Fill in all company details first")
 	errDocRequired = httpx.NewError(http.StatusConflict, "document_required", "Attach a registration document")
+	errAuthority   = httpx.NewError(http.StatusConflict, "authority_document_required", "Attach a document confirming the head's authority")
 	errTooMany     = httpx.NewError(http.StatusConflict, "too_many_documents", "Too many documents")
 	errFileType    = httpx.NewError(http.StatusUnsupportedMediaType, "file_type", "Only PDF, JPEG and PNG files are accepted")
 	errFileSize    = httpx.NewError(http.StatusRequestEntityTooLarge, "file_too_large", "The file is too large")
@@ -50,6 +80,15 @@ type Requisites struct {
 	Representative string `json:"representative_name"`
 	IsBuyer        bool   `json:"is_buyer"`
 	IsSupplier     bool   `json:"is_supplier"`
+	// Business registration fields (migration 00016); "" / nil for companies
+	// that never filled them in and in snapshots made before.
+	LegalForm       string `json:"legal_form"`
+	OKED            string `json:"oked"`
+	VATPayer        *bool  `json:"vat_payer"`
+	TaxRegime       string `json:"tax_regime"`
+	CommercialName  string `json:"commercial_name"`
+	ContactPosition string `json:"contact_position"`
+	ContactEmail    string `json:"contact_email"`
 }
 
 func (r Requisites) complete() bool {

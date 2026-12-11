@@ -1,5 +1,6 @@
-import { NewCompanyView } from "@/features/account/NewCompanyView";
+import { redirect } from "next/navigation";
 
+/** A new company is registered on the business registration page. */
 export default function Page() {
-  return <NewCompanyView />;
+  redirect("/register");
 }

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/format/bin.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/l10n.dart';
 import '../../../core/labels.dart';
@@ -122,6 +123,7 @@ class _CompanyFormScreenState extends ConsumerState<CompanyFormScreen> {
   final _actual = TextEditingController();
   final _phone = TextEditingController();
   final _rep = TextEditingController();
+  String? _savedBin; // the stored number when editing
   bool _buyer = true;
   bool _supplier = false;
   bool _wasSupplier = false;
@@ -142,6 +144,7 @@ class _CompanyFormScreenState extends ConsumerState<CompanyFormScreen> {
     _filled = true;
     _name.text = c.name;
     _bin.text = c.bin;
+    _savedBin = c.bin;
     _city.text = c.city;
     _legal.text = c.legalAddress;
     _actual.text = c.actualAddress;
@@ -276,7 +279,7 @@ class _CompanyFormScreenState extends ConsumerState<CompanyFormScreen> {
             type: TextInputType.number,
             maxLength: 12,
             fmt: [FilteringTextInputFormatter.digitsOnly],
-            check: (v) => RegExp(r'^\d{12}$').hasMatch(v) ? null : l.errInvalidBin,
+            check: (v) => binAccepted(v, current: _savedBin) ? null : l.errInvalidBin,
           ),
           field(_city, l.city, maxLength: 100),
           field(_legal, l.legalAddress),

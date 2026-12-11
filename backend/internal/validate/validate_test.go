@@ -1,6 +1,9 @@
 package validate
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+)
 
 func TestContact(t *testing.T) {
 	ok := map[string][2]string{
@@ -35,5 +38,52 @@ func TestTextAndBIN(t *testing.T) {
 		if _, err := BIN(in); err == nil {
 			t.Errorf("BIN %q accepted", in)
 		}
+	}
+}
+
+// withControl appends the control digit to 11 digits, or returns "" when the
+// number cannot be issued.
+func withControl(base string) string {
+	for d := byte('0'); d <= '9'; d++ {
+		if BINChecksum(base + string(d)) {
+			return base + string(d)
+		}
+	}
+	return ""
+}
+
+func TestBINChecksum(t *testing.T) {
+	// Worked example: 9.40.74.0.000.35 → 1·9+2·4+3·0+4·7+5·4+6·0+7·0+8·0+9·0+10·3+11·5 = 150, 150 mod 11 = 7.
+	if !BINChecksum("940740000357") {
+		t.Fatal("940740000357 must be valid")
+	}
+	for _, bad := range []string{"940740000358", "94074000035", "9407400003577", "94074000035a", ""} {
+		if BINChecksum(bad) {
+			t.Errorf("%q must be invalid", bad)
+		}
+	}
+	// The second pass: remainder 10 with weights 1..11.
+	found := 0
+	for n := 10000000000; n < 10000002000; n++ {
+		base := fmt.Sprintf("%011d", n)
+		s := 0
+		for i := 0; i < 11; i++ {
+			s += int(base[i]-'0') * (i + 1)
+		}
+		if s%11 != 10 {
+			continue
+		}
+		if v := withControl(base); v != "" {
+			found++
+			if _, err := CheckedBIN(v); err != nil {
+				t.Fatalf("%s: %v", v, err)
+			}
+		}
+	}
+	if found == 0 {
+		t.Fatal("no number used the second weights")
+	}
+	if _, err := CheckedBIN("940740000358"); err == nil {
+		t.Fatal("a wrong control digit must be refused")
 	}
 }

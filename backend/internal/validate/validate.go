@@ -83,3 +83,37 @@ func isASCII(s string) bool {
 	}
 	return true
 }
+
+// BINChecksum reports whether a 12-digit БИН/ИИН has a valid control digit:
+// weights 1..11, and when the remainder is 10, weights 3..11, 1, 2; a second
+// remainder of 10 means the number is never issued.
+func BINChecksum(v string) bool {
+	if !binRe.MatchString(v) {
+		return false
+	}
+	sum := func(first int) int {
+		s := 0
+		for i := 0; i < 11; i++ {
+			w := (first+i-1)%11 + 1
+			s += int(v[i]-'0') * w
+		}
+		return s % 11
+	}
+	c := sum(1)
+	if c == 10 {
+		c = sum(3)
+	}
+	return c != 10 && c == int(v[11]-'0')
+}
+
+// CheckedBIN is BIN plus the control digit; for new and changed numbers.
+func CheckedBIN(raw string) (string, error) {
+	v, err := BIN(raw)
+	if err != nil {
+		return "", err
+	}
+	if !BINChecksum(v) {
+		return "", httpx.Invalid("bin", "the control digit does not match")
+	}
+	return v, nil
+}

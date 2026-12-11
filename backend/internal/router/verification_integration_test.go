@@ -462,10 +462,10 @@ func TestDocumentUploadRules(t *testing.T) {
 	}
 	owner.upload(path, "empty.pdf", nil, 400, "invalid_body")
 	owner.upload(ver(id)+"/documents?kind=passport", "x.pdf", pdfFile, 400, "invalid_kind")
-	big := append(append([]byte("%PDF-1.7\n"), bytes.Repeat([]byte("x"), 5<<20)...), "%%EOF"...)
+	big := append(append([]byte("%PDF-1.7\n"), bytes.Repeat([]byte("x"), 10<<20)...), "%%EOF"...)
 	owner.upload(path, "big.pdf", big, 413, "file_too_large")
 	owner.upload(path, "huge.pdf", append(big, make([]byte, 2<<20)...), 413, "file_too_large")
-	exact := append(append([]byte("%PDF-1.7\n"), bytes.Repeat([]byte("x"), 5<<20-9-5)...), "%%EOF"...)
+	exact := append(append([]byte("%PDF-1.7\n"), bytes.Repeat([]byte("x"), 10<<20-9-5)...), "%%EOF"...)
 	owner.upload(path, "exact.pdf", exact, 204, "")
 	var p bytes.Buffer
 	_ = png.Encode(&p, image.NewGray(image.Rect(0, 0, 2, 2)))

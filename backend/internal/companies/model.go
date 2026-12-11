@@ -27,6 +27,8 @@ var (
 	errInReview       = httpx.NewError(http.StatusConflict, "company_in_review", "Key details cannot change while the company is being verified")
 	errInvited        = httpx.NewError(http.StatusConflict, "already_invited", "This contact is already invited or the limit is reached")
 	errAlreadyMember  = httpx.NewError(http.StatusConflict, "already_member", "Already a member")
+	errUnknownOKED    = httpx.Invalid("oked", "unknown code")
+	errUnknownRegime  = httpx.Invalid("tax_regime", "unknown tax regime")
 )
 
 // Details are the fields a company owner fills in.
@@ -40,6 +42,58 @@ type Details struct {
 	Representative string `json:"representative_name"`
 	IsBuyer        bool   `json:"is_buyer"`
 	IsSupplier     bool   `json:"is_supplier"`
+	Registration
+}
+
+// Registration are the fields of the business registration (migration 00016).
+// nil means "not sent": the stored value stays, so clients that predate these
+// fields keep working. Read back, nil means the company never filled it in.
+type Registration struct {
+	LegalForm       *string `json:"legal_form"`
+	OKED            *string `json:"oked"`
+	VATPayer        *bool   `json:"vat_payer"`
+	TaxRegime       *string `json:"tax_regime"`
+	CommercialName  *string `json:"commercial_name"`
+	ContactPosition *string `json:"contact_position"`
+	ContactEmail    *string `json:"contact_email"`
+}
+
+// Consents of the person registering a company. Both are required by the
+// business registration form; the versions name the wording that was shown.
+type Consents struct {
+	PersonalData bool `json:"personal_data"`
+	Terms        bool `json:"terms"`
+}
+
+// Versions of the consent wording, recorded in user_consents. Change a
+// version whenever its checkbox text or its linked document changes: the
+// approved texts are linked in frontend/src/lib/legal.ts
+// (docs/registration/company-registration.md). Until they are approved there
+// is no linked text, the version names the checkbox wording of 11.12.2026.
+const (
+	PersonalDataVersion = "2026-12-11"
+	TermsVersion        = "2026-12-11"
+)
+
+// Legal forms and contact positions; the same lists are CHECKs in migration 00016.
+var (
+	legalForms = []string{"ip", "too"}
+	positions  = []string{"director", "deputy_director", "founder", "chief_accountant", "procurement_manager", "sales_manager", "other"}
+)
+
+// Option is an entry of a reference list (ОКЭД, tax regimes).
+type Option struct {
+	Code   string `json:"code"`
+	NameKK string `json:"name_kk"`
+	NameRU string `json:"name_ru"`
+}
+
+// Options are the lists the registration form chooses from.
+type Options struct {
+	OKED       []Option `json:"oked"`
+	TaxRegimes []Option `json:"tax_regimes"`
+	LegalForms []string `json:"legal_forms"`
+	Positions  []string `json:"contact_positions"`
 }
 
 type Company struct {

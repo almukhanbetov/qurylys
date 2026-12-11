@@ -1,0 +1,3 @@
+code;name_kk;name_ru;sort_order;is_active
+test_a;ТЕСТ режимі А (стенд);ТЕСТ режим А (стенд);10;true
+test_b;ТЕСТ режимі Б (стенд);ТЕСТ режим Б (стенд);20;true
