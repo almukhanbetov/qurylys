@@ -39,6 +39,9 @@ type parsedRow struct {
 	outcome  string // pre-decided outcome (rejected, skipped, disputed) or ""
 	reason   string
 	sourceID int64
+	// hidden: inactive in DIDAR (imported only with -include-inactive); the
+	// brand is created unpublished (is_active = false means hidden, A9).
+	hidden bool
 }
 
 // brandName mirrors the rules of the brands directory (brands.name).
@@ -112,7 +115,8 @@ func parseBrands(r io.Reader, includeInactive bool) ([]parsedRow, string, error)
 			continue
 		}
 		row.name, row.fold = name, strings.ToLower(name)
-		if !includeInactive && in.IsActive != nil && !*in.IsActive {
+		row.hidden = in.IsActive != nil && !*in.IsActive
+		if !includeInactive && row.hidden {
 			row.outcome, row.reason = OutcomeSkipped, "inactive_in_source"
 			rows = append(rows, row)
 			continue
@@ -228,7 +232,7 @@ func mapBrand(ctx context.Context, tx *sql.Tx, batchID int64, r parsedRow, res *
 		res.Outcome, res.Reason, res.TargetID = OutcomeMatched, "same_name_exists", existing
 		return insertMap(ctx, tx, EntityBrands, r.key, existing, batchID, 0, r.name)
 	}
-	id, err := insertBrand(ctx, tx, r.name)
+	id, err := insertBrand(ctx, tx, r.name, !r.hidden)
 	if err != nil {
 		return err
 	}

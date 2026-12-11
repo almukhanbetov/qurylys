@@ -33,6 +33,11 @@ var sortClauses = map[Sort]string{
 // for products, cat for its category). Brand pages use it too.
 const PublicCardSQL = `p.is_active AND p.blocked_at IS NULL AND cat.is_active`
 
+// publicBrandIDSQL is the brand of card p as public pages see it: only a
+// published brand (A9). A hidden brand leaves the card with its brand text and
+// no link to a brand page.
+const publicBrandIDSQL = `(SELECT pb.id FROM brands pb WHERE pb.id = p.brand_id AND pb.is_published)`
+
 // statsJoin adds the price "from" and the number of offers per card (os) and
 // the same for demo offers (ds). Real offers come only from offers.PublicView,
 // demo ones only from offers.DemoCondition; both count the retail level in
@@ -113,7 +118,7 @@ func buildWhere(f ListFilter) (cte string, where string, b *queryBuilder) {
 	}
 
 	if f.BrandID > 0 {
-		conds = append(conds, "p.brand_id = "+b.arg(f.BrandID))
+		conds = append(conds, publicBrandIDSQL+" = "+b.arg(f.BrandID))
 	}
 
 	if f.SupplierID > 0 {
@@ -160,7 +165,7 @@ func (r *Repository) List(ctx context.Context, f ListFilter) ([]ListItem, int, e
 	}
 	limit := b.arg(f.PageSize)
 	offset := b.arg((f.Page - 1) * f.PageSize)
-	listSQL := cte + `SELECT p.id, p.slug, p.catalog_no, p.gtin, p.name_kk, p.name_ru, p.brand, p.brand_id, p.unit, p.is_demo,
+	listSQL := cte + `SELECT p.id, p.slug, p.catalog_no, p.gtin, p.name_kk, p.name_ru, p.brand, ` + publicBrandIDSQL + `, p.unit, p.is_demo,
 			cat.id, cat.slug, cat.name_kk, cat.name_ru,
 			` + statsColumns + `
 		FROM products p
@@ -215,7 +220,7 @@ func (r *Repository) CategoryExists(ctx context.Context, slug string) (bool, err
 
 func (r *Repository) Get(ctx context.Context, id int64) (*Detail, error) {
 	q := `
-		SELECT p.id, p.slug, p.catalog_no, p.gtin, p.name_kk, p.name_ru, p.brand, p.brand_id, p.unit, p.is_demo,
+		SELECT p.id, p.slug, p.catalog_no, p.gtin, p.name_kk, p.name_ru, p.brand, ` + publicBrandIDSQL + `, p.unit, p.is_demo,
 			cat.id, cat.slug, cat.name_kk, cat.name_ru,
 			` + statsColumns + `,
 			p.description_kk, p.description_ru, p.attributes, p.updated_at

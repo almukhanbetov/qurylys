@@ -9,7 +9,8 @@
 //   - a name that does not fit the brand rules is rejected with a reason;
 //   - the same name twice in one input is disputed, not guessed;
 //   - an already imported id is skipped; a changed source name is disputed;
-//   - inactive source brands are skipped unless explicitly included.
+//   - inactive source brands are skipped unless explicitly included; included
+//     ones are created hidden (is_published = false, docs/migration/didar-brand-admin.md).
 //
 // Nothing is written without -apply, and applying or rolling back needs
 // LEGACY_IMPORT_ENABLED=true (the switch that turns the module off).

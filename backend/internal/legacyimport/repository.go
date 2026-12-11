@@ -170,9 +170,11 @@ func brandByFold(ctx context.Context, tx *sql.Tx, fold string) (int64, error) {
 	return id, err
 }
 
-func insertBrand(ctx context.Context, tx *sql.Tx, name string) (int64, error) {
+// insertBrand creates a brand with the name only; the other fields stay
+// empty (A3: logos, aliases and the rest of DIDAR are not imported).
+func insertBrand(ctx context.Context, tx *sql.Tx, name string, published bool) (int64, error) {
 	var id int64
-	err := tx.QueryRowContext(ctx, `INSERT INTO brands (name) VALUES ($1) RETURNING id`, name).Scan(&id)
+	err := tx.QueryRowContext(ctx, `INSERT INTO brands (name, is_published) VALUES ($1, $2) RETURNING id`, name, published).Scan(&id)
 	return id, err
 }
 
