@@ -30,6 +30,22 @@ func TestParseOKED(t *testing.T) {
 	}
 }
 
+// The official file of stat.gov.kz: CODE,NAME_KZ,NAME_RU, codes without dots,
+// every level of the hierarchy and the «0 Всего» total.
+func TestParseStatGovFile(t *testing.T) {
+	in := "\"CODE\",\"NAME_KZ\",\"NAME_RU\"\n" +
+		"A,\"Ауыл, орман\",\"Сельское, лесное\"\n" +
+		"01,Өсімдік,Растениеводство\n011,Бір жылдық,Однолетние\n0111,Дәнді,Зерновые\n" +
+		"01111,Дәнді дақылдар,Выращивание зерновых\n0,Барлығы,Всего\n"
+	rows, skipped, problems, _, err := Parse(OKED, strings.NewReader(in))
+	if err != nil || len(problems) > 0 {
+		t.Fatal(err, problems)
+	}
+	if len(rows) != 1 || rows[0].Code != "01.11.1" || rows[0].NameKK != "Дәнді дақылдар" || len(skipped) != 5 {
+		t.Fatalf("rows %+v skipped %+v", rows, skipped)
+	}
+}
+
 func TestParseTaxRegimes(t *testing.T) {
 	in := "code;name_kk;name_ru;sort_order;is_active\n" +
 		"General;Жалпы;Общий;10;да\n" + // the code is lowered

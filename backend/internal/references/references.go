@@ -113,9 +113,11 @@ type Report struct {
 }
 
 var (
-	okedRe      = regexp.MustCompile(`^[0-9]{2}\.[0-9]{2}\.[0-9]$`)
-	okedDigits  = regexp.MustCompile(`^[0-9]{5}$`)
-	okedLevel   = regexp.MustCompile(`^([A-UА-Я]|[0-9]{2}|[0-9]{2}\.[0-9]|[0-9]{2}\.[0-9]{2})$`)
+	okedRe     = regexp.MustCompile(`^[0-9]{2}\.[0-9]{2}\.[0-9]$`)
+	okedDigits = regexp.MustCompile(`^[0-9]{5}$`)
+	// Headings above a subclass: a section letter, the «0 Всего» total, and
+	// divisions, groups and classes with or without dots (stat.gov.kz writes 01, 011, 0111).
+	okedLevel   = regexp.MustCompile(`^([A-UА-Я]|[0-9]{1,4}|[0-9]{2}\.[0-9]|[0-9]{2}\.[0-9]{2})$`)
 	regimeRe    = regexp.MustCompile(`^[a-z0-9_]{1,40}$`)
 	spaces      = regexp.MustCompile(`\s+`)
 	errProblems = errors.New("the file has problems, nothing was loaded")
@@ -125,7 +127,7 @@ const maxName = 500
 
 // Parse reads a UTF-8 CSV with a header row. Columns (any order, comma or semicolon):
 //
-//	oked:        code;name_kk;name_ru[;is_active]
+//	oked:        code;name_kk;name_ru[;is_active]   (the stat.gov.kz CSV CODE,NAME_KZ,NAME_RU is accepted as is)
 //	tax-regimes: code;name_kk;name_ru[;sort_order][;is_active]
 func Parse(kind Kind, r io.Reader) (rows []Row, skipped []Skip, problems []Problem, sum string, err error) {
 	data, err := io.ReadAll(io.LimitReader(r, 32<<20))
@@ -153,7 +155,11 @@ func Parse(kind Kind, r io.Reader) (rows []Row, skipped []Skip, problems []Probl
 	}
 	col := map[string]int{}
 	for i, name := range records[0] {
-		col[strings.ToLower(strings.TrimSpace(name))] = i
+		name = strings.ToLower(strings.TrimSpace(name))
+		if name == "name_kz" { // the stat.gov.kz file (ОКЭД НК РК 03-2019) spells it so
+			name = "name_kk"
+		}
+		col[name] = i
 	}
 	for _, need := range []string{"code", "name_kk", "name_ru"} {
 		if _, ok := col[need]; !ok {
@@ -190,7 +196,7 @@ func Parse(kind Kind, r io.Reader) (rows []Row, skipped []Skip, problems []Probl
 				continue
 			}
 			if !okedRe.MatchString(code) {
-				bad("code %q: expected NN.NN.N, e.g. 46.73.0", code)
+				bad("code %q: expected NN.NN.N, e.g. 46.73.2", code)
 				continue
 			}
 		case TaxRegimes:
