@@ -385,7 +385,7 @@ func TestBrandDirectory(t *testing.T) {
 		t.Fatalf("list: %+v", list)
 	}
 	v := list.Items[0].Version
-	mgr.do("PUT", fmt.Sprintf("/admin/brands/%d", b.ID), m{"version": v, "name": "Тест-Бренд"}, 204, "", nil)
+	mgr.do("PUT", fmt.Sprintf("/admin/brands/%d", b.ID), m{"version": v, "name": "Тест-Бренд"}, 200, "", nil)
 	mgr.do("PUT", fmt.Sprintf("/admin/brands/%d", b.ID), m{"version": v, "name": "Поздно"}, 409, "brand_conflict", nil)
 	must(testDB.QueryRow(`SELECT brand FROM products WHERE id = $1`, exact).Scan(&text))
 	if text != "Тест-Бренд" {

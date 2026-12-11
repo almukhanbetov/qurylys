@@ -7,6 +7,7 @@ import type {
   AdminUserDetail,
   AdminUserItem,
   Brand,
+  BrandInput,
   CardFields,
   CardFilter,
   CategoryInput,
@@ -308,9 +309,19 @@ export const categoryAdminApi = {
 export const brandApi = {
   list: (q: string, page: number, signal?: AbortSignal) => request<Paged<Brand>>(`/admin/brands?${query({ q, page })}`, { signal }),
   unlinked: (q: string, signal?: AbortSignal) => request<LegacyBrandText[]>(`/admin/brands/unlinked?${query({ q })}`, { signal }),
-  create: (name: string) => request<{ id: number }>("/admin/brands", { method: "POST", body: { name } }),
-  rename: (id: number, version: number, name: string) =>
-    request<void>(`/admin/brands/${id}`, { method: "PUT", body: { version, name } }),
+  get: (id: number, signal?: AbortSignal) => request<Brand>(`/admin/brands/${id}`, { signal }),
+  create: (b: Partial<BrandInput> & { name: string }) => request<{ id: number }>("/admin/brands", { method: "POST", body: b }),
+  update: (id: number, version: number, b: Partial<BrandInput>) =>
+    request<{ version: number }>(`/admin/brands/${id}`, { method: "PUT", body: { ...b, version } }),
+  uploadLogo: (id: number, version: number, file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return request<{ version: number }>(`/admin/brands/${id}/logo?version=${version}`, { method: "POST", body: form });
+  },
+  removeLogo: (id: number, version: number) =>
+    request<{ version: number }>(`/admin/brands/${id}/logo`, { method: "DELETE", body: { version } }),
+  /** Needs the session cookie; the hash makes a replaced logo load anew. */
+  logoUrl: (id: number, sha256: string) => `${baseUrl()}/admin/brands/${id}/logo?v=${sha256.slice(0, 16)}`,
   remove: (id: number, version: number) => request<void>(`/admin/brands/${id}`, { method: "DELETE", body: { version } }),
   link: (id: number, text: string) => request<{ linked: number }>(`/admin/brands/${id}/link`, { method: "POST", body: { text } }),
 };

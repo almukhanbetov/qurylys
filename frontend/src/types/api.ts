@@ -454,8 +454,33 @@ export type AdminCategory = {
 
 export type CategoryInput = { parent_id: number | null; slug?: string; name_kk: string; name_ru: string; sort_order: number };
 
-export type Brand = { id: number; name: string; product_count: number; version: number };
-export type LegacyBrandText = { text: string; product_count: number; match: Brand | null };
+export type BrandRef = { id: number; name: string; product_count: number; version: number };
+export type BrandLogo = { content_type: string; size: number; sha256: string };
+/** A directory entry as administrators see it (A9). Public pages get only id, name and count. */
+export type Brand = BrandRef & {
+  category_id: number | null;
+  category_kk: string;
+  category_ru: string;
+  country: string;
+  official_distributor: string;
+  aliases: string[];
+  certificates: string[];
+  is_published: boolean;
+  logo: BrandLogo | null;
+};
+export type BrandInput = {
+  name: string;
+  category_id: number | null;
+  country: string;
+  official_distributor: string;
+  aliases: string[];
+  certificates: string[];
+  is_published: boolean;
+};
+/** Logo limits, checked again on the server by content. */
+export const BRAND_LOGO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
+export const BRAND_LOGO_MAX_BYTES = 3 * 1024 * 1024;
+export type LegacyBrandText = { text: string; product_count: number; match: BrandRef | null };
 
 export const CARD_STATES = ["needs_review", "reviewed", "blocked", "no_gtin", "real", "demo"] as const;
 export type CardState = (typeof CARD_STATES)[number];

@@ -1,7 +1,8 @@
 // Package brands is the brand / manufacturer directory (field 05 of the product
 // form). Holders of catalog.brands maintain it. Old cards keep their brand text
 // until someone links that exact text to a brand: similar spellings are never
-// merged automatically. Logos wait for the product files decision (N5).
+// merged automatically. Brand details and the logo (decision A9) are for
+// administrators; public pages get only the id, the name and the card count.
 package brands
 
 import (
@@ -21,13 +22,51 @@ var (
 	// A brand without public cards does not exist for public pages.
 	errPublicNotFound = httpx.NewError(http.StatusNotFound, "brand_not_found", "Brand not found")
 	errNoCards        = httpx.NewError(http.StatusConflict, "brand_text_not_found", "No unlinked cards have this brand text")
+	errLogoType       = httpx.NewError(http.StatusUnsupportedMediaType, "logo_type", "The logo must be a JPEG, PNG or WebP image")
+	errLogoSize       = httpx.NewError(http.StatusRequestEntityTooLarge, "logo_too_large", "The logo must be at most 3 MB")
+	errNoLogo         = httpx.NewError(http.StatusNotFound, "logo_not_found", "The brand has no logo")
 )
 
-type Brand struct {
+// MaxLogoSize is the logo limit (3 MB), checked on the server and by a CHECK.
+const MaxLogoSize = 3 << 20
+
+// BrandRef is a brand in short form: pickers and hints.
+type BrandRef struct {
 	ID       int64  `json:"id"`
 	Name     string `json:"name"`
 	Products int    `json:"product_count"`
 	Version  int    `json:"version"`
+}
+
+// Brand is a directory entry as administrators see it.
+type Brand struct {
+	BrandRef
+	CategoryID   *int64   `json:"category_id"`
+	CategoryKK   string   `json:"category_kk"`
+	CategoryRU   string   `json:"category_ru"`
+	Country      string   `json:"country"`
+	Distributor  string   `json:"official_distributor"`
+	Aliases      []string `json:"aliases"`
+	Certificates []string `json:"certificates"`
+	Published    bool     `json:"is_published"`
+	Logo         *Logo    `json:"logo"`
+}
+
+// Logo describes the stored logo; the bytes are served by GET /admin/brands/:id/logo.
+type Logo struct {
+	ContentType string `json:"content_type"`
+	Size        int    `json:"size"`
+	SHA256      string `json:"sha256"`
+}
+
+// Details are the editable fields besides the name.
+type Details struct {
+	CategoryID   *int64
+	Country      string
+	Distributor  string
+	Aliases      []string
+	Certificates []string
+	Published    bool
 }
 
 type Page struct {
@@ -43,7 +82,7 @@ type LegacyText struct {
 	Products int    `json:"product_count"`
 	// Match is the brand whose name equals the text ignoring case and spaces.
 	// It is only a hint: linking is always an explicit action.
-	Match *Brand `json:"match"`
+	Match *BrandRef `json:"match"`
 }
 
 // PublicBrand is everything public pages get about a brand: no versions,
