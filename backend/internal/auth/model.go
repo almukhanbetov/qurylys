@@ -41,6 +41,18 @@ var (
 	errChannel       = httpx.NewError(http.StatusBadRequest, "channel_unavailable", "This type of contact cannot be confirmed")
 	errNotFound      = httpx.NewError(http.StatusNotFound, "not_found", "Not found")
 	errWrongPassword = httpx.NewError(http.StatusBadRequest, "wrong_password", "The current password is wrong")
+	errRoleCode      = httpx.NewError(http.StatusBadRequest, "invalid_role_code", "Unknown role code")
+	errRoleMissing   = httpx.NewError(http.StatusForbidden, "role_not_assigned", "This role is not assigned to the account")
+)
+
+// Role codes accepted at sign-in (docs/migration/didar-login.md). A code is
+// public: it only says which assigned role the session starts with and never
+// grants anything. Codes are system_roles.code; the other TZ codes exist but
+// cannot be assigned yet, so they always fail with role_not_assigned.
+const (
+	RoleCodeBuyer  = "MP"  // member of an active buyer company
+	RoleCodeSeller = "SL"  // member of an active supplier company
+	RoleCodeMRX    = "MRX" // platform role mrx
 )
 
 // Principal is the authenticated user of a request.
@@ -84,6 +96,7 @@ type Me struct {
 	Companies          []Membership `json:"companies"`
 	ActiveCompanyID    *int64       `json:"active_company_id"`
 	PendingInvitations int          `json:"pending_invitations"`
+	RoleCodes          []string     `json:"role_codes"`
 }
 
 type Session struct {

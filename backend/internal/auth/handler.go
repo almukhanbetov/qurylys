@@ -127,11 +127,12 @@ func (h *Handler) login(c *gin.Context) {
 	var b struct {
 		Contact  string `json:"contact"`
 		Password string `json:"password"`
+		RoleCode string `json:"role_code"`
 	}
 	if !httpx.BindJSON(c, &b) {
 		return
 	}
-	token, err := h.svc.Login(c.Request.Context(), b.Contact, b.Password, c.ClientIP(), c.Request.UserAgent())
+	token, err := h.svc.Login(c.Request.Context(), b.Contact, b.Password, b.RoleCode, c.ClientIP(), c.Request.UserAgent())
 	h.session(c, token, err)
 }
 

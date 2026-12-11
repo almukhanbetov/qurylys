@@ -10,7 +10,8 @@ type Repository struct{ db *sql.DB }
 func NewRepository(db *sql.DB) *Repository { return &Repository{db: db} }
 
 // The way each role is held is fixed here, next to the counts it explains.
-// Directions count members of active companies with the direction.
+// Directions count members of active companies with the direction; the same
+// condition is auth.roleCompanySQL (sign-in role codes) — change them together.
 const rolesSQL = `
 	SELECT r.code, r.contour, r.scope, r.branch_scope, r.status,
 		CASE r.code WHEN 'MRX' THEN 'platform_role' WHEN 'MP' THEN 'company_direction' WHEN 'SL' THEN 'company_direction' ELSE 'none' END,
