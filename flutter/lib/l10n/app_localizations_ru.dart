@@ -138,7 +138,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errBinTaken => 'Компания с этим БИН уже зарегистрирована.';
 
   @override
-  String get errInvalidBin => 'БИН состоит из 12 цифр.';
+  String get errInvalidBin => 'БИН/ИИН — 12 цифр с верной контрольной цифрой.';
 
   @override
   String get errDocumentRequired => 'Приложите документы к заявке (в веб-версии).';

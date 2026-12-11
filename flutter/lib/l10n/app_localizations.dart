@@ -353,7 +353,7 @@ abstract class AppLocalizations {
   /// No description provided for @errInvalidBin.
   ///
   /// In kk, this message translates to:
-  /// **'БСН 12 саннан тұрады.'**
+  /// **'БСН/ЖСН — бақылау саны дұрыс 12 сан.'**
   String get errInvalidBin;
 
   /// No description provided for @errDocumentRequired.

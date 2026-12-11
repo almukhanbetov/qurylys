@@ -138,7 +138,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get errBinTaken => 'Бұл БСН-мен компания тіркелген.';
 
   @override
-  String get errInvalidBin => 'БСН 12 саннан тұрады.';
+  String get errInvalidBin => 'БСН/ЖСН — бақылау саны дұрыс 12 сан.';
 
   @override
   String get errDocumentRequired => 'Өтінімге құжаттарды тіркеңіз (веб-нұсқада).';

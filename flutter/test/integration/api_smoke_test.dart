@@ -17,6 +17,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:qurylys_mobile/core/format/bin.dart';
 import 'package:qurylys_mobile/core/network/api_client.dart';
 import 'package:qurylys_mobile/core/network/api_exception.dart';
 import 'package:qurylys_mobile/core/network/session_store.dart';
@@ -52,6 +53,18 @@ class Device {
 final runId = DateTime.now().millisecondsSinceEpoch;
 var seq = 0;
 String email(String who) => 'm$runId.${seq++}.$who@example.kz';
+
+/// A БИН that the server accepts: 11 digits from [seed] with the first digit
+/// [lead], then the control digit (some bases have none — the next one is taken).
+String validBin(int seed, int lead) {
+  for (var n = seed; ; n++) {
+    final base = '$lead${(n % 10000000000).toString().padLeft(10, '0')}';
+    for (var d = 0; d <= 9; d++) {
+      if (binChecksum('$base$d')) return '$base$d';
+    }
+  }
+}
+
 const password = 'mobile horse battery 2026';
 
 String lastCode(String contact) {
@@ -264,7 +277,7 @@ void main() {
       companyId = await owner.account.createCompany(
         CompanyDetails(
           name: 'ТОО Мобиль $runId',
-          bin: '${runId % 1000000000000}'.padLeft(12, '7'),
+          bin: validBin(runId, 7),
           city: 'Алматы',
           legalAddress: 'ул. Абая, 1',
           actualAddress: 'ул. Абая, 1',
@@ -277,7 +290,7 @@ void main() {
       final second = await owner.account.createCompany(
         CompanyDetails(
           name: 'ТОО Второй $runId',
-          bin: '${(runId + 1) % 1000000000000}'.padLeft(12, '8'),
+          bin: validBin(runId + 1, 8),
           city: 'Астана',
           legalAddress: 'пр. 1',
           actualAddress: 'пр. 1',
