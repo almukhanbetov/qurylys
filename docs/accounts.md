@@ -52,7 +52,8 @@
 | GET `/me/sessions`, DELETE `/me/sessions/:id`, POST `/me/sessions/revoke-others` | сессии |
 | PUT `/me/active-company` | выбор компании |
 | GET `/me/invitations`, POST `/me/invitations/:id/accept` и `/decline` | приглашения мне |
-| POST `/companies`, GET и PUT `/companies/:id` | компания |
+| POST `/companies`, GET и PUT `/companies/:id` | компания; `POST` принимает `consents` — тогда действуют правила бизнес-регистрации ([регистрация](registration/company-registration.md)) |
+| GET `/registration/options`, POST `/registration/check` | публично: справочники ОКЭД/налоговых режимов, предварительная проверка формы регистрации (не раскрывает занятость БИН) |
 | GET `/companies/:id/members`, PATCH и DELETE `/companies/:id/members/:userId` | состав |
 | GET и POST `/companies/:id/invitations`, DELETE `/companies/:id/invitations/:invitationId` | приглашения |
 | GET `/admin/users?q=&access=&membership=&status=&page=` | администратор: список с фильтрами, по 20 |
@@ -65,4 +66,4 @@
 
 - БИН уникален, но при создании компании не проверяется: его может занять чужая компания. Такую заявку отклонит MRX ([verification.md](verification.md)), но освободить БИН в интерфейсе пока нельзя.
 - У администратора нет второго фактора (ТЗ §12 требует MFA для SA).
-- Нет согласия на обработку персональных данных: нужен юридический текст.
+- Согласия (`user_consents`: персональные данные и соглашение, время и версия) записываются при бизнес-регистрации. Текстов политики и соглашения нет: ссылки на форме отключены с меткой «Скоро», нужен юридический текст. При регистрации по приглашению (`/register/account`) согласия не собираются.
