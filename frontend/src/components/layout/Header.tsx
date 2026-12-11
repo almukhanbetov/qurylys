@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getMeOrNull } from "@/lib/session";
 import { getI18n } from "@/lib/i18n/server";
 import { Icon } from "@/components/ui/Icon";
@@ -6,6 +5,7 @@ import { Logo } from "./Logo";
 import { SearchForm } from "./SearchForm";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MainNav, MobileMenu } from "./MainNav";
+import { HeaderAccount } from "./AccountActions";
 
 export async function Header() {
   const { t } = await getI18n();
@@ -32,13 +32,7 @@ export async function Header() {
               {t.header.cart} — {t.common.stageNotice}
             </span>
           </span>
-          <Link
-            href={signedIn ? "/account" : "/login"}
-            className="hidden min-h-11 items-center gap-2 rounded-xl bg-white/10 px-3 text-sm font-semibold hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-accent-400 md:flex"
-          >
-            <Icon name="user" className="h-4 w-4" />
-            {signedIn ? t.account.title : t.header.login}
-          </Link>
+          <HeaderAccount signedIn={signedIn} />
           <LanguageSwitcher />
           <MobileMenu signedIn={signedIn} />
         </div>
