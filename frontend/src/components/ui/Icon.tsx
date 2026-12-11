@@ -24,6 +24,10 @@ const paths = {
   close: "M6 6l12 12M18 6L6 18",
   info: "M12 16v-4M12 8h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
   pin: "M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  chart: "M4 20V14M10 20V9M16 20V12M22 20V4M2 20h20",
+  file: "M14 3H6v18h12V7l-4-4zM14 3v4h4M9 12h6M9 16h6",
+  upload: "M12 16V4M7 9l5-5 5 5M4 16v4h16v-4",
+  eyeOff: "M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-2.7 3.4M6.2 7.6C4 9.2 3 12 3 12s4 6 9 6c1.4 0 2.7-.4 3.8-1M9.9 9.9a3 3 0 0 0 4.2 4.2",
 } as const;
 
 export type IconName = keyof typeof paths;

@@ -10,6 +10,8 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/audit"
 	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/database"
+	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/validate"
 )
 
 type Repository struct{ db *sql.DB }
@@ -65,12 +67,18 @@ func Authorize(ctx context.Context, q database.Querier, p auth.Principal, compan
 	return role, nil
 }
 
-func (r *Repository) create(ctx context.Context, p auth.Principal, slug string, d Details) (id int64, err error) {
+func (r *Repository) create(ctx context.Context, p auth.Principal, slug string, d Details, consents *Consents) (id int64, err error) {
 	err = database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
+		if err := references(ctx, tx, d.Registration); err != nil {
+			return err
+		}
+		g := d.Registration
 		err := tx.QueryRowContext(ctx, `
-			INSERT INTO companies (slug, name, bin, city, legal_address, actual_address, work_phone, representative_name, is_buyer, is_supplier)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
-			slug, d.Name, d.BIN, d.City, d.LegalAddress, d.ActualAddress, d.WorkPhone, d.Representative, d.IsBuyer, d.IsSupplier).Scan(&id)
+			INSERT INTO companies (slug, name, bin, city, legal_address, actual_address, work_phone, representative_name, is_buyer, is_supplier,
+				legal_form, oked, vat_payer, tax_regime, commercial_name, contact_position, contact_email)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17) RETURNING id`,
+			slug, d.Name, d.BIN, d.City, d.LegalAddress, d.ActualAddress, d.WorkPhone, d.Representative, d.IsBuyer, d.IsSupplier,
+			g.LegalForm, g.OKED, g.VATPayer, g.TaxRegime, g.CommercialName, g.ContactPosition, g.ContactEmail).Scan(&id)
 		if database.UniqueViolation(err) == "companies_bin_key" {
 			return errBINTaken
 		}
@@ -83,7 +91,19 @@ func (r *Repository) create(ctx context.Context, p auth.Principal, slug string, 
 		if _, err := tx.ExecContext(ctx, `UPDATE sessions SET active_company_id = $2 WHERE id = $1`, p.SessionID, id); err != nil {
 			return err
 		}
-		return audit.Write(ctx, tx, audit.Event{ActorID: p.UserID, CompanyID: id, Action: "company.created"})
+		if consents != nil {
+			// Both are checked by the service; recorded with the company they were given for.
+			if _, err := tx.ExecContext(ctx, `
+				INSERT INTO user_consents (user_id, company_id, kind, version)
+				VALUES ($1, $2, 'personal_data', $3), ($1, $2, 'terms', $3)`, p.UserID, id, ConsentVersion); err != nil {
+				return err
+			}
+		}
+		details := map[string]any{}
+		if consents != nil {
+			details["consents"] = ConsentVersion
+		}
+		return audit.Write(ctx, tx, audit.Event{ActorID: p.UserID, CompanyID: id, Action: "company.created", Details: details})
 	})
 	return id, err
 }
@@ -103,11 +123,14 @@ func (r *Repository) get(ctx context.Context, p auth.Principal, id int64) (Compa
 		return c, err
 	}
 	c.Role = role
+	g := &c.Registration
 	err = r.db.QueryRowContext(ctx, `
 		SELECT name, COALESCE(bin, ''), COALESCE(city, ''), COALESCE(legal_address, ''), COALESCE(actual_address, ''),
-			COALESCE(work_phone, ''), COALESCE(representative_name, ''), is_buyer, is_supplier, c.status, v.status
+			COALESCE(work_phone, ''), COALESCE(representative_name, ''), is_buyer, is_supplier, c.status, v.status,
+			legal_form, oked, vat_payer, tax_regime, commercial_name, contact_position, contact_email
 		FROM companies c JOIN company_verification v ON v.company_id = c.id WHERE c.id = $1`, id).
-		Scan(&c.Name, &c.BIN, &c.City, &c.LegalAddress, &c.ActualAddress, &c.WorkPhone, &c.Representative, &c.IsBuyer, &c.IsSupplier, &c.Status, &c.Verification)
+		Scan(&c.Name, &c.BIN, &c.City, &c.LegalAddress, &c.ActualAddress, &c.WorkPhone, &c.Representative, &c.IsBuyer, &c.IsSupplier, &c.Status, &c.Verification,
+			&g.LegalForm, &g.OKED, &g.VATPayer, &g.TaxRegime, &g.CommercialName, &g.ContactPosition, &g.ContactEmail)
 	return c, err
 }
 
@@ -124,11 +147,20 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, d D
 		if err := keyChange(ctx, tx, p, id, d); err != nil {
 			return err
 		}
+		if err := references(ctx, tx, d.Registration); err != nil {
+			return err
+		}
+		// A field that was not sent keeps its value (COALESCE): older clients do not know the new fields.
+		g := d.Registration
 		_, err := tx.ExecContext(ctx, `
 			UPDATE companies SET name = $2, bin = $3, city = $4, legal_address = $5, actual_address = $6,
-				work_phone = $7, representative_name = $8, is_buyer = $9, is_supplier = $10
+				work_phone = $7, representative_name = $8, is_buyer = $9, is_supplier = $10,
+				legal_form = COALESCE($11, legal_form), oked = COALESCE($12, oked), vat_payer = COALESCE($13, vat_payer),
+				tax_regime = COALESCE($14, tax_regime), commercial_name = COALESCE($15, commercial_name),
+				contact_position = COALESCE($16, contact_position), contact_email = COALESCE($17, contact_email)
 			WHERE id = $1`,
-			id, d.Name, d.BIN, d.City, d.LegalAddress, d.ActualAddress, d.WorkPhone, d.Representative, d.IsBuyer, d.IsSupplier)
+			id, d.Name, d.BIN, d.City, d.LegalAddress, d.ActualAddress, d.WorkPhone, d.Representative, d.IsBuyer, d.IsSupplier,
+			g.LegalForm, g.OKED, g.VATPayer, g.TaxRegime, g.CommercialName, g.ContactPosition, g.ContactEmail)
 		if database.UniqueViolation(err) == "companies_bin_key" {
 			return errBINTaken
 		}
@@ -175,12 +207,16 @@ func keyChange(ctx context.Context, tx *sql.Tx, p auth.Principal, id int64, d De
 	var verified sql.NullInt64
 	var inReview bool
 	err := tx.QueryRowContext(ctx, `
-		SELECT name, COALESCE(bin, ''), COALESCE(legal_address, ''), COALESCE(representative_name, ''), is_supplier, verified_request_id,
-			EXISTS (SELECT 1 FROM verification_requests WHERE company_id = c.id AND status = 'in_review')
+		SELECT name, COALESCE(bin, ''), COALESCE(legal_address, ''), COALESCE(representative_name, ''), is_supplier, legal_form, vat_payer,
+			verified_request_id, EXISTS (SELECT 1 FROM verification_requests WHERE company_id = c.id AND status = 'in_review')
 		FROM companies c WHERE id = $1`, id).
-		Scan(&old.Name, &old.BIN, &old.LegalAddress, &old.Representative, &old.IsSupplier, &verified, &inReview)
+		Scan(&old.Name, &old.BIN, &old.LegalAddress, &old.Representative, &old.IsSupplier, &old.LegalForm, &old.VATPayer, &verified, &inReview)
 	if err != nil {
 		return err
+	}
+	// A new number needs a valid control digit; an unchanged old one is kept as it is.
+	if d.BIN != old.BIN && !validate.BINChecksum(d.BIN) {
+		return httpx.Invalid("bin", "the control digit does not match")
 	}
 	type change struct {
 		Field string `json:"field"`
@@ -198,6 +234,13 @@ func keyChange(ctx context.Context, tx *sql.Tx, p auth.Principal, id int64, d De
 	}
 	if d.IsSupplier && !old.IsSupplier {
 		changed = append(changed, change{"is_supplier", "no", "yes"})
+	}
+	// Not sent: unchanged (the update keeps the stored value).
+	if d.LegalForm != nil && (old.LegalForm == nil || *old.LegalForm != *d.LegalForm) {
+		changed = append(changed, change{"legal_form", deref(old.LegalForm), *d.LegalForm})
+	}
+	if d.VATPayer != nil && (old.VATPayer == nil || *old.VATPayer != *d.VATPayer) {
+		changed = append(changed, change{"vat_payer", yesNo(old.VATPayer), yesNo(d.VATPayer)})
 	}
 	if len(changed) == 0 {
 		return nil
@@ -217,6 +260,69 @@ func keyChange(ctx context.Context, tx *sql.Tx, p auth.Principal, id int64, d De
 		SELECT r.id, r.company_id, r.submission_no, u.id, u.full_name, 'verification_lost', 'approved', 'reverification', $3::jsonb
 		FROM verification_requests r, users u WHERE r.id = $1 AND u.id = $2`, verified.Int64, p.UserID, string(details))
 	return err
+}
+
+func deref(s *string) string {
+	if s == nil {
+		return ""
+	}
+	return *s
+}
+
+func yesNo(b *bool) string {
+	switch {
+	case b == nil:
+		return ""
+	case *b:
+		return "yes"
+	}
+	return "no"
+}
+
+// references checks that the chosen ОКЭД and tax regime are active entries.
+func references(ctx context.Context, q database.Querier, g Registration) error {
+	var okedOK, regimeOK bool
+	err := q.QueryRowContext(ctx, `
+		SELECT $1::text IS NULL OR EXISTS (SELECT 1 FROM oked_codes WHERE code = $1 AND is_active),
+			$2::text IS NULL OR EXISTS (SELECT 1 FROM tax_regimes WHERE code = $2 AND is_active)`, g.OKED, g.TaxRegime).Scan(&okedOK, &regimeOK)
+	switch {
+	case err != nil:
+		return err
+	case !okedOK:
+		return errUnknownOKED
+	case !regimeOK:
+		return errUnknownRegime
+	}
+	return nil
+}
+
+func (r *Repository) options(ctx context.Context) (Options, error) {
+	o := Options{OKED: []Option{}, TaxRegimes: []Option{}}
+	for _, l := range []struct {
+		query string
+		into  *[]Option
+	}{
+		{`SELECT code, name_kk, name_ru FROM oked_codes WHERE is_active ORDER BY code`, &o.OKED},
+		{`SELECT code, name_kk, name_ru FROM tax_regimes WHERE is_active ORDER BY sort_order, code`, &o.TaxRegimes},
+	} {
+		rows, err := r.db.QueryContext(ctx, l.query)
+		if err != nil {
+			return o, err
+		}
+		for rows.Next() {
+			var x Option
+			if err := rows.Scan(&x.Code, &x.NameKK, &x.NameRU); err != nil {
+				rows.Close()
+				return o, err
+			}
+			*l.into = append(*l.into, x)
+		}
+		rows.Close()
+		if err := rows.Err(); err != nil {
+			return o, err
+		}
+	}
+	return o, nil
 }
 
 func (r *Repository) members(ctx context.Context, p auth.Principal, id int64) ([]Member, error) {

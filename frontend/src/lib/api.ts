@@ -35,6 +35,8 @@ import type {
   ModerationReview,
   Company,
   CompanyDetails,
+  RegistrationConsents,
+  RegistrationOptions,
   CompanyInvitation,
   CompanyMember,
   CompanyRole,
@@ -201,7 +203,8 @@ export const accountApi = {
 };
 
 export const companyApi = {
-  create: (d: CompanyDetails) => post<{ id: number }>("/companies", d),
+  /** With consents: the business registration (stricter rules, consents recorded). */
+  create: (d: CompanyDetails, consents?: RegistrationConsents) => post<{ id: number }>("/companies", consents ? { ...d, consents } : d),
   get: (id: number, signal?: AbortSignal) => request<Company>(`/companies/${id}`, { signal }),
   update: (id: number, body: CompanyDetails) => request<void>(`/companies/${id}`, { method: "PUT", body }),
   members: (id: number, signal?: AbortSignal) => request<CompanyMember[]>(`/companies/${id}/members`, { signal }),
@@ -214,6 +217,12 @@ export const companyApi = {
   invite: (id: number, contact: string) => post(`/companies/${id}/invitations`, { contact }),
   cancelInvitation: (id: number, invitationId: number) =>
     request<void>(`/companies/${id}/invitations/${invitationId}`, { method: "DELETE" }),
+};
+
+export const registrationApi = {
+  options: (signal?: AbortSignal) => request<RegistrationOptions>("/registration/options", { signal }),
+  /** Validates the form before the account exists; 204 or a field error. */
+  check: (d: CompanyDetails, consents: RegistrationConsents) => post<void>("/registration/check", { ...d, consents }),
 };
 
 export const verificationApi = {

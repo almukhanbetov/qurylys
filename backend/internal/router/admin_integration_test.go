@@ -200,7 +200,7 @@ func TestAdminCompanyStaff(t *testing.T) {
 		}
 		Total int
 	}
-	ad.do("GET", "/admin/companies?q="+fmt.Sprint(binSeq), nil, 200, "", &list)
+	ad.do("GET", "/admin/companies?q="+fmt.Sprint(binSeq), nil, 200, "", &list) // the last issued number
 	if list.Total != 1 || list.Items[0].ID != company || list.Items[0].MemberCount != 2 {
 		t.Fatalf("companies: %+v", list)
 	}

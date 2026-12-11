@@ -29,6 +29,10 @@ func (h *Handler) Register(rg *gin.RouterGroup, requireUser gin.HandlerFunc) {
 	g.POST("/:id/invitations", h.invite)
 	g.DELETE("/:id/invitations/:invitationId", h.cancelInvitation)
 
+	r := rg.Group("/registration", httpx.NoStore)
+	r.GET("/options", h.options)
+	r.POST("/check", h.check)
+
 	m := rg.Group("/me/invitations", httpx.NoStore, requireUser)
 	m.GET("", h.myInvitations)
 	m.POST("/:id/accept", func(c *gin.Context) { h.answer(c, true) })
@@ -46,13 +50,37 @@ func (h *Handler) respond(c *gin.Context, status int, data any, err error) {
 	}
 }
 
+// createBody is Details plus, from the business registration form, the consents.
+type createBody struct {
+	Details
+	Consents *Consents `json:"consents"`
+}
+
 func (h *Handler) create(c *gin.Context) {
-	var d Details
-	if !httpx.BindJSON(c, &d) {
+	var b createBody
+	if !httpx.BindJSON(c, &b) {
 		return
 	}
-	id, err := h.svc.Create(c.Request.Context(), auth.Current(c), d)
+	id, err := h.svc.Create(c.Request.Context(), auth.Current(c), b.Details, b.Consents)
 	h.respond(c, http.StatusCreated, gin.H{"id": id}, err)
+}
+
+// options and check serve the registration form before the account exists.
+func (h *Handler) options(c *gin.Context) {
+	o, err := h.svc.Options(c.Request.Context())
+	h.respond(c, http.StatusOK, o, err)
+}
+
+func (h *Handler) check(c *gin.Context) {
+	var b createBody
+	if !httpx.BindJSON(c, &b) {
+		return
+	}
+	var consents Consents
+	if b.Consents != nil {
+		consents = *b.Consents
+	}
+	h.respond(c, 0, nil, h.svc.Check(c.Request.Context(), c.ClientIP(), b.Details, consents))
 }
 
 func (h *Handler) get(c *gin.Context) {

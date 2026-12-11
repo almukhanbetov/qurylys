@@ -351,6 +351,24 @@ export type CompanyDetails = {
   representative_name: string;
   is_buyer: boolean;
   is_supplier: boolean;
+  // Business registration (migration 00016). null: never filled in; omitted or
+  // null in a request: the stored value stays.
+  legal_form?: "ip" | "too" | null;
+  oked?: string | null;
+  vat_payer?: boolean | null;
+  tax_regime?: string | null;
+  commercial_name?: string | null;
+  contact_position?: string | null;
+  contact_email?: string | null;
+};
+
+export type RegistrationConsents = { personal_data: boolean; terms: boolean };
+export type ReferenceOption = { code: string; name_kk: string; name_ru: string };
+export type RegistrationOptions = {
+  oked: ReferenceOption[];
+  tax_regimes: ReferenceOption[];
+  legal_forms: string[];
+  contact_positions: string[];
 };
 
 export type Company = CompanyDetails & { id: number; status: "active" | "suspended"; verification: VerificationStatus; role: CompanyRole };

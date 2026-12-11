@@ -44,9 +44,12 @@ func latest(ctx context.Context, q database.Querier, companyID int64) (*request,
 func requisites(ctx context.Context, q database.Querier, companyID int64) (r Requisites, err error) {
 	err = q.QueryRowContext(ctx, `
 		SELECT name, COALESCE(bin, ''), COALESCE(city, ''), COALESCE(legal_address, ''), COALESCE(actual_address, ''),
-			COALESCE(work_phone, ''), COALESCE(representative_name, ''), is_buyer, is_supplier
+			COALESCE(work_phone, ''), COALESCE(representative_name, ''), is_buyer, is_supplier,
+			COALESCE(legal_form, ''), COALESCE(oked, ''), vat_payer, COALESCE(tax_regime, ''), COALESCE(commercial_name, ''),
+			COALESCE(contact_position, ''), COALESCE(contact_email, '')
 		FROM companies WHERE id = $1`, companyID).
-		Scan(&r.Name, &r.BIN, &r.City, &r.LegalAddress, &r.ActualAddress, &r.WorkPhone, &r.Representative, &r.IsBuyer, &r.IsSupplier)
+		Scan(&r.Name, &r.BIN, &r.City, &r.LegalAddress, &r.ActualAddress, &r.WorkPhone, &r.Representative, &r.IsBuyer, &r.IsSupplier,
+			&r.LegalForm, &r.OKED, &r.VATPayer, &r.TaxRegime, &r.CommercialName, &r.ContactPosition, &r.ContactEmail)
 	return r, err
 }
 
@@ -328,6 +331,9 @@ func diff(a, b Requisites) []Change {
 		{"legal_address", a.LegalAddress, b.LegalAddress}, {"actual_address", a.ActualAddress, b.ActualAddress},
 		{"work_phone", a.WorkPhone, b.WorkPhone}, {"representative_name", a.Representative, b.Representative},
 		{"is_buyer", yes[a.IsBuyer], yes[b.IsBuyer]}, {"is_supplier", yes[a.IsSupplier], yes[b.IsSupplier]},
+		{"legal_form", a.LegalForm, b.LegalForm}, {"oked", a.OKED, b.OKED}, {"vat_payer", vat(a.VATPayer), vat(b.VATPayer)},
+		{"tax_regime", a.TaxRegime, b.TaxRegime}, {"commercial_name", a.CommercialName, b.CommercialName},
+		{"contact_position", a.ContactPosition, b.ContactPosition}, {"contact_email", a.ContactEmail, b.ContactEmail},
 	} {
 		if f.Old != f.New {
 			out = append(out, f)
@@ -511,9 +517,21 @@ func (r *Repository) decide(ctx context.Context, p auth.Principal, id int64, sub
 }
 
 // keyChanged mirrors companies_verification_guard in migration 00008.
+// keyChanged: the list changes together with the companies_verification_guard
+// trigger, companies.keyChange and CompanyForm.KEY_FIELDS.
 func keyChanged(a, b Requisites) bool {
 	return a.Name != b.Name || a.BIN != b.BIN || a.LegalAddress != b.LegalAddress || a.Representative != b.Representative ||
-		(b.IsSupplier && !a.IsSupplier)
+		(b.IsSupplier && !a.IsSupplier) || a.LegalForm != b.LegalForm || vat(a.VATPayer) != vat(b.VATPayer)
+}
+
+func vat(b *bool) string {
+	switch {
+	case b == nil:
+		return ""
+	case *b:
+		return "yes"
+	}
+	return "no"
 }
 
 func (r *Repository) checkOwner(ctx context.Context, p auth.Principal, companyID int64) error {

@@ -1,9 +1,11 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n/client";
-import { format } from "@/lib/i18n";
+import { format, pick } from "@/lib/i18n";
+import { registrationApi } from "@/lib/api";
+import { useApiQuery } from "@/hooks/useApiQuery";
 import { formatDate } from "@/lib/format";
-import type { CompanyDetails, VerificationDocument, VerificationEvent, VerificationStatus } from "@/types/api";
+import type { CompanyDetails, ReferenceOption, VerificationDocument, VerificationEvent, VerificationStatus } from "@/types/api";
 import { Badge } from "@/components/ui/Badge";
 import { Icon } from "@/components/ui/Icon";
 
@@ -33,24 +35,46 @@ function useFieldLabels(): Record<string, string> {
   return {
     name: a.name, bin: a.bin, city: a.city, legal_address: a.legalAddress, actual_address: a.actualAddress,
     work_phone: a.workPhone, representative_name: a.representative, is_buyer: a.buyer, is_supplier: a.supplier,
+    legal_form: a.legalForm, oked: a.oked, vat_payer: a.vatPayer, tax_regime: a.taxRegime, commercial_name: a.commercialName,
+    contact_position: a.contactPosition, contact_email: a.contactEmail,
   };
 }
 
 export function RequisitesList({ value }: { value: CompanyDetails }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const a = t.account;
   const labels = useFieldLabels();
-  const fields = ["name", "bin", "city", "work_phone", "legal_address", "actual_address", "representative_name"] as const;
-  const roles = [value.is_buyer ? t.account.buyer : "", value.is_supplier ? t.account.supplier : ""].filter(Boolean);
+  const options = useApiQuery("registration-options", (signal) => registrationApi.options(signal));
+  const fields = ["name", "bin", "city", "work_phone", "legal_address", "actual_address", "representative_name", "contact_email", "commercial_name"] as const;
+  const roles = [value.is_buyer ? a.buyer : "", value.is_supplier ? a.supplier : ""].filter(Boolean);
+  const named = (list: ReferenceOption[] | undefined, code: string) => {
+    const o = list?.find((x) => x.code === code);
+    return o ? `${pick(locale, o.name_kk, o.name_ru)}` : code;
+  };
+  // Snapshots made before the business registration have none of these.
+  const extra: [string, string][] = [
+    ["legal_form", value.legal_form ? a.legalForms[value.legal_form] : ""],
+    ["vat_payer", value.vat_payer == null ? "" : value.vat_payer ? a.vat.yes : a.vat.no],
+    ["oked", value.oked ? `${value.oked} — ${named(options.data?.oked, value.oked)}` : ""],
+    ["tax_regime", value.tax_regime ? named(options.data?.tax_regimes, value.tax_regime) : ""],
+    ["contact_position", value.contact_position ? (a.positions as Record<string, string>)[value.contact_position] ?? value.contact_position : ""],
+  ];
   return (
     <dl className="grid gap-3 text-sm sm:grid-cols-2">
       {fields.map((f) => (
         <div key={f} className="min-w-0">
           <dt className="text-ink-500">{labels[f]}</dt>
-          <dd className="font-medium wrap-anywhere">{value[f] || t.account.notSet}</dd>
+          <dd className="font-medium wrap-anywhere">{value[f] || a.notSet}</dd>
+        </div>
+      ))}
+      {extra.map(([f, v]) => (
+        <div key={f} className="min-w-0">
+          <dt className="text-ink-500">{labels[f]}</dt>
+          <dd className="font-medium wrap-anywhere">{v || a.notSet}</dd>
         </div>
       ))}
       <div>
-        <dt className="text-ink-500">{t.account.companyType}</dt>
+        <dt className="text-ink-500">{a.companyType}</dt>
         <dd className="font-medium">{roles.join(", ")}</dd>
       </div>
     </dl>

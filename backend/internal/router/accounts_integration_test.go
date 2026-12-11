@@ -22,6 +22,7 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/config"
 	"github.com/qurylys/qurylys/backend/internal/delivery"
+	"github.com/qurylys/qurylys/backend/internal/validate"
 	"github.com/qurylys/qurylys/backend/migrations"
 )
 
@@ -169,9 +170,18 @@ func (c *client) me() (v meDTO) {
 
 var binSeq = 100000000000
 
+// nextBIN returns the next 12-digit number with a valid control digit.
+func nextBIN() string {
+	for {
+		binSeq++
+		if v := fmt.Sprint(binSeq); validate.BINChecksum(v) {
+			return v
+		}
+	}
+}
+
 func company() m {
-	binSeq++
-	return m{"name": "ТОО Тест", "bin": fmt.Sprint(binSeq), "city": "Алматы", "legal_address": "ул. 1", "actual_address": "ул. 2",
+	return m{"name": "ТОО Тест", "bin": nextBIN(), "city": "Алматы", "legal_address": "ул. 1", "actual_address": "ул. 2",
 		"work_phone": "8 701 000 00 01", "representative_name": "Директор", "is_buyer": true, "is_supplier": true}
 }
 

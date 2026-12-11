@@ -16,7 +16,7 @@ const (
 	StatusApproved     = "approved"
 	StatusRejected     = "rejected"
 
-	MaxFileSize = 5 << 20
+	MaxFileSize = 10 << 20
 	// maxDocuments is per submission; maxStored also counts replaced files kept for history.
 	maxDocuments = 10
 	maxStored    = 40
@@ -50,6 +50,15 @@ type Requisites struct {
 	Representative string `json:"representative_name"`
 	IsBuyer        bool   `json:"is_buyer"`
 	IsSupplier     bool   `json:"is_supplier"`
+	// Business registration fields (migration 00016); "" / nil for companies
+	// that never filled them in and in snapshots made before.
+	LegalForm       string `json:"legal_form"`
+	OKED            string `json:"oked"`
+	VATPayer        *bool  `json:"vat_payer"`
+	TaxRegime       string `json:"tax_regime"`
+	CommercialName  string `json:"commercial_name"`
+	ContactPosition string `json:"contact_position"`
+	ContactEmail    string `json:"contact_email"`
 }
 
 func (r Requisites) complete() bool {
