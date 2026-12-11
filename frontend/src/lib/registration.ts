@@ -72,6 +72,23 @@ export type FormErrors = Partial<Record<FieldKey, "required" | "invalid" | "chec
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
+/**
+ * Documents the form requires for a legal form (ИП / ТОО). The server has its
+ * own list — verification.requiredDocuments — and both change together; see
+ * docs/registration/company-registration.md, «Документ руководителя».
+ * Now: both documents for ИП and ТОО (layout of 11.12.2026); the server
+ * requires only the registration document.
+ */
+const REQUIRED_DOCUMENTS: Record<LegalForm | "", ("registration" | "authority")[]> = {
+  ip: ["registration", "authority"],
+  too: ["registration", "authority"],
+  "": ["registration", "authority"], // form not chosen yet
+};
+
+export function requiredDocuments(legalForm: LegalForm | ""): ("registration" | "authority")[] {
+  return REQUIRED_DOCUMENTS[legalForm];
+}
+
 export function validateForm(
   f: RegistrationForm,
   files: { registration: File | null; authority: File | null },
@@ -90,8 +107,9 @@ export function validateForm(
     if (f.password === "") e.password = "required";
     else if (f.password.length < 10) e.password = "short";
   }
-  if (!files.registration) e.registrationDoc = "required";
-  if (!files.authority) e.authorityDoc = "required";
+  const need = requiredDocuments(f.legalForm);
+  if (need.includes("registration") && !files.registration) e.registrationDoc = "required";
+  if (need.includes("authority") && !files.authority) e.authorityDoc = "required";
   if (!f.consentData) e.consentData = "required";
   if (!f.consentTerms) e.consentTerms = "required";
   return e;

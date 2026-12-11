@@ -177,6 +177,7 @@ export const kk = {
     already_verified: "Компания тексерілген.",
     company_incomplete: "Алдымен компанияның барлық деректерін толтырыңыз.",
     document_required: "Тіркеу құжатын тіркеңіз.",
+    authority_document_required: "Басшының өкілеттігін растайтын құжатты тіркеңіз.",
     too_many_documents: "Құжат саны шектен асты.",
     file_type: "Тек PDF, JPEG және PNG файлдары қабылданады.",
     file_too_large: "Файл тым үлкен. Ең көбі 10 МБ.",

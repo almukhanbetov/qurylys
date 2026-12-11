@@ -175,6 +175,7 @@ export const ru: Dictionary = {
     already_verified: "Компания уже проверена.",
     company_incomplete: "Сначала заполните все данные компании.",
     document_required: "Приложите регистрационный документ.",
+    authority_document_required: "Приложите документ, подтверждающий полномочия руководителя.",
     too_many_documents: "Слишком много документов.",
     file_type: "Принимаются только файлы PDF, JPEG и PNG.",
     file_too_large: "Файл слишком большой. Максимум 10 МБ.",

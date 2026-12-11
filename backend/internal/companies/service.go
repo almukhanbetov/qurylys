@@ -161,7 +161,7 @@ func (s *Service) Check(ctx context.Context, ip string, d Details, c Consents) e
 	if err := registration(d, c); err != nil {
 		return err
 	}
-	return references(ctx, s.repo.db, d.Registration)
+	return references(ctx, s.repo.db, 0, d.Registration)
 }
 
 func (s *Service) Options(ctx context.Context) (Options, error) {

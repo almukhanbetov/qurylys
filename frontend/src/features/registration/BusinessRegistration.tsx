@@ -7,6 +7,7 @@ import { ApiError, authApi, companyApi, registrationApi, verificationApi } from 
 import { format, pick } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n/client";
 import { hardNavigate } from "@/lib/redirect";
+import { legalLink } from "@/lib/legal";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import {
   CONTACT_POSITIONS,
@@ -14,6 +15,7 @@ import {
   SERVER_FIELDS,
   fileProblem,
   formatPhone,
+  requiredDocuments,
   validateForm,
   type FieldKey,
   type RegistrationForm,
@@ -118,7 +120,11 @@ export function BusinessRegistration({ me }: { me: Me }) {
   function fail(err: unknown) {
     setPhase(null);
     const code = err instanceof ApiError ? err.code : "";
-    const field = code === "bin_taken" ? "bin" : code.startsWith("invalid_") ? SERVER_FIELDS[code.slice(8)] : undefined;
+    const field: FieldKey | undefined =
+      code === "bin_taken" ? "bin"
+      : code === "document_required" ? "registrationDoc"
+      : code === "authority_document_required" ? "authorityDoc"
+      : code.startsWith("invalid_") ? SERVER_FIELDS[code.slice(8)] : undefined;
     if (field) {
       setProblems((p) => ({ ...p, [field]: "s:" + code }));
       // The account was created on this page: say that a retry will not create it again.
@@ -220,7 +226,8 @@ export function BusinessRegistration({ me }: { me: Me }) {
 
   const companyReady = ["legalForm", "bin", "name", "oked", "vat", "taxRegime", "city", "legalAddress", "actualAddress", "fullName", "position", "phone", "email"]
     .every((k) => String(f[k as keyof RegistrationForm]).trim() !== "");
-  const docsReady = files.registration !== null && files.authority !== null;
+  const needDocs = requiredDocuments(f.legalForm);
+  const docsReady = needDocs.every((k) => files[k] !== null);
   const steps: { label: string; state: "done" | "current" | "next" }[] = done
     ? [{ label: r.steps.company, state: "done" }, { label: r.steps.documents, state: "done" }, { label: r.steps.verification, state: "current" }]
     : [
@@ -416,10 +423,10 @@ export function BusinessRegistration({ me }: { me: Me }) {
                   <h2 className="text-xl font-bold">{r.documentsTitle}</h2>
                   <p className="mt-1 text-xs text-ink-500">{r.filesPrivate}</p>
                   <div className="mt-3 grid gap-4 md:grid-cols-3">
-                    <DocumentCard slot="registration" required={r.required} files={files.registration ? [files.registration] : []}
+                    <DocumentCard slot="registration" required={needDocs.includes("registration") ? r.required : undefined} files={files.registration ? [files.registration] : []}
                       error={err("registrationDoc")} onPick={(l) => pickFile("registration", l)}
                       onRemove={() => setFiles((x) => ({ ...x, registration: null }))} />
-                    <DocumentCard slot="authority" required={r.required} files={files.authority ? [files.authority] : []}
+                    <DocumentCard slot="authority" required={needDocs.includes("authority") ? r.required : undefined} files={files.authority ? [files.authority] : []}
                       error={err("authorityDoc")} onPick={(l) => pickFile("authority", l)}
                       onRemove={() => setFiles((x) => ({ ...x, authority: null }))} />
                     <DocumentCard slot="other" files={files.other} multiple error={err("otherDocs")} onPick={(l) => pickFile("other", l)}
@@ -456,9 +463,9 @@ export function BusinessRegistration({ me }: { me: Me }) {
 
                 <div className="space-y-3">
                   <Consent id="consentData" checked={f.consentData} onChange={(v) => set({ consentData: v })} label={r.consentData}
-                    link={r.privacyLink} soon={r.soon} error={err("consentData")} />
+                    link={r.privacyLink} target={legalLink("privacy", locale)} soon={r.soon} error={err("consentData")} />
                   <Consent id="consentTerms" checked={f.consentTerms} onChange={(v) => set({ consentTerms: v })} label={r.consentTerms}
-                    link={r.termsLink} soon={r.soon} error={err("consentTerms")} />
+                    link={r.termsLink} target={legalLink("terms", locale)} soon={r.soon} error={err("consentTerms")} />
                 </div>
 
                 {general && !(general === "c:errorsTitle" && Object.keys(problems).length === 0) ? (
@@ -672,6 +679,7 @@ function Consent({
   onChange,
   label,
   link,
+  target,
   soon,
   error,
 }: {
@@ -680,6 +688,7 @@ function Consent({
   onChange: (v: boolean) => void;
   label: string;
   link: string;
+  target: ReturnType<typeof legalLink>;
   soon: string;
   error?: string;
 }) {
@@ -694,11 +703,18 @@ function Consent({
             <span className="text-red-700"> *</span>
           </span>
         </label>
-        {/* The legal text is not published yet: the link is shown disabled, not as a working page. */}
-        <span aria-disabled="true" className="flex items-center gap-2 text-sm text-ink-500 underline decoration-dotted">
-          {link}
-          <Badge tone="muted">{soon}</Badge>
-        </span>
+        {/* An approved text is linked in lib/legal.ts; until then the link is shown disabled, not as a working page. */}
+        {target ? (
+          <a href={target.href} className="text-sm font-semibold text-brand-700 hover:underline"
+            {...(target.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+            {link}
+          </a>
+        ) : (
+          <span aria-disabled="true" className="flex items-center gap-2 text-sm text-ink-500 underline decoration-dotted">
+            {link}
+            <Badge tone="muted">{soon}</Badge>
+          </span>
+        )}
       </div>
       {error ? <p className="ml-8 text-sm text-red-700">{error}</p> : null}
     </div>

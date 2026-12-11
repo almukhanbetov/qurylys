@@ -24,6 +24,35 @@ const (
 	pageSize     = 20
 )
 
+// requiredDocuments lists the document kinds a submission must contain for a
+// legal form ("ip", "too"; "" for companies created before 00016). The
+// registration form has its own list (frontend lib/registration.ts,
+// requiredDocuments); both change together, see
+// docs/registration/company-registration.md, «Документ руководителя».
+// Now: only the registration document, for every form.
+var requiredDocuments = map[string][]string{
+	"ip":  {"registration"},
+	"too": {"registration"},
+	"":    {"registration"},
+}
+
+// missingDocument is the error for the first required kind that is absent.
+func missingDocument(legalForm string, have map[string]bool) error {
+	need, ok := requiredDocuments[legalForm]
+	if !ok {
+		need = requiredDocuments[""]
+	}
+	for _, kind := range need {
+		if !have[kind] {
+			if kind == "authority" {
+				return errAuthority
+			}
+			return errDocRequired
+		}
+	}
+	return nil
+}
+
 var (
 	errNotFound    = httpx.NewError(http.StatusNotFound, "not_found", "Not found")
 	errNotEditable = httpx.NewError(http.StatusConflict, "verification_not_editable", "The application cannot be changed now")
@@ -31,6 +60,7 @@ var (
 	errVerified    = httpx.NewError(http.StatusConflict, "already_verified", "The company is already verified")
 	errIncomplete  = httpx.NewError(http.StatusConflict, "company_incomplete", "Fill in all company details first")
 	errDocRequired = httpx.NewError(http.StatusConflict, "document_required", "Attach a registration document")
+	errAuthority   = httpx.NewError(http.StatusConflict, "authority_document_required", "Attach a document confirming the head's authority")
 	errTooMany     = httpx.NewError(http.StatusConflict, "too_many_documents", "Too many documents")
 	errFileType    = httpx.NewError(http.StatusUnsupportedMediaType, "file_type", "Only PDF, JPEG and PNG files are accepted")
 	errFileSize    = httpx.NewError(http.StatusRequestEntityTooLarge, "file_too_large", "The file is too large")

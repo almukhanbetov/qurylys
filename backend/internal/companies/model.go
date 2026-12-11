@@ -59,14 +59,21 @@ type Registration struct {
 }
 
 // Consents of the person registering a company. Both are required by the
-// business registration form; ConsentVersion names their wording.
+// business registration form; the versions name the wording that was shown.
 type Consents struct {
 	PersonalData bool `json:"personal_data"`
 	Terms        bool `json:"terms"`
 }
 
-// ConsentVersion changes whenever the checkbox wording or the linked texts change.
-const ConsentVersion = "2026-12-11"
+// Versions of the consent wording, recorded in user_consents. Change a
+// version whenever its checkbox text or its linked document changes: the
+// approved texts are linked in frontend/src/lib/legal.ts
+// (docs/registration/company-registration.md). Until they are approved there
+// is no linked text, the version names the checkbox wording of 11.12.2026.
+const (
+	PersonalDataVersion = "2026-12-11"
+	TermsVersion        = "2026-12-11"
+)
 
 // Legal forms and contact positions; the same lists are CHECKs in migration 00016.
 var (

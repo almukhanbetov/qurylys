@@ -279,7 +279,7 @@ func (r *Repository) submit(ctx context.Context, p auth.Principal, companyID int
 			Name   string `json:"name"`
 			SHA256 string `json:"sha256"`
 		}
-		docs, hasRegistration := []docRef{}, false
+		docs, kinds := []docRef{}, map[string]bool{}
 		for rows.Next() {
 			var d docRef
 			var sum []byte
@@ -287,13 +287,13 @@ func (r *Repository) submit(ctx context.Context, p auth.Principal, companyID int
 				return err
 			}
 			d.SHA256 = hex.EncodeToString(sum)
-			docs, hasRegistration = append(docs, d), hasRegistration || d.Kind == "registration"
+			docs, kinds[d.Kind] = append(docs, d), true
 		}
 		if err := rows.Err(); err != nil {
 			return err
 		}
-		if !hasRegistration {
-			return errDocRequired
+		if err := missingDocument(reqs.LegalForm, kinds); err != nil {
+			return err
 		}
 		snap, err := json.Marshal(reqs)
 		if err != nil {

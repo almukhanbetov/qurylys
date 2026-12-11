@@ -9,6 +9,8 @@
 //	admin import-brands -file <brands.jsonl> [-apply] [-include-inactive]   # DIDAR brands, dry run by default
 //	admin import-rollback -batch <id> [-apply]                # undo an applied import through its journal
 //	admin import-report -batch <id>                           # counts and every row that was not added
+//	admin load-references -list oked|tax-regimes -file <list.csv> [-apply] [-deactivate-missing] [-allow-test]
+//	                                                          # official ОКЭД and tax regime lists, dry run by default
 //
 // Applying or rolling back an import needs LEGACY_IMPORT_ENABLED=true
 // (docs/migration/didar.md).
@@ -33,6 +35,7 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/database"
 	"github.com/qurylys/qurylys/backend/internal/delivery"
 	"github.com/qurylys/qurylys/backend/internal/legacyimport"
+	"github.com/qurylys/qurylys/backend/internal/references"
 	"github.com/qurylys/qurylys/backend/internal/validate"
 )
 
@@ -52,6 +55,9 @@ func run(args []string) error {
 	}
 	if strings.HasPrefix(args[0], "import-") {
 		return legacyImport(args)
+	}
+	if args[0] == "load-references" {
+		return loadReferences(args[1:])
 	}
 	fs := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	contact := fs.String("contact", "", "email or phone")
@@ -197,4 +203,51 @@ func legacyImport(args []string) error {
 		return fmt.Errorf("unknown command %q", args[0])
 	}
 	return legacyimport.Report(ctx, db, b.ID, os.Stdout)
+}
+
+// loadReferences loads a customer-provided list (docs/registration/company-registration.md).
+func loadReferences(args []string) error {
+	fs := flag.NewFlagSet("load-references", flag.ContinueOnError)
+	list := fs.String("list", "", "oked or tax-regimes")
+	file := fs.String("file", "", "UTF-8 CSV with a header: code, name_kk, name_ru[, sort_order][, is_active]")
+	apply := fs.Bool("apply", false, "write the changes (default: dry run)")
+	deactivate := fs.Bool("deactivate-missing", false, "deactivate active codes that are not in the file")
+	allowTest := fs.Bool("allow-test", false, "accept test rows (local stands only)")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	kind, err := references.ParseKind(*list)
+	if err != nil {
+		return err
+	}
+	if *file == "" {
+		return errors.New("-file is required")
+	}
+	if *allowTest && os.Getenv("APP_ENV") == "production" {
+		return errors.New("-allow-test is refused when APP_ENV=production")
+	}
+	dsn := os.Getenv("DATABASE_URL")
+	if dsn == "" {
+		return errors.New("DATABASE_URL is required")
+	}
+	f, err := os.Open(*file)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+	defer cancel()
+	db, err := database.Open(ctx, dsn, database.PoolConfig{MaxOpenConns: 2})
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	rep, err := references.Load(ctx, db, kind, f, references.Options{Apply: *apply, DeactivateMissing: *deactivate, AllowTest: *allowTest})
+	if rep != nil {
+		rep.Write(os.Stdout)
+	}
+	if err == nil && len(rep.Problems) > 0 {
+		err = errors.New("the file has problems")
+	}
+	return err
 }

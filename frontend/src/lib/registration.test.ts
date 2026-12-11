@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { binChecksum, formatPhone, phoneComplete, validateForm, type RegistrationForm } from "./registration.ts";
+import { binChecksum, formatPhone, phoneComplete, requiredDocuments, validateForm, type RegistrationForm } from "./registration.ts";
 
 // Same cases as backend/internal/validate (TestBINChecksum).
 test("binChecksum", () => {
@@ -41,4 +41,12 @@ test("validateForm", () => {
   assert.deepEqual(e, { bin: "checksum", consentTerms: "required", authorityDoc: "required" });
   assert.equal(validateForm({ ...filled, bin: "123" }, { registration: pdf, authority: pdf }, true).bin, "invalid");
   assert.equal(validateForm({ ...filled, password: "short" }, { registration: pdf, authority: pdf }, true).password, "short");
+});
+
+test("requiredDocuments: the form's rule for ИП and ТОО", () => {
+  // Layout of 11.12.2026: both documents for both forms. Change together with
+  // verification.requiredDocuments on the server.
+  for (const form of ["ip", "too", ""] as const) {
+    assert.deepEqual(requiredDocuments(form), ["registration", "authority"]);
+  }
 });

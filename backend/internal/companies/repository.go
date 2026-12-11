@@ -69,7 +69,7 @@ func Authorize(ctx context.Context, q database.Querier, p auth.Principal, compan
 
 func (r *Repository) create(ctx context.Context, p auth.Principal, slug string, d Details, consents *Consents) (id int64, err error) {
 	err = database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
-		if err := references(ctx, tx, d.Registration); err != nil {
+		if err := references(ctx, tx, 0, d.Registration); err != nil {
 			return err
 		}
 		g := d.Registration
@@ -95,13 +95,13 @@ func (r *Repository) create(ctx context.Context, p auth.Principal, slug string, 
 			// Both are checked by the service; recorded with the company they were given for.
 			if _, err := tx.ExecContext(ctx, `
 				INSERT INTO user_consents (user_id, company_id, kind, version)
-				VALUES ($1, $2, 'personal_data', $3), ($1, $2, 'terms', $3)`, p.UserID, id, ConsentVersion); err != nil {
+				VALUES ($1, $2, 'personal_data', $3), ($1, $2, 'terms', $4)`, p.UserID, id, PersonalDataVersion, TermsVersion); err != nil {
 				return err
 			}
 		}
 		details := map[string]any{}
 		if consents != nil {
-			details["consents"] = ConsentVersion
+			details["consents"] = map[string]string{"personal_data": PersonalDataVersion, "terms": TermsVersion}
 		}
 		return audit.Write(ctx, tx, audit.Event{ActorID: p.UserID, CompanyID: id, Action: "company.created", Details: details})
 	})
@@ -147,7 +147,7 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, d D
 		if err := keyChange(ctx, tx, p, id, d); err != nil {
 			return err
 		}
-		if err := references(ctx, tx, d.Registration); err != nil {
+		if err := references(ctx, tx, id, d.Registration); err != nil {
 			return err
 		}
 		// A field that was not sent keeps its value (COALESCE): older clients do not know the new fields.
@@ -280,11 +280,17 @@ func yesNo(b *bool) string {
 }
 
 // references checks that the chosen ОКЭД and tax regime are active entries.
-func references(ctx context.Context, q database.Querier, g Registration) error {
+// references accepts an active code, or the code the company already has
+// (companyID 0 for a new one): deactivating a code hides it from new choices
+// but does not block saving a company that keeps it.
+func references(ctx context.Context, q database.Querier, companyID int64, g Registration) error {
 	var okedOK, regimeOK bool
 	err := q.QueryRowContext(ctx, `
-		SELECT $1::text IS NULL OR EXISTS (SELECT 1 FROM oked_codes WHERE code = $1 AND is_active),
-			$2::text IS NULL OR EXISTS (SELECT 1 FROM tax_regimes WHERE code = $2 AND is_active)`, g.OKED, g.TaxRegime).Scan(&okedOK, &regimeOK)
+		SELECT $1::text IS NULL OR EXISTS (SELECT 1 FROM oked_codes WHERE code = $1 AND is_active)
+				OR EXISTS (SELECT 1 FROM companies WHERE id = $3 AND oked = $1),
+			$2::text IS NULL OR EXISTS (SELECT 1 FROM tax_regimes WHERE code = $2 AND is_active)
+				OR EXISTS (SELECT 1 FROM companies WHERE id = $3 AND tax_regime = $2)`,
+		g.OKED, g.TaxRegime, companyID).Scan(&okedOK, &regimeOK)
 	switch {
 	case err != nil:
 		return err

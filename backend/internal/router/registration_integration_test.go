@@ -5,9 +5,9 @@ import (
 	"testing"
 )
 
-// references adds test entries to the reference lists (the real lists come
+// testReferences adds test entries to the reference lists (the real lists come
 // from the customer) and removes them after the test.
-func references(t *testing.T) {
+func testReferences(t *testing.T) {
 	t.Helper()
 	_, err := testDB.Exec(`
 		INSERT INTO oked_codes (code, name_kk, name_ru) VALUES ('99.99.1', 'ТЕСТ ОКЭД', 'ТЕСТ ОКЭД'), ('99.99.2', 'ТЕСТ 2', 'ТЕСТ 2')
@@ -50,7 +50,7 @@ func with2(f m, kv ...any) m {
 }
 
 func TestBusinessRegistration(t *testing.T) {
-	references(t)
+	testReferences(t)
 	guest := newClient(t)
 
 	var opts struct {
@@ -135,7 +135,7 @@ func TestBusinessRegistration(t *testing.T) {
 }
 
 func TestRegistrationCompatibility(t *testing.T) {
-	references(t)
+	testReferences(t)
 	owner, _ := registered(t)
 	// An older client: no new fields, no consents.
 	id := owner.createCompany()
@@ -169,7 +169,7 @@ func TestRegistrationCompatibility(t *testing.T) {
 }
 
 func TestNewKeyDetails(t *testing.T) {
-	references(t)
+	testReferences(t)
 	for _, tc := range []struct {
 		field string
 		value any
