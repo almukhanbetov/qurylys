@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n/client";
 import { Icon } from "@/components/ui/Icon";
+import { MobileAccountActions } from "./AccountActions";
 
 type Item = { href: string | null; label: string };
 
@@ -88,14 +89,7 @@ export function MobileMenu({ signedIn }: { signedIn: boolean }) {
         className="absolute inset-x-0 top-full max-h-[70vh] overflow-y-auto border-t border-white/10 bg-brand-900 px-4 py-2 shadow-lg"
       >
         <NavItems onNavigate={close} />
-        <Link
-          href={signedIn ? "/account" : "/login"}
-          onClick={close}
-          className="mt-1 flex items-center gap-2 border-t border-white/10 px-3 py-3 text-base font-semibold text-accent-400"
-        >
-          <Icon name="user" className="h-5 w-5" />
-          {signedIn ? t.account.title : t.header.login}
-        </Link>
+        <MobileAccountActions signedIn={signedIn} onNavigate={close} />
       </nav>
     </div>
   );
