@@ -8,12 +8,14 @@ import { useI18n } from "@/lib/i18n/client";
 import { useSubmit } from "@/hooks/useSubmit";
 import { Button } from "@/components/ui/Button";
 import { Alert, Field } from "@/components/ui/Field";
+import { afterLogin, normalizeRoleCode } from "@/lib/roleCode";
 
 export function LoginForm({ next }: { next: string }) {
   const { t } = useI18n();
   const { pending, error, run } = useSubmit();
   const [contact, setContact] = useState("");
   const [password, setPassword] = useState("");
+  const [roleCode, setRoleCode] = useState("");
 
   return (
     <form
@@ -21,9 +23,11 @@ export function LoginForm({ next }: { next: string }) {
       onSubmit={(e) => {
         e.preventDefault();
         void run(async () => {
-          await authApi.login({ contact, password });
+          const role_code = normalizeRoleCode(roleCode);
+          // Without a code the request is the same as before (existing accounts, mobile app).
+          await authApi.login(role_code ? { contact, password, role_code } : { contact, password });
           // Full load: nothing cached for the previous visitor survives.
-          hardNavigate(next);
+          hardNavigate(afterLogin(next, role_code));
         });
       }}
     >
@@ -35,6 +39,18 @@ export function LoginForm({ next }: { next: string }) {
         onChange={(e) => setPassword(e.target.value)}
         autoComplete="current-password"
         required
+      />
+      <Field
+        label={`${t.auth.roleCode} (${t.auth.optional})`}
+        hint={t.auth.roleCodeHint}
+        placeholder={t.auth.roleCodePlaceholder}
+        value={roleCode}
+        onChange={(e) => setRoleCode(e.target.value.toUpperCase())}
+        name="role_code"
+        autoComplete="off"
+        autoCapitalize="characters"
+        spellCheck={false}
+        maxLength={8}
       />
       {error ? <Alert>{error}</Alert> : null}
       <Button type="submit" disabled={pending} className="w-full">

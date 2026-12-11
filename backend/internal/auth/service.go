@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"log/slog"
 	"math/big"
+	"regexp"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -141,11 +142,18 @@ func (s *Service) ConfirmRegistration(ctx context.Context, token, code, ip, ua s
 	if err != nil {
 		return "", err
 	}
-	return s.newSession(ctx, id, ua)
+	return s.newSession(ctx, id, 0, ua)
 }
 
-func (s *Service) Login(ctx context.Context, contact, password, ip, ua string) (string, error) {
+// Login opens a session. An empty roleCode keeps the plain sign-in; a code
+// is checked against the roles the account already holds (it grants nothing)
+// and, for a company role, starts the session in a company where it applies.
+func (s *Service) Login(ctx context.Context, contact, password, roleCode, ip, ua string) (string, error) {
 	kind, contact, err := validate.Contact(contact)
+	if err != nil {
+		return "", err
+	}
+	roleCode, err = s.roleCode(ctx, roleCode)
 	if err != nil {
 		return "", err
 	}
@@ -167,10 +175,42 @@ func (s *Service) Login(ctx context.Context, contact, password, ip, ua string) (
 	if !VerifyPassword(hash, limitPassword(password)) || u == nil || u.Status != "active" {
 		return "", errCredentials
 	}
+	var companyID int64
+	if roleCode != "" {
+		ok, id, err := s.repo.roleHeld(ctx, u.ID, roleCode)
+		if err != nil {
+			return "", err
+		}
+		if !ok {
+			return "", errRoleMissing
+		}
+		companyID = id
+	}
 	if err := s.limit.Reset(ctx, perIP, perContact); err != nil {
 		return "", err
 	}
-	return s.newSession(ctx, u.ID, ua)
+	return s.newSession(ctx, u.ID, companyID, ua)
+}
+
+var roleCodeShape = regexp.MustCompile(`^[A-Z]{2,3}$`)
+
+// roleCode normalises a sign-in role code; "" means none was given.
+func (s *Service) roleCode(ctx context.Context, code string) (string, error) {
+	code = strings.ToUpper(strings.TrimSpace(code))
+	if code == "" {
+		return "", nil
+	}
+	if !roleCodeShape.MatchString(code) {
+		return "", errRoleCode
+	}
+	known, err := s.repo.roleCodeExists(ctx, code)
+	if err != nil {
+		return "", err
+	}
+	if !known {
+		return "", errRoleCode
+	}
+	return code, nil
 }
 
 // limitPassword stops oversized input from being hashed; such passwords never exist.
@@ -181,14 +221,15 @@ func limitPassword(p string) string {
 	return p
 }
 
-func (s *Service) newSession(ctx context.Context, userID int64, ua string) (string, error) {
+// newSession starts a session in companyID, or by the default rule when it is 0.
+func (s *Service) newSession(ctx context.Context, userID, companyID int64, ua string) (string, error) {
 	if r := []rune(strings.ToValidUTF8(strings.ReplaceAll(ua, "\x00", ""), "")); len(r) > 200 {
 		ua = string(r[:200])
 	} else {
 		ua = string(r)
 	}
 	token := newToken()
-	return token, s.repo.createSession(ctx, userID, hashToken(token), ua)
+	return token, s.repo.createSession(ctx, userID, companyID, hashToken(token), ua)
 }
 
 // StartReset answers the same way for known and unknown contacts.

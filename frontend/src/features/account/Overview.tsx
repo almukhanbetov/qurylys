@@ -3,11 +3,19 @@
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n/client";
 import { format } from "@/lib/i18n";
+import type { Dictionary } from "@/lib/i18n/types";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Alert, Card } from "@/components/ui/Field";
 import { useActiveCompany, useMe } from "./MeContext";
 import { VerificationBadge } from "./VerificationParts";
+
+function roleName(t: Dictionary, code: string): string {
+  if (code === "MP") return t.account.buyer;
+  if (code === "SL") return t.account.supplier;
+  if (code === "MRX") return t.account.mrx;
+  return code;
+}
 
 export function Overview() {
   const { t } = useI18n();
@@ -25,6 +33,19 @@ export function Overview() {
           ))}
           {me.platform_permissions.includes("catalog.moderate") ? <Badge>{t.catalogRequests.moderator}</Badge> : null}
         </p>
+      ) : null}
+      {me.role_codes.length > 0 ? (
+        <Card title={t.account.roleCodes}>
+          <ul className="flex flex-wrap gap-2">
+            {me.role_codes.map((code) => (
+              <li key={code} className="rounded-xl border border-ink-200 px-3 py-1.5 text-sm">
+                <span className="font-mono font-bold text-brand-700">{code}</span>{" "}
+                <span className="text-ink-600">— {roleName(t, code)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-sm text-ink-600">{t.account.roleCodesText}</p>
+        </Card>
       ) : null}
       {me.pending_invitations > 0 ? (
         <Alert tone="success">

@@ -159,7 +159,8 @@ type meDTO struct {
 		ID   int64
 		Role string
 	}
-	PendingInvitations int `json:"pending_invitations"`
+	PendingInvitations int      `json:"pending_invitations"`
+	RoleCodes          []string `json:"role_codes"`
 }
 
 func (c *client) me() (v meDTO) {

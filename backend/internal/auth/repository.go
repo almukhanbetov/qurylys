@@ -173,16 +173,73 @@ func (r *Repository) setContact(ctx context.Context, c challenge) error {
 }
 
 // createSession selects the company automatically when the user has exactly one.
-func (r *Repository) createSession(ctx context.Context, userID int64, tokenHash []byte, userAgent string) error {
+// createSession starts a session in companyID (already checked to be the
+// user's) or, when it is 0, in the only company of the user, if there is one.
+func (r *Repository) createSession(ctx context.Context, userID, companyID int64, tokenHash []byte, userAgent string) error {
 	_, err := r.db.ExecContext(ctx, `
 		INSERT INTO sessions (user_id, token_hash, user_agent, expires_at, active_company_id)
-		VALUES ($1, $2, $3, now() + make_interval(secs => $4),
-			(SELECT min(company_id) FROM company_members WHERE user_id = $1 HAVING count(*) = 1))`,
-		userID, tokenHash, userAgent, sessionLifetime.Seconds())
+		VALUES ($1, $2, $3, now() + make_interval(secs => $4), COALESCE(
+			(SELECT company_id FROM company_members WHERE user_id = $1 AND company_id = $5),
+			(SELECT min(company_id) FROM company_members WHERE user_id = $1 HAVING count(*) = 1)))`,
+		userID, tokenHash, userAgent, sessionLifetime.Seconds(), companyID)
 	if err != nil {
 		return fmt.Errorf("create session: %w", err)
 	}
 	return nil
+}
+
+func (r *Repository) roleCodeExists(ctx context.Context, code string) (bool, error) {
+	var ok bool
+	err := r.db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM system_roles WHERE code = $1)`, code).Scan(&ok)
+	return ok, err
+}
+
+// roleCompanySQL lists the companies where a company role applies: a
+// membership (owner or employee) in an active, non-demo company with the
+// direction. Kept in step with roles.rolesSQL.
+const roleCompanySQL = `
+	SELECT c.id FROM company_members m JOIN companies c ON c.id = m.company_id
+	WHERE m.user_id = $1 AND c.status = 'active' AND NOT c.is_demo
+		AND CASE $2::text WHEN 'MP' THEN c.is_buyer WHEN 'SL' THEN c.is_supplier ELSE FALSE END`
+
+// roleHeld says whether the account already holds the role of a sign-in
+// code. For a company role it also returns the company to start in: the one
+// the user worked in most recently, else the oldest.
+func (r *Repository) roleHeld(ctx context.Context, userID int64, code string) (bool, int64, error) {
+	switch code {
+	case RoleCodeMRX:
+		var ok bool
+		err := r.db.QueryRowContext(ctx,
+			`SELECT EXISTS (SELECT 1 FROM platform_roles WHERE user_id = $1 AND role = 'mrx')`, userID).Scan(&ok)
+		return ok, 0, err
+	case RoleCodeBuyer, RoleCodeSeller:
+		var id int64
+		err := r.db.QueryRowContext(ctx, `
+			SELECT x.id FROM (`+roleCompanySQL+`) x
+			ORDER BY (SELECT max(s.last_seen_at) FROM sessions s
+				WHERE s.user_id = $1 AND s.active_company_id = x.id) DESC NULLS LAST, x.id
+			LIMIT 1`, userID, code).Scan(&id)
+		if errors.Is(err, sql.ErrNoRows) {
+			return false, 0, nil
+		}
+		return err == nil, id, err
+	}
+	return false, 0, nil
+}
+
+// roleCodes are the sign-in codes the account can use now.
+func (r *Repository) roleCodes(ctx context.Context, userID int64) ([]string, error) {
+	codes := []string{}
+	for _, code := range []string{RoleCodeBuyer, RoleCodeSeller, RoleCodeMRX} {
+		ok, _, err := r.roleHeld(ctx, userID, code)
+		if err != nil {
+			return nil, err
+		}
+		if ok {
+			codes = append(codes, code)
+		}
+	}
+	return codes, nil
 }
 
 func (r *Repository) principal(ctx context.Context, tokenHash []byte) (*Principal, error) {
@@ -290,7 +347,11 @@ func (r *Repository) me(ctx context.Context, p Principal) (Me, error) {
 		}
 		m.Companies = append(m.Companies, x)
 	}
-	return m, rows.Err()
+	if err := rows.Err(); err != nil {
+		return m, err
+	}
+	m.RoleCodes, err = r.roleCodes(ctx, p.UserID)
+	return m, err
 }
 
 func (r *Repository) setFullName(ctx context.Context, userID int64, name string) error {

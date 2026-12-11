@@ -45,9 +45,9 @@
 |---|---|
 | GET `/auth/options` | какие каналы подтверждения доступны |
 | POST `/auth/register`, `/auth/register/confirm` | регистрация |
-| POST `/auth/login`, `/auth/logout` | вход, выход |
+| POST `/auth/login`, `/auth/logout` | вход, выход; `role_code` необязателен: MP, SL или MRX, только уже назначенная роль, прав не даёт (`invalid_role_code` 400, `role_not_assigned` 403) — [didar-login.md](migration/didar-login.md) |
 | POST `/auth/password/forgot`, `/auth/password/reset` | восстановление |
-| GET, PATCH `/me` | профиль |
+| GET, PATCH `/me` | профиль; `role_codes` — действующие коды роли для входа |
 | POST `/me/password`, `/me/contacts`, `/me/contacts/confirm` | пароль, контакты |
 | GET `/me/sessions`, DELETE `/me/sessions/:id`, POST `/me/sessions/revoke-others` | сессии |
 | PUT `/me/active-company` | выбор компании |

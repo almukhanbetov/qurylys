@@ -180,7 +180,8 @@ export const authApi = {
   options: (signal?: AbortSignal) => request<DeliveryOptions>("/auth/options", { signal }),
   register: (b: { full_name: string; contact: string; password: string }) => post<Challenge>("/auth/register", b),
   confirmRegistration: (b: Challenge & { code: string }) => post("/auth/register/confirm", b),
-  login: (b: { contact: string; password: string }) => post("/auth/login", b),
+  /** role_code is optional; without it sign-in works as before. */
+  login: (b: { contact: string; password: string; role_code?: string }) => post("/auth/login", b),
   logout: () => post("/auth/logout"),
   forgot: (contact: string) => post<Challenge>("/auth/password/forgot", { contact }),
   reset: (b: Challenge & { code: string; password: string }) => post("/auth/password/reset", b),

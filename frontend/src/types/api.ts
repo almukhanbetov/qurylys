@@ -328,6 +328,8 @@ export type Me = {
   companies: Membership[];
   active_company_id: number | null;
   pending_invitations: number;
+  /** Sign-in role codes the account can use now (MP, SL, MRX). */
+  role_codes: string[];
 };
 
 /** Channels that can currently receive confirmation codes. */
