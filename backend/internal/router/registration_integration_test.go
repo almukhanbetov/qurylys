@@ -86,6 +86,9 @@ func TestBusinessRegistration(t *testing.T) {
 		{with2(f, "contact_email", "+77010000000"), "invalid_contact_email"},
 		{with2(f, "work_phone", "123"), "invalid_work_phone"},
 		{with2(f, "actual_address", " "), "invalid_actual_address"},
+		// The commercial name is required by the registration form (12.12.2026).
+		{with2(f, "commercial_name", nil), "invalid_commercial_name"},
+		{with2(f, "commercial_name", "   "), "invalid_commercial_name"},
 	} {
 		guest.do("POST", "/registration/check", bad.body, 400, bad.code, nil)
 	}
@@ -94,7 +97,8 @@ func TestBusinessRegistration(t *testing.T) {
 	owner, _ := registered(t)
 	var created struct{ ID int64 }
 	owner.do("POST", "/companies", with2(f, "consents", m{"personal_data": true, "terms": false}), 400, "invalid_consent_terms", nil)
-	owner.do("POST", "/companies", f, 201, "", &created)
+	owner.do("POST", "/companies", with2(f, "commercial_name", " "), 400, "invalid_commercial_name", nil)
+	owner.do("POST", "/companies", with2(f, "commercial_name", "  Тест Дүкен  "), 201, "", &created)
 	got := details(owner, created.ID)
 	for k, want := range map[string]any{"legal_form": "too", "oked": "99.99.1", "vat_payer": true, "tax_regime": "test_regime",
 		"commercial_name": "Тест Дүкен", "contact_position": "director", "contact_email": "office@example.kz"} {
@@ -124,12 +128,13 @@ func TestBusinessRegistration(t *testing.T) {
 			VATPayer  *bool  `json:"vat_payer"`
 			Regime    string `json:"tax_regime"`
 			Email     string `json:"contact_email"`
+			Shop      string `json:"commercial_name"`
 		}
 		Documents []docDTO
 	}
 	mrx.do("GET", fmt.Sprintf("/mrx/requests/%d", requestID(t, created.ID)), nil, 200, "", &r)
 	if r.Requisites.LegalForm != "too" || r.Requisites.OKED != "99.99.1" || r.Requisites.VATPayer == nil || !*r.Requisites.VATPayer ||
-		r.Requisites.Regime != "test_regime" || r.Requisites.Email != "office@example.kz" || len(r.Documents) != 2 {
+		r.Requisites.Regime != "test_regime" || r.Requisites.Email != "office@example.kz" || r.Requisites.Shop != "Тест Дүкен" || len(r.Documents) != 2 {
 		t.Fatalf("reviewer sees %+v", r)
 	}
 }
@@ -160,6 +165,17 @@ func TestRegistrationCompatibility(t *testing.T) {
 	if got = details(owner, id); got["commercial_name"] != "" {
 		t.Fatalf("commercial name: %v", got["commercial_name"])
 	}
+	// A company without a commercial name is still reviewed and approved as before.
+	owner.do("POST", ver(id), nil, 204, "", nil)
+	owner.upload(ver(id)+"/documents?kind=registration", "t.pdf", pdfFile, 204, "")
+	owner.do("POST", ver(id)+"/submit", nil, 204, "", nil)
+	reviewer := newMRX(t)
+	var seen struct{ Requisites m }
+	reviewer.do("GET", fmt.Sprintf("/mrx/requests/%d", requestID(t, id)), nil, 200, "", &seen)
+	if seen.Requisites["commercial_name"] != "" {
+		t.Fatalf("reviewer sees %v", seen.Requisites["commercial_name"])
+	}
+	reviewer.decide(requestID(t, id), 1, "approve", "", 204, "")
 	// An unchanged old number without a control digit stays editable; a new one must be valid.
 	_, err := testDB.Exec(`UPDATE companies SET bin = '100000000000' WHERE id = $1`, id)
 	must(err)

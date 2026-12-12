@@ -235,7 +235,10 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
   final _form = GlobalKey<FormState>();
   final _nameKk = TextEditingController();
   final _nameRu = TextEditingController();
-  final _brand = TextEditingController();
+  // The brand: one of the permitted brands, none, or the one saved before.
+  int? _brandId;
+  String _brand = '';
+  ({int? id, String name})? _savedBrand;
   final _descKk = TextEditingController();
   final _descRu = TextEditingController();
   final _gtin = TextEditingController();
@@ -248,7 +251,7 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
 
   @override
   void dispose() {
-    for (final c in [_nameKk, _nameRu, _brand, _descKk, _descRu, _gtin, _source]) {
+    for (final c in [_nameKk, _nameRu, _descKk, _descRu, _gtin, _source]) {
       c.dispose();
     }
     super.dispose();
@@ -260,7 +263,9 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
     _categoryId = r.categoryId;
     _nameKk.text = r.nameKk;
     _nameRu.text = r.nameRu;
-    _brand.text = r.brand;
+    _brand = r.brand;
+    _brandId = r.brandId;
+    if (r.brand.isNotEmpty) _savedBrand = (id: r.brandId, name: r.brand);
     _unit = r.unit;
     _descKk.text = r.descriptionKk;
     _descRu.text = r.descriptionRu;
@@ -276,7 +281,8 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
       categoryId: _categoryId,
       nameKk: _nameKk.text.trim(),
       nameRu: _nameRu.text.trim(),
-      brand: _brand.text.trim(),
+      brand: _brand,
+      brandId: _brandId,
       unit: _unit,
       descriptionKk: _descKk.text.trim(),
       descriptionRu: _descRu.text.trim(),
@@ -337,6 +343,68 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
     );
   }
 
+  /// Only brands permitted to the company; a brand saved before stays
+  /// selectable, so other fields can be changed (the server keeps it).
+  Widget _brandField(BuildContext context) {
+    final l = context.l;
+    final allowed = ref.watch(allowedBrandsProvider);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Space.md),
+      child: switch (allowed) {
+        AsyncData(:final value) => () {
+          final saved = _savedBrand;
+          final showSaved = saved != null && !value.any((b) => b.id == saved.id);
+          final current = showSaved && _brand == saved.name && _brandId == saved.id
+              ? 'saved'
+              : _brandId != null
+              ? '$_brandId'
+              : '';
+          return DropdownButtonFormField<String>(
+            initialValue: current,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: l.brand,
+              helperText: value.isEmpty ? l.brandNoneAllowed : l.brandHint,
+              helperMaxLines: 4,
+            ),
+            items: [
+              DropdownMenuItem(value: '', child: Text(l.brandNone)),
+              if (showSaved)
+                DropdownMenuItem(
+                  value: 'saved',
+                  child: Text(l.brandSaved(saved.name), overflow: TextOverflow.ellipsis),
+                ),
+              for (final b in value)
+                DropdownMenuItem(
+                  value: '${b.id}',
+                  child: Text(b.name, overflow: TextOverflow.ellipsis),
+                ),
+            ],
+            onChanged: (v) => setState(() {
+              if (v == null || v.isEmpty) {
+                _brandId = null;
+                _brand = '';
+              } else if (v == 'saved') {
+                _brandId = saved?.id;
+                _brand = saved?.name ?? '';
+              } else {
+                final b = value.firstWhere((b) => '${b.id}' == v);
+                _brandId = b.id;
+                _brand = b.name;
+              }
+            }),
+          );
+        }(),
+        AsyncError(:final error) => ErrorView(
+          error: error,
+          compact: true,
+          onRetry: () => ref.invalidate(allowedBrandsProvider),
+        ),
+        _ => const LinearProgressIndicator(),
+      },
+    );
+  }
+
   Widget _body(BuildContext context) {
     final l = context.l;
     final tree = ref.watch(categoryTreeProvider);
@@ -388,7 +456,7 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
           const SizedBox(height: Space.md),
           text(_nameKk, l.nameKk, required: true),
           text(_nameRu, l.nameRu, required: true),
-          text(_brand, l.brand, max: 120),
+          _brandField(context),
           DropdownButtonFormField<String>(
             initialValue: _unit.isEmpty ? null : _unit,
             isExpanded: true,

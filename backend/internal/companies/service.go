@@ -100,8 +100,10 @@ func cleanRegistration(r Registration) (Registration, error) {
 
 var okedRe = regexp.MustCompile(`^[0-9]{2}\.[0-9]{2}\.[0-9]$`)
 
-// registration is the business registration form: every field but the
-// commercial name, a БИН/ИИН with a valid control digit and both consents.
+// registration is the business registration form: every field, a БИН/ИИН with
+// a valid control digit and both consents. The commercial name is required
+// here only (12.12.2026): companies created before, by older clients or
+// without it keep working and are processed as before.
 func registration(d Details, c Consents) error {
 	if _, err := validate.CheckedBIN(d.BIN); err != nil {
 		return err
@@ -116,6 +118,9 @@ func registration(d Details, c Consents) error {
 		if !f.set {
 			return httpx.Invalid(f.field, "is required")
 		}
+	}
+	if d.CommercialName == nil || *d.CommercialName == "" {
+		return httpx.Invalid("commercial_name", "is required")
 	}
 	if !c.PersonalData {
 		return httpx.Invalid("consent_personal_data", "is required")

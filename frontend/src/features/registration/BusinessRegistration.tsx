@@ -367,7 +367,7 @@ export function BusinessRegistration({ me }: { me: Me }) {
                       </select>
                     )}
                   </Input>
-                  <Input id="commercialName" label={a.commercialName} optional={r.optional} error={err("commercialName")}>
+                  <Input id="commercialName" label={a.commercialName} required={r.required} error={err("commercialName")}>
                     {(p) => (
                       <input {...p} className={inputClass(!!err("commercialName"))} value={f.commercialName} maxLength={200}
                         placeholder={r.commercialPlaceholder} onChange={(e) => set({ commercialName: e.target.value })} />

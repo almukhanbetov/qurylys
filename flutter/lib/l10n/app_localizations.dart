@@ -2401,6 +2401,36 @@ abstract class AppLocalizations {
   /// In kk, this message translates to:
   /// **'Демо баға: {price} бастап'**
   String demoPriceShort(String price);
+
+  /// No description provided for @brandNone.
+  ///
+  /// In kk, this message translates to:
+  /// **'Брендсіз'**
+  String get brandNone;
+
+  /// No description provided for @brandSaved.
+  ///
+  /// In kk, this message translates to:
+  /// **'{name} (бұрын көрсетілген)'**
+  String brandSaved(String name);
+
+  /// No description provided for @brandHint.
+  ///
+  /// In kk, this message translates to:
+  /// **'Тек модератор тексеру кезінде компанияңызға рұқсат еткен брендтер.'**
+  String get brandHint;
+
+  /// No description provided for @brandNoneAllowed.
+  ///
+  /// In kk, this message translates to:
+  /// **'Компанияңызға әзірге бірде-бір бренд рұқсат етілмеген. Өтінімді брендсіз жіберуге немесе модератордан брендке рұқсат сұрауға болады.'**
+  String get brandNoneAllowed;
+
+  /// No description provided for @errBrandNotAllowed.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бұл бренд сіздің компанияңызға рұқсат етілмеген. Рұқсат етілген брендті таңдаңыз немесе «Брендсіз» қалдырыңыз.'**
+  String get errBrandNotAllowed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

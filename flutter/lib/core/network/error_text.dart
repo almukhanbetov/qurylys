@@ -58,6 +58,8 @@ String errorText(AppLocalizations l, Object error) {
       return l.errGtinExists;
     case 'not_supplier':
       return l.errNotSupplier;
+    case 'brand_not_allowed':
+      return l.errBrandNotAllowed;
     case 'already_member':
       return l.errAlreadyMember;
     case 'last_owner':

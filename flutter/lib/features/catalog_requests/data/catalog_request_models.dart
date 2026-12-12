@@ -9,6 +9,7 @@ class CatalogRequestFields {
     required this.nameKk,
     required this.nameRu,
     required this.brand,
+    this.brandId,
     required this.unit,
     required this.descriptionKk,
     required this.descriptionRu,
@@ -21,6 +22,10 @@ class CatalogRequestFields {
   final String nameKk;
   final String nameRu;
   final String brand;
+
+  /// A brand the company may choose (allowed by a reviewer); the server writes
+  /// [brand] from it. null: no brand, or a brand saved before as text only.
+  final int? brandId;
   final String unit;
   final String descriptionKk;
   final String descriptionRu;
@@ -37,6 +42,7 @@ class CatalogRequestFields {
     'name_kk': nameKk,
     'name_ru': nameRu,
     'brand': brand,
+    'brand_id': brandId,
     'unit': unit,
     'description_kk': descriptionKk,
     'description_ru': descriptionRu,
@@ -79,6 +85,7 @@ class CatalogRequest extends CatalogRequestFields {
         nameKk: str(j, 'name_kk'),
         nameRu: str(j, 'name_ru'),
         brand: str(j, 'brand'),
+        brandId: intOrNull(j, 'brand_id'),
         unit: str(j, 'unit'),
         descriptionKk: str(j, 'description_kk'),
         descriptionRu: str(j, 'description_ru'),
@@ -106,4 +113,12 @@ class CatalogRequest extends CatalogRequestFields {
   final List<CatalogEvent> events;
 
   bool get editable => editableRequestStatuses.contains(status);
+}
+
+/// A brand the supplier may choose in a request (GET /companies/:id/brands).
+class AllowedBrand {
+  AllowedBrand.fromJson(Json j) : id = integer(j, 'id'), name = str(j, 'name');
+
+  final int id;
+  final String name;
 }

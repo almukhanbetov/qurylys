@@ -7,6 +7,7 @@ package brands
 
 import (
 	"net/http"
+	"time"
 
 	"github.com/qurylys/qurylys/backend/internal/httpx"
 )
@@ -100,3 +101,25 @@ type PublicPage struct {
 	Total      int           `json:"total"`
 	TotalPages int           `json:"total_pages"`
 }
+
+// Option is a directory brand offered for a choice: the reviewer's search and
+// the brands a supplier may choose. Hidden brands are included: visibility in
+// the public catalogue does not depend on permissions.
+type Option struct {
+	ID        int64  `json:"id"`
+	Name      string `json:"name"`
+	Published bool   `json:"is_published"`
+}
+
+// Allowed is a brand a company may choose (table company_brands).
+type Allowed struct {
+	Option
+	GrantedAt time.Time `json:"granted_at"`
+}
+
+var (
+	// ErrUnknown: a brand id that is not in the directory.
+	ErrUnknown = httpx.Invalid("brand_ids", "unknown brand")
+	// ErrNotAllowed: the company has no permission for the brand (or it does not exist).
+	ErrNotAllowed = httpx.NewError(http.StatusForbidden, "brand_not_allowed", "The company may not use this brand")
+)

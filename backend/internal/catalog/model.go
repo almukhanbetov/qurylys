@@ -35,10 +35,14 @@ var (
 
 // Fields are filled in by the supplier.
 type Fields struct {
-	CategoryID    *int64  `json:"category_id"`
-	NameKK        string  `json:"name_kk"`
-	NameRU        string  `json:"name_ru"`
-	Brand         string  `json:"brand"`
+	CategoryID *int64 `json:"category_id"`
+	NameKK     string `json:"name_kk"`
+	NameRU     string `json:"name_ru"`
+	Brand      string `json:"brand"`
+	// BrandID is a brand the company may choose (company_brands); the server
+	// writes Brand from it. nil with a Brand text: older requests and clients
+	// that send only the text, see chooseBrand.
+	BrandID       *int64  `json:"brand_id"`
 	Unit          string  `json:"unit"`
 	DescriptionKK string  `json:"description_kk"`
 	DescriptionRU string  `json:"description_ru"`

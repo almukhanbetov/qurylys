@@ -131,7 +131,7 @@ export function requiredFields(location: LocationRules): (keyof RegistrationForm
   const place: (keyof RegistrationForm)[] = location === null
     ? ["city"]
     : ["region", ...(location.district ? ["district" as const] : []), ...(location.locality ? ["locality" as const] : [])];
-  return ["legalForm", "bin", "name", "oked", "vat", "taxRegime", "legalAddress", "actualAddress", ...place, "fullName", "position", "phone", "email"];
+  return ["legalForm", "bin", "name", "oked", "vat", "taxRegime", "commercialName", "legalAddress", "actualAddress", ...place, "fullName", "position", "phone", "email"];
 }
 
 /** null when the file can be sent; otherwise the reason. */

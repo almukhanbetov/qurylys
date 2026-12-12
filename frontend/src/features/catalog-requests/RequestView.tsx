@@ -49,6 +49,7 @@ export function NewRequestView() {
       <h1 className="text-2xl font-bold">{t.catalogRequests.create}</h1>
       <Card>
         <RequestForm
+          companyId={active.id}
           initial={emptyFields}
           onSave={async (f) => router.replace(`/account/catalog-requests/${await save(f)}`)}
           onSubmit={async (f) => {
@@ -104,8 +105,9 @@ function Loaded({ companyId, id, canEdit }: { companyId: number; id: number; can
           <Card>
             {canEdit && (r.status === "draft" || r.status === "needs_changes") ? (
               <RequestForm
+                companyId={companyId}
                 initial={{
-                  category_id: r.category_id, name_kk: r.name_kk, name_ru: r.name_ru, brand: r.brand, unit: r.unit,
+                  category_id: r.category_id, name_kk: r.name_kk, name_ru: r.name_ru, brand: r.brand, brand_id: r.brand_id, unit: r.unit,
                   description_kk: r.description_kk, description_ru: r.description_ru, gtin: r.gtin,
                   gtin_source_kind: r.gtin_source_kind, gtin_source: r.gtin_source,
                 }}

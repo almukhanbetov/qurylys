@@ -6,11 +6,14 @@ import type {
   AdminCompanyMembers,
   AdminUserDetail,
   AdminUserItem,
+  AllowedBrand,
   Brand,
   BrandInput,
+  BrandOption,
   CardFields,
   CardFilter,
   CategoryInput,
+  CompanyBrands,
   GtinConfirmation,
   LegacyBrandText,
   Paged,
@@ -259,6 +262,10 @@ export const mrxApi = {
   decide: (id: number, submission_no: number, decision: ReviewDecision, comment: string) =>
     post(`/mrx/requests/${id}/decision`, { submission_no, decision, comment }),
   documentUrl: (id: number, documentId: number) => `${baseUrl()}/mrx/requests/${id}/documents/${documentId}`,
+  brands: (id: number, signal?: AbortSignal) => request<CompanyBrands>(`/mrx/requests/${id}/brands`, { signal }),
+  allowBrands: (id: number, brand_ids: number[]) => post<CompanyBrands>(`/mrx/requests/${id}/brands`, { brand_ids }),
+  searchBrands: (q: string, signal?: AbortSignal) =>
+    request<BrandOption[]>(`/mrx/brands?q=${encodeURIComponent(q)}`, { signal }),
 };
 
 export const catalogRequestApi = {
@@ -271,6 +278,8 @@ export const catalogRequestApi = {
   update: (companyId: number, id: number, body: CatalogRequestFields) =>
     request<void>(`/companies/${companyId}/catalog-requests/${id}`, { method: "PUT", body }),
   submit: (companyId: number, id: number) => post(`/companies/${companyId}/catalog-requests/${id}/submit`),
+  /** Brands the company may choose in a request. */
+  brands: (companyId: number, signal?: AbortSignal) => request<AllowedBrand[]>(`/companies/${companyId}/brands`, { signal }),
 };
 
 export const moderationApi = {

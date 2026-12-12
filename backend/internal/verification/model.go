@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/qurylys/qurylys/backend/internal/brands"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
 )
 
@@ -22,6 +23,10 @@ const (
 	maxStored    = 40
 	maxComment   = 2000
 	pageSize     = 20
+	// brandSearchLimit: brands shown for one search in the review card.
+	brandSearchLimit = 30
+	// maxBrandsAtOnce: brands allowed in one action.
+	maxBrandsAtOnce = 100
 )
 
 // requiredDocuments lists the document kinds a submission must contain for a
@@ -67,6 +72,8 @@ var (
 	errStale       = httpx.NewError(http.StatusConflict, "verification_conflict", "The application has changed or is already decided")
 	errConflict    = httpx.NewError(http.StatusForbidden, "conflict_of_interest", "You are or were a member of this company")
 	errSuspended   = httpx.NewError(http.StatusForbidden, "company_suspended", "The company is suspended")
+	errNotSupplier = httpx.NewError(http.StatusConflict, "not_supplier", "The company is not a supplier")
+	errNoBrands    = httpx.Invalid("brand_ids", "choose at least one brand")
 )
 
 // Requisites are the company details covered by an application.
@@ -177,4 +184,12 @@ type ReviewView struct {
 	Requisites   Requisites `json:"requisites"`
 	Documents    []Document `json:"documents"`
 	Events       []Event    `json:"events"`
+}
+
+// CompanyBrands are the brands the company of a request may choose.
+type CompanyBrands struct {
+	IsSupplier bool             `json:"is_supplier"`
+	Items      []brands.Allowed `json:"items"`
+	// Added lists the brands the last action allowed; empty when all were allowed before.
+	Added []brands.Option `json:"added,omitempty"`
 }

@@ -1226,4 +1226,23 @@ class AppLocalizationsKk extends AppLocalizations {
   String demoPriceShort(String price) {
     return 'Демо баға: $price бастап';
   }
+
+  @override
+  String get brandNone => 'Брендсіз';
+
+  @override
+  String brandSaved(String name) {
+    return '$name (бұрын көрсетілген)';
+  }
+
+  @override
+  String get brandHint => 'Тек модератор тексеру кезінде компанияңызға рұқсат еткен брендтер.';
+
+  @override
+  String get brandNoneAllowed =>
+      'Компанияңызға әзірге бірде-бір бренд рұқсат етілмеген. Өтінімді брендсіз жіберуге немесе модератордан брендке рұқсат сұрауға болады.';
+
+  @override
+  String get errBrandNotAllowed =>
+      'Бұл бренд сіздің компанияңызға рұқсат етілмеген. Рұқсат етілген брендті таңдаңыз немесе «Брендсіз» қалдырыңыз.';
 }

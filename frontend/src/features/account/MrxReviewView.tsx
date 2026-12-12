@@ -11,6 +11,7 @@ import { useSubmit } from "@/hooks/useSubmit";
 import type { Review, ReviewDecision } from "@/types/api";
 import { Button } from "@/components/ui/Button";
 import { Alert, Card } from "@/components/ui/Field";
+import { BrandPermissions } from "./BrandPermissions";
 import { QueryState } from "./QueryState";
 import { DocumentList, EventList, RequisitesList, VerificationBadge } from "./VerificationParts";
 
@@ -40,6 +41,11 @@ export function MrxReviewView({ id }: { id: number }) {
               <p className="mb-2 text-xs text-ink-500">{t.verification.uploadedFileWarning}</p>
               <DocumentList documents={r.documents} url={(doc) => mrxApi.documentUrl(id, doc)} />
             </Card>
+            {r.requisites.is_supplier ? (
+              <Card title={t.verification.brands.title}>
+                <BrandPermissions requestId={r.id} />
+              </Card>
+            ) : null}
             <Card title={t.verification.decision}>
               {r.status === "in_review" ? (
                 <DecisionForm key={r.submission_no} review={r} onDone={result.retry} />
