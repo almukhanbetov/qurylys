@@ -66,7 +66,7 @@
 | Основной ОКЭД | `oked` | `companies.oked` → `oked_codes` | да |
 | Статус НДС: С НДС / Без НДС | `vat_payer` (bool) | `companies.vat_payer` | да, **ключевой** |
 | Налоговый режим | `tax_regime` | `companies.tax_regime` → `tax_regimes` | да |
-| Коммерческое наименование | `commercial_name` | `companies.commercial_name` | нет |
+| Коммерческое наименование | `commercial_name` | `companies.commercial_name` | да с 12.12.2026: после обрезки пробелов не пустое (`invalid_commercial_name`). Только для новой регистрации (с `consents`); существующие компании, ранее поданные заявки и старые клиенты (Flutter создаёт компанию без `consents`) работают с пустым значением. Бренд не создаёт ([разрешённые бренды](company-brands.md)) |
 | Область / район / населённый пункт (КАТО, с 12.12.2026) | `location` `{region, district, locality}` | `companies.kato_code`; `city` пишет сервер | да, когда справочник загружен ([locations.md](locations.md)) |
 | Город (пока КАТО не загружен; старые клиенты) | `city` | `companies.city` | да (публичный город поставщика, A8) |
 | Юридический адрес | `legal_address` | `companies.legal_address` | да, ключевой |

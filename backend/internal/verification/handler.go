@@ -8,10 +8,13 @@ import (
 	"net/http"
 	"slices"
 	"strconv"
+	"strings"
+	"unicode/utf8"
 
 	"github.com/gin-gonic/gin"
 
 	"github.com/qurylys/qurylys/backend/internal/auth"
+	"github.com/qurylys/qurylys/backend/internal/brands"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
 )
 
@@ -36,6 +39,10 @@ func (h *Handler) Register(rg *gin.RouterGroup, requireUser, requireMRX gin.Hand
 	m.GET("/:id", h.review)
 	m.GET("/:id/documents/:docId", h.reviewFile)
 	m.POST("/:id/decision", h.decide)
+	// Brands the supplier may choose: a separate action from the decision.
+	m.GET("/:id/brands", h.companyBrands)
+	m.POST("/:id/brands", h.allowBrands)
+	rg.GET("/mrx/brands", httpx.NoStore, requireUser, requireMRX, h.searchBrands)
 }
 
 func (h *Handler) respond(c *gin.Context, data any, err error) {
@@ -185,4 +192,33 @@ func (h *Handler) decide(c *gin.Context) {
 		return
 	}
 	h.respond(c, nil, h.svc.Decide(c.Request.Context(), auth.Current(c), id, b.SubmissionNo, b.Decision, b.Comment))
+}
+
+func (h *Handler) companyBrands(c *gin.Context) {
+	if id, ok := httpx.PathID(c, "id"); ok {
+		v, err := h.svc.repo.companyBrands(c.Request.Context(), auth.Current(c), id)
+		h.respond(c, v, err)
+	}
+}
+
+func (h *Handler) allowBrands(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	var b struct {
+		BrandIDs []int64 `json:"brand_ids"`
+	}
+	if !ok || !httpx.BindJSON(c, &b) {
+		return
+	}
+	v, err := h.svc.AllowBrands(c.Request.Context(), auth.Current(c), id, b.BrandIDs)
+	h.respond(c, v, err)
+}
+
+func (h *Handler) searchBrands(c *gin.Context) {
+	q := strings.TrimSpace(c.Query("q"))
+	if utf8.RuneCountInString(q) > 100 {
+		httpx.BadRequest(c, "invalid_q", "q: at most 100 characters")
+		return
+	}
+	v, err := brands.Search(c.Request.Context(), h.svc.repo.db, q, brandSearchLimit)
+	h.respond(c, v, err)
 }

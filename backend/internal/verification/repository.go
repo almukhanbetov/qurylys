@@ -9,7 +9,9 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/qurylys/qurylys/backend/internal/audit"
 	"github.com/qurylys/qurylys/backend/internal/auth"
+	"github.com/qurylys/qurylys/backend/internal/brands"
 	"github.com/qurylys/qurylys/backend/internal/companies"
 	"github.com/qurylys/qurylys/backend/internal/database"
 )
@@ -537,4 +539,65 @@ func vat(b *bool) string {
 func (r *Repository) checkOwner(ctx context.Context, p auth.Principal, companyID int64) error {
 	_, err := companies.Authorize(ctx, r.db, p, companyID, true, false)
 	return err
+}
+
+// companyBrands: the reviewer sees the brands of the request's company.
+func (r *Repository) companyBrands(ctx context.Context, p auth.Principal, id int64) (CompanyBrands, error) {
+	v := CompanyBrands{}
+	req, err := reviewable(ctx, r.db, p, id)
+	if err != nil {
+		return v, err
+	}
+	if err := r.db.QueryRowContext(ctx, `SELECT is_supplier FROM companies WHERE id = $1`, req.CompanyID).Scan(&v.IsSupplier); err != nil {
+		return v, err
+	}
+	v.Items, err = brands.AllowedList(ctx, r.db, req.CompanyID)
+	return v, err
+}
+
+// allowBrands grants brand permissions to the request's company. The role,
+// the conflict of interest and the supplier direction are re-checked under the
+// company lock; the audit event names the reviewer, the company and the brands.
+func (r *Repository) allowBrands(ctx context.Context, p auth.Principal, id int64, ids []int64) (v CompanyBrands, err error) {
+	err = database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
+		var companyID int64
+		err := tx.QueryRowContext(ctx, `SELECT company_id FROM verification_requests WHERE id = $1 AND status <> 'draft'`, id).Scan(&companyID)
+		if errors.Is(err, sql.ErrNoRows) {
+			return errNotFound
+		}
+		if err != nil {
+			return err
+		}
+		if err := tx.QueryRowContext(ctx, `SELECT is_supplier FROM companies WHERE id = $1 FOR UPDATE`, companyID).Scan(&v.IsSupplier); err != nil {
+			return err
+		}
+		if _, err := reviewable(ctx, tx, p, id); err != nil {
+			return err
+		}
+		if ok, err := auth.HasRole(ctx, tx, p.UserID, auth.RoleMRX); err != nil || !ok {
+			if err == nil {
+				err = errNotFound
+			}
+			return err
+		}
+		if !v.IsSupplier {
+			return errNotSupplier
+		}
+		if v.Added, err = brands.Allow(ctx, tx, companyID, p.UserID, ids); err != nil {
+			return err
+		}
+		if len(v.Added) > 0 {
+			added, names := make([]int64, len(v.Added)), make([]string, len(v.Added))
+			for i, b := range v.Added {
+				added[i], names[i] = b.ID, b.Name
+			}
+			if err := audit.Write(ctx, tx, audit.Event{ActorID: p.UserID, CompanyID: companyID, Action: "verification.brands_allowed",
+				Details: map[string]any{"request_id": id, "brand_ids": added, "brand_names": names}}); err != nil {
+				return err
+			}
+		}
+		v.Items, err = brands.AllowedList(ctx, tx, companyID)
+		return err
+	})
+	return v, err
 }

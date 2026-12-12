@@ -4,12 +4,14 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"slices"
 	"strings"
 	"time"
 	"unicode"
 	"unicode/utf8"
 
 	"github.com/qurylys/qurylys/backend/internal/auth"
+	"github.com/qurylys/qurylys/backend/internal/brands"
 	"github.com/qurylys/qurylys/backend/internal/delivery"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
 	"github.com/qurylys/qurylys/backend/internal/ratelimit"
@@ -82,4 +84,18 @@ func (s *Service) Decide(ctx context.Context, p auth.Principal, id int64, submis
 		}
 	}
 	return nil
+}
+
+// AllowBrands lets the supplier of request id choose the brands. Repeated ids
+// and brands allowed before are not added twice.
+func (s *Service) AllowBrands(ctx context.Context, p auth.Principal, id int64, ids []int64) (CompanyBrands, error) {
+	slices.Sort(ids)
+	ids = slices.Compact(ids)
+	if len(ids) == 0 {
+		return CompanyBrands{}, errNoBrands
+	}
+	if len(ids) > maxBrandsAtOnce || ids[0] <= 0 {
+		return CompanyBrands{}, brands.ErrUnknown
+	}
+	return s.repo.allowBrands(ctx, p, id, ids)
 }

@@ -1,27 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { api } from "@/lib/api";
+import { api, catalogRequestApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n/client";
+import { format } from "@/lib/i18n";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import { useSubmit } from "@/hooks/useSubmit";
-import { GTIN_SOURCE_KINDS, UNITS, type CatalogRequestFields, type GtinSourceKind, type Unit } from "@/types/api";
+import { GTIN_SOURCE_KINDS, UNITS, type AllowedBrand, type CatalogRequestFields, type GtinSourceKind, type Unit } from "@/types/api";
 import { Button } from "@/components/ui/Button";
 import { Alert, Field } from "@/components/ui/Field";
 import { QueryState } from "@/features/account/QueryState";
 import { controlClass, flattenCategories } from "./parts";
 
 export const emptyFields: CatalogRequestFields = {
-  category_id: null, name_kk: "", name_ru: "", brand: "", unit: "", description_kk: "", description_ru: "",
+  category_id: null, name_kk: "", name_ru: "", brand: "", brand_id: null, unit: "", description_kk: "", description_ru: "",
   gtin: null, gtin_source_kind: null, gtin_source: "",
 };
 
 /** Saves a draft; "submit" saves and then sends it to a moderator. */
 export function RequestForm({
+  companyId,
   initial,
   onSave,
   onSubmit,
 }: {
+  companyId: number;
   initial: CatalogRequestFields;
   onSave: (f: CatalogRequestFields) => Promise<void>;
   onSubmit: (f: CatalogRequestFields) => Promise<void>;
@@ -73,7 +76,7 @@ export function RequestForm({
                 ))}
               </select>
             </label>
-            <Field label={c.brand} name="brand" value={f.brand} maxLength={100} onChange={(e) => set({ brand: e.target.value })} />
+            <BrandSelect companyId={companyId} initial={initial} value={f} onChange={(brand_id, brand) => set({ brand_id, brand })} />
             <Field
               label={c.gtin}
               hint={c.gtinHint}
@@ -129,5 +132,64 @@ export function RequestForm({
         </form>
       )}
     </QueryState>
+  );
+}
+
+/**
+ * The brand is chosen from the brands permitted to the company. A brand saved
+ * before (a text without a permission) stays selectable so other fields can be
+ * changed; the server keeps it while it is not changed.
+ */
+function BrandSelect({
+  companyId,
+  initial,
+  value,
+  onChange,
+}: {
+  companyId: number;
+  initial: CatalogRequestFields;
+  value: CatalogRequestFields;
+  onChange: (brandId: number | null, brand: string) => void;
+}) {
+  const { t } = useI18n();
+  const c = t.catalogRequests;
+  const allowed = useApiQuery(`company-brands:${companyId}`, (signal) => catalogRequestApi.brands(companyId, signal));
+  const items: AllowedBrand[] = allowed.data ?? [];
+  // The saved brand when it is not among the permitted ones.
+  const saved = initial.brand !== "" && !items.some((b) => b.id === initial.brand_id) ? initial : null;
+  const isSaved = saved !== null && value.brand === saved.brand && value.brand_id === saved.brand_id;
+  const current = isSaved ? "saved" : value.brand_id !== null ? String(value.brand_id) : "";
+  const hint = allowed.status === "error" ? undefined : items.length === 0 && allowed.status === "success" ? c.brandNoneAllowed : c.brandHint;
+
+  return (
+    <label className="min-w-0 text-sm font-medium">
+      {c.brand}
+      <select
+        name="brand_id"
+        value={current}
+        disabled={allowed.status === "loading"}
+        onChange={(e) => {
+          const v = e.target.value;
+          if (v === "") onChange(null, "");
+          else if (v === "saved" && saved) onChange(saved.brand_id, saved.brand);
+          else onChange(Number(v), items.find((b) => b.id === Number(v))?.name ?? "");
+        }}
+        className={controlClass}
+      >
+        <option value="">{c.brandNone}</option>
+        {saved ? <option value="saved">{format(c.brandCurrent, { name: saved.brand })}</option> : null}
+        {items.map((b) => (
+          <option key={b.id} value={b.id}>{b.name}</option>
+        ))}
+      </select>
+      {allowed.status === "error" ? (
+        <span className="mt-1 flex flex-wrap items-center gap-2 text-xs font-normal text-red-700">
+          {t.common.errorText}
+          <button type="button" onClick={allowed.retry} className="cursor-pointer font-semibold underline">{t.common.retry}</button>
+        </span>
+      ) : hint ? (
+        <span className="mt-1 block text-xs font-normal text-ink-500">{hint}</span>
+      ) : null}
+    </label>
   );
 }

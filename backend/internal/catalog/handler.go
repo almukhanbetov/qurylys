@@ -26,6 +26,7 @@ func (h *Handler) Register(rg *gin.RouterGroup, requireUser, requireModerator gi
 	g.GET("/:requestId", h.companyGet)
 	g.PUT("/:requestId", h.update)
 	g.POST("/:requestId/submit", h.submit)
+	rg.GET("/companies/:id/brands", httpx.NoStore, requireUser, h.allowedBrands)
 
 	m := rg.Group("/catalog/moderation/requests", httpx.NoStore, requireUser, requireModerator)
 	m.GET("", h.list)
@@ -138,4 +139,11 @@ func (h *Handler) decide(c *gin.Context) {
 		return
 	}
 	h.respond(c, 0, nil, h.svc.Decide(c.Request.Context(), auth.Current(c), id, b.SubmissionNo, b.Decision, b.Comment))
+}
+
+func (h *Handler) allowedBrands(c *gin.Context) {
+	if id, ok := httpx.PathID(c, "id"); ok {
+		v, err := h.svc.repo.allowedBrands(c.Request.Context(), auth.Current(c), id)
+		h.respond(c, http.StatusOK, v, err)
+	}
 }

@@ -193,6 +193,8 @@ export type CatalogRequestFields = {
   name_kk: string;
   name_ru: string;
   brand: string;
+  /** A brand the company may choose; the server writes `brand` from it. */
+  brand_id: number | null;
   unit: Unit | "";
   description_kk: string;
   description_ru: string;
@@ -621,3 +623,9 @@ export type PublicSupplierPage = {
 };
 
 export type ApiErrorBody = { error: { code: string; message: string } };
+
+/** A directory brand offered for a choice (reviewer search, permitted brands). */
+export type BrandOption = { id: number; name: string; is_published: boolean };
+export type AllowedBrand = BrandOption & { granted_at: string };
+/** Brands the company of a verification request may choose. */
+export type CompanyBrands = { is_supplier: boolean; items: AllowedBrand[]; added?: BrandOption[] };

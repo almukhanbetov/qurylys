@@ -1247,4 +1247,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String demoPriceShort(String price) {
     return 'Демо-цена: от $price';
   }
+
+  @override
+  String get brandNone => 'Без бренда';
+
+  @override
+  String brandSaved(String name) {
+    return '$name (указан ранее)';
+  }
+
+  @override
+  String get brandHint => 'Только бренды, разрешённые вашей компании модератором при проверке.';
+
+  @override
+  String get brandNoneAllowed =>
+      'Вашей компании пока не разрешён ни один бренд. Можно отправить заявку без бренда или попросить модератора разрешить бренд.';
+
+  @override
+  String get errBrandNotAllowed =>
+      'Этот бренд не разрешён вашей компании. Выберите бренд из разрешённых или оставьте «Без бренда».';
 }

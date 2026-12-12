@@ -409,7 +409,14 @@ func TestApprovalLinksAnExistingBrand(t *testing.T) {
 	mgr := withPermission(t, auth.PermCatalogBrands)
 	var b struct{ ID int64 }
 	mgr.do("POST", "/admin/brands", m{"name": "Одобрение Бренд"}, 201, "", &b)
-	_, _, id, _ := inReviewWith(t, "brand", " одобрение   бренд ")
+	// A request saved before brand permissions (12.12.2026) has only the text:
+	// approval still links it when the text names a brand.
+	owner, _ := registered(t)
+	company := owner.createCompany()
+	id := owner.newRequest(company, cardFields(t))
+	_, err := testDB.Exec(`UPDATE catalog_requests SET brand = ' одобрение   бренд ' WHERE id = $1`, id)
+	must(err)
+	owner.do("POST", fmt.Sprintf("%s/%d/submit", cr(company), id), nil, 204, "", nil)
 	moder := newModerator(t)
 	moder.confirm(id, 1, 204, "")
 	moder.moderate(id, 1, "approve", "", 204, "")

@@ -11,6 +11,7 @@ import (
 
 	"github.com/qurylys/qurylys/backend/internal/audit"
 	"github.com/qurylys/qurylys/backend/internal/auth"
+	"github.com/qurylys/qurylys/backend/internal/brands"
 	"github.com/qurylys/qurylys/backend/internal/companies"
 	"github.com/qurylys/qurylys/backend/internal/database"
 )
@@ -19,7 +20,7 @@ type Repository struct{ db *sql.DB }
 
 func NewRepository(db *sql.DB) *Repository { return &Repository{db: db} }
 
-const columns = `r.id, r.status, r.submission_no, r.category_id, r.name_kk, r.name_ru, r.brand, r.unit,
+const columns = `r.id, r.status, r.submission_no, r.category_id, r.name_kk, r.name_ru, r.brand, r.brand_id, r.unit,
 	r.description_kk, r.description_ru, r.gtin, r.gtin_source_kind, r.gtin_source,
 	COALESCE(cat.name_kk, ''), COALESCE(cat.name_ru, ''), r.gtin_confirmed_at IS NOT NULL, r.comment,
 	r.product_id, p.catalog_no, r.submitted_at, r.decided_at, r.updated_at, r.company_id, c.name, r.author_user_id`
@@ -33,7 +34,7 @@ const from = ` FROM catalog_requests r
 const conflictSQL = `(r.author_user_id = $1 OR ` + companies.InvolvedSQL + `)`
 
 func dest(r *Request) []any {
-	return []any{&r.ID, &r.Status, &r.SubmissionNo, &r.CategoryID, &r.NameKK, &r.NameRU, &r.Brand, &r.Unit,
+	return []any{&r.ID, &r.Status, &r.SubmissionNo, &r.CategoryID, &r.NameKK, &r.NameRU, &r.Brand, &r.BrandID, &r.Unit,
 		&r.DescriptionKK, &r.DescriptionRU, &r.GTIN, &r.SourceKind, &r.Source,
 		&r.CategoryKK, &r.CategoryRU, &r.GTINConfirmed, &r.Comment,
 		&r.ProductID, &r.CatalogNo, &r.SubmittedAt, &r.DecidedAt, &r.UpdatedAt, &r.companyID, &r.companyName, &r.authorID}
@@ -137,6 +138,39 @@ func authorizeSupplier(ctx context.Context, tx *sql.Tx, p auth.Principal, compan
 	return nil
 }
 
+// chooseBrand checks the brand of a new or changed request: a brand chosen by
+// id, or a text that names a brand, must be permitted to the company
+// (company_brands). The text is then the brand's name. No brand is allowed.
+// prev is the stored request: its brand, even one without a permission (older
+// requests), is kept while the supplier changes other fields.
+func chooseBrand(ctx context.Context, tx *sql.Tx, companyID int64, f *Fields, prev *Fields) error {
+	if prev != nil {
+		same := f.BrandID == nil && f.Brand == prev.Brand
+		if f.BrandID != nil && prev.BrandID != nil && *f.BrandID == *prev.BrandID {
+			same = true
+		}
+		if same {
+			f.Brand, f.BrandID = prev.Brand, prev.BrandID
+			return nil
+		}
+	}
+	switch {
+	case f.BrandID != nil:
+		name, err := brands.AllowedByID(ctx, tx, companyID, *f.BrandID)
+		if err != nil {
+			return err
+		}
+		f.Brand = name
+	case f.Brand != "":
+		id, name, err := brands.AllowedByName(ctx, tx, companyID, f.Brand)
+		if err != nil {
+			return err
+		}
+		f.BrandID, f.Brand = &id, name
+	}
+	return nil
+}
+
 func checkCategory(ctx context.Context, tx *sql.Tx, id *int64) error {
 	if id == nil {
 		return nil
@@ -184,10 +218,13 @@ func (r *Repository) create(ctx context.Context, p auth.Principal, companyID int
 		if err := gtinTaken(ctx, tx, f.GTIN); err != nil {
 			return err
 		}
+		if err := chooseBrand(ctx, tx, companyID, &f, nil); err != nil {
+			return err
+		}
 		if err := tx.QueryRowContext(ctx, `
-			INSERT INTO catalog_requests (company_id, author_user_id, category_id, name_kk, name_ru, brand, unit, description_kk, description_ru, gtin, gtin_source_kind, gtin_source)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING id`,
-			companyID, p.UserID, f.CategoryID, f.NameKK, f.NameRU, f.Brand, f.Unit, f.DescriptionKK, f.DescriptionRU, f.GTIN, f.SourceKind, f.Source).Scan(&id); err != nil {
+			INSERT INTO catalog_requests (company_id, author_user_id, category_id, name_kk, name_ru, brand, brand_id, unit, description_kk, description_ru, gtin, gtin_source_kind, gtin_source)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING id`,
+			companyID, p.UserID, f.CategoryID, f.NameKK, f.NameRU, f.Brand, f.BrandID, f.Unit, f.DescriptionKK, f.DescriptionRU, f.GTIN, f.SourceKind, f.Source).Scan(&id); err != nil {
 			return fmt.Errorf("create catalog request: %w", err)
 		}
 		return writeEvent(ctx, tx, &Request{ID: id, companyID: companyID}, p.UserID, "created", "", nil)
@@ -211,7 +248,8 @@ func editable(ctx context.Context, tx *sql.Tx, p auth.Principal, companyID, id i
 
 func (r *Repository) update(ctx context.Context, p auth.Principal, companyID, id int64, f Fields) error {
 	return database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
-		if _, err := editable(ctx, tx, p, companyID, id); err != nil {
+		req, err := editable(ctx, tx, p, companyID, id)
+		if err != nil {
 			return err
 		}
 		if err := checkCategory(ctx, tx, f.CategoryID); err != nil {
@@ -220,11 +258,14 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, companyID, id
 		if err := gtinTaken(ctx, tx, f.GTIN); err != nil {
 			return err
 		}
-		_, err := tx.ExecContext(ctx, `
-			UPDATE catalog_requests SET category_id = $2, name_kk = $3, name_ru = $4, brand = $5, unit = $6,
-				description_kk = $7, description_ru = $8, gtin = $9, gtin_source_kind = $10, gtin_source = $11
+		if err := chooseBrand(ctx, tx, companyID, &f, &req.Fields); err != nil {
+			return err
+		}
+		_, err = tx.ExecContext(ctx, `
+			UPDATE catalog_requests SET category_id = $2, name_kk = $3, name_ru = $4, brand = $5, brand_id = $6, unit = $7,
+				description_kk = $8, description_ru = $9, gtin = $10, gtin_source_kind = $11, gtin_source = $12
 			WHERE id = $1`,
-			id, f.CategoryID, f.NameKK, f.NameRU, f.Brand, f.Unit, f.DescriptionKK, f.DescriptionRU, f.GTIN, f.SourceKind, f.Source)
+			id, f.CategoryID, f.NameKK, f.NameRU, f.Brand, f.BrandID, f.Unit, f.DescriptionKK, f.DescriptionRU, f.GTIN, f.SourceKind, f.Source)
 		return err
 	})
 }
@@ -425,7 +466,7 @@ func (r *Repository) decide(ctx context.Context, p auth.Principal, id int64, sub
 				INSERT INTO products (category_id, slug, name_kk, name_ru, description_kk, description_ru, brand, brand_id, unit,
 					gtin, gtin_source_kind, gtin_source, gtin_confirmed_at, gtin_confirmed_by, needs_review)
 				SELECT category_id, $2, name_kk, name_ru, description_kk, description_ru, NULLIF(brand, ''),
-					(SELECT b.id FROM brands b WHERE lower(b.name) = lower(regexp_replace(btrim(catalog_requests.brand), '\s+', ' ', 'g'))), unit,
+					COALESCE(brand_id, (SELECT b.id FROM brands b WHERE lower(b.name) = lower(regexp_replace(btrim(catalog_requests.brand), '\s+', ' ', 'g')))), unit,
 					gtin, confirmed_source_kind, confirmed_source, gtin_confirmed_at, gtin_confirmed_by, FALSE
 				FROM catalog_requests WHERE id = $1 RETURNING id`, id, "p-"+strings.ToLower(rand.Text())).Scan(&productID)
 			if database.UniqueViolation(err) == "products_gtin_key" {
@@ -446,4 +487,12 @@ func (r *Repository) decide(ctx context.Context, p auth.Principal, id int64, sub
 		}
 		return writeEvent(ctx, tx, req, p.UserID, action, comment, nil)
 	})
+}
+
+// allowedBrands lists the brands the company may choose; members read it.
+func (r *Repository) allowedBrands(ctx context.Context, p auth.Principal, companyID int64) ([]brands.Allowed, error) {
+	if _, err := companies.Authorize(ctx, r.db, p, companyID, true, false); err != nil {
+		return nil, err
+	}
+	return brands.AllowedList(ctx, r.db, companyID)
 }

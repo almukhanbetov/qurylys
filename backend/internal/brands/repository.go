@@ -326,7 +326,10 @@ func (r *Repository) remove(ctx context.Context, p auth.Principal, id int64, ver
 			return err
 		}
 		var used bool
-		if err := tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM products WHERE brand_id = $1)`, id).Scan(&used); err != nil {
+		// Cards, card requests and company permissions refer to the brand.
+		if err := tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM products WHERE brand_id = $1)
+			OR EXISTS (SELECT 1 FROM catalog_requests WHERE brand_id = $1)
+			OR EXISTS (SELECT 1 FROM company_brands WHERE brand_id = $1)`, id).Scan(&used); err != nil {
 			return err
 		}
 		if used {
@@ -447,4 +450,108 @@ func (r *Repository) publicGet(ctx context.Context, id int64) (*PublicBrand, err
 		return nil, errPublicNotFound
 	}
 	return &b, err
+}
+
+// Company brand permissions (migration 00018). Callers check who may read or
+// grant them: the reviewer (verification) or a member of the company (catalog).
+
+// Search finds directory brands by name or alternative name for a reviewer.
+func Search(ctx context.Context, q database.Querier, text string, limit int) ([]Option, error) {
+	rows, err := q.QueryContext(ctx, `
+		SELECT b.id, b.name, b.is_published FROM brands b
+		WHERE $1 = '' OR b.name ILIKE $2 OR EXISTS (SELECT 1 FROM unnest(b.aliases) a WHERE a ILIKE $2)
+		ORDER BY lower(b.name), b.id LIMIT $3`, text, like(text), limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []Option{}
+	for rows.Next() {
+		var o Option
+		if err := rows.Scan(&o.ID, &o.Name, &o.Published); err != nil {
+			return nil, err
+		}
+		out = append(out, o)
+	}
+	return out, rows.Err()
+}
+
+// AllowedList returns the brands the company may choose, by name.
+func AllowedList(ctx context.Context, q database.Querier, companyID int64) ([]Allowed, error) {
+	rows, err := q.QueryContext(ctx, `
+		SELECT b.id, b.name, b.is_published, cb.granted_at
+		FROM company_brands cb JOIN brands b ON b.id = cb.brand_id
+		WHERE cb.company_id = $1 ORDER BY lower(b.name), b.id`, companyID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []Allowed{}
+	for rows.Next() {
+		var a Allowed
+		if err := rows.Scan(&a.ID, &a.Name, &a.Published, &a.GrantedAt); err != nil {
+			return nil, err
+		}
+		out = append(out, a)
+	}
+	return out, rows.Err()
+}
+
+// AllowedByID returns the name of a brand the company may choose; ErrNotAllowed otherwise.
+func AllowedByID(ctx context.Context, q database.Querier, companyID, brandID int64) (string, error) {
+	var name string
+	err := q.QueryRowContext(ctx, `
+		SELECT b.name FROM company_brands cb JOIN brands b ON b.id = cb.brand_id
+		WHERE cb.company_id = $1 AND cb.brand_id = $2`, companyID, brandID).Scan(&name)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", ErrNotAllowed
+	}
+	return name, err
+}
+
+// AllowedByName finds a permitted brand by its name, ignoring letter case and
+// extra spaces: clients that send only the text (older apps) are checked too.
+func AllowedByName(ctx context.Context, q database.Querier, companyID int64, text string) (id int64, name string, err error) {
+	err = q.QueryRowContext(ctx, `
+		SELECT b.id, b.name FROM company_brands cb JOIN brands b ON b.id = cb.brand_id
+		WHERE cb.company_id = $1 AND lower(b.name) = lower(`+normalizeSQL("$2")+`)`, companyID, text).Scan(&id, &name)
+	if errors.Is(err, sql.ErrNoRows) {
+		return 0, "", ErrNotAllowed
+	}
+	return id, name, err
+}
+
+// Allow adds permissions for the brands and returns those that were added;
+// brands already permitted stay as they are. Every id must be in the
+// directory (ErrUnknown). The caller checks the actor and writes the audit
+// event in the same transaction.
+func Allow(ctx context.Context, tx *sql.Tx, companyID, actorID int64, ids []int64) ([]Option, error) {
+	var known int
+	if err := tx.QueryRowContext(ctx, `SELECT count(*) FROM brands WHERE id = ANY($1::bigint[])`, ids).Scan(&known); err != nil {
+		return nil, err
+	}
+	if known != len(ids) {
+		return nil, ErrUnknown
+	}
+	rows, err := tx.QueryContext(ctx, `
+		WITH added AS (
+			INSERT INTO company_brands (company_id, brand_id, granted_by)
+			SELECT $1, unnest($2::bigint[]), $3
+			ON CONFLICT (company_id, brand_id) DO NOTHING
+			RETURNING brand_id)
+		SELECT b.id, b.name, b.is_published FROM added JOIN brands b ON b.id = added.brand_id
+		ORDER BY lower(b.name), b.id`, companyID, ids, actorID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []Option{}
+	for rows.Next() {
+		var o Option
+		if err := rows.Scan(&o.ID, &o.Name, &o.Published); err != nil {
+			return nil, err
+		}
+		out = append(out, o)
+	}
+	return out, rows.Err()
 }

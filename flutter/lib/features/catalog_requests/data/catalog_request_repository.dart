@@ -27,6 +27,10 @@ class CatalogRequestRepository {
       _api.put('/companies/$companyId/catalog-requests/$id', body: f.toJson());
 
   Future<void> submit(int companyId, int id) => _api.post('/companies/$companyId/catalog-requests/$id/submit');
+
+  /// Brands the company may choose in a request.
+  Future<List<AllowedBrand>> allowedBrands(int companyId) =>
+      _api.get('/companies/$companyId/brands', parse: (d) => asJsonList(d).map(AllowedBrand.fromJson).toList());
 }
 
 final catalogRequestRepositoryProvider = Provider((ref) => CatalogRequestRepository(ref.watch(apiClientProvider)));
@@ -41,4 +45,10 @@ final catalogRequestProvider = FutureProvider.autoDispose.family<CatalogRequest,
   final companyId = ref.watch(activeCompanyIdProvider);
   if (companyId == null) throw StateError('no active company');
   return ref.watch(catalogRequestRepositoryProvider).get(companyId, id);
+});
+
+final allowedBrandsProvider = FutureProvider.autoDispose<List<AllowedBrand>>((ref) {
+  final companyId = ref.watch(activeCompanyIdProvider);
+  if (companyId == null) throw StateError('no active company');
+  return ref.watch(catalogRequestRepositoryProvider).allowedBrands(companyId);
 });

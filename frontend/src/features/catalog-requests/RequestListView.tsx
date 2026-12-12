@@ -5,7 +5,9 @@ import { catalogRequestApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n/client";
 import { pick } from "@/lib/i18n";
 import { useApiQuery } from "@/hooks/useApiQuery";
+import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Field";
 import { EmptyState } from "@/components/ui/StateMessage";
 import { NoCompany } from "@/features/account/CompanyView";
 import { useActiveCompany } from "@/features/account/MeContext";
@@ -26,6 +28,7 @@ export function RequestListView() {
           <ButtonLink href="/account/catalog-requests/new">{t.catalogRequests.create}</ButtonLink>
         ) : null}
       </div>
+      {active.is_supplier ? <AllowedBrands key={`brands:${active.id}`} id={active.id} /> : null}
       <List key={active.id} id={active.id} />
     </div>
   );
@@ -62,5 +65,29 @@ function List({ id }: { id: number }) {
         )
       }
     </QueryState>
+  );
+}
+
+/** The brands the supplier may choose in a request (allowed by a reviewer). */
+function AllowedBrands({ id }: { id: number }) {
+  const { t } = useI18n();
+  const c = t.catalogRequests;
+  const result = useApiQuery(`company-brands:${id}`, (signal) => catalogRequestApi.brands(id, signal));
+  return (
+    <Card title={c.allowedBrands}>
+      <QueryState result={result}>
+        {(list) =>
+          list.length === 0 ? (
+            <p className="text-sm text-ink-600">{c.allowedBrandsEmpty}</p>
+          ) : (
+            <ul className="flex flex-wrap gap-2">
+              {list.map((b) => (
+                <li key={b.id}><Badge tone="muted">{b.name}</Badge></li>
+              ))}
+            </ul>
+          )
+        }
+      </QueryState>
+    </Card>
   );
 }

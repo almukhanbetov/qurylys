@@ -29,7 +29,7 @@ test("formatPhone and phoneComplete", () => {
 
 const filled: RegistrationForm = {
   role: "buyer", legalForm: "too", bin: "940740000357", name: "ТОО Тест", oked: "46.73.0", vat: "yes", taxRegime: "x",
-  commercialName: "", city: "Алматы", region: "", district: "", locality: "", legalAddress: "ул. 1", actualAddress: "ул. 2", fullName: "Иванов Иван", position: "director",
+  commercialName: "Тест Дүкен", city: "Алматы", region: "", district: "", locality: "", legalAddress: "ул. 1", actualAddress: "ул. 2", fullName: "Иванов Иван", position: "director",
   phone: "+7 (701) 234-56-78", email: "a@b.kz", password: "correct horse battery", consentData: true, consentTerms: true,
 };
 const pdf = {} as File;
@@ -38,7 +38,9 @@ test("validateForm", () => {
   assert.deepEqual(validateForm(filled, { registration: pdf, authority: pdf }, true, null), {});
   assert.deepEqual(validateForm({ ...filled, password: "" }, { registration: pdf, authority: pdf }, false, null), {});
   const e = validateForm({ ...filled, bin: "940740000358", consentTerms: false, commercialName: "" }, { registration: pdf, authority: null }, true, null);
-  assert.deepEqual(e, { bin: "checksum", consentTerms: "required", authorityDoc: "required" });
+  assert.deepEqual(e, { bin: "checksum", commercialName: "required", consentTerms: "required", authorityDoc: "required" });
+  // Spaces only are empty.
+  assert.equal(validateForm({ ...filled, commercialName: "   " }, { registration: pdf, authority: pdf }, true, null).commercialName, "required");
   assert.equal(validateForm({ ...filled, bin: "123" }, { registration: pdf, authority: pdf }, true, null).bin, "invalid");
   assert.equal(validateForm({ ...filled, password: "short" }, { registration: pdf, authority: pdf }, true, null).password, "short");
 });
