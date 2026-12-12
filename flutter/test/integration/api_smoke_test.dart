@@ -106,6 +106,9 @@ void main() {
   late int categoryId;
   late String childSlug;
   late int brandId;
+  // The reviewer of the company's verification request (MRX).
+  late Device mrx;
+  late Map verificationRequest;
 
   setUpAll(() async {
     if (skip != null) return;
@@ -345,6 +348,7 @@ void main() {
         nameKk: 'Жаңа тауар $runId',
         nameRu: 'Новый товар $runId',
         brand: 'Mobile Brand $runId',
+        brandId: brandId,
         unit: 'bag',
         descriptionKk: '',
         descriptionRu: '',
@@ -352,9 +356,44 @@ void main() {
         gtinSourceKind: 'packaging',
         gtinSource: 'Фото упаковки',
       );
+      // A directory brand that is not permitted to the company is refused.
+      await expectLater(
+        owner.requests.create(companyId, fields),
+        throwsA(apiFailure(ApiFailure.forbidden, 'brand_not_allowed')),
+      );
+      expect(await owner.requests.allowedBrands(companyId), isEmpty);
+
+      // The owner sends the company for verification; the reviewer (MRX)
+      // allows the brand from the request card. The decision comes later.
+      await owner.account.createVerification(companyId);
+      final pdf = MultipartFile.fromBytes(utf8.encode('%PDF-1.4\n% mobile test\n%%EOF\n'), filename: 'reg.pdf');
+      await owner.api.post(
+        '/companies/$companyId/verification/documents?kind=registration',
+        body: FormData.fromMap({'file': pdf}),
+      );
+      await owner.account.submitVerification(companyId);
+      expect((await owner.account.verification(companyId)).status, 'in_review');
+      mrx = await registered(email('mrx'), name: 'MRX');
+      final mrxId = (await mrx.account.me()).id;
+      await admin.api.put('/admin/users/$mrxId/mrx', body: {'enabled': true});
+      final list = await mrx.api.get(
+        '/mrx/requests',
+        query: {'status': 'in_review'},
+        parse: (d) => (d as Map)['items'] as List,
+      );
+      verificationRequest = list.cast<Map>().firstWhere((x) => x['company_name'] == 'ТОО Мобиль $runId');
+      await mrx.api.post(
+        '/mrx/requests/${verificationRequest['id']}/brands',
+        body: {
+          'brand_ids': [brandId],
+        },
+      );
+      expect((await owner.requests.allowedBrands(companyId)).map((b) => b.id), [brandId]);
+
       final id = await owner.requests.create(companyId, fields);
       var r = await owner.requests.get(companyId, id);
       expect(r.status, 'draft');
+      expect(r.brandId, brandId);
       await owner.requests.update(
         companyId,
         id,
@@ -363,6 +402,7 @@ void main() {
           nameKk: fields.nameKk,
           nameRu: '${fields.nameRu} (изм.)',
           brand: fields.brand,
+          brandId: fields.brandId,
           unit: fields.unit,
           descriptionKk: '',
           descriptionRu: '',
@@ -400,26 +440,9 @@ void main() {
     });
 
     test('verified by MRX: supplier becomes public and the offer can be published', () async {
-      // Document and submission by the owner (the upload is web-only in the app).
-      await owner.account.createVerification(companyId);
-      final pdf = MultipartFile.fromBytes(utf8.encode('%PDF-1.4\n% mobile test\n%%EOF\n'), filename: 'reg.pdf');
-      await owner.api.post(
-        '/companies/$companyId/verification/documents?kind=registration',
-        body: FormData.fromMap({'file': pdf}),
-      );
-      await owner.account.submitVerification(companyId);
+      // Submitted in the catalogue request test (the upload is web-only in the app).
       expect((await owner.account.verification(companyId)).status, 'in_review');
-
-      final mrxContact = email('mrx');
-      final mrx = await registered(mrxContact, name: 'MRX');
-      final mrxId = (await mrx.account.me()).id;
-      await admin.api.put('/admin/users/$mrxId/mrx', body: {'enabled': true});
-      final list = await mrx.api.get(
-        '/mrx/requests',
-        query: {'status': 'in_review'},
-        parse: (d) => (d as Map)['items'] as List,
-      );
-      final req = list.cast<Map>().firstWhere((x) => x['company_name'] == 'ТОО Мобиль $runId');
+      final req = verificationRequest;
       await mrx.api.post(
         '/mrx/requests/${req['id']}/decision',
         body: {'submission_no': req['submission_no'], 'decision': 'approve', 'comment': ''},
