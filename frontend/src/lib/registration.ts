@@ -53,7 +53,12 @@ export type RegistrationForm = {
   vat: "yes" | "no" | "";
   taxRegime: string;
   commercialName: string;
+  /** Typed city: only while the КАТО classifier is not loaded. */
   city: string;
+  /** КАТО codes; a change of one clears the fields below it. */
+  region: string;
+  district: string;
+  locality: string;
   legalAddress: string;
   actualAddress: string;
   fullName: string;
@@ -66,6 +71,14 @@ export type RegistrationForm = {
 };
 
 export type FieldKey = keyof RegistrationForm | "registrationDoc" | "authorityDoc" | "otherDocs";
+
+/**
+ * What the location fields require for the current choice; null while the
+ * classifier is not loaded, then the city is typed as before. The district is
+ * optional in a city of republican significance (the city is the first
+ * choice); a settlement is required when the district has settlements.
+ */
+export type LocationRules = { district: boolean; locality: boolean } | null;
 
 /** Error keys per field; the page translates them. `needPassword` for a guest. */
 export type FormErrors = Partial<Record<FieldKey, "required" | "invalid" | "checksum" | "short">>;
@@ -93,12 +106,10 @@ export function validateForm(
   f: RegistrationForm,
   files: { registration: File | null; authority: File | null },
   needPassword: boolean,
+  location: LocationRules,
 ): FormErrors {
   const e: FormErrors = {};
-  const required: (keyof RegistrationForm)[] = [
-    "legalForm", "bin", "name", "oked", "vat", "taxRegime", "city", "legalAddress", "actualAddress", "fullName", "position", "phone", "email",
-  ];
-  for (const k of required) if (String(f[k]).trim() === "") e[k] = "required";
+  for (const k of requiredFields(location)) if (String(f[k]).trim() === "") e[k] = "required";
   if (!e.bin && !/^[0-9]{12}$/.test(f.bin)) e.bin = "invalid";
   else if (!e.bin && !binChecksum(f.bin)) e.bin = "checksum";
   if (!e.phone && !phoneComplete(f.phone)) e.phone = "invalid";
@@ -115,6 +126,14 @@ export function validateForm(
   return e;
 }
 
+/** Fields that must not be empty, in the order of the form. */
+export function requiredFields(location: LocationRules): (keyof RegistrationForm)[] {
+  const place: (keyof RegistrationForm)[] = location === null
+    ? ["city"]
+    : ["region", ...(location.district ? ["district" as const] : []), ...(location.locality ? ["locality" as const] : [])];
+  return ["legalForm", "bin", "name", "oked", "vat", "taxRegime", "legalAddress", "actualAddress", ...place, "fullName", "position", "phone", "email"];
+}
+
 /** null when the file can be sent; otherwise the reason. */
 export function fileProblem(file: File): "type" | "size" | null {
   if (!(DOCUMENT_TYPES as readonly string[]).includes(file.type)) return "type";
@@ -125,7 +144,7 @@ export function fileProblem(file: File): "type" | "size" | null {
 /** Server field (invalid_<field>) → form field, for errors shown next to inputs. */
 export const SERVER_FIELDS: Record<string, FieldKey> = {
   legal_form: "legalForm", bin: "bin", name: "name", oked: "oked", vat_payer: "vat", tax_regime: "taxRegime",
-  commercial_name: "commercialName", city: "city", legal_address: "legalAddress", actual_address: "actualAddress",
+  commercial_name: "commercialName", city: "city", location_region: "region", location_district: "district", location_locality: "locality", legal_address: "legalAddress", actual_address: "actualAddress",
   representative_name: "fullName", contact_position: "position", work_phone: "phone", contact_email: "email",
   consent_personal_data: "consentData", consent_terms: "consentTerms", full_name: "fullName", contact: "email", password: "password",
 };

@@ -362,6 +362,24 @@ export type CompanyDetails = {
   commercial_name?: string | null;
   contact_position?: string | null;
   contact_email?: string | null;
+  // Location by КАТО (migration 00017). Omitted or null: the city is the text
+  // above, as before. Sent: the server checks the codes and writes the city.
+  location?: LocationChoice | null;
+};
+
+/** Codes from the top down; "" where nothing is chosen. */
+export type LocationChoice = { region: string; district: string; locality: string };
+export type LocationUnit = {
+  code: string;
+  name_kk: string;
+  name_ru: string;
+  /** A city or village itself: nothing to choose below it. */
+  is_settlement: boolean;
+  /** A settlement must be chosen below this unit. */
+  has_settlements: boolean;
+  /** For a settlement: its rural okrug or city administration. */
+  within_kk?: string;
+  within_ru?: string;
 };
 
 export type RegistrationConsents = { personal_data: boolean; terms: boolean };
@@ -373,7 +391,14 @@ export type RegistrationOptions = {
   contact_positions: string[];
 };
 
-export type Company = CompanyDetails & { id: number; status: "active" | "suspended"; verification: VerificationStatus; role: CompanyRole };
+export type Company = CompanyDetails & {
+  id: number;
+  status: "active" | "suspended";
+  verification: VerificationStatus;
+  role: CompanyRole;
+  /** Names of the chosen location, top down; empty when the city is free text. */
+  location_units: LocationUnit[];
+};
 
 export type CompanyMember = {
   user_id: number;

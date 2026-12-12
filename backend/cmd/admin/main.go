@@ -9,8 +9,8 @@
 //	admin import-brands -file <brands.jsonl> [-apply] [-include-inactive]   # DIDAR brands, dry run by default
 //	admin import-rollback -batch <id> [-apply]                # undo an applied import through its journal
 //	admin import-report -batch <id>                           # counts and every row that was not added
-//	admin load-references -list oked|tax-regimes -file <list.csv> [-apply] [-deactivate-missing] [-allow-test]
-//	                                                          # official ОКЭД and tax regime lists, dry run by default
+//	admin load-references -list oked|tax-regimes|kato -file <list.csv> [-apply] [-deactivate-missing] [-allow-test]
+//	                                                          # official ОКЭД, tax regime and КАТО lists, dry run by default
 //
 // Applying or rolling back an import needs LEGACY_IMPORT_ENABLED=true
 // (docs/migration/didar.md).
@@ -208,7 +208,7 @@ func legacyImport(args []string) error {
 // loadReferences loads a customer-provided list (docs/registration/company-registration.md).
 func loadReferences(args []string) error {
 	fs := flag.NewFlagSet("load-references", flag.ContinueOnError)
-	list := fs.String("list", "", "oked or tax-regimes")
+	list := fs.String("list", "", "oked, tax-regimes or kato")
 	file := fs.String("file", "", "UTF-8 CSV with a header: code, name_kk, name_ru[, sort_order][, is_active]")
 	apply := fs.Bool("apply", false, "write the changes (default: dry run)")
 	deactivate := fs.Bool("deactivate-missing", false, "deactivate active codes that are not in the file")

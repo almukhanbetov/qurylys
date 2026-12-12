@@ -11,6 +11,7 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/database"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/locations"
 	"github.com/qurylys/qurylys/backend/internal/validate"
 )
 
@@ -75,10 +76,10 @@ func (r *Repository) create(ctx context.Context, p auth.Principal, slug string, 
 		g := d.Registration
 		err := tx.QueryRowContext(ctx, `
 			INSERT INTO companies (slug, name, bin, city, legal_address, actual_address, work_phone, representative_name, is_buyer, is_supplier,
-				legal_form, oked, vat_payer, tax_regime, commercial_name, contact_position, contact_email)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17) RETURNING id`,
+				legal_form, oked, vat_payer, tax_regime, commercial_name, contact_position, contact_email, kato_code)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, NULLIF($18, '')) RETURNING id`,
 			slug, d.Name, d.BIN, d.City, d.LegalAddress, d.ActualAddress, d.WorkPhone, d.Representative, d.IsBuyer, d.IsSupplier,
-			g.LegalForm, g.OKED, g.VATPayer, g.TaxRegime, g.CommercialName, g.ContactPosition, g.ContactEmail).Scan(&id)
+			g.LegalForm, g.OKED, g.VATPayer, g.TaxRegime, g.CommercialName, g.ContactPosition, g.ContactEmail, d.kato).Scan(&id)
 		if database.UniqueViolation(err) == "companies_bin_key" {
 			return errBINTaken
 		}
@@ -127,11 +128,26 @@ func (r *Repository) get(ctx context.Context, p auth.Principal, id int64) (Compa
 	err = r.db.QueryRowContext(ctx, `
 		SELECT name, COALESCE(bin, ''), COALESCE(city, ''), COALESCE(legal_address, ''), COALESCE(actual_address, ''),
 			COALESCE(work_phone, ''), COALESCE(representative_name, ''), is_buyer, is_supplier, c.status, v.status,
-			legal_form, oked, vat_payer, tax_regime, commercial_name, contact_position, contact_email
+			legal_form, oked, vat_payer, tax_regime, commercial_name, contact_position, contact_email, COALESCE(kato_code, '')
 		FROM companies c JOIN company_verification v ON v.company_id = c.id WHERE c.id = $1`, id).
 		Scan(&c.Name, &c.BIN, &c.City, &c.LegalAddress, &c.ActualAddress, &c.WorkPhone, &c.Representative, &c.IsBuyer, &c.IsSupplier, &c.Status, &c.Verification,
-			&g.LegalForm, &g.OKED, &g.VATPayer, &g.TaxRegime, &g.CommercialName, &g.ContactPosition, &g.ContactEmail)
-	return c, err
+			&g.LegalForm, &g.OKED, &g.VATPayer, &g.TaxRegime, &g.CommercialName, &g.ContactPosition, &g.ContactEmail, &c.kato)
+	c.LocationUnits = []locations.Unit{}
+	if err != nil || c.kato == "" {
+		return c, err
+	}
+	path, err := locations.Read(ctx, r.db, c.kato)
+	if err != nil || path == nil {
+		return c, err
+	}
+	c.Location, c.LocationUnits = &path.Choice, path.Units
+	return c, nil
+}
+
+func (r *Repository) katoCode(ctx context.Context, id int64) (string, error) {
+	var code string
+	err := r.db.QueryRowContext(ctx, `SELECT COALESCE(kato_code, '') FROM companies WHERE id = $1`, id).Scan(&code)
+	return code, err
 }
 
 func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, d Details) error {
@@ -157,10 +173,13 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, d D
 				work_phone = $7, representative_name = $8, is_buyer = $9, is_supplier = $10,
 				legal_form = COALESCE($11, legal_form), oked = COALESCE($12, oked), vat_payer = COALESCE($13, vat_payer),
 				tax_regime = COALESCE($14, tax_regime), commercial_name = COALESCE($15, commercial_name),
-				contact_position = COALESCE($16, contact_position), contact_email = COALESCE($17, contact_email)
+				contact_position = COALESCE($16, contact_position), contact_email = COALESCE($17, contact_email),
+				-- A checked location replaces the code; a typed city that differs
+				-- from the stored one (older clients) drops it, so the two never disagree.
+				kato_code = CASE WHEN $18 <> '' THEN $18 WHEN city IS DISTINCT FROM $4 THEN NULL ELSE kato_code END
 			WHERE id = $1`,
 			id, d.Name, d.BIN, d.City, d.LegalAddress, d.ActualAddress, d.WorkPhone, d.Representative, d.IsBuyer, d.IsSupplier,
-			g.LegalForm, g.OKED, g.VATPayer, g.TaxRegime, g.CommercialName, g.ContactPosition, g.ContactEmail)
+			g.LegalForm, g.OKED, g.VATPayer, g.TaxRegime, g.CommercialName, g.ContactPosition, g.ContactEmail, d.kato)
 		if database.UniqueViolation(err) == "companies_bin_key" {
 			return errBINTaken
 		}

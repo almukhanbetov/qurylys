@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/locations"
 )
 
 const (
@@ -29,6 +30,7 @@ var (
 	errAlreadyMember  = httpx.NewError(http.StatusConflict, "already_member", "Already a member")
 	errUnknownOKED    = httpx.Invalid("oked", "unknown code")
 	errUnknownRegime  = httpx.Invalid("tax_regime", "unknown tax regime")
+	errNoLocation     = httpx.Invalid("location_region", "is required")
 )
 
 // Details are the fields a company owner fills in.
@@ -42,7 +44,16 @@ type Details struct {
 	Representative string `json:"representative_name"`
 	IsBuyer        bool   `json:"is_buyer"`
 	IsSupplier     bool   `json:"is_supplier"`
+	// Location by КАТО (migration 00017). nil means "not sent": a client that
+	// predates it sends the city as text, as before. When sent, the server
+	// checks the codes and writes the city from the classifier.
+	Location *locations.Choice `json:"location"`
+	// LocationUnits are the names of the chosen location, top down; empty when
+	// the city is free text. Read only: a client that sends back what it read
+	// is not refused, the value is ignored.
+	LocationUnits []locations.Unit `json:"location_units"`
 	Registration
+	kato string // the checked code to store; "" keeps or clears it (see update)
 }
 
 // Registration are the fields of the business registration (migration 00016).

@@ -19,6 +19,7 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/delivery"
 	"github.com/qurylys/qurylys/backend/internal/health"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/locations"
 	"github.com/qurylys/qurylys/backend/internal/middleware"
 	"github.com/qurylys/qurylys/backend/internal/offers"
 	"github.com/qurylys/qurylys/backend/internal/products"
@@ -51,6 +52,7 @@ func New(cfg config.Config, db *sql.DB, log *slog.Logger, sender delivery.Sender
 	offersHandler := offers.NewHandler(offers.NewService(offers.NewRepository(db)), log)
 	offersHandler.Register(v1)
 	suppliers.NewHandler(suppliers.NewRepository(db), log).Register(v1)
+	locations.NewHandler(locations.NewRepository(db), log).Register(v1)
 
 	limiter := ratelimit.New(db)
 	authHandler := auth.NewHandler(auth.NewService(auth.NewRepository(db), sender, limiter, log, cfg.EmailDailyLimit), log, cfg.IsProduction())

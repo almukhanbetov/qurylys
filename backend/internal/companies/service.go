@@ -10,7 +10,9 @@ import (
 	"time"
 
 	"github.com/qurylys/qurylys/backend/internal/auth"
+	"github.com/qurylys/qurylys/backend/internal/database"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/locations"
 	"github.com/qurylys/qurylys/backend/internal/ratelimit"
 	"github.com/qurylys/qurylys/backend/internal/validate"
 )
@@ -124,9 +126,43 @@ func registration(d Details, c Consents) error {
 	return nil
 }
 
+// locate checks a location choice and takes the city from the classifier.
+// keep is the code the company has now (see locations.Resolve).
+func locate(ctx context.Context, q database.Querier, d *Details, keep string) error {
+	if d.Location == nil {
+		return nil
+	}
+	res, err := locations.Resolve(ctx, q, *d.Location, keep)
+	if err != nil {
+		return err
+	}
+	d.Location = &res.Choice
+	d.City, d.kato = res.City, res.Code
+	return nil
+}
+
+// needLocation: the business registration chooses the location from КАТО
+// once the classifier is loaded; until then the city is typed, as before.
+func needLocation(ctx context.Context, q database.Querier, d Details) error {
+	if d.Location != nil {
+		return nil
+	}
+	loaded, err := locations.Loaded(ctx, q)
+	if err != nil {
+		return err
+	}
+	if loaded {
+		return errNoLocation
+	}
+	return nil
+}
+
 // Create makes the company. With consents it is the business registration:
 // the stricter rules of registration apply and the consents are recorded.
 func (s *Service) Create(ctx context.Context, p auth.Principal, d Details, consents *Consents) (int64, error) {
+	if err := locate(ctx, s.repo.db, &d, ""); err != nil {
+		return 0, err
+	}
 	d, err := clean(d)
 	if err != nil {
 		return 0, err
@@ -137,6 +173,9 @@ func (s *Service) Create(ctx context.Context, p auth.Principal, d Details, conse
 	}
 	if consents != nil {
 		if err := registration(d, *consents); err != nil {
+			return 0, err
+		}
+		if err := needLocation(ctx, s.repo.db, d); err != nil {
 			return 0, err
 		}
 	}
@@ -154,11 +193,17 @@ func (s *Service) Check(ctx context.Context, ip string, d Details, c Consents) e
 	if err := s.limit.Hit(ctx, ratelimit.Rule{Key: "company:check:" + ip, Max: 120, Window: time.Hour}); err != nil {
 		return err
 	}
+	if err := locate(ctx, s.repo.db, &d, ""); err != nil {
+		return err
+	}
 	d, err := clean(d)
 	if err != nil {
 		return err
 	}
 	if err := registration(d, c); err != nil {
+		return err
+	}
+	if err := needLocation(ctx, s.repo.db, d); err != nil {
 		return err
 	}
 	return references(ctx, s.repo.db, 0, d.Registration)
@@ -174,6 +219,15 @@ func (s *Service) Update(ctx context.Context, p auth.Principal, id int64, d Deta
 	// Authorise before validating, so a stranger learns nothing from the answer.
 	if _, err := Authorize(ctx, s.repo.db, p, id, true, false); err != nil {
 		return err
+	}
+	if d.Location != nil {
+		keep, err := s.repo.katoCode(ctx, id)
+		if err != nil {
+			return err
+		}
+		if err := locate(ctx, s.repo.db, &d, keep); err != nil {
+			return err
+		}
 	}
 	d, err := clean(d)
 	if err != nil {

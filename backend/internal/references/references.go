@@ -1,6 +1,7 @@
 // Package references loads the official reference lists used by business
-// registration: ОКЭД codes (oked_codes) and tax regimes (tax_regimes). The
-// lists come from the customer as CSV files (docs/registration/company-registration.md).
+// registration: ОКЭД codes (oked_codes), tax regimes (tax_regimes) and the
+// КАТО classifier of locations (kato_units). The lists are CSV files in
+// deploy/references (docs/registration/company-registration.md, locations.md).
 //
 // Loading is a dry run unless Apply is set. It adds and updates rows, never
 // deletes them: a code may be in use by companies. Codes that are absent from
@@ -26,6 +27,7 @@ import (
 
 	"github.com/qurylys/qurylys/backend/internal/audit"
 	"github.com/qurylys/qurylys/backend/internal/database"
+	"github.com/qurylys/qurylys/backend/internal/locations"
 )
 
 type Kind string
@@ -33,26 +35,33 @@ type Kind string
 const (
 	OKED       Kind = "oked"
 	TaxRegimes Kind = "tax-regimes"
+	KATO       Kind = "kato"
 )
 
 func ParseKind(s string) (Kind, error) {
 	switch Kind(s) {
-	case OKED, TaxRegimes:
+	case OKED, TaxRegimes, KATO:
 		return Kind(s), nil
 	}
-	return "", fmt.Errorf("unknown list %q: use oked or tax-regimes", s)
+	return "", fmt.Errorf("unknown list %q: use oked, tax-regimes or kato", s)
 }
 
 func (k Kind) table() string {
-	if k == OKED {
+	switch k {
+	case OKED:
 		return "oked_codes"
+	case KATO:
+		return "kato_units"
 	}
 	return "tax_regimes"
 }
 
 func (k Kind) companyColumn() string {
-	if k == OKED {
+	switch k {
+	case OKED:
 		return "oked"
+	case KATO:
+		return "kato_code"
 	}
 	return "tax_regime"
 }
@@ -64,6 +73,10 @@ type Row struct {
 	NameRU    string
 	SortOrder int // tax regimes only
 	Active    bool
+	// КАТО only, worked out from the codes and names of the whole file.
+	Parent     string
+	Level      int
+	Settlement bool
 }
 
 // Problem is a row that makes the whole file unusable.
@@ -119,6 +132,7 @@ var (
 	// divisions, groups and classes with or without dots (stat.gov.kz writes 01, 011, 0111).
 	okedLevel   = regexp.MustCompile(`^([A-UА-Я]|[0-9]{1,4}|[0-9]{2}\.[0-9]|[0-9]{2}\.[0-9]{2})$`)
 	regimeRe    = regexp.MustCompile(`^[a-z0-9_]{1,40}$`)
+	katoRe      = regexp.MustCompile(`^[0-9]{9}$`)
 	spaces      = regexp.MustCompile(`\s+`)
 	errProblems = errors.New("the file has problems, nothing was loaded")
 )
@@ -129,6 +143,7 @@ const maxName = 500
 //
 //	oked:        code;name_kk;name_ru[;is_active]   (the stat.gov.kz CSV CODE,NAME_KZ,NAME_RU is accepted as is)
 //	tax-regimes: code;name_kk;name_ru[;sort_order][;is_active]
+//	kato:        code;name_kk;name_ru[;is_active]   (the stat.gov.kz table te,…,kaz_name,rus_name,… is accepted as is)
 func Parse(kind Kind, r io.Reader) (rows []Row, skipped []Skip, problems []Problem, sum string, err error) {
 	data, err := io.ReadAll(io.LimitReader(r, 32<<20))
 	if err != nil {
@@ -156,8 +171,13 @@ func Parse(kind Kind, r io.Reader) (rows []Row, skipped []Skip, problems []Probl
 	col := map[string]int{}
 	for i, name := range records[0] {
 		name = strings.ToLower(strings.TrimSpace(name))
-		if name == "name_kz" { // the stat.gov.kz file (ОКЭД НК РК 03-2019) spells it so
+		switch name { // the stat.gov.kz files spell them so (ОКЭД НК РК 03-2019, КАТО НК РК 11-2025)
+		case "name_kz", "kaz_name":
 			name = "name_kk"
+		case "rus_name":
+			name = "name_ru"
+		case "te":
+			name = "code"
 		}
 		col[name] = i
 	}
@@ -197,6 +217,11 @@ func Parse(kind Kind, r io.Reader) (rows []Row, skipped []Skip, problems []Probl
 			}
 			if !okedRe.MatchString(code) {
 				bad("code %q: expected NN.NN.N, e.g. 46.73.2", code)
+				continue
+			}
+		case KATO:
+			if !katoRe.MatchString(code) {
+				bad("code %q: expected 9 digits", code)
 				continue
 			}
 		case TaxRegimes:
@@ -240,7 +265,30 @@ func Parse(kind Kind, r io.Reader) (rows []Row, skipped []Skip, problems []Probl
 		seen[code] = line
 		rows = append(rows, row)
 	}
+	if kind == KATO {
+		problems = append(problems, katoTree(rows, seen)...)
+	}
 	return rows, skipped, problems, sum, nil
+}
+
+// katoTree gives every unit its level, its parent — the nearest unit of the
+// file above it — and whether it is a settlement.
+func katoTree(rows []Row, seen map[string]int) (problems []Problem) {
+	for i := range rows {
+		r := &rows[i]
+		r.Level = locations.Level(r.Code)
+		r.Settlement = locations.IsSettlement(r.Code, r.NameKK, r.NameRU)
+		for _, a := range locations.Ancestors(r.Code) {
+			if _, ok := seen[a]; ok {
+				r.Parent = a
+				break
+			}
+		}
+		if r.Level > 1 && r.Parent == "" {
+			problems = append(problems, Problem{r.Line, "code " + r.Code + ": no unit above it in the file"})
+		}
+	}
+	return problems
 }
 
 // IsTest tells test rows from real ones; they never go to production.
@@ -251,8 +299,11 @@ func IsTest(kind Kind, r Row) bool {
 			return true
 		}
 	}
-	if kind == OKED {
+	switch kind {
+	case OKED:
 		return strings.HasPrefix(r.Code, "99.99.")
+	case KATO:
+		return strings.HasPrefix(r.Code, "9") // regions are numbered up to 79
 	}
 	return strings.HasPrefix(r.Code, "test")
 }
@@ -303,6 +354,12 @@ func describe(kind Kind, r Row) string {
 	if kind == TaxRegimes {
 		s += " | " + strconv.Itoa(r.SortOrder)
 	}
+	if kind == KATO {
+		s += " | parent " + r.Parent
+		if r.Settlement {
+			s += " | settlement"
+		}
+	}
 	if !r.Active {
 		s += " | inactive"
 	}
@@ -310,11 +367,14 @@ func describe(kind Kind, r Row) string {
 }
 
 func compare(ctx context.Context, tx *sql.Tx, kind Kind, rows []Row, rep *Report) error {
-	order := "0"
-	if kind == TaxRegimes {
-		order = "sort_order"
+	extra := "0, is_active, '', FALSE"
+	switch kind {
+	case TaxRegimes:
+		extra = "sort_order, is_active, '', FALSE"
+	case KATO:
+		extra = "0, is_active, COALESCE(parent_code, ''), is_settlement"
 	}
-	q, err := tx.QueryContext(ctx, `SELECT code, name_kk, name_ru, `+order+`, is_active FROM `+kind.table()+` ORDER BY code`)
+	q, err := tx.QueryContext(ctx, `SELECT code, name_kk, name_ru, `+extra+` FROM `+kind.table()+` ORDER BY code`)
 	if err != nil {
 		return err
 	}
@@ -322,7 +382,7 @@ func compare(ctx context.Context, tx *sql.Tx, kind Kind, rows []Row, rep *Report
 	have := map[string]stored{}
 	for q.Next() {
 		var r Row
-		if err := q.Scan(&r.Code, &r.NameKK, &r.NameRU, &r.SortOrder, &r.Active); err != nil {
+		if err := q.Scan(&r.Code, &r.NameKK, &r.NameRU, &r.SortOrder, &r.Active, &r.Parent, &r.Settlement); err != nil {
 			return err
 		}
 		have[r.Code] = stored{describe(kind, r), r.Active}
@@ -361,6 +421,12 @@ func compare(ctx context.Context, tx *sql.Tx, kind Kind, rows []Row, rep *Report
 }
 
 func apply(ctx context.Context, tx *sql.Tx, kind Kind, rows []Row, rep *Report, opt Options) error {
+	if kind == KATO {
+		if err := applyKATO(ctx, tx, rows); err != nil {
+			return err
+		}
+		rows = nil
+	}
 	for _, r := range rows {
 		var err error
 		if kind == OKED {
@@ -396,6 +462,29 @@ func apply(ctx context.Context, tx *sql.Tx, kind Kind, rows []Row, rep *Report, 
 		"list": string(kind), "sha256": rep.SHA256, "rows": rep.Rows, "added": len(rep.Added),
 		"changed": len(rep.Changed), "deactivated": rep.Deactivated,
 	}})
+}
+
+// applyKATO writes the classifier in one statement: some 15 000 rows. The
+// parent reference is checked at commit, so the order of rows does not matter.
+func applyKATO(ctx context.Context, tx *sql.Tx, rows []Row) error {
+	n := len(rows)
+	codes, parents, kk, ru := make([]string, n), make([]string, n), make([]string, n), make([]string, n)
+	levels, settlement, active := make([]int64, n), make([]bool, n), make([]bool, n)
+	for i, r := range rows {
+		codes[i], parents[i], kk[i], ru[i] = r.Code, r.Parent, r.NameKK, r.NameRU
+		levels[i], settlement[i], active[i] = int64(r.Level), r.Settlement, r.Active
+	}
+	_, err := tx.ExecContext(ctx, `
+		INSERT INTO kato_units (code, parent_code, level, is_settlement, name_kk, name_ru, is_active)
+		SELECT c, NULLIF(p, ''), l, s, k, r, a
+		FROM unnest($1::text[], $2::text[], $3::smallint[], $4::boolean[], $5::text[], $6::text[], $7::boolean[]) AS x(c, p, l, s, k, r, a)
+		ON CONFLICT (code) DO UPDATE SET parent_code = EXCLUDED.parent_code, level = EXCLUDED.level,
+			is_settlement = EXCLUDED.is_settlement, name_kk = EXCLUDED.name_kk, name_ru = EXCLUDED.name_ru, is_active = EXCLUDED.is_active`,
+		codes, parents, levels, settlement, kk, ru, active)
+	if err != nil {
+		return fmt.Errorf("kato: %w", err)
+	}
+	return nil
 }
 
 // Write prints the report for a person.
