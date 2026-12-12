@@ -4,7 +4,7 @@
 
 Пилот (разделы 5–6) шёл на синтетическом наборе с префиксом «ТЕСТ». 06.12.2026 по указанию владельца проекта проверен реальный дамп DIDAR (раздел 6а) — только локально, к рабочим базам подключений не было.
 
-Редактор брендов по образцу DIDAR (поля, логотип, статус) — [didar-brand-admin.md](didar-brand-admin.md). Вход с кодом роли — [didar-login.md](didar-login.md).
+Редактор брендов по образцу DIDAR (поля, логотип, статус) — [didar-brand-admin.md](didar-brand-admin.md). Вход с кодом роли — [didar-login.md](didar-login.md). Вместо `geo_units` DIDAR использован официальный КАТО — [registration/locations.md](../registration/locations.md).
 
 ## 1. Аудит
 

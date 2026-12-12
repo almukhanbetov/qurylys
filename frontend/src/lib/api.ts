@@ -36,6 +36,7 @@ import type {
   Company,
   CompanyDetails,
   RegistrationConsents,
+  LocationUnit,
   RegistrationOptions,
   CompanyInvitation,
   CompanyMember,
@@ -218,6 +219,15 @@ export const companyApi = {
   invite: (id: number, contact: string) => post(`/companies/${id}/invitations`, { contact }),
   cancelInvitation: (id: number, invitationId: number) =>
     request<void>(`/companies/${id}/invitations/${invitationId}`, { method: "DELETE" }),
+};
+
+export const locationsApi = {
+  /** Regions and cities of republican significance, or the units below `parent`. */
+  children: (parent: string, signal?: AbortSignal) =>
+    request<LocationUnit[]>(parent ? `/locations?parent=${encodeURIComponent(parent)}` : "/locations", { signal }),
+  /** Settlements below a district or city administration. */
+  settlements: (under: string, signal?: AbortSignal) =>
+    request<LocationUnit[]>(`/locations?settlements=${encodeURIComponent(under)}`, { signal }),
 };
 
 export const registrationApi = {

@@ -53,6 +53,7 @@
 | PUT `/me/active-company` | выбор компании |
 | GET `/me/invitations`, POST `/me/invitations/:id/accept` и `/decline` | приглашения мне |
 | POST `/companies`, GET и PUT `/companies/:id` | компания; `POST` принимает `consents` — тогда действуют правила бизнес-регистрации ([регистрация](registration/company-registration.md)) |
+| GET `/locations`, `?parent=`, `?settlements=` | публично: КАТО для полей «Область / Район / Населённый пункт» ([locations.md](registration/locations.md)) |
 | GET `/registration/options`, POST `/registration/check` | публично: справочники ОКЭД/налоговых режимов, предварительная проверка формы регистрации (не раскрывает занятость БИН) |
 | GET `/companies/:id/members`, PATCH и DELETE `/companies/:id/members/:userId` | состав |
 | GET и POST `/companies/:id/invitations`, DELETE `/companies/:id/invitations/:invitationId` | приглашения |

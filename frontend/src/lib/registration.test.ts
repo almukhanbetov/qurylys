@@ -29,18 +29,33 @@ test("formatPhone and phoneComplete", () => {
 
 const filled: RegistrationForm = {
   role: "buyer", legalForm: "too", bin: "940740000357", name: "ТОО Тест", oked: "46.73.0", vat: "yes", taxRegime: "x",
-  commercialName: "", city: "Алматы", legalAddress: "ул. 1", actualAddress: "ул. 2", fullName: "Иванов Иван", position: "director",
+  commercialName: "", city: "Алматы", region: "", district: "", locality: "", legalAddress: "ул. 1", actualAddress: "ул. 2", fullName: "Иванов Иван", position: "director",
   phone: "+7 (701) 234-56-78", email: "a@b.kz", password: "correct horse battery", consentData: true, consentTerms: true,
 };
 const pdf = {} as File;
 
 test("validateForm", () => {
-  assert.deepEqual(validateForm(filled, { registration: pdf, authority: pdf }, true), {});
-  assert.deepEqual(validateForm({ ...filled, password: "" }, { registration: pdf, authority: pdf }, false), {});
-  const e = validateForm({ ...filled, bin: "940740000358", consentTerms: false, commercialName: "" }, { registration: pdf, authority: null }, true);
+  assert.deepEqual(validateForm(filled, { registration: pdf, authority: pdf }, true, null), {});
+  assert.deepEqual(validateForm({ ...filled, password: "" }, { registration: pdf, authority: pdf }, false, null), {});
+  const e = validateForm({ ...filled, bin: "940740000358", consentTerms: false, commercialName: "" }, { registration: pdf, authority: null }, true, null);
   assert.deepEqual(e, { bin: "checksum", consentTerms: "required", authorityDoc: "required" });
-  assert.equal(validateForm({ ...filled, bin: "123" }, { registration: pdf, authority: pdf }, true).bin, "invalid");
-  assert.equal(validateForm({ ...filled, password: "short" }, { registration: pdf, authority: pdf }, true).password, "short");
+  assert.equal(validateForm({ ...filled, bin: "123" }, { registration: pdf, authority: pdf }, true, null).bin, "invalid");
+  assert.equal(validateForm({ ...filled, password: "short" }, { registration: pdf, authority: pdf }, true, null).password, "short");
+});
+
+test("validateForm: location by КАТО", () => {
+  const docs = { registration: pdf, authority: pdf };
+  const kato = { ...filled, city: "" };
+  // Oblast → district → village: each level required in turn.
+  assert.deepEqual(validateForm(kato, docs, false, { district: true, locality: false }), { region: "required", district: "required" });
+  assert.deepEqual(validateForm({ ...kato, region: "100000000", district: "103200000" }, docs, false, { district: true, locality: true }),
+    { locality: "required" });
+  assert.deepEqual(
+    validateForm({ ...kato, region: "100000000", district: "103200000", locality: "103230100" }, docs, false, { district: true, locality: true }), {});
+  // Almaty: the city is the first choice, its district is optional.
+  assert.deepEqual(validateForm({ ...kato, region: "750000000" }, docs, false, { district: false, locality: false }), {});
+  // The classifier is not loaded: the city is typed.
+  assert.deepEqual(validateForm(kato, docs, false, null), { city: "required" });
 });
 
 test("requiredDocuments: the form's rule for ИП and ТОО", () => {

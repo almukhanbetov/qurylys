@@ -73,7 +73,7 @@ func TestParseTaxRegimes(t *testing.T) {
 // The test lists for local stands are all marked as test data, so they can
 // never be loaded without -allow-test.
 func TestFixturesAreTestData(t *testing.T) {
-	for kind, file := range map[Kind]string{OKED: "testdata/oked-test.csv", TaxRegimes: "testdata/tax-regimes-test.csv"} {
+	for kind, file := range map[Kind]string{OKED: "testdata/oked-test.csv", TaxRegimes: "testdata/tax-regimes-test.csv", KATO: "testdata/kato-test.csv"} {
 		f, err := os.Open(file)
 		if err != nil {
 			t.Fatal(err)
@@ -88,5 +88,74 @@ func TestFixturesAreTestData(t *testing.T) {
 				t.Fatalf("%s: %s is not marked as test data", file, r.Code)
 			}
 		}
+	}
+}
+
+// The official КАТО of stat.gov.kz as stored in deploy/references: every unit
+// finds its parent, settlements are told from administrative units, and the
+// cities of republican significance hold their districts directly.
+func TestParseOfficialKATO(t *testing.T) {
+	f, err := os.Open("../../../deploy/references/kato-nk-rk-11-2025-2026-11-17.csv")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	rows, skipped, problems, _, err := Parse(KATO, f)
+	if err != nil || len(problems) > 0 || len(skipped) > 0 {
+		t.Fatalf("%v %+v %+v", err, problems, skipped)
+	}
+	by := map[string]Row{}
+	settlements, regions := 0, 0
+	for _, r := range rows {
+		by[r.Code] = r
+		if r.Settlement {
+			settlements++
+		}
+		if r.Level == 1 {
+			regions++
+		}
+		if IsTest(KATO, r) {
+			t.Fatalf("%s looks like test data", r.Code)
+		}
+	}
+	if len(rows) != 15585 || regions != 20 || settlements != 13019 {
+		t.Fatalf("rows %d regions %d settlements %d", len(rows), regions, settlements)
+	}
+	// No settlement has units below it.
+	for _, r := range rows {
+		if p, ok := by[r.Parent]; ok && p.Settlement && p.Level > 1 {
+			t.Fatalf("%s is below the settlement %s", r.Code, p.Code)
+		}
+	}
+	for code, want := range map[string]struct {
+		parent     string
+		settlement bool
+	}{
+		"750000000": {"", true},           // Алматы қ.
+		"751110000": {"750000000", false}, // Алмалы ауданы: no level 2 in between
+		"100000000": {"", false},          // Абай облысы
+		"101000000": {"100000000", false}, // Семей Қ.Ә.
+		"101010000": {"101000000", true},  // Семей қ.
+		"103230000": {"103200000", false}, // Қараауыл а.о.
+		"103230100": {"103230000", true},  // Қараауыл а.
+	} {
+		r := by[code]
+		if r.Parent != want.parent || r.Settlement != want.settlement {
+			t.Fatalf("%s: %+v", code, r)
+		}
+	}
+}
+
+func TestParseKATOProblems(t *testing.T) {
+	in := "code,name_kk,name_ru\n910000000,ТЕСТ облысы,ТЕСТ область\n" +
+		"913230100,ТЕСТ а.,с.ТЕСТ\n" + // its district and okrug are absent: belongs to the region
+		"920000100,ТЕСТ а.,с.ТЕСТ\n" + // no region 92
+		"12345,Қате,Ошибка\n"
+	rows, _, problems, _, err := Parse(KATO, strings.NewReader(in))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(rows) != 3 || rows[1].Parent != "910000000" || len(problems) != 2 {
+		t.Fatalf("rows %+v problems %+v", rows, problems)
 	}
 }
