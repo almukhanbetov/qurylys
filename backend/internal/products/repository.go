@@ -50,7 +50,7 @@ func statsJoin(supplier string) string {
 	}
 	return `
 	LEFT JOIN LATERAL (
-		SELECT MIN(o.price_tiyn) AS min_price_tiyn, COUNT(*) AS offer_count
+		SELECT MIN(o.price_tiyn) AS min_price_tiyn, COUNT(*) AS offer_count, SUM(o.stock_quantity) AS stock_quantity
 		FROM ` + offers.PublicView + ` o
 		WHERE o.product_id = p.id AND ` + offers.RetailInStock + real + `
 	) os ON TRUE
@@ -61,7 +61,8 @@ func statsJoin(supplier string) string {
 	) ds ON TRUE`
 }
 
-const statsColumns = `os.min_price_tiyn, COALESCE(os.offer_count, 0), ds.min_price_tiyn, COALESCE(ds.offer_count, 0)`
+const statsColumns = `os.min_price_tiyn, COALESCE(os.offer_count, 0), ds.min_price_tiyn, COALESCE(ds.offer_count, 0), os.stock_quantity::text,
+			p.attributes, p.created_at`
 
 func setStats(it *ListItem, minPrice, demoMin sql.NullInt64) {
 	if minPrice.Valid {
@@ -125,6 +126,25 @@ func buildWhere(f ListFilter) (cte string, where string, b *queryBuilder) {
 		conds = append(conds, "EXISTS (SELECT 1 FROM "+offers.PublicView+" so WHERE so.product_id = p.id AND so.supplier_company_id = "+b.arg(f.SupplierID)+")")
 	}
 
+	if f.GTIN != "" {
+		conds = append(conds, "p.gtin = "+b.arg(f.GTIN))
+	}
+
+	// The same offers as MinPrice, so the filter agrees with the shown price.
+	if f.InStock || f.PriceMin > 0 || f.PriceMax > 0 {
+		from := "FROM " + offers.PublicView + " o WHERE o.product_id = p.id AND " + offers.RetailInStock
+		if f.SupplierID > 0 {
+			from += " AND o.supplier_company_id = " + b.arg(f.SupplierID)
+		}
+		conds = append(conds, "EXISTS (SELECT 1 "+from+")")
+		if f.PriceMin > 0 {
+			conds = append(conds, "(SELECT MIN(o.price_tiyn) "+from+") >= "+b.arg(f.PriceMin))
+		}
+		if f.PriceMax > 0 {
+			conds = append(conds, "(SELECT MIN(o.price_tiyn) "+from+") <= "+b.arg(f.PriceMax))
+		}
+	}
+
 	// Seller articles are searched only among public offers: a hidden offer
 	// changes neither the result nor the total (C3).
 	for _, term := range f.Terms {
@@ -184,12 +204,16 @@ func (r *Repository) List(ctx context.Context, f ListFilter) ([]ListItem, int, e
 	for rows.Next() {
 		var it ListItem
 		var minPrice, demoMin sql.NullInt64
+		var attrs []byte
 		if err := rows.Scan(&it.ID, &it.Slug, &it.CatalogNo, &it.GTIN, &it.NameKK, &it.NameRU, &it.Brand, &it.BrandID, &it.Unit, &it.IsDemo,
 			&it.Category.ID, &it.Category.Slug, &it.Category.NameKK, &it.Category.NameRU,
-			&minPrice, &it.OfferCount, &demoMin, &it.DemoOfferCount); err != nil {
+			&minPrice, &it.OfferCount, &demoMin, &it.DemoOfferCount, &it.StockQuantity, &attrs, &it.CreatedAt); err != nil {
 			return nil, 0, fmt.Errorf("scan product: %w", err)
 		}
 		setStats(&it, minPrice, demoMin)
+		if it.Attributes, err = decodeAttributes(attrs); err != nil {
+			return nil, 0, fmt.Errorf("decode attributes of product %d: %w", it.ID, err)
+		}
 		items = append(items, it)
 	}
 	return items, total, rows.Err()
@@ -223,7 +247,7 @@ func (r *Repository) Get(ctx context.Context, id int64) (*Detail, error) {
 		SELECT p.id, p.slug, p.catalog_no, p.gtin, p.name_kk, p.name_ru, p.brand, ` + publicBrandIDSQL + `, p.unit, p.is_demo,
 			cat.id, cat.slug, cat.name_kk, cat.name_ru,
 			` + statsColumns + `,
-			p.description_kk, p.description_ru, p.attributes, p.updated_at
+			p.description_kk, p.description_ru, p.updated_at
 		FROM products p
 		JOIN categories cat ON cat.id = p.category_id`
 
@@ -234,8 +258,8 @@ func (r *Repository) Get(ctx context.Context, id int64) (*Detail, error) {
 		WHERE p.id = $1 AND `+PublicCardSQL, id).Scan(
 		&d.ID, &d.Slug, &d.CatalogNo, &d.GTIN, &d.NameKK, &d.NameRU, &d.Brand, &d.BrandID, &d.Unit, &d.IsDemo,
 		&d.Category.ID, &d.Category.Slug, &d.Category.NameKK, &d.Category.NameRU,
-		&minPrice, &d.OfferCount, &demoMin, &d.DemoOfferCount,
-		&d.DescriptionKK, &d.DescriptionRU, &attrs, &d.UpdatedAt)
+		&minPrice, &d.OfferCount, &demoMin, &d.DemoOfferCount, &d.StockQuantity, &attrs, &d.CreatedAt,
+		&d.DescriptionKK, &d.DescriptionRU, &d.UpdatedAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
 	}

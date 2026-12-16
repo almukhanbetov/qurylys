@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { getI18n } from "@/lib/i18n/server";
 import { api } from "@/lib/api";
 import { CatalogView } from "@/features/catalog/CatalogView";
-import { ProductGridSkeleton } from "@/components/ui/Skeleton";
+import { CatalogGridSkeleton } from "@/features/catalog/CatalogCard";
 
 export const dynamic = "force-dynamic";
 
@@ -18,9 +18,9 @@ export default async function CatalogPage() {
   const categories = await api.categoryTree();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6">
       {/* useSearchParams in CatalogView needs a Suspense boundary. */}
-      <Suspense fallback={<ProductGridSkeleton count={8} label={t.common.loading} />}>
+      <Suspense fallback={<CatalogGridSkeleton label={t.common.loading} />}>
         <CatalogView categories={categories} />
       </Suspense>
     </div>

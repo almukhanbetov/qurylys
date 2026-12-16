@@ -184,6 +184,51 @@ func TestHiddenBrandIsNotPublic(t *testing.T) {
 	}
 }
 
+// The brand block of the catalogue (A10): published brands with or without
+// products and their logos; nothing else about a brand, nothing of a hidden one.
+func TestCatalogBrands(t *testing.T) {
+	requireDB(t)
+	mgr := withPermission(t, auth.PermCatalogBrands)
+	var b struct{ ID int64 }
+	mgr.do("POST", "/admin/brands", m{"name": "Каталог Бренд Тест", "country": "Секрет", "official_distributor": "Секрет"}, 201, "", &b)
+	path := fmt.Sprintf("/brands/%d/logo", b.ID)
+	entry := func() (found bool, logo *string) {
+		var list []struct {
+			ID   int64
+			Logo *string
+		}
+		get(t, "/api/v1/catalog/brands", 200, &list)
+		for _, x := range list {
+			if x.ID == b.ID {
+				return true, x.Logo
+			}
+		}
+		return false, nil
+	}
+	if ok, logo := entry(); !ok || logo != nil {
+		t.Fatalf("a published brand without products is listed: %v %v", ok, logo)
+	}
+	get(t, "/api/v1"+path, 404, nil)
+	logo := pngLogo(t)
+	mgr.upload(fmt.Sprintf("/admin/brands/%d/logo?version=1", b.ID), "logo.png", logo, 200, "")
+	if ok, v := entry(); !ok || v == nil || len(*v) != 16 {
+		t.Fatal("the logo key is listed")
+	}
+	w := (&client{t: t}).send((&client{t: t}).request("GET", path, nil))
+	if w.Code != 200 || !bytes.Equal(w.Body.Bytes(), logo) || w.Header().Get("Content-Type") != "image/png" ||
+		w.Header().Get("X-Content-Type-Options") != "nosniff" || w.Header().Get("Cache-Control") != "public, max-age=3600" {
+		t.Fatalf("public logo: %d %v", w.Code, w.Header())
+	}
+	if _, _, body := rawGet(t, "/catalog/brands"); strings.Contains(body, "Секрет") {
+		t.Fatal("brand details must stay private")
+	}
+	mgr.do("PUT", fmt.Sprintf("/admin/brands/%d", b.ID), m{"version": 2, "is_published": false}, 200, "", nil)
+	if ok, _ := entry(); ok {
+		t.Fatal("a hidden brand must not be listed")
+	}
+	get(t, "/api/v1"+path, 404, nil)
+}
+
 // An imported brand keeps its id and card link when edited; a rollback then
 // keeps it as changed after import. Inactive DIDAR brands come in hidden.
 func TestImportedBrandEditing(t *testing.T) {

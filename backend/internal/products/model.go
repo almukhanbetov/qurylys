@@ -47,6 +47,11 @@ type ListItem struct {
 	// with a "demo price" label and never compared with real prices.
 	DemoMinPrice   *Money `json:"demo_min_price"`
 	DemoOfferCount int    `json:"demo_offer_count"`
+	// StockQuantity is the total stock, in base units, of the offers counted in
+	// OfferCount; null when there are none.
+	StockQuantity *string     `json:"stock_quantity"`
+	Attributes    []Attribute `json:"attributes"`
+	CreatedAt     time.Time   `json:"created_at"`
 }
 
 type Attribute struct {
@@ -59,9 +64,8 @@ type Attribute struct {
 // Detail is the full product card for GET /products/:id.
 type Detail struct {
 	ListItem
-	DescriptionKK string      `json:"description_kk"`
-	DescriptionRU string      `json:"description_ru"`
-	Attributes    []Attribute `json:"attributes"`
+	DescriptionKK string `json:"description_kk"`
+	DescriptionRU string `json:"description_ru"`
 	// CategoryPath goes from the root category down to the product's category.
 	CategoryPath []CategoryRef `json:"category_path"`
 	UpdatedAt    time.Time     `json:"updated_at"`
@@ -96,9 +100,16 @@ type ListFilter struct {
 	// SupplierID: only cards with a public offer of this supplier; price and
 	// count are then that supplier's own (0 = any).
 	SupplierID int64
-	Sort       Sort
-	Page       int
-	PageSize   int
+	// GTIN: the 14-digit form of a scanned or typed barcode, exact match ("" = any).
+	GTIN string
+	// PriceMin and PriceMax limit MinPrice, in tiyn (0 = no limit). Cards
+	// without real offers in stock, demo cards included, never match (R7).
+	PriceMin, PriceMax int64
+	// InStock: only cards with a real public offer whose retail level is in stock.
+	InStock  bool
+	Sort     Sort
+	Page     int
+	PageSize int
 }
 
 type Page struct {

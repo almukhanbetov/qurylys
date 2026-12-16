@@ -8,6 +8,7 @@ import type {
   AdminUserItem,
   AllowedBrand,
   Brand,
+  CatalogBrand,
   BrandInput,
   BrandOption,
   CardFields,
@@ -132,6 +133,12 @@ export type ProductQuery = {
   brand?: number;
   /** Cards with a public offer of this supplier, at its own prices. */
   supplier?: number;
+  /** Barcode, 8, 12, 13 or 14 digits. */
+  gtin?: string;
+  /** Limits of the shown price "from", in tiyn; real offers only. */
+  priceMin?: number;
+  priceMax?: number;
+  inStock?: boolean;
   sort?: ProductSort;
   page?: number;
   pageSize?: number;
@@ -143,6 +150,10 @@ export function productQueryString(q: ProductQuery): string {
   if (q.category) p.set("category", q.category);
   if (q.brand) p.set("brand", String(q.brand));
   if (q.supplier) p.set("supplier", String(q.supplier));
+  if (q.gtin) p.set("gtin", q.gtin);
+  if (q.priceMin) p.set("price_min", String(q.priceMin));
+  if (q.priceMax) p.set("price_max", String(q.priceMax));
+  if (q.inStock) p.set("in_stock", "true");
   if (q.sort) p.set("sort", q.sort);
   if (q.page && q.page > 1) p.set("page", String(q.page));
   if (q.pageSize) p.set("page_size", String(q.pageSize));
@@ -159,6 +170,8 @@ export const api = {
     request<Offer[]>(`/products/${productId}/offers`, { signal }),
   brands: (q: string, page: number, signal?: AbortSignal) =>
     request<PublicBrandPage>(`/brands?${new URLSearchParams({ q, page: String(page) })}`, { signal }),
+  catalogBrands: (signal?: AbortSignal) => request<CatalogBrand[]>("/catalog/brands", { signal }),
+  brandLogoUrl: (id: number, logo: string) => `${baseUrl()}/brands/${id}/logo?v=${logo}`,
   brand: (id: number, signal?: AbortSignal) => request<PublicBrand>(`/brands/${id}`, { signal }),
   suppliers: (q: string, city: string, page: number, signal?: AbortSignal) =>
     request<PublicSupplierPage>(`/suppliers?${new URLSearchParams({ q, city, page: String(page) })}`, { signal }),

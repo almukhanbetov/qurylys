@@ -145,6 +145,8 @@ CI прогоняет интеграционные тесты на обеих р
 | GET `/brands?q=&page=` | `id`, `name`, `product_count`; по 24 | только опубликованные бренды с публичной карточкой, привязанной через `brand_id`; тексты без привязки не участвуют |
 | GET `/brands/:id` | то же для одного | 404 `brand_not_found`, если публичных карточек нет |
 | GET `/products?brand=:id` | список каталога | только привязанные публичные карточки; `brand_id` есть и в ответах товара |
+| GET `/catalog/brands` | `id`, `name`, `product_count`, `logo` (ключ версии файла или `null`); весь список, сначала с логотипом | все опубликованные бренды, в том числе без карточек (A10); `no-store` |
+| GET `/brands/:id/logo` | файл логотипа; кэш 1 час, адрес с `?v=<logo>` | только опубликованный бренд с логотипом, иначе 404 `logo_not_found` |
 | GET `/suppliers?q=&city=&page=` | `id`, `name`, `city`, `verified`; `cities` для фильтра; по 24 | `suppliers.PublicSupplierSQL`: `is_supplier`, `status = 'active'`, `verified_request_id IS NOT NULL`, не демо; `Cache-Control: no-store` |
 | GET `/suppliers/:id` | одна запись | одинаковый 404 `supplier_not_found` для несуществующей, непроверенной, приостановленной, демо и компании без направления |
 
@@ -176,3 +178,19 @@ CI прогоняет интеграционные тесты на обеих р
 **Кэш:** `/products`, `/products/:id`, `/products/:id/offers`, `/suppliers*` и `/companies/*` отвечают `Cache-Control: no-store`.
 
 Тесты: `TestPublicOfferConditions`, `TestReverificationRestoresPublished`, `TestSupplierDirectionRemoved`, `TestPublicOfferFields`, `TestWholesaleAccess`, `TestPublicOfferLeaks`, `TestPublicOfferSearchSortAndAssortment` ([public_offers_integration_test.go](../backend/internal/router/public_offers_integration_test.go)).
+
+## Страница «Каталог» (17.12.2026, локально)
+
+Решение — [A10](decisions/supplier-stage-3.md). Схема базы не менялась. Компоненты — `frontend/src/features/catalog`; карточка `CatalogCard` используется только здесь, остальные страницы — прежняя `features/products/ProductCard`.
+
+Новые параметры `GET /products` (прежние не изменились):
+
+| Параметр | Правило |
+|---|---|
+| `gtin` | 8, 12, 13 или 14 цифр, точное совпадение с подтверждённым GTIN |
+| `price_min`, `price_max` | тиыны; сравниваются с показанной ценой «от» (`min_price`), с `supplier` — с ценой этого поставщика |
+| `in_stock=true` | есть настоящее предложение, у которого доступен розничный уровень (`offers.RetailInStock`) |
+
+Цена и наличие — только по настоящим предложениям; демо-карточки в эти фильтры не попадают (R7). Новые поля карточки в списке: `stock_quantity` (сумма остатков предложений из `offer_count`), `attributes`, `created_at`.
+
+Поле «Штрихкод или QR-код» принимает ввод и USB-сканер (`frontend/src/lib/catalog.ts`): GTIN с верной контрольной цифрой, GS1 Digital Link, ссылку на товар этого сайта. Чужие ссылки не открываются.
