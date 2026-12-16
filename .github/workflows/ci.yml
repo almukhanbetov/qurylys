@@ -53,11 +53,11 @@ jobs:
         db:
           # Production: system PostgreSQL 16 on Ubuntu, libc provider, C.UTF-8 (glibc).
           - name: pg16-libc-c-utf8
-            image: postgres:16@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
+            image: public.ecr.aws/docker/library/postgres:16@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
             initdb: --encoding=UTF8 --locale-provider=libc --locale=C.UTF-8
           # Local development stack (compose.yml): PostgreSQL 17, builtin provider.
           - name: pg17-builtin
-            image: postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73
+            image: public.ecr.aws/docker/library/postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73
             initdb: --encoding=UTF8 --locale-provider=builtin --builtin-locale=C.UTF-8
     services:
       postgres:
@@ -152,7 +152,7 @@ jobs:
     timeout-minutes: 25
     services:
       postgres:
-        image: postgres:16@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
+        image: public.ecr.aws/docker/library/postgres:16@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
         env:
           POSTGRES_USER: qurylys
           POSTGRES_PASSWORD: ci-only-password
