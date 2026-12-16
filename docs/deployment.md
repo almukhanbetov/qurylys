@@ -373,3 +373,30 @@ cd /opt/qurylys
 read -rsp 'Password: ' P; echo
 printf '%s' "$P" | docker compose --env-file state/current.env -f compose.prod.yml exec -T api admin create -contact <EMAIL> -name "<ФИО>"; unset P
 ```
+
+## 11. Образы для CI и обновление BuildKit
+
+CI не скачивает образы с Docker Hub:
+
+| Образ | Откуда |
+|---|---|
+| `postgres`, `golang`, `alpine`, `node` | Amazon ECR Public, `public.ecr.aws/docker/library/…` |
+| BuildKit (собирает образы в `images-build` и `publish`) | `ghcr.io/almukhanbetov/qurylys-buildkit` — копия официального `moby/buildkit` без изменений |
+
+Все образы закреплены по SHA-256. Копию BuildKit делает workflow `mirror-buildkit`: он запускается вручную, проверяет сумму и не заменяет уже опубликованную версию другим содержимым. Пакет должен быть публичным: job `images-build` работает без доступа к реестру.
+
+**Когда обновлять.** Раз в квартал и при уязвимости уровня high или critical в [GitHub Security Advisories BuildKit](https://github.com/moby/buildkit/security/advisories). Автоматического обновления нет; Dependabot за этим образом не следит.
+
+**Как обновить:**
+
+1. Выбрать стабильную версию в [релизах BuildKit](https://github.com/moby/buildkit/releases), прочитать изменения. Получить сумму и сверить источник сборки (должен быть `https://github.com/moby/buildkit.git#refs/tags/<версия>`):
+   ```bash
+   docker buildx imagetools inspect moby/buildkit:<версия> --format '{{.Manifest.Digest}}'
+   docker buildx imagetools inspect moby/buildkit:<версия> --format '{{json .Provenance}}' \
+     | grep -o 'https://github.com/moby/buildkit.git#refs/tags/[^"]*' | sort -u
+   ```
+2. В новой ветке изменить `BUILDKIT_VERSION` и `BUILDKIT_DIGEST` в `.github/workflows/mirror-buildkit.yml` и `BUILDKIT_IMAGE` в `.github/workflows/ci.yml`. Отправить ветку.
+3. GitHub → Actions → **mirror-buildkit** → **Run workflow** → выбрать эту ветку. Дождаться зелёного результата.
+4. Открыть PR. Job `images-build` соберёт оба образа новой версией. Если он запустился раньше копирования — **Re-run failed jobs**.
+
+**Откат.** Вернуть прежнее значение `BUILDKIT_IMAGE` в `ci.yml` (и версию с суммой в `mirror-buildkit.yml`) через PR. Копировать заново не нужно: старые версии остаются в пакете, поэтому не удаляйте их.

@@ -41,6 +41,9 @@ env:
   FLUTTER_SHA256: e1ec95e6c550458a34de93580cb85dac24da0e9bedb9bb42811f050ac5a0c7d5
   BACKEND_IMAGE: ghcr.io/almukhanbetov/qurylys-backend
   FRONTEND_IMAGE: ghcr.io/almukhanbetov/qurylys-frontend
+  # BuildKit for image builds: our copy of the official moby/buildkit, made by
+  # mirror-buildkit.yml. Update and rollback: docs/deployment.md, section 11.
+  BUILDKIT_IMAGE: ghcr.io/almukhanbetov/qurylys-buildkit:v0.35.2@sha256:806a47f64ca083ba5729962932a9a5221cce2caf09948e20e671161835091f0c
 
 jobs:
   backend:
@@ -53,11 +56,11 @@ jobs:
         db:
           # Production: system PostgreSQL 16 on Ubuntu, libc provider, C.UTF-8 (glibc).
           - name: pg16-libc-c-utf8
-            image: postgres:16@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
+            image: public.ecr.aws/docker/library/postgres:16@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
             initdb: --encoding=UTF8 --locale-provider=libc --locale=C.UTF-8
           # Local development stack (compose.yml): PostgreSQL 17, builtin provider.
           - name: pg17-builtin
-            image: postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73
+            image: public.ecr.aws/docker/library/postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73
             initdb: --encoding=UTF8 --locale-provider=builtin --builtin-locale=C.UTF-8
     services:
       postgres:
@@ -152,7 +155,7 @@ jobs:
     timeout-minutes: 25
     services:
       postgres:
-        image: postgres:16@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
+        image: public.ecr.aws/docker/library/postgres:16@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
         env:
           POSTGRES_USER: qurylys
           POSTGRES_PASSWORD: ci-only-password
@@ -226,6 +229,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          driver-opts: image=${{ env.BUILDKIT_IMAGE }}
       - name: Build backend (no push)
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -263,6 +268,8 @@ jobs:
           [[ $v =~ ^[0-9]+$ ]] || { echo "cannot determine schema version"; exit 1; }
           echo "version=$v" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          driver-opts: image=${{ env.BUILDKIT_IMAGE }}
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
