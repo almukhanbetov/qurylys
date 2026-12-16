@@ -27,6 +27,31 @@ func NewHandler(svc *Service, log *slog.Logger) *Handler { return &Handler{svc: 
 func (h *Handler) RegisterPublic(rg *gin.RouterGroup) {
 	rg.GET("/brands", h.publicList)
 	rg.GET("/brands/:id", h.publicGet)
+	rg.GET("/brands/:id/logo", h.publicLogo)
+	// no-store: a brand hidden by an administrator leaves the catalogue at once.
+	rg.GET("/catalog/brands", httpx.NoStore, h.catalogList)
+}
+
+// catalogList: all published brands for the brand block of the catalogue (A10).
+func (h *Handler) catalogList(c *gin.Context) {
+	v, err := h.svc.repo.catalogList(c.Request.Context())
+	h.respond(c, http.StatusOK, v, err)
+}
+
+// publicLogo: the logo of a published brand (A10). The page adds ?v=<hash>, so
+// a replaced logo has a new address; the short lifetime limits a hidden one.
+func (h *Handler) publicLogo(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	if !ok {
+		return
+	}
+	f, err := h.svc.repo.publicLogo(c.Request.Context(), id)
+	if err != nil {
+		httpx.Fail(c, h.log, err)
+		return
+	}
+	c.Header("Cache-Control", "public, max-age=3600")
+	serveLogo(c, f)
 }
 
 func (h *Handler) publicList(c *gin.Context) {
@@ -256,6 +281,10 @@ func (h *Handler) logo(c *gin.Context) {
 		httpx.Fail(c, h.log, err)
 		return
 	}
+	serveLogo(c, f)
+}
+
+func serveLogo(c *gin.Context, f *logoFile) {
 	c.Header("Content-Disposition", "inline")
 	c.Header("X-Content-Type-Options", "nosniff")
 	c.Header("Content-Security-Policy", "default-src 'none'; sandbox")

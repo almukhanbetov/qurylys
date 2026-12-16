@@ -48,6 +48,10 @@ export type ProductListItem = {
   /** The same over demo offers: shown apart, labelled, never compared. */
   demo_min_price: Money | null;
   demo_offer_count: number;
+  /** Total stock, in base units, of the offers counted in offer_count; null if none. */
+  stock_quantity: string | null;
+  attributes: ProductAttribute[];
+  created_at: string;
 };
 
 export type ProductAttribute = { key: string; name_kk: string; name_ru: string; value: string };
@@ -55,7 +59,6 @@ export type ProductAttribute = { key: string; name_kk: string; name_ru: string; 
 export type ProductDetail = ProductListItem & {
   description_kk: string;
   description_ru: string;
-  attributes: ProductAttribute[];
   category_path: CategoryRef[];
   updated_at: string;
 };
@@ -610,6 +613,9 @@ export type RoleDirectory = { roles: SystemRole[]; mechanisms: AccessMechanism[]
 /** Public brand: only brands with publicly shown cards. */
 export type PublicBrand = { id: number; name: string; product_count: number };
 export type PublicBrandPage = { items: PublicBrand[]; page: number; page_size: number; total: number; total_pages: number };
+
+/** A published brand in the catalogue's brand block; logo is a version key of the file. */
+export type CatalogBrand = PublicBrand & { logo: string | null };
 
 /** The whole public record of a supplier; nothing else is published. */
 export type PublicSupplier = { id: number; name: string; city: string | null; verified: boolean };

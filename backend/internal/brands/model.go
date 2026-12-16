@@ -2,7 +2,8 @@
 // form). Holders of catalog.brands maintain it. Old cards keep their brand text
 // until someone links that exact text to a brand: similar spellings are never
 // merged automatically. Brand details and the logo (decision A9) are for
-// administrators; public pages get only the id, the name and the card count.
+// administrators; public pages get only the id, the name, the card count and the
+// logo of a published brand (A10).
 package brands
 
 import (
@@ -92,6 +93,14 @@ type PublicBrand struct {
 	ID       int64  `json:"id"`
 	Name     string `json:"name"`
 	Products int    `json:"product_count"`
+}
+
+// CatalogBrand is a published brand in the brand block of the catalogue (A10),
+// with or without products. Logo is a version key of the logo file served by
+// GET /brands/:id/logo, null without a logo.
+type CatalogBrand struct {
+	PublicBrand
+	Logo *string `json:"logo"`
 }
 
 type PublicPage struct {

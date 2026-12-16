@@ -33,6 +33,10 @@ type RawListParams struct {
 	Category string
 	Brand    string
 	Supplier string
+	GTIN     string
+	PriceMin string
+	PriceMax string
+	InStock  string
 	Sort     string
 	Page     string
 	PageSize string
@@ -70,6 +74,30 @@ func ParseListParams(raw RawListParams) (ListFilter, error) {
 		}
 		f.SupplierID = n
 	}
+
+	if s := strings.TrimSpace(raw.GTIN); s != "" {
+		if f.GTIN = gtinTerm(s); f.GTIN == "" {
+			return f, &ValidationError{Field: "gtin", Message: "must be 8, 12, 13 or 14 digits"}
+		}
+	}
+	var err error
+	if f.PriceMin, err = parsePrice("price_min", raw.PriceMin); err != nil {
+		return f, err
+	}
+	if f.PriceMax, err = parsePrice("price_max", raw.PriceMax); err != nil {
+		return f, err
+	}
+	if f.PriceMax > 0 && f.PriceMin > f.PriceMax {
+		return f, &ValidationError{Field: "price_max", Message: "must not be below price_min"}
+	}
+	switch strings.TrimSpace(raw.InStock) {
+	case "":
+	case "true":
+		f.InStock = true
+	default:
+		return f, &ValidationError{Field: "in_stock", Message: "must be true or absent"}
+	}
+
 	if s := strings.TrimSpace(raw.Sort); s != "" {
 		if _, ok := sortClauses[Sort(s)]; !ok {
 			return f, &ValidationError{Field: "sort", Message: "must be one of newest, price_asc, price_desc, offers"}
@@ -94,6 +122,19 @@ func ParseListParams(raw RawListParams) (ListFilter, error) {
 	}
 
 	return f, nil
+}
+
+// parsePrice reads an amount in tiyn; "" is no limit.
+func parsePrice(field, raw string) (int64, error) {
+	s := strings.TrimSpace(raw)
+	if s == "" {
+		return 0, nil
+	}
+	n, err := strconv.ParseInt(s, 10, 64)
+	if err != nil || n < 1 {
+		return 0, &ValidationError{Field: field, Message: "must be a positive amount in tiyn"}
+	}
+	return n, nil
 }
 
 // splitTerms splits the query by whitespace, drops duplicates and keeps at most

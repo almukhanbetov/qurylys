@@ -447,6 +447,7 @@ func TestInvalidParams(t *testing.T) {
 	requireDB(t)
 	for _, q := range []string{
 		"sort=price_asc%3BDROP%20TABLE%20products", "sort=name", "page=0", "page_size=1000", "category=%27--",
+		"gtin=123", "gtin=abcdefgh", "price_min=-1", "price_min=1.5", "price_max=x", "price_min=20&price_max=10", "in_stock=1",
 	} {
 		get(t, "/api/v1/products?"+q, http.StatusBadRequest, nil)
 	}

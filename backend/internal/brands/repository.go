@@ -452,6 +452,41 @@ func (r *Repository) publicGet(ctx context.Context, id int64) (*PublicBrand, err
 	return &b, err
 }
 
+// catalogList returns every published brand: with a logo first, then by name.
+func (r *Repository) catalogList(ctx context.Context) ([]CatalogBrand, error) {
+	rows, err := r.db.QueryContext(ctx, `
+		SELECT b.id, b.name, left(b.logo_sha256, 16),
+			(SELECT count(*) FROM products p JOIN categories cat ON cat.id = p.category_id
+			 WHERE p.brand_id = b.id AND `+products.PublicCardSQL+`)
+		FROM brands b WHERE b.is_published
+		ORDER BY b.logo_sha256 IS NULL, lower(b.name), b.id`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []CatalogBrand{}
+	for rows.Next() {
+		var b CatalogBrand
+		if err := rows.Scan(&b.ID, &b.Name, &b.Logo, &b.Products); err != nil {
+			return nil, err
+		}
+		out = append(out, b)
+	}
+	return out, rows.Err()
+}
+
+// publicLogo is the logo of a published brand; a hidden brand has none.
+func (r *Repository) publicLogo(ctx context.Context, id int64) (*logoFile, error) {
+	var ok bool
+	if err := r.db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM brands WHERE id = $1 AND is_published)`, id).Scan(&ok); err != nil {
+		return nil, err
+	}
+	if !ok {
+		return nil, errNoLogo
+	}
+	return r.logo(ctx, id)
+}
+
 // Company brand permissions (migration 00018). Callers check who may read or
 // grant them: the reviewer (verification) or a member of the company (catalog).
 

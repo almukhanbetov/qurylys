@@ -436,6 +436,47 @@ func TestPublicOfferSearchSortAndAssortment(t *testing.T) {
 		p.Items[1].ID != cardA || p.Items[1].MinPrice.AmountTiyn != 500000 || p.Items[1].OfferCount != 1 {
 		t.Fatalf("assortment: %+v", p.Items)
 	}
+	// Catalogue filters use the shown price "from": A from 3000, B from 2000;
+	// demo cards never match. With a supplier: that supplier's own price.
+	filter := func(want string, kv ...string) {
+		t.Helper()
+		v := url.Values{"sort": {"price_asc"}, "page_size": {"48"}}
+		for i := 0; i < len(kv); i += 2 {
+			v.Set(kv[i], kv[i+1])
+		}
+		got := ""
+		for _, it := range listProducts(t, v).Items {
+			switch it.ID {
+			case cardA:
+				got += "A"
+			case cardB:
+				got += "B"
+			default:
+				got += "?"
+			}
+		}
+		if got != want {
+			t.Errorf("%v: got %q, want %q", kv, got, want)
+		}
+	}
+	filter("BA", "in_stock", "true")
+	filter("A", "price_min", "200001")
+	filter("B", "price_max", "299999")
+	filter("BA", "price_min", "200000", "price_max", "300000")
+	filter("", "price_min", "300001")
+	filter("A", "price_min", "400000", "supplier", itoa(a))
+	filter("A", "gtin", gtin)
+	filter("A", "gtin", strings.TrimLeft(gtin, "0"))
+	filter("", "gtin", "00000000")
+	// Out of stock: still public, without a price, outside the in-stock filter.
+	_, err := testDB.Exec(`UPDATE offers SET stock_quantity = 0 WHERE product_id = $1`, cardB)
+	must(err)
+	filter("A", "in_stock", "true")
+	_, _, body := rawGet(t, fmt.Sprintf("/products?gtin=%s", gtin))
+	if !strings.Contains(body, `"stock_quantity":"240.000"`) || !strings.Contains(body, `"attributes":[]`) {
+		t.Errorf("list item stock and attributes: %s", body)
+	}
+
 	// A supplier that is not public: 404, as for its page.
 	d2 := details(ownerB, b)
 	d2["name"] = "ТОО Жаңа"
