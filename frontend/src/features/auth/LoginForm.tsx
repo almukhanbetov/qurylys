@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { authApi } from "@/lib/api";
 import { hardNavigate } from "@/lib/redirect";
 import { useI18n } from "@/lib/i18n/client";
 import { useSubmit } from "@/hooks/useSubmit";
-import { Button } from "@/components/ui/Button";
-import { Alert, Field } from "@/components/ui/Field";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { Alert } from "@/components/ui/Field";
+import { Icon } from "@/components/ui/Icon";
 import { afterLogin, normalizeRoleCode } from "@/lib/roleCode";
 
 export function LoginForm({ next }: { next: string }) {
@@ -15,11 +16,12 @@ export function LoginForm({ next }: { next: string }) {
   const { pending, error, run } = useSubmit();
   const [contact, setContact] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [roleCode, setRoleCode] = useState("");
 
   return (
     <form
-      className="space-y-4"
+      className="space-y-3"
       onSubmit={(e) => {
         e.preventDefault();
         void run(async () => {
@@ -31,38 +33,83 @@ export function LoginForm({ next }: { next: string }) {
         });
       }}
     >
-      <Field label={t.auth.contact} value={contact} onChange={(e) => setContact(e.target.value)} autoComplete="username" required />
-      <Field
+      <LoginField
+        id="login-contact"
+        label={t.auth.loginName}
+        placeholder={t.auth.contact}
+        value={contact}
+        onChange={(e) => setContact(e.target.value)}
+        autoComplete="username"
+        autoCapitalize="none"
+        spellCheck={false}
+        required
+      />
+      <LoginField
+        id="login-password"
         label={t.auth.password}
-        type="password"
+        placeholder="••••••••"
+        type={showPassword ? "text" : "password"}
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         autoComplete="current-password"
-        required
-      />
-      <Field
-        label={`${t.auth.roleCode} (${t.auth.optional})`}
-        hint={t.auth.roleCodeHint}
-        placeholder={t.auth.roleCodePlaceholder}
-        value={roleCode}
-        onChange={(e) => setRoleCode(e.target.value.toUpperCase())}
-        name="role_code"
-        autoComplete="off"
-        autoCapitalize="characters"
+        autoCapitalize="none"
         spellCheck={false}
-        maxLength={8}
-      />
-      {error ? <Alert>{error}</Alert> : null}
-      <Button type="submit" disabled={pending} className="w-full">
-        {pending ? t.common.loading : t.auth.login}
-      </Button>
-      <div className="flex flex-wrap justify-between gap-2 text-sm">
-        <Link href="/forgot" className="font-semibold text-brand-700 hover:underline">{t.auth.forgotLink}</Link>
-        <span>
-          {t.auth.noAccount}{" "}
-          <Link href="/register" className="font-semibold text-brand-700 hover:underline">{t.auth.register}</Link>
-        </span>
+        required
+      >
+        <button
+          type="button"
+          onClick={() => setShowPassword((v) => !v)}
+          aria-label={showPassword ? t.auth.hidePassword : t.auth.showPassword}
+          title={showPassword ? t.auth.hidePassword : t.auth.showPassword}
+          aria-controls="login-password"
+          className="absolute right-1 top-1 grid h-10 w-10 cursor-pointer place-items-center rounded-lg text-ink-500 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-brand-600"
+        >
+          <Icon name={showPassword ? "eyeOff" : "eye"} className="h-5 w-5" />
+        </button>
+      </LoginField>
+      <div>
+        <LoginField
+          id="login-role"
+          label={t.auth.roleCode}
+          placeholder={`${t.auth.roleCodePlaceholder} (${t.auth.optional})`}
+          value={roleCode}
+          onChange={(e) => setRoleCode(e.target.value.toUpperCase())}
+          name="role_code"
+          autoComplete="off"
+          autoCapitalize="characters"
+          spellCheck={false}
+          maxLength={8}
+          aria-describedby="login-role-hint"
+        />
+        <p id="login-role-hint" className="mt-1.5 text-[11px] leading-[1.45] text-ink-500">{t.auth.roleCodeHint}</p>
       </div>
+      <p className="text-right text-[13px]">
+        <Link href="/forgot" className="font-semibold text-brand-700 hover:underline">{t.auth.forgotLink}</Link>
+      </p>
+      {error ? <Alert>{error}</Alert> : null}
+      <Button type="submit" disabled={pending} className="min-h-[52px] w-full cursor-pointer tracking-[.03em]">
+        {pending ? t.common.loading : t.auth.loginSubmit}
+      </Button>
+      <ButtonLink href="/register" variant="secondary" className="min-h-11 w-full ring-inset">{t.auth.registerCompany}</ButtonLink>
     </form>
+  );
+}
+
+function LoginField({ id, label, children, ...props }: { id: string; label: string; children?: ReactNode } & InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <div>
+      <label htmlFor={id} className="block text-[13px] font-bold text-brand-900">{label}</label>
+      <div className="relative mt-2">
+        {/* 16px on touch: iOS zooms the page into smaller inputs. */}
+        <input
+          {...props}
+          id={id}
+          className={`h-12 w-full rounded-[10px] border border-ink-200 bg-brand-50/50 pl-4 text-base text-ink-900 placeholder:text-ink-500 focus:border-brand-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-200 pointer-fine:text-sm ${
+            children ? "pr-12" : "pr-4"
+          }`}
+        />
+        {children}
+      </div>
+    </div>
   );
 }
