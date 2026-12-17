@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { useOptimistic, useTransition } from "react";
 import { useI18n } from "@/lib/i18n/client";
 import { LOCALES, type Locale } from "@/lib/i18n";
 import { setLocale } from "@/lib/i18n/actions";
@@ -42,5 +42,34 @@ export function LanguageSwitcher() {
         </button>
       ))}
     </div>
+  );
+}
+
+const names: Record<Locale, string> = { kk: "Қазақша", ru: "Русский" };
+
+/** The same choice as a drop-down, for the light sign-in page. */
+export function LanguageSelect() {
+  const { locale, t } = useI18n();
+  const [pending, startTransition] = useTransition();
+  const [shown, setShown] = useOptimistic(locale);
+
+  return (
+    <select
+      aria-label={t.header.language}
+      value={shown}
+      disabled={pending}
+      onChange={(e) => {
+        const next = e.target.value as Locale;
+        startTransition(async () => {
+          setShown(next);
+          await setLocale(next);
+        });
+      }}
+      className="h-10 w-[151px] cursor-pointer rounded-lg border border-ink-200 bg-white px-3.5 text-base font-semibold text-brand-900 focus-visible:outline-2 focus-visible:outline-brand-600 pointer-fine:text-[13px]"
+    >
+      {LOCALES.map((l) => (
+        <option key={l} value={l} lang={l}>{names[l]}</option>
+      ))}
+    </select>
   );
 }
