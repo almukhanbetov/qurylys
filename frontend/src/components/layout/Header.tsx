@@ -16,8 +16,18 @@ export async function Header() {
       <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:px-6 md:flex-nowrap md:gap-6">
         <Logo suffix={t.header.logoSuffix} />
 
+        {/* Choosing a city arrives with the city filter of the catalogue: visibly disabled, not fake. */}
+        <span
+          aria-disabled="true"
+          title={`${t.header.cityHint} — ${t.common.stageNotice}`}
+          className="hidden shrink-0 cursor-not-allowed items-center gap-1.5 text-sm text-brand-200 xl:flex"
+        >
+          <Icon name="pin" className="h-4 w-4" />
+          {t.header.city}
+        </span>
+
         <div className="order-last w-full md:order-none md:flex-1">
-          <SearchForm placeholder={t.header.searchPlaceholder} buttonLabel={t.header.searchButton} />
+          <SearchForm />
         </div>
 
         <div className="ml-auto flex items-center gap-2">
