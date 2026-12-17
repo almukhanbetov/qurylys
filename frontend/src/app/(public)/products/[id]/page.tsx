@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: Props) {
   const unit = t.units[product.unit];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-[1600px] px-4 py-8 sm:px-6">
       <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-ink-500">
         <Link href="/" className="hover:text-brand-800">{t.product.breadcrumbHome}</Link>
         <Icon name="chevronRight" className="h-3.5 w-3.5" />

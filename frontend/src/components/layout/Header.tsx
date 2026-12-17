@@ -13,7 +13,7 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-30 bg-brand-900 text-white">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:px-6 md:flex-nowrap md:gap-6">
+      <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:px-6 md:flex-nowrap md:gap-6">
         <Logo suffix={t.header.logoSuffix} />
 
         <div className="order-last w-full md:order-none md:flex-1">

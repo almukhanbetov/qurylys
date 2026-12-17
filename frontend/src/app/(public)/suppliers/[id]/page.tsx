@@ -36,7 +36,7 @@ export default async function SupplierPage({ params }: Props) {
   const s = t.suppliersPage;
   const supplier = await loadSupplier((await params).id);
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-[1600px] space-y-6 px-4 py-8 sm:px-6">
       <Breadcrumbs items={[{ href: "/", label: t.product.breadcrumbHome }, { href: "/suppliers", label: s.title }, { label: supplier.name }]} />
       <section className="rounded-3xl border border-ink-200 bg-white p-6">
         <h1 className="text-2xl font-bold wrap-anywhere sm:text-3xl">{supplier.name}</h1>

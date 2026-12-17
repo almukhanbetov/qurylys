@@ -26,7 +26,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero: text on dark green, photo on the right (below the text on phones) */}
-      <section className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6" aria-labelledby="home-hero">
+      <section className="mx-auto max-w-[1600px] px-4 pt-4 sm:px-6 sm:pt-6" aria-labelledby="home-hero">
         <div className="grid overflow-hidden rounded-2xl bg-brand-900 md:grid-cols-2">
           <div className="p-6 sm:p-8 lg:p-12">
             <h1
@@ -60,7 +60,7 @@ export default async function HomePage() {
       </section>
 
       {/* Categories */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10" aria-labelledby="home-categories">
+      <section className="mx-auto max-w-[1600px] px-4 py-8 sm:px-6 sm:py-10" aria-labelledby="home-categories">
         <div className="flex items-end justify-between gap-4">
           <h2 id="home-categories" className="text-2xl font-bold">{t.home.categoriesTitle}</h2>
           <Link href="/categories" className="text-sm font-semibold text-brand-700 hover:underline">
@@ -96,7 +96,7 @@ export default async function HomePage() {
       </section>
 
       {/* Products with most offers */}
-      <section className="mx-auto max-w-7xl px-4 py-4 sm:px-6" aria-labelledby="home-products">
+      <section className="mx-auto max-w-[1600px] px-4 py-4 sm:px-6" aria-labelledby="home-products">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 id="home-products" className="text-2xl font-bold">{t.home.popularTitle}</h2>
@@ -125,7 +125,7 @@ export default async function HomePage() {
       </section>
 
       {/* For suppliers */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6" aria-labelledby="home-suppliers">
+      <section className="mx-auto max-w-[1600px] px-4 py-12 sm:px-6" aria-labelledby="home-suppliers">
         <div className="grid gap-8 rounded-2xl bg-brand-900 p-6 text-white sm:p-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
           <div>
             <h2 id="home-suppliers" className="text-2xl font-bold text-white sm:text-3xl">{t.home.suppliersTitle}</h2>
