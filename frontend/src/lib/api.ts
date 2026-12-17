@@ -59,7 +59,10 @@ import type {
   ReviewPage,
   ReviewStatus,
   SessionInfo,
+  SupplierFacets,
 } from "@/types/api";
+
+import { supplierQueryString, type SupplierQuery } from "@/lib/suppliers";
 
 /** Thrown for any failed API call. status 0 means a network error. */
 export class ApiError extends Error {
@@ -173,8 +176,9 @@ export const api = {
   catalogBrands: (signal?: AbortSignal) => request<CatalogBrand[]>("/catalog/brands", { signal }),
   brandLogoUrl: (id: number, logo: string) => `${baseUrl()}/brands/${id}/logo?v=${logo}`,
   brand: (id: number, signal?: AbortSignal) => request<PublicBrand>(`/brands/${id}`, { signal }),
-  suppliers: (q: string, city: string, page: number, signal?: AbortSignal) =>
-    request<PublicSupplierPage>(`/suppliers?${new URLSearchParams({ q, city, page: String(page) })}`, { signal }),
+  suppliers: (q: SupplierQuery, signal?: AbortSignal) =>
+    request<PublicSupplierPage>("/suppliers" + supplierQueryString(q), { signal }),
+  supplierFacets: (signal?: AbortSignal) => request<SupplierFacets>("/suppliers/filters", { signal }),
   supplier: (id: number, signal?: AbortSignal) => request<PublicSupplier>(`/suppliers/${id}`, { signal }),
 };
 

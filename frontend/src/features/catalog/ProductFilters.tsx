@@ -8,6 +8,7 @@ import { api, type ProductQuery } from "@/lib/api";
 import { parseCode, parseTenge } from "@/lib/catalog";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import type { CatalogBrand } from "@/types/api";
+import { supplierName } from "@/lib/suppliers";
 import { Icon } from "@/components/ui/Icon";
 import { CatalogIcon } from "./icons";
 
@@ -122,7 +123,7 @@ function SupplierList({ onPick }: { onPick: (id: number | undefined) => void }) 
   const { t } = useI18n();
   const c = t.catalog;
   const [q, setQ] = useState("");
-  const found = useApiQuery(`catalog-suppliers:${q.trim()}`, (signal) => api.suppliers(q.trim(), "", 1, signal));
+  const found = useApiQuery(`catalog-suppliers:${q.trim()}`, (signal) => api.suppliers({ q: q.trim(), sort: "name" }, signal));
   const option = "w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm text-ink-800 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-brand-600";
 
   return (
@@ -146,7 +147,7 @@ function SupplierList({ onPick }: { onPick: (id: number | undefined) => void }) 
         {found.data?.items.map((s) => (
           <li key={s.id}>
             <button type="button" className={option} onClick={() => onPick(s.id)}>
-              <span className="font-medium wrap-anywhere">{s.name}</span>
+              <span className="font-medium wrap-anywhere">{supplierName(s)}</span>
               {s.city ? <span className="text-ink-500"> · {s.city}</span> : null}
             </button>
           </li>
