@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n/client";
 import { format, pick } from "@/lib/i18n";
 import { api, ApiError, productQueryString, type ProductQuery } from "@/lib/api";
 import { isNew } from "@/lib/catalog";
+import { supplierName as displayName } from "@/lib/suppliers";
 import { formatMoney } from "@/lib/format";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import { PRODUCT_SORTS, type CategoryNode, type ProductSort } from "@/types/api";
@@ -104,7 +105,7 @@ export function CatalogView({ categories }: { categories: CategoryNode[] }) {
   }
 
   const activeCategory = query.category ? findCategory(categories, query.category) : undefined;
-  const supplierName = supplier.data && supplier.data.id === query.supplier ? supplier.data.name : undefined;
+  const supplierName = supplier.data && supplier.data.id === query.supplier ? displayName(supplier.data) : undefined;
   const sort = query.sort ?? "newest";
   const data = result.data;
   const gone =

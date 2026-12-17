@@ -618,7 +618,33 @@ export type PublicBrandPage = { items: PublicBrand[]; page: number; page_size: n
 export type CatalogBrand = PublicBrand & { logo: string | null };
 
 /** The whole public record of a supplier; nothing else is published. */
-export type PublicSupplier = { id: number; name: string; city: string | null; verified: boolean };
+export type PublicSupplier = {
+  id: number;
+  /** The registered name. */
+  name: string;
+  commercial_name: string | null;
+  city: string | null;
+  region: SupplierRegion | null;
+  verified: boolean;
+  /** Passed the current verification within the last 30 days. */
+  is_new: boolean;
+  /** Equals the total of the catalogue filtered by this supplier. */
+  product_count: number;
+  /** At least one public offer has delivery. */
+  delivery: boolean;
+};
+export type SupplierRegion = { code: string; name_kk: string; name_ru: string };
+export const SUPPLIER_SORTS = ["newest", "name", "products"] as const;
+export type SupplierSort = (typeof SUPPLIER_SORTS)[number];
+/** Totals and the number of suppliers per filter value, whatever is chosen. */
+export type SupplierFacets = {
+  suppliers: number;
+  new: number;
+  products: number;
+  regions: (SupplierRegion & { count: number })[];
+  cities: { city: string; region: string; count: number }[];
+  categories: { slug: string; count: number }[];
+};
 export type PublicSupplierPage = {
   items: PublicSupplier[];
   page: number;

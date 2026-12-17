@@ -40,9 +40,10 @@ export default async function BrandPage({ params }: Props) {
           <h1 className="text-2xl font-bold wrap-anywhere sm:text-3xl">{brand.name}</h1>
           <p className="mt-1 text-sm text-ink-500">{format(t.brandsPage.products, { count: brand.product_count })}</p>
         </div>
-        <Link href={`/catalog?brand=${brand.id}`} className="text-sm font-semibold text-brand-700 hover:underline">
-          {t.brandsPage.allProducts}
-        </Link>
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-brand-700">
+          <Link href={`/suppliers?brand=${brand.id}`} className="hover:underline">{t.brandsPage.suppliers}</Link>
+          <Link href={`/catalog?brand=${brand.id}`} className="hover:underline">{t.brandsPage.allProducts}</Link>
+        </div>
       </div>
       <h2 className="text-lg font-bold">{t.brandsPage.productsTitle}</h2>
       <Suspense>

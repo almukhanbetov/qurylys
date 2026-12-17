@@ -34,7 +34,11 @@ const paths = {
   bath: "M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V6a2.5 2.5 0 0 1 5 0M7 19l-1 2M17 19l1 2",
   bulb: "M9.5 18.5h5M10.5 21h3M12 3a6 6 0 0 0-3.5 10.9c.9.7 1 1.4 1 2.1h5c0-.7.1-1.4 1-2.1A6 6 0 0 0 12 3z",
   panel: "M4 4h16v16H4zM12 4v16",
+  factory: "M3 21V10l6 4v-4l6 4V4h6v17zM7 17.5h2M12 17.5h2M17 17.5h1",
   // Page controls.
+  truck: "M2 6h12v10H2zM14 9h4l4 4v3h-8M6.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+  list: "M4 5h16v6H4zM4 14h16v6H4z",
+  columns: "M4 4h7v16H4zM13 4h7v16h-7z",
   barcode: "M4 5v14M7 5v14M10.5 5v14M13 5v14M17 5v14M20 5v14",
   filter: "M4 6h16M7 12h10M10 18h4",
   sparkle: "M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z",

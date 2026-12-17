@@ -12,7 +12,7 @@ export default async function HomePage() {
   // filter counts real offers only, so demo goods are left out (R7).
   const [products, suppliers, brands] = await Promise.allSettled([
     api.products({ inStock: true, pageSize: 1 }),
-    api.suppliers("", "", 1),
+    api.suppliers({}),
     api.catalogBrands(),
   ]);
   const stats: HomeStats = {

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { api } from "@/lib/api";
 import { parseCode } from "@/lib/catalog";
+import { supplierName } from "@/lib/suppliers";
 import { format, pick } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n/client";
 import { useApiQuery } from "@/hooks/useApiQuery";
@@ -141,7 +142,7 @@ function Suggestions({ query, onPick }: { query: string; onPick: () => void }) {
     const [products, brands, suppliers] = await Promise.allSettled([
       api.products({ q: query, pageSize: PER_GROUP }, signal),
       api.brands(query, 1, signal),
-      api.suppliers(query, "", 1, signal),
+      api.suppliers({ q: query }, signal),
     ]);
     // A cancelled request must not look like "nothing found".
     signal.throwIfAborted();
@@ -180,7 +181,7 @@ function Suggestions({ query, onPick }: { query: string; onPick: () => void }) {
         </>
       ))))}
       {group(h.suggestBrands, d.brands.map((b) => row(`/brands/${b.id}`, `b${b.id}`, b.name)))}
-      {group(h.suggestSuppliers, d.suppliers.map((s) => row(`/suppliers/${s.id}`, `s${s.id}`, s.city ? `${s.name} · ${s.city}` : s.name)))}
+      {group(h.suggestSuppliers, d.suppliers.map((s) => row(`/suppliers/${s.id}`, `s${s.id}`, s.city ? `${supplierName(s)} · ${s.city}` : supplierName(s))))}
       {empty ? null : (
         <Link
           href={`/catalog?${new URLSearchParams({ q: query })}`}
