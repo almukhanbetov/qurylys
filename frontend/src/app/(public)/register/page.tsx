@@ -13,7 +13,9 @@ export async function generateMetadata(): Promise<Metadata> {
  * creates the account here too (email code); a signed-in user registers one
  * more company on the existing account.
  */
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ role?: string | string[] }> }) {
+  // Only preselects the form field; the visitor can change it.
+  const role = (await searchParams).role === "supplier" ? "supplier" : "buyer";
   const me = await getMeOrNull();
-  return <BusinessRegistration me={me ? { full_name: me.full_name, email: me.email } : null} />;
+  return <BusinessRegistration key={role} role={role} me={me ? { full_name: me.full_name, email: me.email } : null} />;
 }

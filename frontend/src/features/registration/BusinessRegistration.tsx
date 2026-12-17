@@ -41,14 +41,14 @@ const inputClass = (bad: boolean) =>
   `${inputBase} ${bad ? "border-red-500 focus:border-red-600 focus:ring-red-100" : "border-ink-300 focus:border-brand-700 focus:ring-brand-200"}`;
 const ACCEPT = ".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png";
 
-export function BusinessRegistration({ me }: { me: Me }) {
+export function BusinessRegistration({ me, role }: { me: Me; role: RegistrationForm["role"] }) {
   const { t, locale } = useI18n();
   const r = t.registration;
   const a = t.account;
   const router = useRouter();
   const options = useApiQuery("registration-options", (signal) => registrationApi.options(signal));
   const [f, setF] = useState<RegistrationForm>(() => ({
-    role: "buyer", legalForm: "too", bin: "", name: "", oked: "", vat: "", taxRegime: "", commercialName: "", city: "", region: "", district: "", locality: "",
+    role, legalForm: "too", bin: "", name: "", oked: "", vat: "", taxRegime: "", commercialName: "", city: "", region: "", district: "", locality: "",
     legalAddress: "", actualAddress: "", fullName: me?.full_name ?? "", position: "", phone: "", email: me?.email ?? "",
     password: "", consentData: false, consentTerms: false,
   }));

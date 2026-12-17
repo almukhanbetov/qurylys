@@ -41,6 +41,10 @@ const paths = {
   bolt: "M13 3L5 14h6l-1 7 8-11h-6z",
   road: "M8 4L3 20M16 4l5 16M12 5v3M12 11v3M12 17v3",
   weight: "M6 8h12l2.5 12h-17zM12 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  barcode: "M4 5v14M7 5v14M10.5 5v14M13 5v14M17 5v14M20 5v14",
+  qr: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v2h-2M14 20h2M18 18h2v2",
+  eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  support: "M4 14v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a1 1 0 0 1-1-1zM20 13h-3v6h2a1 1 0 0 0 1-1zM18 19c0 1.5-2 2-4 2",
 } as const;
 
 export type IconName = keyof typeof paths;

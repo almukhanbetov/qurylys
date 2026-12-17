@@ -27,6 +27,7 @@ export async function Footer() {
             <li><Link className="hover:text-white" href="/promotions">{t.nav.promotions}</Link></li>
             <li><Link className="hover:text-white" href="/suppliers">{t.nav.suppliers}</Link></li>
             <li><Link className="hover:text-white" href="/delivery">{t.nav.delivery}</Link></li>
+            <li><Link className="hover:text-white" href="/assistant">{t.nav.assistant}</Link> · {t.common.soon}</li>
           </ul>
         </div>
 
