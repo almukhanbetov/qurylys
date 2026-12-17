@@ -33,7 +33,7 @@ export default async function BrandPage({ params }: Props) {
   const { t } = await getI18n();
   const brand = await loadBrand((await params).id);
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-[1600px] space-y-6 px-4 py-8 sm:px-6">
       <Breadcrumbs items={[{ href: "/", label: t.product.breadcrumbHome }, { href: "/brands", label: t.brandsPage.title }, { label: brand.name }]} />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>

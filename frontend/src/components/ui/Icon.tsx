@@ -30,6 +30,17 @@ const paths = {
   file: "M14 3H6v18h12V7l-4-4zM14 3v4h4M9 12h6M9 16h6",
   upload: "M12 16V4M7 9l5-5 5 5M4 16v4h16v-4",
   eyeOff: "M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-2.7 3.4M6.2 7.6C4 9.2 3 12 3 12s4 6 9 6c1.4 0 2.7-.4 3.8-1M9.9 9.9a3 3 0 0 0 4.2 4.2",
+  home: "M3 11l9-7 9 7M5.5 9.5V20h13V9.5M10 20v-6h4v6",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  tag: "M3 11V4h7l10.5 10.5-7 7zM7.5 8.5h.01",
+  percent: "M19 5L5 19M7.5 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM16.5 19a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  gift: "M4 12h16v9H4zM3 8h18v4H3zM12 8v13M12 8C9 8 7 6.8 7 5.2S10.5 2.5 12 8c1.5-5.5 5-4.4 5-2.8S15 8 12 8z",
+  sparkle: "M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z",
+  megaphone: "M4 10v4h3l9 5V5l-9 5zM19 9.5a3.5 3.5 0 0 1 0 5M8 14.5V20h3v-4",
+  store: "M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-6h6v6",
+  bolt: "M13 3L5 14h6l-1 7 8-11h-6z",
+  road: "M8 4L3 20M16 4l5 16M12 5v3M12 11v3M12 17v3",
+  weight: "M6 8h12l2.5 12h-17zM12 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
 } as const;
 
 export type IconName = keyof typeof paths;
