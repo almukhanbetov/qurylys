@@ -60,3 +60,7 @@ npm-debug.log*
 # --- Source documents -----------------------------------------------------------
 # The original specification PDF is not published (public repository).
 docs/specifications/*.pdf
+
+# Playwright visual tests: run output (snapshots in frontend/e2e/__screenshots__ are tracked)
+frontend/test-results/
+frontend/playwright-report/
