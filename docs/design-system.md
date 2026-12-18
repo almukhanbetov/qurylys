@@ -86,9 +86,9 @@
 | все | [app/layout.tsx](../frontend/src/app/layout.tsx) | `<html lang>`, `globals.css`, `I18nProvider`. Здесь ничего видимого не добавлять. |
 | `(public)` | [app/(public)/layout.tsx](<../frontend/src/app/(public)/layout.tsx>) — макет маркетплейса | `Header` (тёмная шапка: логотип, поиск, «Вход»/«Регистрация», язык, главное меню `MainNav`) → `main` → `Footer`. |
 | `(public)/account` | [account/layout.tsx](<../frontend/src/app/(public)/account/layout.tsx>), `account/admin/**/layout.tsx` | кабинет внутри макета маркетплейса: проверка сессии, меню кабинета; администрирование — свои проверки прав. |
-| `(auth)` | [app/(auth)/layout.tsx](<../frontend/src/app/(auth)/layout.tsx>) — макет входа | светлая шапка с `BrandLogo` и слоганом, без меню, поиска и подвала; страница — `AuthCard` ([AuthCard.tsx](../frontend/src/features/auth/AuthCard.tsx)): слева `LoginIntro`, справа выбор языка, заголовок и форма. |
+| `(auth)` | [app/(auth)/layout.tsx](<../frontend/src/app/(auth)/layout.tsx>) — `/register/account` и `/forgot` | светлая шапка с `BrandLogo` и слоганом, без меню, поиска и подвала; страница — `AuthCard` ([AuthCard.tsx](../frontend/src/features/auth/AuthCard.tsx)): слева `LoginIntro`, справа выбор языка, заголовок и форма. |
 
-Макет входа не импортирует `Header`, `MainNav`, `SearchForm` и `Footer`, поэтому изменения шапки, меню и подвала маркетплейса его не затрагивают. Это проверяет тест «auth layout» (раздел 9).
+Вход `/login` с 18.12.2026 — в макете `(public)`, как регистрация компании `/register`: общие `Header`, `MainNav` и `Footer`, меняется только содержимое (`AuthCard` с `LoginIntro` и `LoginForm`). Поэтому изменение шапки, меню или подвала меняет и вход — эталоны входа проверяют это (раздел 9). Макет `(auth)` не импортирует `Header`, `MainNav`, `SearchForm` и `Footer`; это проверяет тест «auth layout».
 
 ## 8. Страницы и маршруты
 
@@ -106,13 +106,13 @@
 | `/delivery` | Доставка | `features/public` |
 | `/assistant` | ИИ-помощник («Скоро») | `features/public`, `features/home` |
 | `/register` | Регистрация компании | `features/registration/BusinessRegistration` |
+| `/login` | Вход | `AuthCard`, `LoginForm` |
 | `/account/**` | Кабинет и администрирование | `features/account`, `features/admin`, `features/seller-offers`, `features/catalog-requests` |
 
-Вход `(auth)`:
+Макет `(auth)`:
 
 | Маршрут | Страница | Форма |
 |---|---|---|
-| `/login` | Вход | `LoginForm` |
 | `/register/account` | Регистрация аккаунта сотрудника (без компании) | `RegisterForm` |
 | `/forgot` | Восстановление пароля | `ForgotForm` |
 
@@ -144,7 +144,7 @@
 | Доставка | `/delivery` | маркетплейс | `features/public` | `delivery` | утверждена 17.12.2026, `6455153` (PR #24) |
 | ИИ-помощник | `/assistant` | маркетплейс | `features/public`, `features/home` | `assistant` | закреплена текущим видом («Скоро») |
 | Регистрация компании | `/register` | маркетплейс | `features/registration` | `register` | закреплена текущим видом; макет не менялся по решению от 18.12.2026 |
-| Вход | `/login` | вход | `AuthCard`, `LoginIntro`, `LoginForm` | `login`, а также `reference-kk-login`, `reference-ru-login` (1536×960) | утверждён 18.12.2026, `7958b3c` (PR #28); образец — скриншот DIDAR `вход.jpeg` |
+| Вход | `/login` | маркетплейс | `Header`, `MainNav`, `Footer`; `AuthCard`, `LoginIntro`, `LoginForm` | `login`, а также `reference-kk-login`, `reference-ru-login` (1536×960) | панель — утверждена 18.12.2026, `7958b3c` (PR #28), образец — скриншот DIDAR `вход.jpeg`; общий макет с регистрацией — утверждён 18.12.2026, ветка `feature/page-architecture` |
 | Регистрация аккаунта | `/register/account` | вход | `AuthCard`, `RegisterForm` | `register-account` | ветка `feature/page-architecture`, ждёт приёмки |
 | Восстановление пароля | `/forgot` | вход | `AuthCard`, `ForgotForm` | `forgot` | ветка `feature/page-architecture`, ждёт приёмки |
 
@@ -159,3 +159,4 @@
 - Вход в QURYLYS с 24.11.2026 (`30c1cef`) был узкой карточкой `AuthCard` внутри макета маркетплейса. Дизайн с двумя колонками существовал только в DIDAR — отдельном статическом приложении вне этого репозитория.
 - Поэтому при каждой переделке шапки и меню (`23b4ecf` 11.12, `6455153` 17.12, `e412fd7` 17.12) менялся и вид входа: страница наследовала шапку, меню, поиск и подвал маркетплейса. Отдельного макета, списка утверждённых страниц и визуальных тестов не было, и изменения никто не замечал.
 - 18.12.2026 вход перенесён в отдельный макет `(auth)` (PR #28), затем туда же переведены `/forgot` и `/register/account`, панель входа вынесена в один компонент `AuthCard`, добавлены визуальные тесты.
+- В тот же день по решению заказчика вход вернули в общий макет маркетплейса, как у «Регистрации компании»: шапка, меню и подвал — общие, двухколоночная панель входа не изменилась. Теперь изменения шапки и меню видны и на входе намеренно, а эталоны входа это фиксируют.

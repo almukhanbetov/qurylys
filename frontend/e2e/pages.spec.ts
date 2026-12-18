@@ -5,8 +5,8 @@ import { expect, test, type Page } from "@playwright/test";
  * snapshot means the page looks different: fix the change, or, if the new look
  * is approved, update the snapshots with `npm run test:visual -- --update-snapshots`.
  */
-const MARKETPLACE = ["/", "/catalog", "/categories", "/brands", "/suppliers", "/promotions", "/delivery", "/assistant", "/register"];
-const AUTH = ["/login", "/register/account", "/forgot"];
+const MARKETPLACE = ["/", "/catalog", "/categories", "/brands", "/suppliers", "/promotions", "/delivery", "/assistant", "/register", "/login"];
+const AUTH = ["/register/account", "/forgot"];
 /**
  * Detail pages: the first card of the list, so the test does not depend on ids.
  * Suppliers and brands come from e2e/fixtures/visual-stand.sql.

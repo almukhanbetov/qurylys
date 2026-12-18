@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { BrandLogo } from "@/components/layout/Logo";
 import { getI18n } from "@/lib/i18n/server";
 
-/** Sign-in has its own light header: no marketplace menu, search or footer. */
+/** Account-only registration and password recovery: own light header, no marketplace menu, search or footer. Sign-in (/login) uses the marketplace layout. */
 export default async function AuthLayout({ children }: { children: ReactNode }) {
   const { t } = await getI18n();
   return (
