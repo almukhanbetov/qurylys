@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { catalogRequestApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n/client";
 import { pick } from "@/lib/i18n";
@@ -12,7 +13,11 @@ import { EmptyState } from "@/components/ui/StateMessage";
 import { NoCompany } from "@/features/account/CompanyView";
 import { useActiveCompany } from "@/features/account/MeContext";
 import { QueryState } from "@/features/account/QueryState";
+import { FilterTabs } from "@/features/supplier/FilterTabs";
+import type { CatalogRequestStatus } from "@/types/api";
 import { GtinBadge, RequestBadge } from "./parts";
+
+const STATUSES: CatalogRequestStatus[] = ["draft", "in_review", "needs_changes", "approved", "rejected"];
 
 export function RequestListView() {
   const { t } = useI18n();
@@ -34,36 +39,56 @@ export function RequestListView() {
   );
 }
 
+/** ?status= in the address filters the list: the supplier menu links to «На модерации» and «Отклонённые». */
 function List({ id }: { id: number }) {
   const { t, locale } = useI18n();
+  const raw = useSearchParams().get("status") ?? "";
+  const status = (STATUSES as string[]).includes(raw) ? raw : "";
   const result = useApiQuery(`catalog-requests:${id}`, (signal) => catalogRequestApi.list(id, signal));
   return (
     <QueryState result={result}>
-      {(list) =>
-        list.length === 0 ? (
+      {(all) => {
+        const list = status ? all.filter((r) => r.status === status) : all;
+        return all.length === 0 ? (
           <EmptyState title={t.catalogRequests.empty} />
         ) : (
-          <ul className="space-y-3">
-            {list.map((r) => (
-              <li key={r.id}>
-                <Link
-                  href={`/account/catalog-requests/${r.id}`}
-                  className="block rounded-2xl border border-ink-200 bg-white p-4 transition-colors hover:border-brand-700"
-                >
-                  <p className="font-semibold wrap-anywhere">{pick(locale, r.name_kk, r.name_ru) || t.catalogRequests.unnamed}</p>
-                  <p className="text-sm text-ink-500 wrap-anywhere">
-                    {[r.catalog_no ? `${t.catalogRequests.catalogNo}: ${r.catalog_no}` : "", r.gtin ? `GTIN: ${r.gtin}` : ""].filter(Boolean).join(" · ")}
-                  </p>
-                  <p className="mt-2 flex flex-wrap gap-2">
-                    <RequestBadge status={r.status} />
-                    {r.gtin ? <GtinBadge confirmed={r.gtin_confirmed} /> : null}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )
-      }
+          <div className="space-y-3">
+            <FilterTabs
+              label={t.supplier.requestFilters.label}
+              base="/account/catalog-requests"
+              param="status"
+              current={status}
+              options={[
+                { value: "", label: t.supplier.requestFilters.all, count: all.length },
+                ...STATUSES.map((s) => ({ value: s, label: t.catalogRequests.status[s], count: all.filter((r) => r.status === s).length })),
+              ]}
+            />
+            {list.length === 0 ? (
+              <EmptyState title={t.supplier.requestFilters.nothing} />
+            ) : (
+              <ul className="space-y-3">
+                {list.map((r) => (
+                  <li key={r.id}>
+                    <Link
+                      href={`/account/catalog-requests/${r.id}`}
+                      className="block rounded-2xl border border-ink-200 bg-white p-4 transition-colors hover:border-brand-700"
+                    >
+                      <p className="font-semibold wrap-anywhere">{pick(locale, r.name_kk, r.name_ru) || t.catalogRequests.unnamed}</p>
+                      <p className="text-sm text-ink-500 wrap-anywhere">
+                        {[r.catalog_no ? `${t.catalogRequests.catalogNo}: ${r.catalog_no}` : "", r.gtin ? `GTIN: ${r.gtin}` : ""].filter(Boolean).join(" · ")}
+                      </p>
+                      <p className="mt-2 flex flex-wrap gap-2">
+                        <RequestBadge status={r.status} />
+                        {r.gtin ? <GtinBadge confirmed={r.gtin_confirmed} /> : null}
+                      </p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        );
+      }}
     </QueryState>
   );
 }
