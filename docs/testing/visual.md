@@ -1,6 +1,6 @@
 # Визуальные regression-тесты
 
-Тесты в [frontend/e2e/pages.spec.ts](../../frontend/e2e/pages.spec.ts) снимают утверждённые страницы и сравнивают их с эталонами в `frontend/e2e/__screenshots__/linux/`. Список страниц и эталонов — [design-system.md](../design-system.md), раздел 9.
+Тесты в [frontend/e2e/pages.spec.ts](../../frontend/e2e/pages.spec.ts) снимают утверждённые страницы, [frontend/e2e/cabinet.spec.ts](../../frontend/e2e/cabinet.spec.ts) — кабинет поставщика с тестовым входом. Оба сравнивают снимки с эталонами в `frontend/e2e/__screenshots__/linux/`. Список страниц и эталонов — [design-system.md](../design-system.md), раздел 9.
 
 Сейчас тесты запускаются локально, перед сдачей задачи, которая меняет интерфейс. В CI их нет; предложение — в конце документа.
 
@@ -22,7 +22,9 @@
 - **Снимки всей страницы.** Главная, каталог, категории, бренды и бренд, поставщики и поставщик, товар, акции, доставка, ИИ-помощник, регистрация компании и три страницы входа. Каждая снимается на компьютере (1440×900, русский) и на телефоне (390×844, казахский).
 - **Эталон входа.** 1536×960, казахский и русский. Это размер скриншота прежней страницы DIDAR.
 
-Кабинет и администрирование не снимаются: для них нужен вход в аккаунт.
+- **Кабинет поставщика** (`cabinet.spec.ts`). Вход тестовыми владельцем и сотрудником из [visual-cabinet.sql](../../frontend/e2e/fixtures/visual-cabinet.sql); каждый входит один раз за прогон (API ограничивает повторные входы). Снимки: главная владельца (1440×900, русский; 390×844, казахский), «Черновики» с активным пунктом меню, свёрнутое меню, главная сотрудника. Проверки: у владельца есть «Добавить товар», у сотрудника нет «Добавить товар» и заявок (решение N2), у кабинета поставщика нет подвала маркетплейса. Эталоны `cabinet-*` ждут приёмки этапа 2.
+
+Остальные страницы кабинета и администрирование не снимаются.
 
 ## Стенд
 
@@ -31,6 +33,7 @@
 1. Миграции.
 2. Демо-данные (`seed`).
 3. Набор [visual-stand.sql](../../frontend/e2e/fixtures/visual-stand.sql). Это один проверенный поставщик, один бренд и одно предложение с пометкой «ТЕСТ»; без них страницы поставщика и бренда пусты.
+4. Пользователи кабинета и набор [visual-cabinet.sql](../../frontend/e2e/fixtures/visual-cabinet.sql): непроверенный тестовый поставщик «ТЕСТ Кабинет», черновик предложения, две заявки-черновика, владелец и сотрудник. Ничего из этого не публично. Пользователей создаёт серверная команда `admin` с паролем из stdin, роль администратора сразу снимается. Пароль придумывается при сборке стенда и хранится только в переменной `VISUAL_PASSWORD`.
 
 Набор загружается только в базу с именем `qurylys_visual`, в любой другой отказывается работать. На VPS и в общие базы его не загружать.
 
@@ -40,6 +43,12 @@ cd backend
 export DATABASE_URL=postgres://…/qurylys_visual
 go run ./cmd/migrate up && go run ./cmd/seed
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f ../frontend/e2e/fixtures/visual-stand.sql
+export VISUAL_PASSWORD='<пароль стенда, 10+ символов>'
+for u in cabinet-owner cabinet-employee; do
+  printf '%s' "$VISUAL_PASSWORD" | go run ./cmd/admin create -contact $u@visual.test -name "ТЕСТ $u"
+  go run ./cmd/admin revoke -contact $u@visual.test
+done
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f ../frontend/e2e/fixtures/visual-cabinet.sql
 APP_ENV=development HTTP_ADDR=127.0.0.1:8193 CORS_ALLOWED_ORIGINS=http://localhost:3193 go run ./cmd/api
 
 cd ../frontend
@@ -54,8 +63,10 @@ API_INTERNAL_URL=http://127.0.0.1:8193/api/v1 npx next start -p 3193
 ```bash
 cd frontend
 npx playwright install chromium   # один раз; либо PLAYWRIGHT_CHROMIUM_PATH=<путь к chrome>
-npm run test:visual               # адрес стенда: VISUAL_BASE_URL, по умолчанию http://localhost:3193
+VISUAL_PASSWORD=… npm run test:visual   # адрес стенда: VISUAL_BASE_URL, по умолчанию http://localhost:3193
 ```
+
+Без `VISUAL_PASSWORD` тесты кабинета падают с понятным сообщением (не пропускаются).
 
 Если тест упал, Playwright кладёт в `frontend/test-results/` три снимка: ожидаемый, полученный и разницу.
 

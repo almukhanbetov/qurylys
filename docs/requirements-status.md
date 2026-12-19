@@ -47,7 +47,7 @@
 
 | Требование | Источник | Статус | Подтверждение |
 |---|---|---|---|
-| SL-01: дашборд | §06, с. 9 | не реализовано | в репозитории нет |
+| SL-01: дашборд | §06, с. 9 | частично (локально, этап 2, ждёт приёмки) | макет кабинета поставщика `SupplierShell` и главная [SupplierHome](../frontend/src/features/supplier/SupplierHome.tsx) на настоящих данных: счётчики предложений (все, опубликованные, видимые в каталоге, черновики, скрытые, без остатка) и заявок на модерации, последние предложения, задачи владельца ([lib/cabinet.ts](../frontend/src/lib/cabinet.ts), `cabinet.test.ts`), фильтры `?filter=`/`?q=` в «Мои предложения» и `?status=` в заявках. Заказы, возвраты, жалобы, аналитика, ТОП, уведомления, импорт, остатки, тарифы и поддержка — «Скоро» (модулей нет). Демо-цифры — только при сборке с `NEXT_PUBLIC_CABINET_DEMO=1` и адресе localhost, с меткой «ДЕМО». Права не менялись (N2): сотрудник видит предложения только для чтения, без заявок. Эталоны `cabinet-*` ([testing/visual.md](testing/visual.md)) |
 | SL-02: свои предложения, публикация, цена | §06, с. 9 | реализовано (выложено 30.11.2026, 3.4) | кабинет и выбор владельца: `TestSellerOfferReferenceExample` ([selleroffers_integration_test.go](../backend/internal/router/selleroffers_integration_test.go)); публичный показ по `public_offers`: `TestPublicOfferConditions` ([public_offers_integration_test.go](../backend/internal/router/public_offers_integration_test.go)) |
 | SL-03: форма товара, 23 поля | §06, с. 9 | не реализовано | в репозитории нет |
 | SL-04: РРЦ/Опт/Крупный опт и минимумы | §06, с. 9 | реализовано | `TestSellerOfferValidation`, `TestSellerOfferReferenceExample` ([selleroffers_integration_test.go](../backend/internal/router/selleroffers_integration_test.go)) |

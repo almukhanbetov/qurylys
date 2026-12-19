@@ -85,7 +85,7 @@
 |---|---|---|
 | все | [app/layout.tsx](../frontend/src/app/layout.tsx) | `<html lang>`, `globals.css`, `I18nProvider`. Здесь ничего видимого не добавлять. |
 | `(public)` | [app/(public)/layout.tsx](<../frontend/src/app/(public)/layout.tsx>) — макет маркетплейса | `Header` (тёмная шапка: логотип, поиск, «Вход»/«Регистрация», язык, главное меню `MainNav`) → `main` → `Footer`. |
-| `(public)/account` | [account/layout.tsx](<../frontend/src/app/(public)/account/layout.tsx>), `account/admin/**/layout.tsx` | кабинет внутри макета маркетплейса: проверка сессии, меню кабинета; администрирование — свои проверки прав. |
+| `(cabinet)/account` | [account/layout.tsx](<../frontend/src/app/(cabinet)/account/layout.tsx>), `account/admin/**/layout.tsx` | кабинет. Макет выбирается по активной компании: у поставщика — `SupplierShell` ([features/supplier](../frontend/src/features/supplier/SupplierShell.tsx)): постоянные `SupplierSidebar` (логотип, компания, меню со своей прокруткой, сворачивание, поддержка) и `SupplierHeader` (поиск по своим товарам, язык, профиль, выход), без шапки и подвала маркетплейса. Остальным (покупатель, без компании, администратор, MRX, модератор) — прежний вид: `MarketplaceFrame` ([MarketplaceFrame.tsx](../frontend/src/components/layout/MarketplaceFrame.tsx), тот же `Header`/`Footer`, что у `(public)`) и `AccountShell`. Адреса `/account/**` не менялись; администрирование — свои проверки прав. |
 | `(auth)` | [app/(auth)/layout.tsx](<../frontend/src/app/(auth)/layout.tsx>) — `/register/account` и `/forgot` | светлая шапка с `BrandLogo` и слоганом, без меню, поиска и подвала; страница — `AuthCard` ([AuthCard.tsx](../frontend/src/features/auth/AuthCard.tsx)): слева `LoginIntro`, справа выбор языка, заголовок и форма. |
 
 Вход `/login` с 18.12.2026 — в макете `(public)`, как регистрация компании `/register`: общие `Header`, `MainNav` и `Footer`, меняется только содержимое (`AuthCard` с `LoginIntro` и `LoginForm`). Поэтому изменение шапки, меню или подвала меняет и вход — эталоны входа проверяют это (раздел 9). Макет `(auth)` не импортирует `Header`, `MainNav`, `SearchForm` и `Footer`; это проверяет тест «auth layout».
@@ -107,7 +107,7 @@
 | `/assistant` | ИИ-помощник («Скоро») | `features/public`, `features/home` |
 | `/register` | Регистрация компании | `features/registration/BusinessRegistration` |
 | `/login` | Вход | `AuthCard`, `LoginForm` |
-| `/account/**` | Кабинет и администрирование | `features/account`, `features/admin`, `features/seller-offers`, `features/catalog-requests` |
+| `/account/**` | Кабинет и администрирование | `features/account`, `features/supplier` (кабинет поставщика), `features/admin`, `features/seller-offers`, `features/catalog-requests` |
 
 Макет `(auth)`:
 
@@ -148,7 +148,7 @@
 | Регистрация аккаунта | `/register/account` | вход | `AuthCard`, `RegisterForm` | `register-account` | ветка `feature/page-architecture`, ждёт приёмки |
 | Восстановление пароля | `/forgot` | вход | `AuthCard`, `ForgotForm` | `forgot` | ветка `feature/page-architecture`, ждёт приёмки |
 
-Кабинет и администрирование (`/account/**`) эталонов не имеют: для них нужен вход в аккаунт. Их вид закрепляется отдельно, когда будет утверждён.
+Кабинет поставщика (этап 2, ветка `feature/supplier-cabinet`, ждёт приёмки) снимается с тестовым входом: эталоны `cabinet-*` ([testing/visual.md](testing/visual.md), «Кабинет поставщика»). Остальные страницы кабинета и администрирования эталонов не имеют.
 
 Данные на снимках — демо-данные и набор [visual-stand.sql](../frontend/e2e/fixtures/visual-stand.sql) с пометкой «ТЕСТ»: один проверенный поставщик, один бренд и одно предложение.
 
