@@ -54,7 +54,7 @@ VPS 83.141.104.203:22122, пользователь qurylys, /opt/qurylys
   - `sudo` в workflow не используется и не нужен. **`NOPASSWD:ALL` не выдавать.** Административные шаги ниже администратор выполняет сам, интерактивно.
 - **Токен GHCR на диске.** `docker login` сохраняет токен в `~qurylys/.docker/config.json` в base64, без шифрования. Поэтому токен только `read:packages`, от отдельной машинной учётной записи, права файла `600`.
 - **Откат схемы не автоматический.** Откат приложения допустим, только если старый код совместим с текущей схемой (раздел 7).
-- **Версии тулчейна** (28.11.2026): Go 1.27.4 и Node.js 26.13.1 — одинаково в Dockerfile (обновлены Dependabot), CI (`GO_VERSION`, `frontend/.nvmrc`). Минимальная версия языка в `go.mod` осталась 1.25. Меняются вместе и только отдельной задачей.
+- **Версии тулчейна** (28.11.2026): Go 1.27.4 и Node.js 26.15.0 (20.12.2026) — одинаково в Dockerfile (обновлены Dependabot), CI (`GO_VERSION`, `frontend/.nvmrc`). Минимальная версия языка в `go.mod` осталась 1.25. Меняются вместе и только отдельной задачей.
 
 ## 3. Однократная настройка VPS (администратор, интерактивно)
 
@@ -384,7 +384,7 @@ printf '%s' "$P" | docker compose --env-file state/current.env -f compose.prod.y
 | `qurylys-postgres` | `17.11-alpine3.24` | `sha256:18cfe3ef…d73` | `postgres:17-alpine` | `github.com/docker-library/postgres` | CI: `backend (pg17-builtin)` |
 | `qurylys-golang` | `1.27.4-alpine3.24` | `sha256:70bd7dde…b280` | `golang:1.27-alpine3.24` | `github.com/docker-library/golang` | `backend/Dockerfile` (сборка) |
 | `qurylys-alpine` | `3.24.4` | `sha256:f59abe65…71bf` | `alpine:3.24` | `github.com/alpinelinux/docker-alpine` | `backend/Dockerfile` (запуск) |
-| `qurylys-node` | `26.13.1-alpine3.24` | `sha256:6bd9ab43…ffb5` | `node:26-alpine3.24` | `github.com/nodejs/docker-node` | `frontend/Dockerfile` |
+| `qurylys-node` | `26.15.0-alpine3.24` | `sha256:5ad993aa…8392` | `node:26-alpine3.24` | `github.com/nodejs/docker-node` | `frontend/Dockerfile` |
 | `qurylys-buildkit` | `v0.35.2` | `sha256:806a47f6…091f0c` | `moby/buildkit` | `github.com/moby/buildkit` | CI: `images-build`, `publish` |
 | `qurylys-backend`, `qurylys-frontend` | SHA коммита | см. Summary `publish` | собираются в CI | этот репозиторий | production |
 
