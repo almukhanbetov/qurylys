@@ -1,9 +1,10 @@
-// Command admin manages platform administrators and checks mail settings. It is the only way to grant
-// the administrator role; the API cannot do it.
+// Command admin manages super administrators (SA) and checks mail settings.
+// It grants SA to the first account; afterwards an SA can also grant it in the
+// cabinet. The last active SA can be neither revoked nor blocked.
 //
-//	admin create -contact <email|phone> -name "<full name>"   # password on stdin
-//	admin grant  -contact <email|phone>
-//	admin revoke -contact <email|phone>
+//	admin create -contact <email|phone> -name "<full name>" [-plain]   # password on stdin; -plain: no SA (test stands)
+//	admin grant  -contact <email|phone>                       # grant SA
+//	admin revoke -contact <email|phone>                       # revoke SA
 //	admin catalog-report                                      # read-only: what stage 3 will affect
 //	admin test-email -contact <email>                         # sends one test message over SMTP
 //	admin import-brands -file <brands.jsonl> [-apply] [-include-inactive]   # DIDAR brands, dry run by default
@@ -62,6 +63,7 @@ func run(args []string) error {
 	fs := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	contact := fs.String("contact", "", "email or phone")
 	name := fs.String("name", "", "full name (create)")
+	plain := fs.Bool("plain", false, "create an account without SA (create)")
 	if err := fs.Parse(args[1:]); err != nil {
 		return err
 	}
@@ -99,13 +101,21 @@ func run(args []string) error {
 		if err := auth.CheckPassword(password, value); err != nil {
 			return errors.New("password on stdin must be 10-128 characters and not a common one")
 		}
-		id, err := repo.CreateAdmin(ctx, full, kind, value, auth.HashPassword(password))
+		if *plain {
+			id, err := repo.CreateUser(ctx, full, kind, value, auth.HashPassword(password))
+			if err != nil {
+				return err
+			}
+			fmt.Printf("admin: created account without platform roles, user id %d\n", id)
+			return nil
+		}
+		id, err := repo.CreateSA(ctx, full, kind, value, auth.HashPassword(password))
 		if err != nil {
 			return err
 		}
-		fmt.Printf("admin: created administrator, user id %d\n", id)
+		fmt.Printf("admin: created super administrator, user id %d\n", id)
 	case "grant", "revoke":
-		if err := repo.SetAdmin(ctx, kind, value, args[0] == "grant"); err != nil {
+		if err := repo.SetSA(ctx, kind, value, args[0] == "grant"); err != nil {
 			return err
 		}
 		fmt.Println("admin: done")

@@ -4,6 +4,7 @@ import type {
   AdminCategory,
   AdminCompanyItem,
   AdminCompanyMembers,
+  AdminDashboard,
   AdminUserDetail,
   AdminUserItem,
   AllowedBrand,
@@ -60,6 +61,14 @@ import type {
   ReviewStatus,
   SessionInfo,
   SupplierFacets,
+  AdminCompanyCard,
+  AdminCompanyFilter,
+  AdminSettings,
+  AuditAction,
+  AuditEntry,
+  AuditFilter,
+  SAReview,
+  SAReviewItem,
 } from "@/types/api";
 
 import { supplierQueryString, type SupplierQuery } from "@/lib/suppliers";
@@ -201,8 +210,12 @@ export const authApi = {
   options: (signal?: AbortSignal) => request<DeliveryOptions>("/auth/options", { signal }),
   register: (b: { full_name: string; contact: string; password: string }) => post<Challenge>("/auth/register", b),
   confirmRegistration: (b: Challenge & { code: string }) => post("/auth/register/confirm", b),
-  /** role_code is optional; without it sign-in works as before. */
-  login: (b: { contact: string; password: string; role_code?: string }) => post("/auth/login", b),
+  /**
+   * role_code is optional; without it sign-in works as before. The SA code
+   * opens no session: the answer is a challenge for confirmLogin.
+   */
+  login: (b: { contact: string; password: string; role_code?: string }) => post<Challenge | undefined>("/auth/login", b),
+  confirmLogin: (b: Challenge & { code: string }) => post("/auth/login/confirm", b),
   logout: () => post("/auth/logout"),
   forgot: (contact: string) => post<Challenge>("/auth/password/forgot", { contact }),
   reset: (b: Challenge & { code: string; password: string }) => post("/auth/password/reset", b),
@@ -331,17 +344,38 @@ function query(params: Record<string, string | number | null | undefined>): stri
 }
 
 export const adminApi = {
+  dashboard: (signal?: AbortSignal) => request<AdminDashboard>("/admin/dashboard", { signal }),
   users: (f: UserFilter, signal?: AbortSignal) => request<Paged<AdminUserItem>>(`/admin/users?${query(f)}`, { signal }),
   user: (id: number, signal?: AbortSignal) => request<AdminUserDetail>(`/admin/users/${id}`, { signal }),
   setMrx: (id: number, enabled: boolean) =>
     request<void>(`/admin/users/${id}/mrx`, { method: "PUT", body: { enabled } }),
+  setSA: (id: number, enabled: boolean) =>
+    request<void>(`/admin/users/${id}/sa`, { method: "PUT", body: { enabled } }),
+  revokeSessions: (id: number) => request<{ sessions: number }>(`/admin/users/${id}/sessions/revoke`, { method: "POST" }),
+  setBlocked: (id: number, blocked: boolean) =>
+    request<void>(`/admin/users/${id}/status`, { method: "PUT", body: { blocked } }),
+  setCompanySuspended: (id: number, suspended: boolean) =>
+    request<void>(`/admin/companies/${id}/status`, { method: "PUT", body: { suspended } }),
   setPermission: (id: number, permission: PlatformPermission, enabled: boolean) =>
     request<void>(`/admin/users/${id}/permissions/${permission}`, { method: "PUT", body: { enabled } }),
-  companies: (q: string, page: number, signal?: AbortSignal) =>
-    request<Paged<AdminCompanyItem>>(`/admin/companies?${query({ q, page })}`, { signal }),
+  companies: (f: AdminCompanyFilter, signal?: AbortSignal) =>
+    request<Paged<AdminCompanyItem>>(`/admin/companies?${query(f)}`, { signal }),
+  company: (id: number, signal?: AbortSignal) => request<AdminCompanyCard>(`/admin/companies/${id}`, { signal }),
+  audit: (f: AuditFilter, signal?: AbortSignal) => request<Paged<AuditEntry>>(`/admin/audit?${query(f)}`, { signal }),
+  auditActions: (signal?: AbortSignal) => request<AuditAction[]>("/admin/audit/actions", { signal }),
+  settings: (signal?: AbortSignal) => request<AdminSettings>("/admin/settings", { signal }),
   companyMembers: (id: number, signal?: AbortSignal) =>
     request<AdminCompanyMembers>(`/admin/companies/${id}/members`, { signal }),
   roles: (signal?: AbortSignal) => request<RoleDirectory>("/admin/roles", { signal }),
+};
+
+/** SA view of company verification: read-only, decisions stay with MRX (decision SA14). */
+export const saVerificationApi = {
+  list: (f: { status: ReviewStatus | ""; q: string; page: number }, signal?: AbortSignal) =>
+    request<Paged<SAReviewItem>>(`/admin/verification?${query(f)}`, { signal }),
+  get: (id: number, signal?: AbortSignal) => request<SAReview>(`/admin/verification/${id}`, { signal }),
+  /** Needs the session cookie; every opening is written to the journal. */
+  documentUrl: (id: number, documentId: number) => `${baseUrl()}/admin/verification/${id}/documents/${documentId}`,
 };
 
 export const categoryAdminApi = {

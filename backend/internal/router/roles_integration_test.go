@@ -36,7 +36,7 @@ func (d rolesDTO) role(t *testing.T, code string) (i int) {
 }
 
 func TestRolesDirectory(t *testing.T) {
-	ad := newAdmin(t)
+	ad := newSA(t)
 	u, _ := registered(t)
 	u.createCompany()
 	mrx := newMRX(t)
@@ -62,13 +62,15 @@ func TestRolesDirectory(t *testing.T) {
 		switch {
 		case r.Contour == "erp" && r.Scope != "organization":
 			t.Errorf("%s: ERP roles act inside one organisation", r.Code)
-		case r.Code == "MRX" && (!r.Assignable || r.Status != "partial" || r.Via != "platform_role"):
-			t.Errorf("MRX: %+v", r)
-		case r.Code != "MRX" && r.Assignable:
+		case (r.Code == "MRX" || r.Code == "SA") && (!r.Assignable || r.Status != "partial" || r.Via != "platform_role"):
+			t.Errorf("%s: %+v", r.Code, r)
+		case r.Code != "MRX" && r.Code != "SA" && r.Assignable:
 			t.Errorf("%s must not be assignable yet", r.Code)
 		case (r.Code == "MP" || r.Code == "SL") && (r.Status != "partial" || r.Via != "company_direction"):
 			t.Errorf("%s: %+v", r.Code, r)
-		case r.Code != "MP" && r.Code != "SL" && r.Code != "MRX" && (r.Status != "planned" || r.Via != "none" || r.Holders != 0):
+		case r.Code == "SA" && r.Holders < 1:
+			t.Errorf("SA holders: %+v", r)
+		case r.Code != "MP" && r.Code != "SL" && r.Code != "MRX" && r.Code != "SA" && (r.Status != "planned" || r.Via != "none" || r.Holders != 0):
 			t.Errorf("%s must be planned with no holders: %+v", r.Code, r)
 		}
 	}
@@ -79,7 +81,7 @@ func TestRolesDirectory(t *testing.T) {
 	for _, m := range d.Mechanisms {
 		keys = append(keys, m.Key)
 	}
-	if strings.Join(keys, ",") != "owner,employee,admin,catalog.moderate,catalog.categories,catalog.brands" {
+	if strings.Join(keys, ",") != "owner,employee,catalog.moderate,catalog.categories,catalog.brands" {
 		t.Fatalf("mechanisms: %v", keys)
 	}
 
@@ -92,16 +94,16 @@ func TestRolesDirectory(t *testing.T) {
 	}
 	ad.do("PUT", fmt.Sprintf("/admin/users/%d/mrx", u.me().ID), m{"enabled": false}, 204, "", nil)
 
-	// No path to a role of the directory or to admin through the API.
-	for _, code := range []string{"SA", "CA", "GD", "admin", "mrx", "MRX"} {
+	// Roles are not permissions: the permission route reaches none of them.
+	for _, code := range []string{"SA", "sa", "CA", "GD", "admin", "mrx", "MRX"} {
 		ad.do("PUT", fmt.Sprintf("/admin/users/%d/permissions/%s", u.me().ID, code), m{"enabled": true}, 404, "not_found", nil)
 	}
-	// owner is not CA or GD, admin is not SA: nothing appears in their grants.
+	// owner is not CA or GD: nothing appears in their grants.
 	if r := u.me().PlatformRoles; len(r) != 0 {
 		t.Fatalf("owner got platform roles: %v", r)
 	}
-	if r := ad.me().PlatformRoles; len(r) != 1 || r[0] != "admin" {
-		t.Fatalf("admin roles: %v", r)
+	if r := ad.me().PlatformRoles; len(r) != 1 || r[0] != "sa" {
+		t.Fatalf("SA roles: %v", r)
 	}
 	// MRX does not manage products, prices or staff.
 	mrx.do("GET", "/admin/products", nil, 403, "forbidden", nil)

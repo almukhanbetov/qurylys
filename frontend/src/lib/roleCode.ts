@@ -2,7 +2,7 @@
  * Sign-in role codes (docs/migration/didar-login.md). The server checks that
  * the account already holds the role; the code itself grants nothing.
  */
-export const ROLE_CODES = ["MP", "SL", "MRX"] as const;
+export const ROLE_CODES = ["MP", "SL", "MRX", "SA"] as const;
 export type RoleCode = (typeof ROLE_CODES)[number];
 
 /** Cabinet each role opens after sign-in. */
@@ -10,6 +10,7 @@ export const ROLE_CABINET: Record<RoleCode, string> = {
   MP: "/account",
   SL: "/account/offers",
   MRX: "/account/mrx",
+  SA: "/account/admin",
 };
 
 /** Same normalisation as the API: trimmed, upper case. */

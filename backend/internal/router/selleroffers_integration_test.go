@@ -214,9 +214,7 @@ func TestSellerOfferPermissions(t *testing.T) {
 	emp.do("GET", fmt.Sprintf("/companies/%d/offer-cards", company), nil, 403, "forbidden", nil)
 
 	stranger, strangerCompany := verifiedSupplier(t)
-	admin := newMRX(t)
-	_, err := testDB.Exec(`UPDATE platform_roles SET role = 'admin' WHERE user_id = $1`, admin.me().ID)
-	must(err)
+	admin := newSA(t)
 	mrx, mod := newMRX(t), newModerator(t)
 	for _, c := range []*client{stranger, admin, mod} {
 		c.do("GET", so(company), nil, 404, "company_not_found", nil)
@@ -238,7 +236,7 @@ func TestSellerOfferPermissions(t *testing.T) {
 	owner.do("PUT", "/me/active-company", m{"company_id": company}, 204, "", nil)
 	_ = second
 	// Rights are independent: an owner who is also a reviewer manages own offers.
-	_, err = testDB.Exec(`INSERT INTO platform_roles (user_id, role) VALUES ($1, 'mrx')`, owner.me().ID)
+	_, err := testDB.Exec(`INSERT INTO platform_roles (user_id, role) VALUES ($1, 'mrx')`, owner.me().ID)
 	must(err)
 	owner.do("PUT", path, with(foam("P-1"), "version", 1), 204, "", nil)
 	// A removed employee loses access at once.

@@ -12,11 +12,14 @@ export function CodeForm({
   contact,
   onConfirm,
   onBack,
+  text,
   children,
 }: {
   contact: string;
   onConfirm: (code: string) => Promise<void>;
   onBack: () => void;
+  /** Replaces the default "code sent to {contact}" text. */
+  text?: string;
   children?: ReactNode;
 }) {
   const { t } = useI18n();
@@ -31,7 +34,7 @@ export function CodeForm({
         void run(() => onConfirm(code));
       }}
     >
-      <p className="text-sm text-ink-600 wrap-anywhere">{format(t.auth.codeText, { contact })}</p>
+      <p className="text-sm text-ink-600 wrap-anywhere">{text ?? format(t.auth.codeText, { contact })}</p>
       <Field
         label={t.auth.code}
         value={code}

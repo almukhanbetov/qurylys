@@ -14,6 +14,7 @@ function roleName(t: Dictionary, code: string): string {
   if (code === "MP") return t.account.buyer;
   if (code === "SL") return t.account.supplier;
   if (code === "MRX") return t.account.mrx;
+  if (code === "SA") return t.account.saRole;
   return code;
 }
 
@@ -29,7 +30,7 @@ export function Overview() {
       {me.platform_roles.length + me.platform_permissions.length > 0 ? (
         <p className="flex flex-wrap gap-2">
           {me.platform_roles.map((r) => (
-            <Badge key={r}>{r === "mrx" ? t.account.mrx : t.account.adminRole}</Badge>
+            <Badge key={r}>{r === "mrx" ? t.account.mrx : t.account.saRole}</Badge>
           ))}
           {me.platform_permissions.includes("catalog.moderate") ? <Badge>{t.catalogRequests.moderator}</Badge> : null}
         </p>

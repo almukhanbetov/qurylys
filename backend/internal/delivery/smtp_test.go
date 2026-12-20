@@ -262,7 +262,7 @@ func TestSMTPSendDoesNotBlock(t *testing.T) {
 
 func TestTemplates(t *testing.T) {
 	for locale, set := range templates {
-		for _, kind := range []string{KindRegister, KindAlreadyRegistered, KindResetPassword, KindAddContact, KindTest} {
+		for _, kind := range []string{KindRegister, KindAlreadyRegistered, KindResetPassword, KindAddContact, KindLoginMFA, KindTest} {
 			code := "123456"
 			if kind == KindAlreadyRegistered || kind == KindTest {
 				code = ""

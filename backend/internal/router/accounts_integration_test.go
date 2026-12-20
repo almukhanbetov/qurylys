@@ -19,7 +19,6 @@ import (
 
 	"github.com/pressly/goose/v3"
 
-	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/config"
 	"github.com/qurylys/qurylys/backend/internal/delivery"
 	"github.com/qurylys/qurylys/backend/internal/validate"
@@ -580,18 +579,12 @@ func TestLastOwnerRace(t *testing.T) {
 }
 
 func TestPlatformRoles(t *testing.T) {
-	ctx := context.Background()
 	u, _ := registered(t)
 	uid := u.me().ID
 	u.do("GET", "/admin/users", nil, 403, "forbidden", nil)
 	u.do("PUT", fmt.Sprintf("/admin/users/%d/mrx", uid), m{"enabled": true}, 403, "forbidden", nil)
 
-	adminMail := newEmail()
-	if _, err := auth.NewRepository(testDB).CreateAdmin(ctx, "Админ", "email", adminMail, auth.HashPassword(pass)); err != nil {
-		t.Fatal(err)
-	}
-	ad := newClient(t)
-	ad.do("POST", "/auth/login", m{"contact": adminMail, "password": pass}, 204, "", nil)
+	ad := newSA(t)
 	ad.do("GET", "/admin/users?q=example", nil, 200, "", nil)
 	ad.do("PUT", fmt.Sprintf("/admin/users/%d/mrx", uid), m{"enabled": true}, 204, "", nil)
 	if r := u.me().PlatformRoles; len(r) != 1 || r[0] != "mrx" {
@@ -604,7 +597,7 @@ func TestPlatformRoles(t *testing.T) {
 		c.do("GET", fmt.Sprintf("/companies/%d", id), nil, 404, "company_not_found", nil)
 		c.do("PUT", fmt.Sprintf("/companies/%d", id), company(), 404, "company_not_found", nil)
 	}
-	u.do("GET", "/admin/users", nil, 403, "forbidden", nil) // MRX is not an admin
+	u.do("GET", "/admin/users", nil, 403, "forbidden", nil) // MRX is not SA
 	ad.do("PUT", fmt.Sprintf("/admin/users/%d/mrx", uid), m{"enabled": false}, 204, "", nil)
 	if len(u.me().PlatformRoles) != 0 {
 		t.Fatal("mrx not revoked")

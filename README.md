@@ -82,7 +82,7 @@ docker compose exec api tail -n 5 /tmp/qurylys-outbox/outbox.jsonl   # Docker
 make outbox                                                           # API на хосте
 ```
 
-Администратор создаётся только служебной командой, пароль читается из stdin:
+Первый суперадминистратор (SA) создаётся только служебной командой, пароль читается из stdin. Дальше SA может назначить другой SA в кабинете; входить в кабинет SA — с кодом роли `SA` и одноразовым кодом (docs/decisions/super-admin.md):
 
 ```bash
 read -rsp 'Password: ' P; echo

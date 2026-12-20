@@ -53,7 +53,7 @@ func TestCompanyBrandPermissions(t *testing.T) {
 	mrx := newMRX(t)
 
 	// Only a reviewer: an ordinary user, the company owner and an administrator are refused.
-	for _, c := range []*client{func() *client { c, _ := registered(t); return c }(), owner, newAdmin(t)} {
+	for _, c := range []*client{func() *client { c, _ := registered(t); return c }(), owner, newSA(t)} {
 		c.do("GET", "/mrx/brands?q=x", nil, 403, "forbidden", nil)
 		c.do("GET", brandsPath(req), nil, 403, "forbidden", nil)
 		c.do("POST", brandsPath(req), m{"brand_ids": []int64{alpha}}, 403, "forbidden", nil)

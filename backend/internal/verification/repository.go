@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/qurylys/qurylys/backend/internal/audit"
 	"github.com/qurylys/qurylys/backend/internal/auth"
@@ -600,4 +601,101 @@ func (r *Repository) allowBrands(ctx context.Context, p auth.Principal, id int64
 		return err
 	})
 	return v, err
+}
+
+// saList shows submitted requests of all companies, drafts excluded (they are
+// private to the company until submitted).
+func (r *Repository) saList(ctx context.Context, status, q string, page int) (SAListPage, error) {
+	out := SAListPage{Items: []SAListItem{}, Page: page}
+	rows, err := r.db.QueryContext(ctx, `
+		SELECT r.id, c.id, r.snapshot ->> 'name', COALESCE(r.snapshot ->> 'bin', ''), COALESCE(r.snapshot ->> 'city', ''),
+			r.status, r.submission_no, to_char(r.submitted_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+			to_char(r.decided_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'), c.is_demo, count(*) OVER ()
+		FROM verification_requests r JOIN companies c ON c.id = r.company_id
+		WHERE r.status <> 'draft' AND ($1 = '' OR r.status = $1)
+			AND ($2 = '' OR r.snapshot ->> 'name' ILIKE $3 OR c.name ILIKE $3 OR r.snapshot ->> 'bin' = $2)
+		ORDER BY (r.status = 'in_review') DESC, CASE WHEN r.status = 'in_review' THEN r.submitted_at END ASC, r.updated_at DESC, r.id DESC
+		LIMIT $4 OFFSET $5`, status, q, likePattern(q), pageSize, (page-1)*pageSize)
+	if err != nil {
+		return out, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var i SAListItem
+		if err := rows.Scan(&i.ID, &i.CompanyID, &i.CompanyName, &i.BIN, &i.City, &i.Status, &i.SubmissionNo,
+			&i.SubmittedAt, &i.DecidedAt, &i.IsDemo, &out.Total); err != nil {
+			return out, err
+		}
+		out.Items = append(out.Items, i)
+	}
+	out.TotalPages = (out.Total + pageSize - 1) / pageSize
+	return out, rows.Err()
+}
+
+func likePattern(q string) string {
+	return "%" + strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`).Replace(q) + "%"
+}
+
+func submitted(ctx context.Context, q database.Querier, id int64) (*request, error) {
+	req, err := scanRequest(q.QueryRowContext(ctx, `SELECT `+requestColumns+`
+		FROM verification_requests r WHERE r.id = $1 AND r.status <> 'draft'`, id))
+	if err != nil {
+		return nil, err
+	}
+	if req == nil {
+		return nil, errNotFound
+	}
+	return req, nil
+}
+
+func (r *Repository) saView(ctx context.Context, id int64) (SAView, error) {
+	var v SAView
+	req, err := submitted(ctx, r.db, id)
+	if err != nil {
+		return v, err
+	}
+	v.ReviewView = ReviewView{ID: req.ID, Status: req.Status, SubmissionNo: req.SubmissionNo, Comment: req.Comment,
+		SubmittedAt: req.SubmittedAt, DecidedAt: req.DecidedAt, Requisites: *req.Snapshot}
+	v.CompanyID = req.CompanyID
+	if err := r.db.QueryRowContext(ctx, `SELECT name, is_demo FROM companies WHERE id = $1`, req.CompanyID).
+		Scan(&v.CompanyName, &v.IsDemo); err != nil {
+		return v, err
+	}
+	if v.Documents, err = documents(ctx, r.db, submittedDocs, req.ID, req.SubmissionNo); err != nil {
+		return v, err
+	}
+	v.Events, err = events(ctx, r.db, req.CompanyID, false)
+	return v, err
+}
+
+// saFile returns a document of the submission the SA sees and writes
+// verification.document_viewed in the same transaction (no content, only ids).
+// SA is checked again inside the transaction.
+func (r *Repository) saFile(ctx context.Context, actorID, id, docID int64) (*file, error) {
+	var f *file
+	err := database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
+		ok, err := auth.HasRole(ctx, tx, actorID, auth.RoleSA)
+		if err != nil {
+			return err
+		}
+		if !ok {
+			return errForbidden
+		}
+		req, err := submitted(ctx, tx, id)
+		if err != nil {
+			return err
+		}
+		f, err = scanFile(tx.QueryRowContext(ctx, `
+			SELECT d.id, d.filename, d.content_type, d.data FROM verification_documents d
+			WHERE `+submittedDocs+` AND d.id = $3`, req.ID, req.SubmissionNo, docID))
+		if err != nil {
+			return err
+		}
+		return audit.Write(ctx, tx, audit.Event{ActorID: actorID, CompanyID: req.CompanyID, Action: "verification.document_viewed",
+			Details: map[string]any{"request_id": req.ID, "submission_no": req.SubmissionNo, "document_id": f.ID}})
+	})
+	if err != nil {
+		return nil, err
+	}
+	return f, nil
 }

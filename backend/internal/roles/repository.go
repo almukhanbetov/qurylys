@@ -14,10 +14,11 @@ func NewRepository(db *sql.DB) *Repository { return &Repository{db: db} }
 // condition is auth.roleCompanySQL (sign-in role codes) — change them together.
 const rolesSQL = `
 	SELECT r.code, r.contour, r.scope, r.branch_scope, r.status,
-		CASE r.code WHEN 'MRX' THEN 'platform_role' WHEN 'MP' THEN 'company_direction' WHEN 'SL' THEN 'company_direction' ELSE 'none' END,
-		r.code = 'MRX',
+		CASE r.code WHEN 'MRX' THEN 'platform_role' WHEN 'SA' THEN 'platform_role' WHEN 'MP' THEN 'company_direction' WHEN 'SL' THEN 'company_direction' ELSE 'none' END,
+		r.code IN ('MRX', 'SA'),
 		CASE r.code
 			WHEN 'MRX' THEN (SELECT count(*) FROM platform_roles WHERE role = 'mrx')
+			WHEN 'SA' THEN (SELECT count(*) FROM platform_roles WHERE role = 'sa')
 			WHEN 'MP' THEN (SELECT count(DISTINCT m.user_id) FROM company_members m JOIN companies c ON c.id = m.company_id
 				WHERE c.is_buyer AND c.status = 'active' AND NOT c.is_demo)
 			WHEN 'SL' THEN (SELECT count(DISTINCT m.user_id) FROM company_members m JOIN companies c ON c.id = m.company_id
@@ -32,7 +33,6 @@ const rolesSQL = `
 const mechanismsSQL = `
 	SELECT 'owner', count(*) FROM company_members WHERE role = 'owner'
 	UNION ALL SELECT 'employee', count(*) FROM company_members WHERE role = 'employee'
-	UNION ALL SELECT 'admin', count(*) FROM platform_roles WHERE role = 'admin'
 	UNION ALL SELECT p, (SELECT count(*) FROM platform_permissions WHERE permission = p)
 		FROM unnest(ARRAY['catalog.moderate', 'catalog.categories', 'catalog.brands']) AS p`
 

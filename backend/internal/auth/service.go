@@ -74,7 +74,7 @@ func (s *Service) limitSend(ctx context.Context, kind, contact, ip string) error
 	}
 	if kind == validate.Email && s.emailDailyLimit > 0 {
 		// Last, so that requests rejected above do not use up the shared cap.
-		rules = append(rules, ratelimit.Rule{Key: "send:email:all", Max: s.emailDailyLimit, Window: 24 * time.Hour})
+		rules = append(rules, ratelimit.Rule{Key: EmailDailyKey, Max: s.emailDailyLimit, Window: 24 * time.Hour})
 	}
 	return s.limit.Hit(ctx, rules...)
 }
@@ -145,51 +145,112 @@ func (s *Service) ConfirmRegistration(ctx context.Context, token, code, ip, ua s
 	return s.newSession(ctx, id, 0, ua)
 }
 
+// LoginResult is either a session token or, for the SA code, the challenge
+// of the second factor (the session opens in ConfirmLogin).
+type LoginResult struct {
+	Token     string
+	Challenge string
+}
+
 // Login opens a session. An empty roleCode keeps the plain sign-in; a code
 // is checked against the roles the account already holds (it grants nothing)
 // and, for a company role, starts the session in a company where it applies.
-func (s *Service) Login(ctx context.Context, contact, password, roleCode, ip, ua string) (string, error) {
+// The SA code opens no session: it sends a one-time code (ConfirmLogin).
+func (s *Service) Login(ctx context.Context, contact, password, roleCode, ip, ua, locale string) (LoginResult, error) {
 	kind, contact, err := validate.Contact(contact)
 	if err != nil {
-		return "", err
+		return LoginResult{}, err
 	}
 	roleCode, err = s.roleCode(ctx, roleCode)
 	if err != nil {
-		return "", err
+		return LoginResult{}, err
 	}
 	perIP, perContact := "login:pair:"+ip+":"+contact, "login:contact:"+contact
 	if err := s.limit.Hit(ctx,
 		ratelimit.Rule{Key: "login:ip:" + ip, Max: 100, Window: 15 * time.Minute},
 		ratelimit.Rule{Key: perIP, Max: 8, Window: 15 * time.Minute},
 		ratelimit.Rule{Key: perContact, Max: 40, Window: 15 * time.Minute}); err != nil {
-		return "", err
+		return LoginResult{}, err
 	}
 	u, err := s.repo.userByContact(ctx, kind, contact)
 	if err != nil {
-		return "", err
+		return LoginResult{}, err
 	}
 	hash := dummyHash
 	if u != nil {
 		hash = u.PasswordHash
 	}
 	if !VerifyPassword(hash, limitPassword(password)) || u == nil || u.Status != "active" {
-		return "", errCredentials
+		return LoginResult{}, errCredentials
 	}
 	var companyID int64
 	if roleCode != "" {
 		ok, id, err := s.repo.roleHeld(ctx, u.ID, roleCode)
 		if err != nil {
-			return "", err
+			return LoginResult{}, err
 		}
 		if !ok {
-			return "", errRoleMissing
+			return LoginResult{}, errRoleMissing
 		}
 		companyID = id
 	}
+	if roleCode == RoleCodeSA {
+		// The password counters are reset only after the second factor.
+		token, err := s.startMFA(ctx, u.ID, ip, locale)
+		return LoginResult{Challenge: token}, err
+	}
 	if err := s.limit.Reset(ctx, perIP, perContact); err != nil {
+		return LoginResult{}, err
+	}
+	token, err := s.newSession(ctx, u.ID, companyID, ua)
+	return LoginResult{Token: token}, err
+}
+
+// startMFA sends the SA sign-in code to a confirmed contact of the account:
+// the email when mail works, otherwise the phone when SMS works.
+func (s *Service) startMFA(ctx context.Context, userID int64, ip, locale string) (string, error) {
+	email, phone, err := s.repo.contacts(ctx, userID)
+	if err != nil {
 		return "", err
 	}
-	return s.newSession(ctx, u.ID, companyID, ua)
+	var kind, contact string
+	switch {
+	case email != nil && s.sender.Available(validate.Email):
+		kind, contact = validate.Email, *email
+	case phone != nil && s.sender.Available(validate.Phone):
+		kind, contact = validate.Phone, *phone
+	default:
+		return "", errNoDelivery
+	}
+	if err := s.limitSend(ctx, kind, contact, ip); err != nil {
+		return "", err
+	}
+	token, code, err := s.startChallenge(ctx, challenge{Purpose: purposeLoginMFA, ContactType: kind, Contact: contact, UserID: &userID})
+	if err != nil {
+		return "", err
+	}
+	if err := s.sender.Send(ctx, delivery.Message{Channel: kind, To: contact, Kind: delivery.KindLoginMFA, Code: code, Locale: locale}); err != nil {
+		s.log.ErrorContext(ctx, "contact delivery failed", "kind", purposeLoginMFA, "error", err)
+		return "", errNoDelivery
+	}
+	return token, nil
+}
+
+// ConfirmLogin checks the second factor and opens an SA session. The role is
+// checked again: it may have been revoked while the code was on its way.
+func (s *Service) ConfirmLogin(ctx context.Context, token, code, ip, ua string) (string, error) {
+	c, err := s.checkCode(ctx, purposeLoginMFA, token, code, ip)
+	if err != nil {
+		return "", err
+	}
+	if c.UserID == nil {
+		return "", errBadCode
+	}
+	session := newToken()
+	if err := s.repo.mfaSession(ctx, c, hashToken(session), clipAgent(ua)); err != nil {
+		return "", err
+	}
+	return session, nil
 }
 
 var roleCodeShape = regexp.MustCompile(`^[A-Z]{2,3}$`)
@@ -223,13 +284,17 @@ func limitPassword(p string) string {
 
 // newSession starts a session in companyID, or by the default rule when it is 0.
 func (s *Service) newSession(ctx context.Context, userID, companyID int64, ua string) (string, error) {
-	if r := []rune(strings.ToValidUTF8(strings.ReplaceAll(ua, "\x00", ""), "")); len(r) > 200 {
-		ua = string(r[:200])
-	} else {
-		ua = string(r)
-	}
 	token := newToken()
-	return token, s.repo.createSession(ctx, userID, companyID, hashToken(token), ua)
+	return token, s.repo.createSession(ctx, userID, companyID, hashToken(token), clipAgent(ua))
+}
+
+// clipAgent keeps at most 200 valid characters of the User-Agent.
+func clipAgent(ua string) string {
+	r := []rune(strings.ToValidUTF8(strings.ReplaceAll(ua, "\x00", ""), ""))
+	if len(r) > 200 {
+		r = r[:200]
+	}
+	return string(r)
 }
 
 // StartReset answers the same way for known and unknown contacts.

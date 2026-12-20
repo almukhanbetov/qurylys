@@ -126,7 +126,7 @@ func TestBrandAdministration(t *testing.T) {
 	}
 
 	// Permissions: no catalog.brands, no change; guests get nothing.
-	admin := newAdmin(t)
+	admin := newSA(t)
 	for _, c := range []*client{admin, moder} {
 		c.do("PUT", fmt.Sprintf("/admin/brands/%d", id), m{"version": 5, "country": "Взлом"}, 403, "forbidden", nil)
 		c.upload(fmt.Sprintf("/admin/brands/%d/logo?version=5", id), "logo.png", logo, 403, "forbidden")

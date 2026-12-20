@@ -5,8 +5,9 @@
 // only — never production. Required:
 //   QURYLYS_API_BASE_URL  e.g. http://127.0.0.1:8081/api/v1
 //   QURYLYS_OUTBOX        directory of CONTACT_DELIVERY=local (outbox.jsonl)
-//   QURYLYS_ADMIN_CONTACT and QURYLYS_ADMIN_PASSWORD_FILE  an administrator
-//     created with `make admin-create`
+//   QURYLYS_ADMIN_CONTACT and QURYLYS_ADMIN_PASSWORD_FILE  a super administrator
+//     (SA) created with `make admin-create`; it signs in with the SA code and
+//     the one-time code from the outbox, as SA rights need that session
 //
 //   flutter test test/integration/api_smoke_test.dart
 @Tags(['integration'])
@@ -84,6 +85,20 @@ Future<Device> registered(String contact, {String name = 'Мобиль Тест'
   return d;
 }
 
+/// Signs in as SA: password with the SA role code, then the one-time code.
+/// SA rights act only in a session opened this way (migration 00019); the
+/// mobile app itself has no SA sign-in.
+Future<Device> signedInSA(String contact, String password) async {
+  final d = Device();
+  final challenge = await d.api.post(
+    '/auth/login',
+    body: {'contact': contact, 'password': password, 'role_code': 'SA'},
+    parse: (x) => (x as Map)['challenge'] as String,
+  );
+  await d.api.post('/auth/login/confirm', body: {'challenge': challenge, 'code': lastCode(contact)});
+  return d;
+}
+
 Matcher apiFailure(ApiFailure f, [String? code]) =>
     isA<ApiException>().having((e) => e.failure, 'failure', f).having((e) => e.code, 'code', code ?? anything);
 
@@ -112,8 +127,7 @@ void main() {
 
   setUpAll(() async {
     if (skip != null) return;
-    admin = Device();
-    await admin.account.login(
+    admin = await signedInSA(
       env['QURYLYS_ADMIN_CONTACT']!,
       File(env['QURYLYS_ADMIN_PASSWORD_FILE']!).readAsStringSync().trim(),
     );

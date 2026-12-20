@@ -8,6 +8,7 @@ const (
 	KindAlreadyRegistered = "already_registered"
 	KindResetPassword     = "reset_password"
 	KindAddContact        = "add_contact"
+	KindLoginMFA          = "login_mfa"
 	KindTest              = "test"
 
 	// Decisions on company verification, always in both languages: the owner's
@@ -29,6 +30,8 @@ var templates = map[string]map[string]template{
 			"Сәлеметсіз бе!\n\nҚұпиясөзді қалпына келтіру коды: %s\n\nКод 15 минут жарамды. Оны ешкімге айтпаңыз.\nЕгер сіз сұратпаған болсаңыз, бұл хатты елемеңіз.\n\nQURYLYS B2B\n"},
 		KindAddContact: {"QURYLYS B2B: email растау",
 			"Сәлеметсіз бе!\n\nEmail растау коды: %s\n\nКод 15 минут жарамды. Оны ешкімге айтпаңыз.\nЕгер сіз сұратпаған болсаңыз, бұл хатты елемеңіз.\n\nQURYLYS B2B\n"},
+		KindLoginMFA: {"QURYLYS B2B: суперәкімші ретінде кіру",
+			"Сәлеметсіз бе!\n\nСуперәкімші кабинетіне кіру коды: %s\n\nКод 15 минут жарамды. Оны ешкімге айтпаңыз.\nЕгер сіз кірмеген болсаңыз, құпиясөзді дереу өзгертіңіз.\n\nQURYLYS B2B\n"},
 		KindTest: {"QURYLYS B2B: тексеру хаты", "Хат жіберу жұмыс істейді.\n\nQURYLYS B2B\n"},
 	},
 	"ru": {
@@ -40,6 +43,8 @@ var templates = map[string]map[string]template{
 			"Здравствуйте!\n\nКод для восстановления пароля: %s\n\nКод действует 15 минут. Никому его не сообщайте.\nЕсли вы его не запрашивали, просто проигнорируйте это письмо.\n\nQURYLYS B2B\n"},
 		KindAddContact: {"QURYLYS B2B: подтверждение email",
 			"Здравствуйте!\n\nКод подтверждения email: %s\n\nКод действует 15 минут. Никому его не сообщайте.\nЕсли вы его не запрашивали, просто проигнорируйте это письмо.\n\nQURYLYS B2B\n"},
+		KindLoginMFA: {"QURYLYS B2B: вход суперадминистратора",
+			"Здравствуйте!\n\nКод входа в кабинет суперадминистратора: %s\n\nКод действует 15 минут. Никому его не сообщайте.\nЕсли вы не входили, немедленно смените пароль.\n\nQURYLYS B2B\n"},
 		KindTest: {"QURYLYS B2B: проверочное письмо", "Отправка писем работает.\n\nQURYLYS B2B\n"},
 	},
 }

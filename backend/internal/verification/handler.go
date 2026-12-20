@@ -222,3 +222,49 @@ func (h *Handler) searchBrands(c *gin.Context) {
 	v, err := brands.Search(c.Request.Context(), h.svc.repo.db, q, brandSearchLimit)
 	h.respond(c, v, err)
 }
+
+// RegisterSA: SA only (the API leaves "sa" out of a session opened without the SA code).
+func (h *Handler) RegisterSA(rg *gin.RouterGroup, requireUser, requireSA gin.HandlerFunc) {
+	g := rg.Group("/admin/verification", httpx.NoStore, requireUser, requireSA)
+	g.GET("", h.saList)
+	g.GET("/:id", h.saView)
+	g.GET("/:id/documents/:docId", h.saFile)
+}
+
+func (h *Handler) saList(c *gin.Context) {
+	status := c.Query("status")
+	if status != "" && !slices.Contains([]string{StatusInReview, StatusNeedsChanges, StatusApproved, StatusRejected}, status) {
+		httpx.BadRequest(c, "invalid_status", "status: unknown")
+		return
+	}
+	q := strings.TrimSpace(c.Query("q"))
+	if utf8.RuneCountInString(q) > 100 || strings.Contains(q, "\x00") || !utf8.ValidString(q) {
+		httpx.BadRequest(c, "invalid_q", "q: invalid")
+		return
+	}
+	page, err := strconv.Atoi(c.DefaultQuery("page", "1"))
+	if err != nil || page < 1 || page > 10000 {
+		httpx.BadRequest(c, "invalid_page", "page: must be 1-10000")
+		return
+	}
+	v, err := h.svc.repo.saList(c.Request.Context(), status, q, page)
+	h.respond(c, v, err)
+}
+
+func (h *Handler) saView(c *gin.Context) {
+	if id, ok := httpx.PathID(c, "id"); ok {
+		v, err := h.svc.repo.saView(c.Request.Context(), id)
+		h.respond(c, v, err)
+	}
+}
+
+func (h *Handler) saFile(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	if !ok {
+		return
+	}
+	if doc, ok := httpx.PathID(c, "docId"); ok {
+		f, err := h.svc.repo.saFile(c.Request.Context(), auth.Current(c).UserID, id, doc)
+		h.sendFile(c, f, err)
+	}
+}
