@@ -651,3 +651,114 @@ func TestAuthLinksMigrationRollback(t *testing.T) {
 	must(goose.UpContext(ctx, testDB, "."))
 	sa.do("POST", "/admin/users", m{"scenario": "standalone", "full_name": "Қайта", "email": newEmail()}, 201, "", nil)
 }
+
+// Stage 2 changes neither platform roles nor the verification order: an MRX
+// keeps the role and permissions through the SA's edits, email change and
+// password reset; the decision on a company the SA created stays with MRX;
+// the last active SA cannot be removed through the new paths.
+func TestSAStage2KeepsMRXAndLastSA(t *testing.T) {
+	requireDB(t)
+	testReferences(t)
+	closeLinks(t)
+	sa := newSA(t)
+	saID := sa.me().ID
+	otherSAs(t, saID) // sa is the last active SA
+
+	mrx := newMRX(t)
+	mrxID := mrx.me().ID
+	sa.do("PUT", fmt.Sprintf("/admin/users/%d/permissions/catalog.moderate", mrxID), m{"enabled": true}, 204, "", nil)
+	path := fmt.Sprintf("/admin/users/%d", mrxID)
+	sa.do("PATCH", path, m{"full_name": "MRX Жаңа"}, 204, "", nil)
+	fresh := newEmail()
+	sa.do("POST", path+"/email", m{"email": fresh}, 202, "", nil)
+	newClient(t).do("POST", "/auth/links/use", m{"token": linkToken(t, fresh, delivery.KindConfirmNewEmail)}, 204, "", nil)
+	sa.do("POST", path+"/password-reset", nil, 202, "", nil)
+	newClient(t).do("POST", "/auth/links/use", m{"token": linkToken(t, fresh, delivery.KindAdminPasswordReset), "password": pass + "-mrx"}, 204, "", nil)
+	again := newClient(t)
+	again.do("POST", "/auth/login", m{"contact": fresh, "password": pass + "-mrx"}, 204, "", nil)
+	if me := again.me(); me.FullName != "MRX Жаңа" || len(me.PlatformRoles) != 1 || me.PlatformRoles[0] != "mrx" {
+		t.Fatalf("MRX after the SA's changes: %+v", me)
+	}
+	var perms int
+	must(testDB.QueryRow(`SELECT count(*) FROM platform_permissions WHERE user_id = $1 AND permission = 'catalog.moderate'`, mrxID).Scan(&perms))
+	if perms != 1 {
+		t.Fatal("the permission was lost")
+	}
+
+	// A company made by the SA: the owner submits, only MRX decides.
+	ownerMail := newEmail()
+	var made createdDTO
+	sa.do("POST", "/admin/companies", m{"company": saCompany(), "owner": m{"full_name": "Иесі", "email": ownerMail}}, 201, "", &made)
+	owner := activate(t, linkToken(t, ownerMail, delivery.KindAccountInvite))
+	owner.do("POST", ver(made.CompanyID), nil, 204, "", nil)
+	owner.upload(ver(made.CompanyID)+"/documents?kind=registration", "талон.pdf", pdfFile, 204, "")
+	owner.upload(ver(made.CompanyID)+"/documents?kind=authority", "бұйрық.pdf", pdfFile, 204, "")
+	owner.do("POST", ver(made.CompanyID)+"/submit", nil, 204, "", nil)
+	rid := requestID(t, made.CompanyID)
+	sa.decide(rid, 1, "approve", "", 403, "forbidden")
+	again.decide(rid, 1, "approve", "", 204, "")
+	var status string
+	must(testDB.QueryRow(`SELECT status FROM verification_requests WHERE id = $1`, rid).Scan(&status))
+	if status != "approved" {
+		t.Fatalf("request after the MRX decision: %s", status)
+	}
+
+	// The last SA: not through the new paths either.
+	sa.do("POST", fmt.Sprintf("/admin/users/%d/delete", saID), m{"reason": "Тест"}, 409, "self_action", nil)
+	saMail := newEmail()
+	sa.do("POST", fmt.Sprintf("/admin/users/%d/email", saID), m{"email": saMail}, 202, "", nil)
+	newClient(t).do("POST", "/auth/links/use", m{"token": linkToken(t, saMail, delivery.KindConfirmNewEmail)}, 204, "", nil)
+	var roles int
+	must(testDB.QueryRow(`SELECT count(*) FROM platform_roles WHERE user_id = $1 AND role = 'sa'`, saID).Scan(&roles))
+	if roles != 1 {
+		t.Fatal("the last SA lost the role")
+	}
+	loginSA(t, saMail).do("GET", "/admin/users", nil, 200, "", nil)
+	if auditCountFor(t, "user.email_changed", saID, 0) == 0 || auditCountFor(t, "company.created_by_sa", saID, made.CompanyID) == 0 {
+		t.Fatal("not journaled")
+	}
+}
+
+// An SA who is also an MRX does not review a company he made or edited as
+// the SA: that is acting on the company's behalf (verification.md, conflict
+// of interest). Another MRX decides.
+func TestSAWhoIsMRXDoesNotReviewHisCompany(t *testing.T) {
+	requireDB(t)
+	testReferences(t)
+	closeLinks(t)
+	sa := newSA(t)
+	_, err := testDB.Exec(`INSERT INTO platform_roles (user_id, role) VALUES ($1, 'mrx')`, sa.me().ID)
+	must(err)
+	mrx := newMRX(t)
+
+	other := newSA(t) // a second SA without the MRX role
+	review := func(edit bool) (int64, int64) {
+		ownerMail := newEmail()
+		var made createdDTO
+		maker := sa
+		if edit {
+			maker = other
+		}
+		maker.do("POST", "/admin/companies", m{"company": saCompany(), "owner": m{"full_name": "Иесі", "email": ownerMail}}, 201, "", &made)
+		owner := activate(t, linkToken(t, ownerMail, delivery.KindAccountInvite))
+		if edit {
+			// Made by the other SA; this one only edits the details before the review.
+			var form m
+			sa.do("GET", fmt.Sprintf("/admin/companies/%d/details", made.CompanyID), nil, 200, "", &form)
+			stripForm(form)
+			form["commercial_name"] = "Жаңа атау"
+			sa.do("PUT", fmt.Sprintf("/admin/companies/%d", made.CompanyID), form, 204, "", nil)
+		}
+		owner.do("POST", ver(made.CompanyID), nil, 204, "", nil)
+		owner.upload(ver(made.CompanyID)+"/documents?kind=registration", "талон.pdf", pdfFile, 204, "")
+		owner.upload(ver(made.CompanyID)+"/documents?kind=authority", "бұйрық.pdf", pdfFile, 204, "")
+		owner.do("POST", ver(made.CompanyID)+"/submit", nil, 204, "", nil)
+		return made.CompanyID, requestID(t, made.CompanyID)
+	}
+	for _, edit := range []bool{false, true} {
+		_, rid := review(edit)
+		sa.do("GET", fmt.Sprintf("/mrx/requests/%d", rid), nil, 403, "conflict_of_interest", nil)
+		sa.decide(rid, 1, "approve", "", 403, "conflict_of_interest")
+		mrx.decide(rid, 1, "approve", "", 204, "")
+	}
+}

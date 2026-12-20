@@ -371,10 +371,14 @@ func (r *Repository) companyFile(ctx context.Context, p auth.Principal, companyI
 }
 
 // conflictSQL is true when user $1 is or was a member of company c, or acted for
-// it. Leaving the company does not lift the conflict.
+// it: created or submitted its request, or, as the SA, created the company or
+// changed its details (the requisites under review). Leaving the company does
+// not lift the conflict.
 const conflictSQL = `(` + companies.InvolvedSQL + `
 	OR EXISTS (SELECT 1 FROM verification_events e WHERE e.company_id = c.id AND e.actor_user_id = $1
-		AND e.action IN ('created', 'submitted')))`
+		AND e.action IN ('created', 'submitted'))
+	OR EXISTS (SELECT 1 FROM audit_events a WHERE a.company_id = c.id AND a.actor_user_id = $1
+		AND a.action IN ('company.created_by_sa', 'company.updated_by_sa')))`
 
 // list shows submitted requests only; drafts are private to the company.
 func (r *Repository) list(ctx context.Context, p auth.Principal, status string, page int) (ListPage, error) {
