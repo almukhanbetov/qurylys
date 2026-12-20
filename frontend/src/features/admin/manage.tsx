@@ -30,9 +30,25 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Alert, Card } from "@/components/ui/Field";
 import { EmptyState } from "@/components/ui/StateMessage";
 import { QueryState } from "@/features/account/QueryState";
+import { useMe } from "@/features/account/MeContext";
 import { CompanyFields, Input, inputClass, useLocationLists } from "@/features/registration/fields";
 
 type Dict = ReturnType<typeof useI18n>["t"];
+
+/**
+ * An SA who is also MRX may not review a company they create or edit as SA
+ * (verification conflictSQL, docs/verification.md): said before the action.
+ */
+function MrxConflictNotice() {
+  const { t } = useI18n();
+  const me = useMe();
+  if (!me.platform_roles.includes("mrx")) return null;
+  return (
+    <p role="note" className="max-w-4xl rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
+      {t.manage.mrxConflict}
+    </p>
+  );
+}
 
 /** API error text, with the SA's own wording first. */
 function message(t: Dict, code: string): string {
@@ -282,6 +298,7 @@ function NewUserForm({ onAgain }: { onAgain: () => void }) {
       <Link href="/account/admin/users" className="text-sm font-semibold text-brand-700 hover:underline">{t.admin.back}</Link>
       <h1 className="text-2xl font-bold">{m.newUser}</h1>
       <p className="max-w-4xl text-sm text-ink-600">{m.newUserIntro}</p>
+      {scenario === "new_company" && !made ? <MrxConflictNotice /> : null}
       {made ? (
         <Card>
           <CreatedNotice made={made} email={person.person.email} onAgain={onAgain} />
@@ -370,6 +387,7 @@ function NewCompanyForm({ onAgain }: { onAgain: () => void }) {
       <Link href="/account/admin/companies" className="text-sm font-semibold text-brand-700 hover:underline">{t.admin.back}</Link>
       <h1 className="text-2xl font-bold">{m.newCompany}</h1>
       <p className="max-w-4xl text-sm text-ink-600">{m.newCompanyIntro}</p>
+      {made ? null : <MrxConflictNotice />}
       {made ? (
         <Card>
           <CreatedNotice made={made} email={owner.person.email} onAgain={onAgain} />
@@ -431,6 +449,7 @@ function EditCompanyForm({ id, name, initial }: { id: number; name: string; init
     <>
       <h1 className="text-2xl font-bold wrap-anywhere">{m.editCompany}: {name}</h1>
       <p className="max-w-4xl text-sm text-ink-600">{m.editIntro}</p>
+      <MrxConflictNotice />
       <form noValidate onSubmit={(e) => { e.preventDefault(); void submit(); }}>
         <fieldset disabled={pending} className="min-w-0 space-y-4">
           <Card>
