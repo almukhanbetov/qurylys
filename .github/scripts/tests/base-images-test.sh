@@ -267,5 +267,47 @@ expect_fail "check-image-sources: version bumped without its GHCR tag" "does not
 sed -i -E 's#^(\# mirror: qurylys-alpine):\S+#\1:3.25.1#' "$T/r/ci/base-images/Dockerfile"
 expect_fail "preflight: Alpine 3.25 is outside the policy" "outside the policy" "$S/registry-preflight.sh" "$T/r/ci/base-images/Dockerfile"
 
+# --- Which pull requests the daily base-image-sync finishes. ---
+python3 - "$T/candidates.json" <<'PY2'
+import copy, json, sys
+L = "ci/base-images/Dockerfile"
+def c(n, **kw):
+    pr = {"state": "open", "user": {"login": "dependabot[bot]"}, "labels": [],
+          "head": {"ref": f"dependabot/docker/ci/base-images/library/x-{n}", "repo": {"full_name": "o/r"}},
+          "base": {"ref": "main"}}
+    d = {"number": n, "pr": pr, "files": [L], "authors": ["dependabot[bot]"], "behind_by": 0}
+    for k, v in kw.items():
+        if k == "pr":
+            for path, val in v.items():
+                cur = pr
+                *ks, last = path.split(".")
+                for x in ks: cur = cur[x]
+                cur[last] = val
+        else:
+            d[k] = v
+    return d
+json.dump([
+    c(41), c(40, pr={"user.login": "someone"}), c(42, pr={"head.repo": {"full_name": "fork/r"}}),
+    c(43, pr={"base.ref": "dev"}), c(44, pr={"labels": [{"name": "base-image:needs-decision"}]}),
+    c(45, files=[L, "ci.yml"]), c(46, authors=["dependabot[bot]", "github-actions[bot]"]),
+    c(47, behind_by=3), c(48, pr={"state": "closed"}), c(49, pr={"head.ref": "dependabot/npm/x"}), c(39),
+], open(sys.argv[1], "w"))
+PY2
+if sel=$("$S/select-base-image-prs.py" "$T/candidates.json" o/r ci/base-images/Dockerfile 2> "$T/skipped") \
+  && [[ $sel == "[39, 41]" ]] && [[ $(wc -l < "$T/skipped") == 9 ]] \
+  && grep -q '#40: skipped: not opened by Dependabot' "$T/skipped" \
+  && grep -q '#42: skipped: branch of another repository' "$T/skipped" \
+  && grep -q '#43: skipped: not into main' "$T/skipped" \
+  && grep -q '#44: skipped: outside the policy' "$T/skipped" \
+  && grep -q '#45: skipped: already synchronised' "$T/skipped" \
+  && grep -q '#46: skipped: already synchronised' "$T/skipped" \
+  && grep -q '#47: skipped: behind main' "$T/skipped" \
+  && grep -q '#48: skipped: not open' "$T/skipped" \
+  && grep -q '#49: skipped: not a base-image branch' "$T/skipped"; then
+  ok "select: only untouched Dependabot base-image updates, with reasons for the rest"
+else
+  no "select: pull requests"; echo "     selected: ${sel:-}"; sed 's/^/     /' "$T/skipped"
+fi
+
 echo "$pass passed, $failed failed"
 (( failed == 0 ))
