@@ -380,8 +380,8 @@ printf '%s' "$P" | docker compose --env-file state/current.env -f compose.prod.y
 
 | Пакет GHCR | Тег | Digest | Официальный образ | Происхождение (provenance) | Где используется |
 |---|---|---|---|---|---|
-| `qurylys-postgres` | `16.16-trixie` | `sha256:3950ad7c…0382f` | `postgres:16` (Debian trixie, libc) | `github.com/docker-library/postgres` | CI: `backend (pg16-libc-c-utf8)`, `flutter-integration` |
-| `qurylys-postgres` | `17.11-alpine3.24` | `sha256:18cfe3ef…d73` | `postgres:17-alpine` | `github.com/docker-library/postgres` | CI: `backend (pg17-builtin)` |
+| `qurylys-postgres` | `16.16-trixie-20261220` | `sha256:ecbbbb04…46ea` | `postgres:16` (Debian trixie, libc) | `github.com/docker-library/postgres` | CI: `backend (pg16-libc-c-utf8)`, `flutter-integration` |
+| `qurylys-postgres` | `17.11-alpine3.24-20261220` | `sha256:e5d2edd2…00d0` | `postgres:17-alpine` | `github.com/docker-library/postgres` | CI: `backend (pg17-builtin)` |
 | `qurylys-golang` | `1.27.4-alpine3.24` | `sha256:70bd7dde…b280` | `golang:1.27-alpine3.24` | `github.com/docker-library/golang` | `backend/Dockerfile` (сборка) |
 | `qurylys-alpine` | `3.24.4` | `sha256:f59abe65…71bf` | `alpine:3.24` | `github.com/alpinelinux/docker-alpine` | `backend/Dockerfile` (запуск) |
 | `qurylys-node` | `26.13.1-alpine3.24` | `sha256:6bd9ab43…ffb5` | `node:26-alpine3.24` | `github.com/nodejs/docker-node` | `frontend/Dockerfile` |

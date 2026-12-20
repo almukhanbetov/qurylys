@@ -65,11 +65,11 @@ jobs:
         db:
           # Production: system PostgreSQL 16 on Ubuntu, libc provider, C.UTF-8 (glibc).
           - name: pg16-libc-c-utf8
-            image: ghcr.io/almukhanbetov/qurylys-postgres:16.16-trixie@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
+            image: ghcr.io/almukhanbetov/qurylys-postgres:16.16-trixie-20261220@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea
             initdb: --encoding=UTF8 --locale-provider=libc --locale=C.UTF-8
           # Local development stack (compose.yml): PostgreSQL 17, builtin provider.
           - name: pg17-builtin
-            image: ghcr.io/almukhanbetov/qurylys-postgres:17.11-alpine3.24@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73
+            image: ghcr.io/almukhanbetov/qurylys-postgres:17.11-alpine3.24-20261220@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0
             initdb: --encoding=UTF8 --locale-provider=builtin --builtin-locale=C.UTF-8
     services:
       postgres:
@@ -172,7 +172,7 @@ jobs:
     services:
       postgres:
         # Same image as backend (pg16-libc-c-utf8).
-        image: ghcr.io/almukhanbetov/qurylys-postgres:16.16-trixie@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
+        image: ghcr.io/almukhanbetov/qurylys-postgres:16.16-trixie-20261220@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea
         credentials:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
