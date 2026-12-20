@@ -31,7 +31,7 @@ FROM mirror.gcr.io/library/golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943
 
 # Alpine: backend runtime.
 # mirror: qurylys-alpine:3.24.4 https://github.com/alpinelinux/docker-alpine.git
-FROM mirror.gcr.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS alpine
+FROM mirror.gcr.io/library/alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS alpine
 
 # Node.js: frontend build and runtime; CI installs the same version (frontend/.nvmrc).
 # mirror: qurylys-node:26.13.1-alpine3.24 https://github.com/nodejs/docker-node.git
