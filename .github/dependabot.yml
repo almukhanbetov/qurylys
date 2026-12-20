@@ -18,3 +18,10 @@ updates:
     directory: /ci/base-images
     schedule:
       interval: weekly
+    ignore:
+      # PostgreSQL: only updates within the same major version (16.x stays 16.x,
+      # 17.x stays 17.x). Production runs PostgreSQL 16 and CI tests 16 and 17;
+      # a new major version is a separate, deliberate decision, not an image bump.
+      # "library/postgres" is the name Dependabot gives the image in its PR titles.
+      - dependency-name: library/postgres
+        update-types: ["version-update:semver-major"]
