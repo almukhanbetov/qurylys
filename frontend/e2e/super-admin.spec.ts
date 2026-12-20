@@ -77,13 +77,15 @@ async function open(browser: Browser, locale: "kk" | "ru", viewport: { width: nu
  */
 async function freeze(page: Page) {
   await page.evaluate(() => {
-    // ru: «19 дек. 2026 г., 13:48»; kk: «2026 ж. 19 жел., 13:48».
+    // ru: «19 дек. 2026 г., 13:48»; kk: «2026 ж. 19 жел., 13:48» or «2026 M12 19 13:48».
     const date = /\d{1,2} [^\s\d,·]+\.? \d{4}( г\.)?(,? \d{2}:\d{2})?/g;
     const dateKk = /\d{4} ж\. \d{1,2} [^\s\d,·]+\.?(,? \d{2}:\d{2})?/g;
+    // Chromium without kk month names: «2026 M12 19 22:13».
+    const dateKkNumeric = /\d{4} M\d{1,2} \d{1,2}(,? \d{2}:\d{2})?/g;
     const walker = document.createTreeWalker(document.querySelector("main") ?? document.body, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       const t = n.textContent ?? "";
-      let v = t.replace(date, "1 янв. 2026 г., 00:00").replace(dateKk, "2026 ж. 1 қаң., 00:00");
+      let v = t.replace(date, "1 янв. 2026 г., 00:00").replace(dateKk, "2026 ж. 1 қаң., 00:00").replace(dateKkNumeric, "2026 ж. 1 қаң., 00:00");
       if (v.trim() === "не входил") v = "1 янв. 2026 г., 00:00";
       if (v.trim() === "кірмеген") v = "2026 ж. 1 қаң., 00:00";
       // A count above zero depends on earlier runs; zero is a real result and stays.
