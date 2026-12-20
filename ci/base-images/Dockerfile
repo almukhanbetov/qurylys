@@ -20,9 +20,9 @@ FROM mirror.gcr.io/library/postgres:16.16-trixie@sha256:3950ad7c3148ca2175ef1b6c
 # mirror: qurylys-postgres:17.11-alpine3.24 https://github.com/docker-library/postgres.git
 FROM mirror.gcr.io/library/postgres:17.11-alpine3.24@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73 AS postgres17
 
-# Go 1.27.4: backend build stage.
-# mirror: qurylys-golang:1.27.4-alpine3.24 https://github.com/docker-library/golang.git
-FROM mirror.gcr.io/library/golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS golang
+# Go 1.27.5: backend build stage.
+# mirror: qurylys-golang:1.27.5-alpine3.24 https://github.com/docker-library/golang.git
+FROM mirror.gcr.io/library/golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS golang
 
 # Alpine 3.24.4: backend runtime.
 # mirror: qurylys-alpine:3.24.4 https://github.com/alpinelinux/docker-alpine.git
