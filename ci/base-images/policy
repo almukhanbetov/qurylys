@@ -1,0 +1,19 @@
+# Which upstream versions of each base image may be updated without the
+# owner's decision. base-image-sync.yml copies and pins an update only if its
+# tag matches here; anything else stays a pull request for the owner.
+# Read from main by the sync workflow: a pull request cannot widen it for itself.
+#
+# <stage> <allowed upstream tag (anchored ERE)> <provenance: commit|tag> [repositories also allowed in provenance]
+#
+# PostgreSQL: production runs 16; CI tests 16 and 17. A new major version is a
+# separate decision (also refused by .github/dependabot.yml).
+postgres16 ^16\.[0-9]+-trixie$ commit
+postgres17 ^17\.[0-9]+-alpine3\.24$ commit
+# Go and Node.js: patch and minor releases of the current line, same Alpine.
+golang ^1\.27\.[0-9]+-alpine3\.24$ commit
+node ^26\.[0-9]+\.[0-9]+-alpine3\.24$ commit
+# Alpine: patch releases of 3.24 only; 3.25 is a separate decision.
+alpine ^3\.24\.[0-9]+$ commit
+# BuildKit: patch releases of v0.35. Its provenance names the release tag and
+# the runc and dnsname sources built into the image.
+buildkit ^v0\.35\.[0-9]+$ tag https://github.com/opencontainers/runc.git https://github.com/containers/dnsname.git

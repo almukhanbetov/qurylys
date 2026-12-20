@@ -54,7 +54,7 @@ VPS 83.141.104.203:22122, пользователь qurylys, /opt/qurylys
   - `sudo` в workflow не используется и не нужен. **`NOPASSWD:ALL` не выдавать.** Административные шаги ниже администратор выполняет сам, интерактивно.
 - **Токен GHCR на диске.** `docker login` сохраняет токен в `~qurylys/.docker/config.json` в base64, без шифрования. Поэтому токен только `read:packages`, от отдельной машинной учётной записи, права файла `600`.
 - **Откат схемы не автоматический.** Откат приложения допустим, только если старый код совместим с текущей схемой (раздел 7).
-- **Версии тулчейна** (28.11.2026): Go 1.27.4 и Node.js 26.13.1 — одинаково в Dockerfile (обновлены Dependabot), CI (`GO_VERSION`, `frontend/.nvmrc`). Минимальная версия языка в `go.mod` осталась 1.25. Меняются вместе и только отдельной задачей.
+- **Версии тулчейна**: Go и Node.js — одинаково в Dockerfile и в CI (`backend/.go-version`, `frontend/.nvmrc`); источник версий — список `ci/base-images/Dockerfile`, совпадение проверяет `check-image-sources.sh`. Минимальная версия языка в `go.mod` осталась 1.25. Меняются вместе и только отдельной задачей.
 
 ## 3. Однократная настройка VPS (администратор, интерактивно)
 
@@ -378,67 +378,70 @@ printf '%s' "$P" | docker compose --env-file state/current.env -f compose.prod.y
 
 Единственный реестр образов для CI/CD — GHCR (`ghcr.io/almukhanbetov`). Обычные прогоны CI и сборка образов не обращаются к Amazon ECR Public и Docker Hub (решение заказчика от 20.12.2026: оба реестра отказывали раннерам с `429 Too Many Requests`).
 
-| Пакет GHCR | Тег | Digest | Официальный образ | Происхождение (provenance) | Где используется |
-|---|---|---|---|---|---|
-| `qurylys-postgres` | `16.16-trixie` | `sha256:3950ad7c…0382f` | `postgres:16` (Debian trixie, libc) | `github.com/docker-library/postgres` | CI: `backend (pg16-libc-c-utf8)`, `flutter-integration` |
-| `qurylys-postgres` | `17.11-alpine3.24` | `sha256:18cfe3ef…d73` | `postgres:17-alpine` | `github.com/docker-library/postgres` | CI: `backend (pg17-builtin)` |
-| `qurylys-golang` | `1.27.4-alpine3.24` | `sha256:70bd7dde…b280` | `golang:1.27-alpine3.24` | `github.com/docker-library/golang` | `backend/Dockerfile` (сборка) |
-| `qurylys-alpine` | `3.24.4` | `sha256:f59abe65…71bf` | `alpine:3.24` | `github.com/alpinelinux/docker-alpine` | `backend/Dockerfile` (запуск) |
-| `qurylys-node` | `26.13.1-alpine3.24` | `sha256:6bd9ab43…ffb5` | `node:26-alpine3.24` | `github.com/nodejs/docker-node` | `frontend/Dockerfile` |
-| `qurylys-buildkit` | `v0.35.2` | `sha256:806a47f6…091f0c` | `moby/buildkit` | `github.com/moby/buildkit` | CI: `images-build`, `publish` |
-| `qurylys-backend`, `qurylys-frontend` | SHA коммита | см. Summary `publish` | собираются в CI | этот репозиторий | production |
+| Пакет GHCR | Этап в списке | Официальный образ | Происхождение (provenance) | Где используется |
+|---|---|---|---|---|
+| `qurylys-postgres` | `postgres16` | `postgres:16` (Debian trixie, libc) | `github.com/docker-library/postgres` | CI: `backend (pg16-libc-c-utf8)`, `flutter-integration` |
+| `qurylys-postgres` | `postgres17` | `postgres:17-alpine` | `github.com/docker-library/postgres` | CI: `backend (pg17-builtin)` |
+| `qurylys-golang` | `golang` | `golang:1.27-alpine3.24` | `github.com/docker-library/golang` | `backend/Dockerfile` (сборка); та же версия в `backend/.go-version` для CI |
+| `qurylys-alpine` | `alpine` | `alpine:3.24` | `github.com/alpinelinux/docker-alpine` | `backend/Dockerfile` (запуск) |
+| `qurylys-node` | `node` | `node:26-alpine3.24` | `github.com/nodejs/docker-node` | `frontend/Dockerfile`; та же версия в `frontend/.nvmrc` для CI |
+| `qurylys-buildkit` | `buildkit` | `moby/buildkit` | `github.com/moby/buildkit` (тег релиза; в provenance также runc и dnsname) | CI: `images-build`, `publish` |
+| `qurylys-backend`, `qurylys-frontend` | — | собираются в CI | этот репозиторий | production |
 
-Полные суммы — в [ci/base-images/Dockerfile](../ci/base-images/Dockerfile) и `ci.yml`. Параметры PostgreSQL в CI не менялись: PostgreSQL 16 — `--locale-provider=libc --locale=C.UTF-8` (как production), PostgreSQL 17 — `--locale-provider=builtin --builtin-locale=C.UTF-8` (как `compose.yml`).
+Версии, теги и полные digest записаны только в [ci/base-images/Dockerfile](../ci/base-images/Dockerfile); Dockerfile backend и frontend закрепляют те же ссылки (это проверяется), а `ci.yml` берёт PostgreSQL и BuildKit из задания `registry-preflight`. Какие версии обновляются без решения заказчика — [ci/base-images/policy](../ci/base-images/policy). Параметры PostgreSQL в CI не менялись: PostgreSQL 16 — `--locale-provider=libc --locale=C.UTF-8` (как production), PostgreSQL 17 — `--locale-provider=builtin --builtin-locale=C.UTF-8` (как `compose.yml`).
 
 **Как это устроено.**
 
-- Базовые образы — неизменённые копии официальных: индекс образа копируется целиком (`docker buildx imagetools create`), без пересборки, поэтому digest совпадает с официальным. Копирует workflow `mirror-base-images` по списку [ci/base-images/Dockerfile](../ci/base-images/Dockerfile) (скрипт `.github/scripts/mirror-base-images.sh`). Источник — только `mirror.gcr.io` (публичный кэш Docker Hub от Google). Перед копированием скрипт проверяет, что источник отдаёт ровно закреплённый digest, а запись о сборке (SLSA provenance) называет только ожидаемый репозиторий. Опубликованный тег никогда не получает другое содержимое.
-- BuildKit копирует отдельный workflow `mirror-buildkit` (см. ниже).
+- Базовые образы — неизменённые копии официальных: индекс образа копируется целиком (`docker buildx imagetools create`), без пересборки, поэтому digest совпадает с официальным. Копируют workflow `base-image-sync` (обновления от Dependabot, автоматически) и `mirror-base-images` (вручную и после каждого изменения списка в `main`), оба — скриптом `.github/scripts/mirror-base-images.sh` по списку [ci/base-images/Dockerfile](../ci/base-images/Dockerfile). Источник — только `mirror.gcr.io` (публичный кэш Docker Hub от Google). Перед копированием скрипт проверяет политику версий, что источник отдаёт ровно закреплённый digest и что запись о сборке (SLSA provenance) называет ожидаемый репозиторий (на полном хеше коммита, у BuildKit — на теге релиза) и никаких лишних. Опубликованный тег никогда не получает другое содержимое; ошибка чтения реестра не считается «тега нет». После копирования индекс и каждый манифест из него (все платформы и аттестации) читаются из GHCR обратно и сверяются по digest: неполная копия — ошибка.
+- BuildKit — в том же списке (этап `buildkit`); отдельного workflow и обращения к Docker Hub больше нет.
+- Задание `registry-preflight` в `ci.yml` идёт первым: самотест скриптов, `check-image-sources.sh` и `.github/scripts/registry-preflight.sh` — каждый образ списка есть в GHCR с точным digest (по байтам манифеста), тег указывает на тот же digest, есть образ `linux/amd64`. Только проверенные ссылки передаются заданиям `backend`, `flutter-integration`, `images-build` и `publish`; без успешного preflight они не запускаются. Отсутствующая копия даёт понятную ошибку вместо `manifest unknown`. В настройках защиты ветки `main` проверку `registry-preflight` нужно сделать обязательной (Settings → Branches → Required status checks): если она не прошла, зависимые задания помечаются как пропущенные, а пропущенная проверка обязательной не блокирует.
 - CI получает PostgreSQL как service container с `credentials` через `GITHUB_TOKEN`; у джобов `backend`, `flutter-integration` и `images-build` есть только `packages: read`, у `publish` и `mirror-*` — `packages: write`. Секретов в коде нет.
-- Шаг `Images come only from our GHCR` в `images-build` (`.github/scripts/check-image-sources.sh`) не пропускает в `ci.yml` и Dockerfile образ не из `ghcr.io/almukhanbetov`, без digest или отсутствующий в списке копирования, а также любое упоминание `public.ecr.aws`, `docker.io` или `mirror.gcr.io`.
+- `.github/scripts/check-image-sources.sh` (в `registry-preflight` и `images-build`) не пропускает в Dockerfile образ не из `ghcr.io/almukhanbetov`, без digest или отсутствующий в списке; в `ci.yml` — образ не из списка или выражение, кроме выходов `registry-preflight`; `setup-buildx-action` без нашего BuildKit; расхождение `backend/.go-version` и `frontend/.nvmrc` с Go и Node.js в списке; любое упоминание `public.ecr.aws`, `docker.io` или `mirror.gcr.io`.
 - Пакеты базовых образов публичные: в них только официальные образы без данных и секретов проекта. `qurylys-backend` и `qurylys-frontend` — по-прежнему с прежней видимостью. Если пакет базового образа окажется приватным, CI всё равно работает (чтение через `GITHUB_TOKEN`): в настройках пакета у репозитория `qurylys` должен быть доступ (Package settings → Manage Actions access).
 - Вне CI пока остаются Docker Hub: `deploy/bin/rehearse-migration.sh` (тот же digest PostgreSQL 16) и локальный `compose.yml` — отдельная задача.
 
-**Обновление базового образа.** Dependabot раз в неделю сверяет список `ci/base-images/Dockerfile` с официальными образами (через `mirror.gcr.io`) и открывает PR с новым digest. Такой PR сам по себе не проходит `images-build` — это намеренно. Для PostgreSQL Dependabot предлагает только обновления внутри основной версии (16.x и 17.x, правило `ignore` в `.github/dependabot.yml`): переход на новую основную версию — отдельное решение, production работает на PostgreSQL 16. Список лежит вне `.github/`: файлы в `.github/` Dependabot может менять только для экосистемы `github-actions`, для `docker` GitHub отклоняет PR (`400 … invalid or unauthorized changes`, в журнале — `dependency_file_not_supported`). Довести PR до конца:
+**Обновление базового образа.** Dependabot раз в неделю сверяет список `ci/base-images/Dockerfile` с официальными образами (через `mirror.gcr.io`) и открывает PR, меняющий только строку `FROM` (версию и digest). Для PostgreSQL он предлагает только обновления внутри основной версии (правило `ignore` в `.github/dependabot.yml`). Список лежит вне `.github/`: там Dependabot может менять файлы только для экосистемы `github-actions` (иначе `400 … invalid or unauthorized changes`, `dependency_file_not_supported`).
 
-1. Проверить, что изменилось (версия, release notes). Если версия та же, а digest новый — это пересборка образа (обновлённая база ОС).
-2. В ветке PR в строке `# mirror:` над изменённым `FROM` указать новый тег GHCR. Если точная версия не изменилась, добавить суффикс даты пересборки (например, `16.16-trixie-20261220`): старый тег нельзя занимать другим содержимым.
-3. GitHub → Actions → **mirror-base-images** → **Run workflow** → эта ветка. Дождаться зелёного результата; в Summary — копии, digest, коммит provenance, доступ.
-4. Новый пакет (если создан впервые) сделать публичным: Package settings → Change visibility → Public.
-5. Заменить ссылку на образ в `ci.yml` или Dockerfile на новый тег и digest, обновить таблицу выше. **Re-run** CI.
+Дальше PR доводит workflow `base-image-sync` — строго по шагам, каждый только после успеха предыдущего:
 
-Добавить новый образ — то же самое: строка `# mirror: <пакет>:<тег> <репозиторий provenance>` и `FROM mirror.gcr.io/library/<имя>:<тег>@<digest>`. Репозиторий берётся из provenance официального образа:
+1. **plan** — PR открыт Dependabot из этого репозитория в `main`, меняет только список, все коммиты — Dependabot, ветка не отстаёт от `main`; новые версии разрешены [политикой](../ci/base-images/policy); источник и этапы не изменились. Каждому изменённому образу — свободный неизменяемый тег GHCR: тег версии, а если та же версия пересобрана — с датой (`16.16-trixie-20261220`, при второй пересборке за день `….2`).
+2. **mirror** — проверка источника (digest, provenance), копирование в GHCR, чтение копии обратно по всем платформам.
+3. **sync** — копии ещё раз проверяются так, как их увидит CI (`registry-preflight.sh`); только после этого Dockerfile, `backend/.go-version` и `frontend/.nvmrc` закрепляются на новые ссылки одним коммитом в ветку PR, проверяется `check-image-sources.sh`, и запускается полный `ci` на этом коммите.
+4. **report** — комментарий в PR с результатом. PR ждёт решения заказчика; слияния и деплоя нет.
+
+Если версия вне политики (например, Alpine 3.25, Go 1.28, PostgreSQL 18), шаг plan останавливается, в PR — комментарий «решение заказчика»; ничего не копируется. Политику расширяет отдельный PR в `main`.
+
+Безопасность: `base-image-sync` запускается событием `pull_request_target`, то есть файлом из `main` и с токеном, который может писать. Поэтому код из PR не выполняется никогда: список из PR читается командой `git show` как данные, все скрипты, политика и допустимые источники берутся из `main`, файлы PR только правятся и коммитятся. Права по заданиям: plan — чтение; mirror — `packages: write`; sync — `contents: write` и `actions: write` (запуск `ci`); report — `pull-requests: write`. Секретов, кроме `GITHUB_TOKEN`, нет. `ci.yml` не правится (`GITHUB_TOKEN` не может менять workflow): ссылки на PostgreSQL и BuildKit `ci.yml` берёт из списка через `registry-preflight`. Коммит, сделанный `GITHUB_TOKEN`, сам CI не запускает — поэтому sync запускает `ci` вручную (`workflow_dispatch` на ветке PR: проверки и `images-build`, без `publish` и `deploy`, которые только для `main`).
+
+Если автоматический запуск не состоялся (например, PR пришлось пересоздать): Actions → **base-image-sync** → **Run workflow** на `main`, номер PR. Если PR отстаёт от `main` — комментарий `@dependabot rebase` в PR, затем снова.
+
+**Вручную** (новый образ, PR, изменённый руками, или если автоматизация недоступна):
+
+1. В ветке изменить строку `FROM` и тег в строке `# mirror:` над ней (правило тегов — выше), при новом образе добавить правило в `ci/base-images/policy`.
+2. Actions → **mirror-base-images** → **Run workflow** → эта ветка. В Summary — копии, digest, provenance, платформы, доступ.
+3. Новый пакет (если создан впервые) сделать публичным: Package settings → Change visibility → Public.
+4. Только после этого заменить ссылки в Dockerfile (и версию в `backend/.go-version` или `frontend/.nvmrc`), отправить; CI проверит всё сам. До копирования `registry-preflight` останавливает CI с указанием, какого образа нет.
+
+Новый образ: строка `# mirror: <пакет>:<тег> <репозиторий provenance>`, `FROM mirror.gcr.io/library/<имя>:<тег>@<digest> AS <этап>` и правило в политике. Другие источники, кроме `mirror.gcr.io/library/*` и `mirror.gcr.io/moby/buildkit`, скрипты не принимают. Репозиторий берётся из provenance официального образа:
 
 ```bash
 docker buildx imagetools inspect mirror.gcr.io/library/<имя>@<digest> --format '{{json .Provenance}}' \
   | grep -oE 'https://github.com/[^"#]+\.git' | sort -u
 ```
 
-Проверить список без записи в GHCR (локально, нужен только Docker):
+Проверки локально (нужен только Docker; ничего не записывается):
 
 ```bash
-.github/scripts/mirror-base-images.sh ci/base-images/Dockerfile almukhanbetov --check
+.github/scripts/tests/base-images-test.sh                                  # самотест, без сети
 .github/scripts/check-image-sources.sh
+.github/scripts/registry-preflight.sh                                      # копии в GHCR
+.github/scripts/mirror-base-images.sh ci/base-images/Dockerfile almukhanbetov --check
 ```
 
-**Откат базового образа.** Вернуть прежние тег и digest в `ci.yml` или Dockerfile через PR. Копировать заново не нужно: старые версии остаются в пакетах, поэтому не удаляйте их.
+**Откат базового образа.** Вернуть прежние строки списка и ссылки в Dockerfile через PR. Копировать заново не нужно: старые версии остаются в пакетах, поэтому не удаляйте их.
 
 **Если mirror.gcr.io не отдаёт нужный образ** — остановиться и согласовать другой источник с заказчиком. Docker Hub и Amazon ECR Public без отдельного согласования не использовать.
 
 ### Обновление BuildKit
 
-**Когда обновлять.** Раз в квартал и при уязвимости уровня high или critical в [GitHub Security Advisories BuildKit](https://github.com/moby/buildkit/security/advisories). Автоматического обновления нет; Dependabot за этим образом не следит.
-
-**Как обновить:**
-
-1. Выбрать стабильную версию в [релизах BuildKit](https://github.com/moby/buildkit/releases), прочитать изменения. Получить сумму и сверить источник сборки (должен быть `https://github.com/moby/buildkit.git#refs/tags/<версия>`):
-   ```bash
-   docker buildx imagetools inspect mirror.gcr.io/moby/buildkit:<версия> --format '{{.Manifest.Digest}}'
-   docker buildx imagetools inspect mirror.gcr.io/moby/buildkit:<версия> --format '{{json .Provenance}}' \
-     | grep -o 'https://github.com/moby/buildkit.git#refs/tags/[^"]*' | sort -u
-   ```
-2. В новой ветке изменить `BUILDKIT_VERSION` и `BUILDKIT_DIGEST` в `.github/workflows/mirror-buildkit.yml` и `BUILDKIT_IMAGE` в `.github/workflows/ci.yml`. Отправить ветку.
-3. GitHub → Actions → **mirror-buildkit** → **Run workflow** → выбрать эту ветку. Дождаться зелёного результата. (Workflow сначала пробует Docker Hub, затем `mirror.gcr.io`; перевод на один `mirror.gcr.io` — вместе со следующим обновлением.)
-4. Открыть PR. Job `images-build` соберёт оба образа новой версией. Если он запустился раньше копирования — **Re-run failed jobs**.
-
-**Откат.** Вернуть прежнее значение `BUILDKIT_IMAGE` в `ci.yml` (и версию с суммой в `mirror-buildkit.yml`) через PR. Копировать заново не нужно: старые версии остаются в пакете, поэтому не удаляйте их.
+BuildKit — этап `buildkit` того же списка; обновляется так же, как остальные базовые образы (Dependabot → `base-image-sync`), без решения заказчика — только выпуски v0.35.x. Новую линию (v0.36 и далее) выбирать по [релизам](https://github.com/moby/buildkit/releases) и [Security Advisories](https://github.com/moby/buildkit/security/advisories): раз в квартал и при уязвимости high или critical — отдельным PR с правилом в политике.
