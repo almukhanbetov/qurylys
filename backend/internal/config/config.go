@@ -4,6 +4,7 @@ package config
 import (
 	"errors"
 	"fmt"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -45,6 +46,12 @@ type Config struct {
 	// EmailDailyLimit caps code requests per day across all visitors (0 = no cap),
 	// so abuse cannot get the mailbox suspended.
 	EmailDailyLimit int
+
+	// PublicSiteURL is the address of the site in links sent by email
+	// (activation, password reset and email change started by the SA):
+	// scheme and host only, https in production. Empty: such links are not
+	// available and the SA sees why.
+	PublicSiteURL string
 }
 
 func (c Config) IsProduction() bool { return c.AppEnv == EnvProduction }
@@ -104,6 +111,11 @@ func Load() (Config, error) {
 		errs = append(errs, fmt.Errorf("CONTACT_DELIVERY must be disabled, smtp or local, got %q", cfg.ContactDelivery))
 	}
 
+	cfg.PublicSiteURL = strings.TrimRight(getString("PUBLIC_SITE_URL", ""), "/")
+	if err := checkSiteURL(cfg.PublicSiteURL, cfg.IsProduction()); err != nil {
+		errs = append(errs, err)
+	}
+
 	for _, o := range cfg.CORSAllowedOrigins {
 		if o == "*" {
 			errs = append(errs, errors.New("CORS_ALLOWED_ORIGINS must list explicit origins, '*' is not allowed"))
@@ -111,6 +123,26 @@ func Load() (Config, error) {
 	}
 
 	return cfg, errors.Join(errs...)
+}
+
+// checkSiteURL accepts "" or scheme://host[:port] with nothing else: no
+// user, path, query or fragment, so a link is always the site's own page.
+func checkSiteURL(v string, production bool) error {
+	if v == "" {
+		return nil
+	}
+	u, err := url.Parse(v)
+	bad := err != nil || u.Host == "" || u.User != nil || u.Path != "" || u.RawQuery != "" || u.Fragment != "" ||
+		strings.ContainsAny(v, " \t\r\n")
+	switch {
+	case bad:
+		return fmt.Errorf("PUBLIC_SITE_URL must be scheme://host, got %q", v)
+	case u.Scheme == "https":
+		return nil
+	case u.Scheme == "http" && !production:
+		return nil
+	}
+	return fmt.Errorf("PUBLIC_SITE_URL must use https in production, got %q", v)
 }
 
 func getString(key, def string) string {

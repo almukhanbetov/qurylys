@@ -49,6 +49,8 @@ var (
 	errLastSA        = httpx.NewError(http.StatusConflict, "last_super_admin", "The last active super administrator cannot lose the role or be blocked")
 	errSelf          = httpx.NewError(http.StatusConflict, "self_action", "You cannot do this to your own account")
 	errBlocked       = httpx.NewError(http.StatusConflict, "user_blocked", "The account is blocked")
+	errDeleted       = httpx.NewError(http.StatusConflict, "user_deleted", "The account is deleted; restore it first")
+	errLastOwner     = httpx.NewError(http.StatusConflict, "last_owner", "The account is the only owner of a company: transfer the ownership or delete the company first")
 )
 
 // Role codes accepted at sign-in (docs/migration/didar-login.md). A code is

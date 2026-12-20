@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/qurylys/qurylys/backend/internal/consent"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
 	"github.com/qurylys/qurylys/backend/internal/locations"
 )
@@ -18,19 +19,20 @@ const (
 )
 
 var (
-	errNotFound       = httpx.NewError(http.StatusNotFound, "company_not_found", "Company not found")
-	errMemberNotFound = httpx.NewError(http.StatusNotFound, "not_found", "Not found")
-	errForbidden      = httpx.NewError(http.StatusForbidden, "forbidden", "Not allowed")
-	errContext        = httpx.NewError(http.StatusConflict, "company_context_mismatch", "Another company is selected")
-	errSuspended      = httpx.NewError(http.StatusForbidden, "company_suspended", "The company is suspended")
-	errBINTaken       = httpx.NewError(http.StatusConflict, "bin_taken", "A company with this BIN is already registered")
-	errLastOwner      = httpx.NewError(http.StatusConflict, "last_owner", "The company must keep at least one owner")
-	errInReview       = httpx.NewError(http.StatusConflict, "company_in_review", "Key details cannot change while the company is being verified")
-	errInvited        = httpx.NewError(http.StatusConflict, "already_invited", "This contact is already invited or the limit is reached")
-	errAlreadyMember  = httpx.NewError(http.StatusConflict, "already_member", "Already a member")
-	errUnknownOKED    = httpx.Invalid("oked", "unknown code")
-	errUnknownRegime  = httpx.Invalid("tax_regime", "unknown tax regime")
-	errNoLocation     = httpx.Invalid("location_region", "is required")
+	errNotFound        = httpx.NewError(http.StatusNotFound, "company_not_found", "Company not found")
+	errMemberNotFound  = httpx.NewError(http.StatusNotFound, "not_found", "Not found")
+	errForbidden       = httpx.NewError(http.StatusForbidden, "forbidden", "Not allowed")
+	errContext         = httpx.NewError(http.StatusConflict, "company_context_mismatch", "Another company is selected")
+	errSuspended       = httpx.NewError(http.StatusForbidden, "company_suspended", "The company is suspended")
+	errBINTaken        = httpx.NewError(http.StatusConflict, "bin_taken", "A company with this BIN is already registered")
+	errLastOwner       = httpx.NewError(http.StatusConflict, "last_owner", "The company must keep at least one owner")
+	errInReview        = httpx.NewError(http.StatusConflict, "company_in_review", "Key details cannot change while the company is being verified")
+	errInvited         = httpx.NewError(http.StatusConflict, "already_invited", "This contact is already invited or the limit is reached")
+	errAlreadyMember   = httpx.NewError(http.StatusConflict, "already_member", "Already a member")
+	errConsentRequired = httpx.NewError(http.StatusBadRequest, "consent_required", "Both consents are required to become the owner")
+	errUnknownOKED     = httpx.Invalid("oked", "unknown code")
+	errUnknownRegime   = httpx.Invalid("tax_regime", "unknown tax regime")
+	errNoLocation      = httpx.Invalid("location_region", "is required")
 )
 
 // Details are the fields a company owner fills in.
@@ -76,14 +78,10 @@ type Consents struct {
 	Terms        bool `json:"terms"`
 }
 
-// Versions of the consent wording, recorded in user_consents. Change a
-// version whenever its checkbox text or its linked document changes: the
-// approved texts are linked in frontend/src/lib/legal.ts
-// (docs/registration/company-registration.md). Until they are approved there
-// is no linked text, the version names the checkbox wording of 11.12.2026.
+// Versions of the consent wording, recorded in user_consents (package consent).
 const (
-	PersonalDataVersion = "2026-12-11"
-	TermsVersion        = "2026-12-11"
+	PersonalDataVersion = consent.PersonalDataVersion
+	TermsVersion        = consent.TermsVersion
 )
 
 // Legal forms and contact positions; the same lists are CHECKs in migration 00016.
@@ -139,4 +137,8 @@ type MyInvitation struct {
 	BIN         *string   `json:"bin"`
 	InvitedBy   *string   `json:"invited_by"`
 	ExpiresAt   time.Time `json:"expires_at"`
+	// Role the invitation gives (owner only from the SA).
+	Role string `json:"role"`
+	// NeedsConsents: accepting needs both consents (owner invited by the SA).
+	NeedsConsents bool `json:"needs_consents"`
 }

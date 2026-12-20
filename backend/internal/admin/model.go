@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
 )
 
@@ -17,14 +18,25 @@ var (
 	errNotFound  = httpx.NewError(http.StatusNotFound, "not_found", "Not found")
 	errForbidden = httpx.NewError(http.StatusForbidden, "forbidden", "Not allowed")
 	errDemo      = httpx.NewError(http.StatusConflict, "demo_company", "Demo companies are changed only by the seed")
+	errInReview  = httpx.NewError(http.StatusConflict, "company_in_review", "The company is under review: wait for the MRX decision")
+	errDeleted   = httpx.NewError(http.StatusConflict, "company_deleted", "The company is deleted; restore it first")
 )
+
+// Deletion is the logical deletion of a user or company (migration 00021):
+// when, by whom, why and the status a restore returns to.
+type Deletion struct {
+	DeletedAt      time.Time `json:"deleted_at"`
+	DeletedBy      *Ref      `json:"deleted_by"`
+	Reason         string    `json:"reason"`
+	PreviousStatus string    `json:"previous_status"`
+}
 
 // UserFilter values come from fixed sets (see the handler); q is a parameter.
 type UserFilter struct {
 	Q          string
 	Access     string // "", staff, none, admin, mrx or a grantable permission
 	Membership string // "", with, without
-	Status     string // "", active, blocked
+	Status     string // "": all but deleted; active, blocked, deleted
 	Page       int
 }
 
@@ -81,6 +93,7 @@ type User struct {
 	Phone           *string    `json:"phone"`
 	PhoneVerifiedAt *time.Time `json:"phone_verified_at"`
 	Status          string     `json:"status"`
+	Deletion        *Deletion  `json:"deletion"`
 	CreatedAt       time.Time  `json:"created_at"`
 	LastSeenAt      *time.Time `json:"last_seen_at"`
 	// Live sessions (not expired, not idle too long); no tokens or addresses.
@@ -88,6 +101,8 @@ type User struct {
 	Grants      []Grant      `json:"grants"`
 	History     []GrantEvent `json:"history"`
 	Memberships []Membership `json:"memberships"`
+	// PendingLinks: open password reset and email change links (00022).
+	PendingLinks []auth.PendingLink `json:"pending_links"`
 }
 
 type CompanyItem struct {
@@ -124,6 +139,7 @@ type Dashboard struct {
 		Total          int `json:"total"`
 		Active         int `json:"active"`
 		Blocked        int `json:"blocked"`
+		Deleted        int `json:"deleted"`
 		New7d          int `json:"new_7d"`
 		WithoutCompany int `json:"without_company"`
 	} `json:"users"`
@@ -138,6 +154,7 @@ type Dashboard struct {
 		Suppliers int `json:"suppliers"`
 		Verified  int `json:"verified"`
 		Suspended int `json:"suspended"`
+		Deleted   int `json:"deleted"`
 		Demo      int `json:"demo"`
 	} `json:"companies"`
 	Verification struct {
@@ -158,7 +175,7 @@ type Dashboard struct {
 type CompanyFilter struct {
 	Q            string
 	Type         string // "", buyer, supplier
-	Status       string // "", active, suspended
+	Status       string // "": all but deleted; active, suspended, deleted
 	Verification string // "", none, draft, in_review, needs_changes, rejected, approved, reverification
 	Demo         string // "", real, demo
 	Page         int
@@ -183,12 +200,24 @@ type CardMember struct {
 	JoinedAt   time.Time `json:"joined_at"`
 }
 
+// CardInvitation is a pending invitation to the company (stage 2).
+type CardInvitation struct {
+	ID          int64     `json:"id"`
+	Contact     string    `json:"contact"`
+	Role        string    `json:"role"`
+	InvitedBy   *string   `json:"invited_by"`
+	InvitedBySA bool      `json:"invited_by_sa"`
+	CreatedAt   time.Time `json:"created_at"`
+	ExpiresAt   time.Time `json:"expires_at"`
+}
+
 // CompanyCard: requisites, people, verification and catalogue figures of one
 // company for the SA (decision SA14). No documents here: they are opened in
 // the verification section, and each opening is audited.
 type CompanyCard struct {
 	CompanyItem
 	Slug                  string       `json:"slug"`
+	Deletion              *Deletion    `json:"deletion"`
 	LegalForm             *string      `json:"legal_form"`
 	CommercialName        *string      `json:"commercial_name"`
 	OKED                  *Named       `json:"oked"`
@@ -206,7 +235,10 @@ type CompanyCard struct {
 	VerificationRequestID *int64       `json:"verification_request_id"`
 	SubmittedRequestID    *int64       `json:"submitted_request_id"`
 	Members               []CardMember `json:"members"`
-	Offers                struct {
+	// Invitations: pending invitations of existing accounts. Activation links
+	// of new people are listed by GET /admin/invites?company=.
+	Invitations []CardInvitation `json:"invitations"`
+	Offers      struct {
 		Total     int `json:"total"`
 		Published int `json:"published"`
 		Public    int `json:"public"`

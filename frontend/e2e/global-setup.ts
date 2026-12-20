@@ -23,7 +23,7 @@ const IPS = ["127.0.0.1", "::1"];
 function keys(): string[] {
   const out: string[] = [];
   for (const ip of IPS) {
-    out.push(`send:ip:${ip}`, `code:ip:${ip}`, `login:ip:${ip}`);
+    out.push(`send:ip:${ip}`, `code:ip:${ip}`, `login:ip:${ip}`, `link:ip:${ip}`);
     for (const c of CONTACTS) out.push(`login:pair:${ip}:${c}`);
   }
   for (const c of CONTACTS) out.push(`send:contact:${c}`, `send:day:${c}`, `login:contact:${c}`);

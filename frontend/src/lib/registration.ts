@@ -1,3 +1,5 @@
+import type { CompanyDetails } from "@/types/api";
+
 // Client-side checks of the business registration form. The server repeats
 // every rule (backend/internal/companies, validate.BINChecksum); these only
 // show errors next to the fields before anything is sent.
@@ -108,12 +110,7 @@ export function validateForm(
   needPassword: boolean,
   location: LocationRules,
 ): FormErrors {
-  const e: FormErrors = {};
-  for (const k of requiredFields(location)) if (String(f[k]).trim() === "") e[k] = "required";
-  if (!e.bin && !/^[0-9]{12}$/.test(f.bin)) e.bin = "invalid";
-  else if (!e.bin && !binChecksum(f.bin)) e.bin = "checksum";
-  if (!e.phone && !phoneComplete(f.phone)) e.phone = "invalid";
-  if (!e.email && !EMAIL.test(f.email.trim())) e.email = "invalid";
+  const e = validateCompany(f, location);
   if (needPassword) {
     if (f.password === "") e.password = "required";
     else if (f.password.length < 10) e.password = "short";
@@ -124,6 +121,55 @@ export function validateForm(
   if (!f.consentData) e.consentData = "required";
   if (!f.consentTerms) e.consentTerms = "required";
   return e;
+}
+
+/** The company part of the form: requisites, location and contact person (also the SA's forms). */
+export function validateCompany(f: RegistrationForm, location: LocationRules): FormErrors {
+  const e: FormErrors = {};
+  for (const k of requiredFields(location)) if (String(f[k]).trim() === "") e[k] = "required";
+  if (!e.bin && !/^[0-9]{12}$/.test(f.bin)) e.bin = "invalid";
+  else if (!e.bin && !binChecksum(f.bin)) e.bin = "checksum";
+  if (!e.phone && !phoneComplete(f.phone)) e.phone = "invalid";
+  if (!e.email && !EMAIL.test(f.email.trim())) e.email = "invalid";
+  return e;
+}
+
+export function isEmail(v: string): boolean {
+  return EMAIL.test(v.trim());
+}
+
+/** The request body of the company part; by КАТО the server writes the city from the classifier. */
+export function companyDetails(f: RegistrationForm, location: LocationRules): CompanyDetails {
+  return {
+    name: f.name, bin: f.bin, legal_address: f.legalAddress, actual_address: f.actualAddress,
+    ...(location === null
+      ? { city: f.city }
+      : { city: "", location: { region: f.region, district: f.district, locality: f.locality } }),
+    work_phone: f.phone, representative_name: f.fullName, is_buyer: f.role === "buyer", is_supplier: f.role === "supplier",
+    legal_form: f.legalForm || null, oked: f.oked || null, vat_payer: f.vat === "" ? null : f.vat === "yes",
+    tax_regime: f.taxRegime || null, commercial_name: f.commercialName, contact_position: f.position || null, contact_email: f.email,
+  };
+}
+
+export function emptyForm(role: RegistrationForm["role"]): RegistrationForm {
+  return {
+    role, legalForm: "too", bin: "", name: "", oked: "", vat: "", taxRegime: "", commercialName: "", city: "", region: "", district: "", locality: "",
+    legalAddress: "", actualAddress: "", fullName: "", position: "", phone: "", email: "", password: "", consentData: false, consentTerms: false,
+  };
+}
+
+/** The form of a stored company (the SA edits it). A supplier keeps the supplier choice. */
+export function formFromCompany(c: CompanyDetails): RegistrationForm {
+  const position = (CONTACT_POSITIONS as readonly string[]).includes(c.contact_position ?? "") ? (c.contact_position as ContactPosition) : "";
+  return {
+    ...emptyForm(c.is_supplier ? "supplier" : "buyer"),
+    legalForm: c.legal_form === "ip" || c.legal_form === "too" ? c.legal_form : "",
+    bin: c.bin, name: c.name, oked: c.oked ?? "", vat: c.vat_payer == null ? "" : c.vat_payer ? "yes" : "no",
+    taxRegime: c.tax_regime ?? "", commercialName: c.commercial_name ?? "", city: c.city,
+    region: c.location?.region ?? "", district: c.location?.district ?? "", locality: c.location?.locality ?? "",
+    legalAddress: c.legal_address, actualAddress: c.actual_address, fullName: c.representative_name, position,
+    phone: formatPhone(c.work_phone), email: c.contact_email ?? "",
+  };
 }
 
 /** Fields that must not be empty, in the order of the form. */

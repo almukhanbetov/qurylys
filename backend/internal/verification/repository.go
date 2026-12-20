@@ -371,16 +371,24 @@ func (r *Repository) companyFile(ctx context.Context, p auth.Principal, companyI
 }
 
 // conflictSQL is true when user $1 is or was a member of company c, or acted for
-// it. Leaving the company does not lift the conflict.
+// it: created or submitted its request, or, as the SA, created the company or
+// changed its details (the requisites under review). Leaving the company does
+// not lift the conflict.
 const conflictSQL = `(` + companies.InvolvedSQL + `
 	OR EXISTS (SELECT 1 FROM verification_events e WHERE e.company_id = c.id AND e.actor_user_id = $1
-		AND e.action IN ('created', 'submitted')))`
+		AND e.action IN ('created', 'submitted'))
+	OR EXISTS (SELECT 1 FROM audit_events a WHERE a.company_id = c.id AND a.actor_user_id = $1
+		AND a.action IN ('company.created_by_sa', 'company.updated_by_sa')))`
 
 // list shows submitted requests only; drafts are private to the company.
+// list is the MRX queue. Snapshot fields may be absent (older or imported
+// requests; JSON keys without a value): they come back empty, the company name
+// falls back to the current one. Submitting still requires them (complete()).
 func (r *Repository) list(ctx context.Context, p auth.Principal, status string, page int) (ListPage, error) {
 	out := ListPage{Items: []ListItem{}, Page: page}
 	rows, err := r.db.QueryContext(ctx, `
-		SELECT r.id, r.snapshot ->> 'name', r.snapshot ->> 'bin', r.snapshot ->> 'city', r.status, r.submission_no,
+		SELECT r.id, COALESCE(r.snapshot ->> 'name', c.name), COALESCE(r.snapshot ->> 'bin', ''), COALESCE(r.snapshot ->> 'city', ''),
+			r.status, r.submission_no,
 			r.submitted_at, r.decided_at, `+conflictSQL+`, count(*) OVER ()
 		FROM verification_requests r JOIN companies c ON c.id = r.company_id
 		WHERE r.status <> 'draft' AND ($2 = '' OR r.status = $2)
@@ -608,7 +616,7 @@ func (r *Repository) allowBrands(ctx context.Context, p auth.Principal, id int64
 func (r *Repository) saList(ctx context.Context, status, q string, page int) (SAListPage, error) {
 	out := SAListPage{Items: []SAListItem{}, Page: page}
 	rows, err := r.db.QueryContext(ctx, `
-		SELECT r.id, c.id, r.snapshot ->> 'name', COALESCE(r.snapshot ->> 'bin', ''), COALESCE(r.snapshot ->> 'city', ''),
+		SELECT r.id, c.id, COALESCE(r.snapshot ->> 'name', c.name), COALESCE(r.snapshot ->> 'bin', ''), COALESCE(r.snapshot ->> 'city', ''),
 			r.status, r.submission_no, to_char(r.submitted_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
 			to_char(r.decided_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'), c.is_demo, count(*) OVER ()
 		FROM verification_requests r JOIN companies c ON c.id = r.company_id

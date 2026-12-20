@@ -27,6 +27,10 @@ type Message struct {
 	// Kind: one of the Kind* constants.
 	Kind string `json:"kind"`
 	Code string `json:"code,omitempty"`
+	// Link: the page the message leads to (activation, password reset, email
+	// change, invitations); built by the server from PUBLIC_SITE_URL, never
+	// from user input.
+	Link string `json:"link,omitempty"`
 	// Locale: kk | ru
 	Locale string    `json:"locale"`
 	At     time.Time `json:"at"`

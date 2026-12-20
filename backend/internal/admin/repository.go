@@ -63,6 +63,8 @@ func (r *Repository) users(ctx context.Context, f UserFilter) (Page[UserItem], e
 	}
 	if f.Status != "" {
 		conds = append(conds, "u.status = "+arg(f.Status))
+	} else {
+		conds = append(conds, "u.status <> 'deleted'") // deleted accounts only under their filter
 	}
 	where := " FROM users u WHERE " + strings.Join(conds, " AND ")
 
@@ -95,18 +97,22 @@ func (r *Repository) users(ctx context.Context, f UserFilter) (Page[UserItem], e
 
 func (r *Repository) user(ctx context.Context, id int64) (*User, error) {
 	u := User{Grants: []Grant{}, History: []GrantEvent{}, Memberships: []Membership{}}
+	var del deletionRow
 	err := r.db.QueryRowContext(ctx, `
-		SELECT id, full_name, email, email_verified_at, phone, phone_verified_at, status, created_at,
+		SELECT u.id, u.full_name, u.email, u.email_verified_at, u.phone, u.phone_verified_at, u.status, u.created_at,
 			(SELECT max(last_seen_at) FROM sessions s WHERE s.user_id = u.id),
-			(SELECT count(*) FROM sessions s WHERE s.user_id = u.id AND s.expires_at > now() AND s.last_seen_at > now() - interval '7 days')
-		FROM users u WHERE id = $1`, id).Scan(
-		&u.ID, &u.FullName, &u.Email, &u.EmailVerifiedAt, &u.Phone, &u.PhoneVerifiedAt, &u.Status, &u.CreatedAt, &u.LastSeenAt, &u.Sessions)
+			(SELECT count(*) FROM sessions s WHERE s.user_id = u.id AND s.expires_at > now() AND s.last_seen_at > now() - interval '7 days'),
+			u.deleted_at, u.deleted_by, d.full_name, u.delete_reason, u.status_before_delete
+		FROM users u LEFT JOIN users d ON d.id = u.deleted_by WHERE u.id = $1`, id).Scan(
+		&u.ID, &u.FullName, &u.Email, &u.EmailVerifiedAt, &u.Phone, &u.PhoneVerifiedAt, &u.Status, &u.CreatedAt, &u.LastSeenAt, &u.Sessions,
+		&del.at, &del.by, &del.byName, &del.reason, &del.previous)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, errNotFound
 	}
 	if err != nil {
 		return nil, err
 	}
+	u.Deletion = del.value()
 
 	rows, err := r.db.QueryContext(ctx, `
 		SELECT 'role', role, granted_at FROM platform_roles WHERE user_id = $1
@@ -130,11 +136,13 @@ func (r *Repository) user(ctx context.Context, id int64) (*User, error) {
 	}
 
 	rows, err = r.db.QueryContext(ctx, `
-		SELECT a.action, COALESCE(a.details->>'role', a.details->>'permission', a.details->>'to', ''), COALESCE(actor.full_name, ''), a.created_at
+		SELECT a.action, COALESCE(a.details->>'role', a.details->>'permission', a.details->>'to', a.details->>'reason', ''), COALESCE(actor.full_name, ''), a.created_at
 		FROM audit_events a LEFT JOIN users actor ON actor.id = a.actor_user_id
 		WHERE a.target_user_id = $1 AND a.action IN
 			('platform_role.granted', 'platform_role.revoked', 'platform_role.renamed', 'platform_permission.granted', 'platform_permission.revoked',
-			 'user.blocked', 'user.unblocked', 'user.sessions_revoked')
+			 'user.blocked', 'user.unblocked', 'user.sessions_revoked', 'user.deleted', 'user.restored',
+			 'user.activated', 'user.updated', 'user.email_change_requested', 'user.email_changed',
+			 'user.password_reset_requested', 'user.password_reset')
 		ORDER BY a.id DESC LIMIT 50`, id)
 	if err != nil {
 		return nil, err
@@ -169,7 +177,11 @@ func (r *Repository) user(ctx context.Context, id int64) (*User, error) {
 		}
 		u.Memberships = append(u.Memberships, m)
 	}
-	return &u, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	u.PendingLinks, err = auth.PendingLinks(ctx, r.db, id)
+	return &u, err
 }
 
 const companyColumns = `c.id, c.name, c.bin, c.city, c.is_buyer, c.is_supplier, c.status, c.is_demo, v.status,
@@ -185,7 +197,7 @@ func scanCompany(s interface{ Scan(...any) error }, c *CompanyItem) error {
 func (r *Repository) companies(ctx context.Context, f CompanyFilter) (Page[CompanyItem], error) {
 	where := `WHERE ($1 = '' OR c.name ILIKE $2 OR c.bin = $1)
 		AND ($3 = '' OR ($3 = 'buyer' AND c.is_buyer) OR ($3 = 'supplier' AND c.is_supplier))
-		AND ($4 = '' OR c.status = $4)
+		AND (c.status = $4 OR ($4 = '' AND c.status <> 'deleted'))
 		AND ($5 = '' OR v.status = $5)
 		AND ($6 = '' OR c.is_demo = ($6 = 'demo'))`
 	args := []any{f.Q, like(f.Q), f.Type, f.Status, f.Verification, f.Demo}
@@ -245,23 +257,16 @@ func (r *Repository) setCompanyStatus(ctx context.Context, actorID, companyID in
 		status, action = "suspended", "company.suspended"
 	}
 	return database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
-		ok, err := auth.HasRole(ctx, tx, actorID, auth.RoleSA)
-		if err != nil {
-			return err
-		}
-		if !ok {
-			return errForbidden
-		}
-		var demo bool
-		err = tx.QueryRowContext(ctx, `SELECT is_demo FROM companies WHERE id = $1 FOR UPDATE`, companyID).Scan(&demo)
-		if errors.Is(err, sql.ErrNoRows) {
-			return errNotFound
-		}
+		current, demo, err := lockCompany(ctx, tx, actorID, companyID)
 		if err != nil {
 			return err
 		}
 		if demo {
 			return errDemo
+		}
+		// Suspending does not touch a deleted company: only "restore" brings it back.
+		if current == statusDeleted {
+			return errDeleted
 		}
 		res, err := tx.ExecContext(ctx, `UPDATE companies SET status = $2 WHERE id = $1 AND status <> $2`, companyID, status)
 		if err != nil {
@@ -280,21 +285,23 @@ func (r *Repository) dashboard(ctx context.Context) (Dashboard, error) {
 	var moderate, categories, brands int
 	err := r.db.QueryRowContext(ctx, `
 		SELECT
-			(SELECT count(*) FROM users),
+			(SELECT count(*) FROM users WHERE status <> 'deleted'),
 			(SELECT count(*) FROM users WHERE status = 'active'),
 			(SELECT count(*) FROM users WHERE status = 'blocked'),
-			(SELECT count(*) FROM users WHERE created_at > now() - interval '7 days'),
-			(SELECT count(*) FROM users u WHERE NOT EXISTS (SELECT 1 FROM company_members m WHERE m.user_id = u.id)),
+			(SELECT count(*) FROM users WHERE status = 'deleted'),
+			(SELECT count(*) FROM users WHERE created_at > now() - interval '7 days' AND status <> 'deleted'),
+			(SELECT count(*) FROM users u WHERE status <> 'deleted' AND NOT EXISTS (SELECT 1 FROM company_members m WHERE m.user_id = u.id)),
 			(SELECT count(*) FROM platform_roles r JOIN users u ON u.id = r.user_id WHERE r.role = 'sa' AND u.status = 'active'),
 			(SELECT count(*) FROM platform_roles WHERE role = 'mrx'),
 			(SELECT count(*) FROM platform_permissions WHERE permission = 'catalog.moderate'),
 			(SELECT count(*) FROM platform_permissions WHERE permission = 'catalog.categories'),
 			(SELECT count(*) FROM platform_permissions WHERE permission = 'catalog.brands'),
-			(SELECT count(*) FROM companies WHERE NOT is_demo),
-			(SELECT count(*) FROM companies WHERE NOT is_demo AND is_buyer),
-			(SELECT count(*) FROM companies WHERE NOT is_demo AND is_supplier),
-			(SELECT count(*) FROM companies WHERE NOT is_demo AND verified_request_id IS NOT NULL),
+			(SELECT count(*) FROM companies WHERE NOT is_demo AND status <> 'deleted'),
+			(SELECT count(*) FROM companies WHERE NOT is_demo AND status <> 'deleted' AND is_buyer),
+			(SELECT count(*) FROM companies WHERE NOT is_demo AND status <> 'deleted' AND is_supplier),
+			(SELECT count(*) FROM companies WHERE NOT is_demo AND status <> 'deleted' AND verified_request_id IS NOT NULL),
 			(SELECT count(*) FROM companies WHERE NOT is_demo AND status = 'suspended'),
+			(SELECT count(*) FROM companies WHERE NOT is_demo AND status = 'deleted'),
 			(SELECT count(*) FROM companies WHERE is_demo),
 			(SELECT count(*) FROM verification_requests WHERE status = 'in_review'),
 			(SELECT count(*) FROM verification_requests WHERE status = 'needs_changes'),
@@ -304,9 +311,9 @@ func (r *Repository) dashboard(ctx context.Context) (Dashboard, error) {
 			(SELECT count(*) FROM products WHERE NOT is_demo AND blocked_at IS NOT NULL),
 			(SELECT count(*) FROM public_offers),
 			(SELECT count(*) FROM products WHERE is_demo)`).Scan(
-		&d.Users.Total, &d.Users.Active, &d.Users.Blocked, &d.Users.New7d, &d.Users.WithoutCompany,
+		&d.Users.Total, &d.Users.Active, &d.Users.Blocked, &d.Users.Deleted, &d.Users.New7d, &d.Users.WithoutCompany,
 		&d.Access.SA, &d.Access.MRX, &moderate, &categories, &brands,
-		&d.Companies.Total, &d.Companies.Buyers, &d.Companies.Suppliers, &d.Companies.Verified, &d.Companies.Suspended, &d.Companies.Demo,
+		&d.Companies.Total, &d.Companies.Buyers, &d.Companies.Suppliers, &d.Companies.Verified, &d.Companies.Suspended, &d.Companies.Deleted, &d.Companies.Demo,
 		&d.Verification.InReview, &d.Verification.NeedsChanges,
 		&d.Catalog.Requests, &d.Catalog.Cards, &d.Catalog.NeedsReview, &d.Catalog.Blocked, &d.Catalog.PublicOffers, &d.Catalog.DemoCards)
 	d.Access.Permission = map[string]int{auth.PermCatalogModerate: moderate, auth.PermCatalogCategories: categories, auth.PermCatalogBrands: brands}
@@ -317,7 +324,8 @@ func (r *Repository) dashboard(ctx context.Context) (Dashboard, error) {
 // names of their reference codes, members with their confirmed contacts,
 // verification and catalogue figures. Documents are not here.
 func (r *Repository) company(ctx context.Context, id int64) (*CompanyCard, error) {
-	out := CompanyCard{Members: []CardMember{}}
+	out := CompanyCard{Members: []CardMember{}, Invitations: []CardInvitation{}}
+	var del deletionRow
 	var okedCode, okedKK, okedRU, taxCode, taxKK, taxRU, katoCode, katoKK, katoRU sql.NullString
 	err := r.db.QueryRowContext(ctx, `
 		SELECT `+companyColumns+`, c.slug, c.legal_form, c.commercial_name,
@@ -329,8 +337,10 @@ func (r *Repository) company(ctx context.Context, id int64) (*CompanyCard, error
 			(SELECT count(*) FROM offers f WHERE f.supplier_company_id = c.id AND NOT f.is_demo AND f.owner_state = 'published'),
 			(SELECT count(*) FROM public_offers f WHERE f.supplier_company_id = c.id),
 			(SELECT count(*) FROM catalog_requests q WHERE q.company_id = c.id AND q.status <> 'draft'),
-			(SELECT count(*) FROM catalog_requests q WHERE q.company_id = c.id AND q.status = 'in_review')
+			(SELECT count(*) FROM catalog_requests q WHERE q.company_id = c.id AND q.status = 'in_review'),
+			c.deleted_at, c.deleted_by, d.full_name, c.delete_reason, c.status_before_delete
 		`+companyFrom+`
+		LEFT JOIN users d ON d.id = c.deleted_by
 		LEFT JOIN oked_codes o ON o.code = c.oked
 		LEFT JOIN tax_regimes t ON t.code = c.tax_regime
 		LEFT JOIN kato_units k ON k.code = c.kato_code
@@ -341,13 +351,15 @@ func (r *Repository) company(ctx context.Context, id int64) (*CompanyCard, error
 		&katoCode, &katoKK, &katoRU, &out.LegalAddress, &out.ActualAddress, &out.WorkPhone,
 		&out.ContactEmail, &out.Representative, &out.ContactPosition, &out.CreatedAt, &out.UpdatedAt, &out.VerificationRequestID,
 		&out.SubmittedRequestID, &out.Offers.Total, &out.Offers.Published, &out.Offers.Public,
-		&out.CatalogRequests.Total, &out.CatalogRequests.InReview)
+		&out.CatalogRequests.Total, &out.CatalogRequests.InReview,
+		&del.at, &del.by, &del.byName, &del.reason, &del.previous)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, errNotFound
 	}
 	if err != nil {
 		return nil, err
 	}
+	out.Deletion = del.value()
 	out.OKED = named(okedCode, okedKK, okedRU)
 	out.TaxRegime = named(taxCode, taxKK, taxRU)
 	out.KATO = named(katoCode, katoKK, katoRU)
@@ -359,13 +371,34 @@ func (r *Repository) company(ctx context.Context, id int64) (*CompanyCard, error
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
 	for rows.Next() {
 		var m CardMember
 		if err := rows.Scan(&m.UserID, &m.FullName, &m.Email, &m.Phone, &m.UserStatus, &m.Role, &m.JoinedAt); err != nil {
+			rows.Close()
 			return nil, err
 		}
 		out.Members = append(out.Members, m)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	rows, err = r.db.QueryContext(ctx, `
+		SELECT i.id, i.contact, i.role, u.full_name, i.invited_by_sa, i.created_at, i.expires_at
+		FROM company_invitations i LEFT JOIN users u ON u.id = i.invited_by
+		WHERE i.company_id = $1 AND i.status = 'pending' AND i.expires_at > now()
+		ORDER BY i.id DESC`, id)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var i CardInvitation
+		if err := rows.Scan(&i.ID, &i.Contact, &i.Role, &i.InvitedBy, &i.InvitedBySA, &i.CreatedAt, &i.ExpiresAt); err != nil {
+			return nil, err
+		}
+		out.Invitations = append(out.Invitations, i)
 	}
 	return &out, rows.Err()
 }
@@ -439,6 +472,10 @@ var auditDetailKeys = map[string]bool{
 	"source": true, "offer_id": true, "version": true, "product_id": true, "request_id": true, "submission_no": true,
 	"brand_id": true, "category_id": true, "name": true, "is_published": true, "cards": true, "brand_names": true,
 	"from": true, "to": true, "document_id": true, "filters": true, "page": true,
+	// Logical deletion (00021): the reason is typed by the SA and is required by the customer.
+	"reason": true, "previous_status": true, "restored_status": true, "invitations_cancelled": true,
+	// SA stage 2 (00022): names of changed fields, never their values.
+	"fields": true, "scenario": true, "purpose": true, "sent": true, "links_cancelled": true,
 }
 
 func cleanDetails(raw []byte) map[string]any {

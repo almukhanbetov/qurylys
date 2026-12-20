@@ -13,15 +13,23 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"github.com/qurylys/qurylys/backend/internal/auth"
+	"github.com/qurylys/qurylys/backend/internal/companies"
 	"github.com/qurylys/qurylys/backend/internal/delivery"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
 	"github.com/qurylys/qurylys/backend/internal/ratelimit"
 )
 
 type Handler struct {
-	repo *Repository
-	log  *slog.Logger
-	info Info
+	repo   *Repository
+	log    *slog.Logger
+	info   Info
+	manage *Manager
+}
+
+// WithManager enables the SA's changes of people and companies.
+func (h *Handler) WithManager(m *Manager) *Handler {
+	h.manage = m
+	return h
 }
 
 // Info is what the settings page shows about the running API. It is built
@@ -57,6 +65,159 @@ func (h *Handler) Register(rg *gin.RouterGroup, requireUser, requireSA gin.Handl
 	g.GET("/audit/actions", h.auditActions)
 	g.GET("/settings", h.settings)
 	g.PUT("/companies/:id/status", h.setCompanyStatus)
+	g.POST("/companies/:id/delete", h.deleteCompany)
+	g.POST("/companies/:id/restore", h.restoreCompany)
+	if h.manage != nil {
+		g.POST("/users", h.createUser)
+		g.POST("/companies", h.createCompany)
+		g.GET("/companies/:id/details", h.companyDetails)
+		g.PUT("/companies/:id", h.updateCompany)
+		g.POST("/companies/:id/members", h.addMember)
+		g.PATCH("/companies/:id/members/:userId", h.setMemberRole)
+		g.DELETE("/companies/:id/members/:userId", h.removeMember)
+		g.DELETE("/companies/:id/invitations/:invitationId", h.cancelInvitation)
+	}
+}
+
+func (h *Handler) createUser(c *gin.Context) {
+	var b struct {
+		Scenario  string             `json:"scenario"`
+		FullName  string             `json:"full_name"`
+		Email     string             `json:"email"`
+		CompanyID int64              `json:"company_id"`
+		Role      string             `json:"role"`
+		Company   *companies.Details `json:"company"`
+	}
+	if !httpx.BindJSON(c, &b) {
+		return
+	}
+	v, err := h.manage.CreateUser(c.Request.Context(), auth.Current(c).UserID, b.Scenario,
+		Person{FullName: b.FullName, Email: b.Email}, b.CompanyID, b.Role, b.Company)
+	h.created(c, v, err)
+}
+
+func (h *Handler) createCompany(c *gin.Context) {
+	var b struct {
+		Company companies.Details `json:"company"`
+		Owner   Person            `json:"owner"`
+	}
+	if !httpx.BindJSON(c, &b) {
+		return
+	}
+	v, err := h.manage.CreateCompany(c.Request.Context(), auth.Current(c).UserID, b.Company, b.Owner)
+	h.created(c, v, err)
+}
+
+func (h *Handler) created(c *gin.Context, v Created, err error) {
+	if err != nil {
+		httpx.Fail(c, h.log, err)
+		return
+	}
+	c.JSON(http.StatusCreated, gin.H{"data": v})
+}
+
+func (h *Handler) companyDetails(c *gin.Context) {
+	if id, ok := httpx.PathID(c, "id"); ok {
+		v, err := companies.ReadForSA(c.Request.Context(), h.repo.db, id)
+		if companies.IsNotFound(err) {
+			err = errNotFound
+		}
+		h.respond(c, v, err)
+	}
+}
+
+func (h *Handler) updateCompany(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	var d companies.Details
+	if !ok || !httpx.BindJSON(c, &d) {
+		return
+	}
+	h.done(c, h.manage.UpdateCompany(c.Request.Context(), auth.Current(c).UserID, id, d))
+}
+
+func (h *Handler) addMember(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	var b struct {
+		Person
+		Role string `json:"role"`
+	}
+	if !ok || !httpx.BindJSON(c, &b) {
+		return
+	}
+	v, err := h.manage.AddMember(c.Request.Context(), auth.Current(c).UserID, id, b.Person, b.Role)
+	h.created(c, v, err)
+}
+
+func (h *Handler) setMemberRole(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	if !ok {
+		return
+	}
+	userID, ok := httpx.PathID(c, "userId")
+	var b struct {
+		Role string `json:"role"`
+	}
+	if !ok || !httpx.BindJSON(c, &b) {
+		return
+	}
+	h.done(c, h.manage.SetMemberRole(c.Request.Context(), auth.Current(c).UserID, id, userID, b.Role))
+}
+
+func (h *Handler) removeMember(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	if !ok {
+		return
+	}
+	if userID, ok := httpx.PathID(c, "userId"); ok {
+		h.done(c, h.manage.RemoveMember(c.Request.Context(), auth.Current(c).UserID, id, userID))
+	}
+}
+
+func (h *Handler) cancelInvitation(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	if !ok {
+		return
+	}
+	if inv, ok := httpx.PathID(c, "invitationId"); ok {
+		h.done(c, h.manage.CancelInvitation(c.Request.Context(), auth.Current(c).UserID, id, inv))
+	}
+}
+
+// done answers 204 or the error.
+func (h *Handler) done(c *gin.Context, err error) {
+	if err != nil {
+		httpx.Fail(c, h.log, err)
+		return
+	}
+	c.Status(http.StatusNoContent)
+}
+
+// deleteCompany: logical deletion with a required reason (migration 00021).
+func (h *Handler) deleteCompany(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	var b struct {
+		Reason string `json:"reason"`
+	}
+	if !ok || !httpx.BindJSON(c, &b) {
+		return
+	}
+	if err := h.repo.deleteCompany(c.Request.Context(), auth.Current(c).UserID, id, b.Reason); err != nil {
+		httpx.Fail(c, h.log, err)
+		return
+	}
+	c.Status(http.StatusNoContent)
+}
+
+func (h *Handler) restoreCompany(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	if !ok {
+		return
+	}
+	if err := h.repo.restoreCompany(c.Request.Context(), auth.Current(c).UserID, id); err != nil {
+		httpx.Fail(c, h.log, err)
+		return
+	}
+	c.Status(http.StatusNoContent)
 }
 
 func (h *Handler) setCompanyStatus(c *gin.Context) {
@@ -126,7 +287,7 @@ func (h *Handler) users(c *gin.Context) {
 	if f.Membership, ok = oneOf(c, "membership", "with", "without"); !ok {
 		return
 	}
-	if f.Status, ok = oneOf(c, "status", "active", "blocked"); !ok {
+	if f.Status, ok = oneOf(c, "status", "active", "blocked", "deleted"); !ok {
 		return
 	}
 	v, err := h.repo.users(c.Request.Context(), f)
@@ -152,7 +313,7 @@ func (h *Handler) companies(c *gin.Context) {
 	if f.Type, ok = oneOf(c, "type", "buyer", "supplier"); !ok {
 		return
 	}
-	if f.Status, ok = oneOf(c, "status", "active", "suspended"); !ok {
+	if f.Status, ok = oneOf(c, "status", "active", "suspended", "deleted"); !ok {
 		return
 	}
 	if f.Verification, ok = oneOf(c, "verification", "none", "draft", "in_review", "needs_changes", "rejected", "approved", "reverification"); !ok {

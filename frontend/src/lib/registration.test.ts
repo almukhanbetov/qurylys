@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { binChecksum, formatPhone, phoneComplete, requiredDocuments, validateForm, type RegistrationForm } from "./registration.ts";
+import {
+  binChecksum, companyDetails, emptyForm, formFromCompany, formatPhone, phoneComplete, requiredDocuments, validateCompany, validateForm, type RegistrationForm,
+} from "./registration.ts";
 
 // Same cases as backend/internal/validate (TestBINChecksum).
 test("binChecksum", () => {
@@ -66,4 +68,36 @@ test("requiredDocuments: the form's rule for ИП and ТОО", () => {
   for (const form of ["ip", "too", ""] as const) {
     assert.deepEqual(requiredDocuments(form), ["registration", "authority"]);
   }
+});
+
+test("validateCompany: the company part without documents, password or consents", () => {
+  const f = { ...emptyForm("buyer"), bin: "123" };
+  const e = validateCompany(f, null);
+  assert.equal(e.bin, "invalid");
+  assert.equal(e.name, "required");
+  assert.equal(e.password, undefined);
+  assert.equal(e.consentData, undefined);
+  assert.equal(e.registrationDoc, undefined);
+});
+
+test("companyDetails and formFromCompany: the SA edit form round trip", () => {
+  const f = {
+    ...emptyForm("supplier"), legalForm: "ip" as const, bin: "990740001234", name: "ИП Тест", oked: "47.11.0", vat: "no" as const,
+    taxRegime: "simplified", commercialName: "Дүкен", region: "750000000", district: "751110000", locality: "",
+    legalAddress: "ул. 1", actualAddress: "ул. 2", fullName: "Айгүл", position: "director" as const, phone: "+7 (701) 234-56-78", email: "a@b.kz",
+  };
+  const d = companyDetails(f, { district: true, locality: false });
+  assert.deepEqual(d.location, { region: "750000000", district: "751110000", locality: "" });
+  assert.equal(d.is_supplier, true);
+  assert.equal(d.vat_payer, false);
+  // The server keeps the phone without the mask.
+  const back = formFromCompany({ ...d, work_phone: "+77012345678" });
+  assert.deepEqual({ ...back, password: "", consentData: false, consentTerms: false }, f);
+  // Typed city while the classifier is not loaded.
+  assert.equal(companyDetails({ ...f, city: "Алматы" }, null).city, "Алматы");
+  assert.equal(companyDetails(f, null).location, undefined);
+  // An unknown position or legal form from old data is left to choose again.
+  const old = formFromCompany({ ...d, contact_position: "boss", legal_form: null });
+  assert.equal(old.position, "");
+  assert.equal(old.legalForm, "");
 });

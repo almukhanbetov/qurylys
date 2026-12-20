@@ -26,6 +26,8 @@ type Service struct {
 	log    *slog.Logger
 	// emailDailyLimit caps all code requests by email per day; 0 = no cap.
 	emailDailyLimit int
+	// site is PUBLIC_SITE_URL, the address of links in emails ("" = none).
+	site string
 }
 
 func NewService(repo *Repository, sender delivery.Sender, limit *ratelimit.Limiter, log *slog.Logger, emailDailyLimit int) *Service {

@@ -549,3 +549,55 @@ func TestVerificationMigrationKeepsData(t *testing.T) {
 		t.Fatal(v.Status)
 	}
 }
+
+// A request whose snapshot lacks the BIN, the city or the name (older or
+// imported data) does not break the MRX queue; submitting still requires them.
+func TestMRXQueueToleratesMissingSnapshotFields(t *testing.T) {
+	_, _, id := submitted(t)
+	rid := requestID(t, id)
+	_, err := testDB.Exec(`UPDATE verification_requests SET snapshot = snapshot - 'bin' - 'city' - 'name' WHERE id = $1`, rid)
+	must(err)
+	var name string
+	must(testDB.QueryRow(`SELECT name FROM companies WHERE id = $1`, id).Scan(&name))
+
+	mrx := newMRX(t)
+	var page struct {
+		Items []struct {
+			ID          int64  `json:"id"`
+			CompanyName string `json:"company_name"`
+			BIN         string `json:"bin"`
+			City        string `json:"city"`
+		} `json:"items"`
+		Total int `json:"total"`
+	}
+	found := false
+	for n := 1; !found; n++ {
+		mrx.do("GET", fmt.Sprintf("/mrx/requests?status=in_review&page=%d", n), nil, 200, "", &page)
+		if len(page.Items) == 0 {
+			break
+		}
+		for _, it := range page.Items {
+			if it.ID == rid {
+				found = true
+				if it.CompanyName != name || it.BIN != "" || it.City != "" {
+					t.Fatalf("queue item: %+v, want name %q and empty BIN and city", it, name)
+				}
+			}
+		}
+	}
+	if !found {
+		t.Fatal("request not in the MRX queue")
+	}
+	sa := newSA(t)
+	sa.do("GET", "/admin/verification?status=in_review", nil, 200, "", nil)
+	mrx.do("GET", fmt.Sprintf("/mrx/requests/%d", rid), nil, 200, "", nil)
+
+	// Required on submission: a company without a BIN cannot be submitted.
+	owner, _ := registered(t)
+	draft := owner.createCompany()
+	owner.do("POST", ver(draft), nil, 204, "", nil)
+	owner.upload(ver(draft)+"/documents?kind=registration", "талон.pdf", pdfFile, 204, "")
+	_, err = testDB.Exec(`UPDATE companies SET bin = NULL WHERE id = $1`, draft)
+	must(err)
+	owner.do("POST", ver(draft)+"/submit", nil, 409, "company_incomplete", nil)
+}

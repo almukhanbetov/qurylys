@@ -18,6 +18,8 @@ import { Pagination } from "@/features/catalog/Pagination";
 import { QueryState } from "@/features/account/QueryState";
 import { VerificationBadge } from "@/features/account/VerificationParts";
 import { SearchBar, Select } from "./parts";
+import { CompanyStaff, DeletionCard } from "./people";
+import { ButtonLink } from "@/components/ui/Button";
 
 function CompanyBadges({ c }: { c: AdminCompanyItem }) {
   const { t } = useI18n();
@@ -28,6 +30,7 @@ function CompanyBadges({ c }: { c: AdminCompanyItem }) {
       {c.is_supplier ? <Badge tone="muted">{a.companies.supplier}</Badge> : null}
       <Badge tone={c.verification === "approved" ? "brand" : "muted"}>{t.verification.status[c.verification]}</Badge>
       {c.status === "suspended" ? <Badge tone="danger">{a.companies.suspended}</Badge> : null}
+      {c.status === "deleted" ? <Badge tone="danger">{t.sa.companies.statusOptions.deleted}</Badge> : null}
       {c.is_demo ? <Badge tone="demo">{a.user.demo}</Badge> : null}
     </span>
   );
@@ -44,7 +47,7 @@ function filterFrom(params: URLSearchParams): AdminCompanyFilter {
   return {
     q: (params.get("q") ?? "").trim().slice(0, 100),
     type: pick<AdminCompanyFilter["type"]>("type", ["buyer", "supplier"]),
-    status: pick<AdminCompanyFilter["status"]>("status", ["active", "suspended"]),
+    status: pick<AdminCompanyFilter["status"]>("status", ["active", "suspended", "deleted"]),
     verification: pick<AdminCompanyFilter["verification"]>("verification", VERIFICATION),
     demo: pick<AdminCompanyFilter["demo"]>("demo", ["real", "demo"]),
     page: 1,
@@ -67,7 +70,10 @@ function CompaniesList({ initial }: { initial: AdminCompanyFilter }) {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{a.sections.companies}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">{a.sections.companies}</h1>
+        <ButtonLink href="/account/admin/companies/new">{t.manage.newCompany}</ButtonLink>
+      </div>
       <p className="max-w-4xl text-sm text-ink-600">{s.intro}</p>
       <SearchBar label={s.searchLabel} initial={f.q} onSearch={(q) => set({ q })}>
         <Select label={s.type} value={f.type} onChange={(v) => set({ type: v as AdminCompanyFilter["type"] })}>
@@ -85,6 +91,7 @@ function CompaniesList({ initial }: { initial: AdminCompanyFilter }) {
           <option value="">{a.all}</option>
           <option value="active">{s.statusOptions.active}</option>
           <option value="suspended">{s.statusOptions.suspended}</option>
+          <option value="deleted">{s.statusOptions.deleted}</option>
         </Select>
         <Select label={s.data} value={f.demo} onChange={(v) => set({ demo: v as AdminCompanyFilter["demo"] })}>
           <option value="">{a.all}</option>
@@ -165,6 +172,9 @@ export function CompanyCardView({ id }: { id: number }) {
                 <p className="text-sm text-ink-500">
                   {format(s.created, { date: formatDate(c.created_at, locale) })} · {format(s.updated, { date: formatDate(c.updated_at, locale) })}
                 </p>
+                {c.status === "deleted" || c.is_demo ? null : (
+                  <ButtonLink href={`/account/admin/companies/${c.id}/edit`} variant="secondary">{t.manage.editCompany}</ButtonLink>
+                )}
               </div>
               <div className="grid gap-4 xl:grid-cols-2">
                 <Card title={s.requisites}>
@@ -221,30 +231,12 @@ export function CompanyCardView({ id }: { id: number }) {
                   </Card>
                 </div>
               </div>
-              <CompanyWork c={c} onChanged={result.retry} />
-              <Card title={format(a.companies.members, { count: c.members.length })}>
-                {c.members.length === 0 ? (
-                  <p className="text-sm text-ink-500">{a.companies.noMembers}</p>
-                ) : (
-                  <ul className="divide-y divide-ink-100">
-                    {c.members.map((m) => (
-                      <li key={m.user_id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
-                        <span className="min-w-0 flex-1 basis-60 wrap-anywhere">
-                          <Link href={`/account/admin/users/${m.user_id}`} className="font-semibold text-brand-700 hover:underline">
-                            {m.full_name}
-                          </Link>
-                          <span className="block text-ink-500">{[m.email, m.phone].filter(Boolean).join(" · ")}</span>
-                          <span className="block text-ink-500">{format(a.user.joined, { date: formatDate(m.joined_at, locale) })}</span>
-                        </span>
-                        <span className="flex flex-wrap gap-2">
-                          {m.user_status === "blocked" ? <Badge tone="danger">{s.blocked}</Badge> : null}
-                          <Badge>{m.role === "owner" ? t.account.owner : t.account.employee}</Badge>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </Card>
+              {c.status === "deleted" ? null : <CompanyWork c={c} onChanged={result.retry} />}
+              <CompanyStaff c={c} onChanged={result.retry} />
+              {c.is_demo ? null : (
+                <DeletionCard name={c.name} text={t.manage.deleteCompanyText} deletion={c.deletion} canDelete
+                  onDelete={(reason) => adminApi.deleteCompany(c.id, reason)} onRestore={() => adminApi.restoreCompany(c.id)} onChanged={result.retry} />
+              )}
             </>
           );
         }}

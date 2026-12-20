@@ -113,7 +113,7 @@ func TestAdminUsersAndGrants(t *testing.T) {
 	if pg.Page != 1 || len(pg.Items) > 20 || pg.TotalPages < 1 {
 		t.Fatalf("page: %+v", pg)
 	}
-	for _, q := range []string{"access=superadmin", "membership=x", "status=deleted", "page=0"} {
+	for _, q := range []string{"access=superadmin", "membership=x", "status=removed", "page=0"} {
 		ad.do("GET", "/admin/users?"+q, nil, 400, "invalid_"+strings.Split(q, "=")[0], nil)
 	}
 

@@ -183,8 +183,10 @@ func insertSession(ctx context.Context, q database.Querier, userID, companyID in
 	_, err := q.ExecContext(ctx, `
 		INSERT INTO sessions (user_id, token_hash, user_agent, expires_at, mfa_at, active_company_id)
 		VALUES ($1, $2, $3, now() + make_interval(secs => $4), CASE WHEN $6 THEN now() END, COALESCE(
-			(SELECT company_id FROM company_members WHERE user_id = $1 AND company_id = $5),
-			(SELECT min(company_id) FROM company_members WHERE user_id = $1 HAVING count(*) = 1)))`,
+			(SELECT m.company_id FROM company_members m JOIN companies c ON c.id = m.company_id
+				WHERE m.user_id = $1 AND m.company_id = $5 AND c.status <> 'deleted'),
+			(SELECT min(m.company_id) FROM company_members m JOIN companies c ON c.id = m.company_id
+				WHERE m.user_id = $1 AND c.status <> 'deleted' HAVING count(*) = 1)))`,
 		userID, tokenHash, userAgent, sessionLifetime.Seconds(), companyID, mfa)
 	if err != nil {
 		return fmt.Errorf("create session: %w", err)
@@ -373,7 +375,7 @@ func (r *Repository) me(ctx context.Context, p Principal) (Me, error) {
 		SELECT c.id, c.name, cm.role, c.is_buyer, c.is_supplier, c.status, v.status
 		FROM company_members cm JOIN companies c ON c.id = cm.company_id
 		JOIN company_verification v ON v.company_id = c.id
-		WHERE cm.user_id = $1 ORDER BY c.name, c.id`, p.UserID)
+		WHERE cm.user_id = $1 AND c.status <> 'deleted' ORDER BY c.name, c.id`, p.UserID)
 	if err != nil {
 		return m, err
 	}
@@ -397,11 +399,12 @@ func (r *Repository) setFullName(ctx context.Context, userID int64, name string)
 	return err
 }
 
-// setActiveCompany switches only to a company the user belongs to.
+// setActiveCompany switches only to a company the user belongs to that is not deleted.
 func (r *Repository) setActiveCompany(ctx context.Context, p Principal, companyID int64) error {
 	res, err := r.db.ExecContext(ctx, `
 		UPDATE sessions s SET active_company_id = $3
-		WHERE s.id = $1 AND EXISTS (SELECT 1 FROM company_members WHERE company_id = $3 AND user_id = $2)`,
+		WHERE s.id = $1 AND EXISTS (SELECT 1 FROM company_members m JOIN companies c ON c.id = m.company_id
+			WHERE m.company_id = $3 AND m.user_id = $2 AND c.status <> 'deleted')`,
 		p.SessionID, p.UserID, companyID)
 	if err != nil {
 		return err
@@ -439,6 +442,10 @@ func (r *Repository) setGrant(ctx context.Context, actorID, userID int64, kind, 
 		}
 		if err != nil {
 			return err
+		}
+		// A deleted account is frozen until it is restored.
+		if status == statusDeleted {
+			return errDeleted
 		}
 		// A blocked account cannot become a super administrator.
 		if enabled && value == RoleSA && status != "active" {
@@ -505,12 +512,13 @@ func (r *Repository) setStatus(ctx context.Context, actorID, userID int64, block
 		if err := stillSA(ctx, tx, actorID); err != nil {
 			return err
 		}
-		var exists bool
-		if err := tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM users WHERE id = $1)`, userID).Scan(&exists); err != nil {
+		// Blocking does not touch a deleted account: only "restore" brings it back.
+		current, err := lockUser(ctx, tx, userID)
+		if err != nil {
 			return err
 		}
-		if !exists {
-			return errNotFound
+		if current == statusDeleted {
+			return errDeleted
 		}
 		res, err := tx.ExecContext(ctx, `UPDATE users SET status = $2 WHERE id = $1 AND status <> $2`, userID, status)
 		if err != nil {
@@ -521,6 +529,9 @@ func (r *Repository) setStatus(ctx context.Context, actorID, userID int64, block
 		}
 		if blocked {
 			if _, err := tx.ExecContext(ctx, `DELETE FROM sessions WHERE user_id = $1`, userID); err != nil {
+				return err
+			}
+			if err := cancelUserLinks(ctx, tx, userID); err != nil {
 				return err
 			}
 			if _, err := tx.ExecContext(ctx, `UPDATE auth_challenges SET consumed_at = now() WHERE user_id = $1 AND consumed_at IS NULL`, userID); err != nil {

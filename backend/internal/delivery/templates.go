@@ -16,6 +16,14 @@ const (
 	KindVerificationApproved = "verification_approved"
 	KindVerificationChanges  = "verification_changes"
 	KindVerificationRejected = "verification_rejected"
+
+	// Messages the super administrator starts (docs/plans/sa-user-company-management.md).
+	// Both languages: the recipient's language is not known. Each carries a
+	// link and no other data: no names, company names or texts typed by the SA.
+	KindAccountInvite      = "account_invite"       // activate a new account (7 days)
+	KindAdminPasswordReset = "admin_password_reset" // set a new password (1 hour)
+	KindConfirmNewEmail    = "confirm_new_email"    // confirm the new email (1 hour)
+	KindCompanyInvite      = "company_invite"       // an existing account is invited into a company
 )
 
 type template struct{ subject, text string }
@@ -65,11 +73,36 @@ var verificationTemplates = map[string]template{
 		"Компанияңыздың өтінімі қабылданбады.", "Заявка вашей компании отклонена."),
 }
 
+func linked(subject, kk, ru string) template {
+	return template{"QURYLYS B2B: " + subject,
+		"Сәлеметсіз бе!\n\n" + kk + "\n\n%[1]s\n\n---\n\n" +
+			"Здравствуйте!\n\n" + ru + "\n\n%[1]s\n\nQURYLYS B2B\n"}
+}
+
+// linkTemplates are the SA's messages; %[1]s is the link.
+var linkTemplates = map[string]template{
+	KindAccountInvite: linked("аккаунтты белсендіру / активация аккаунта",
+		"Сізге QURYLYS B2B платформасында аккаунт ашылды. Аккаунтты белсендіру үшін сілтемені ашып, құпиясөз ойлап табыңыз. Сілтеме 7 күн жарамды және бір рет қолданылады. Егер сіз күтпеген болсаңыз, бұл хатты елемеңіз.",
+		"Для вас создан аккаунт на платформе QURYLYS B2B. Чтобы активировать его, откройте ссылку и задайте пароль. Ссылка действует 7 дней и работает один раз. Если вы этого не ожидали, просто проигнорируйте письмо."),
+	KindAdminPasswordReset: linked("жаңа құпиясөз / новый пароль",
+		"Әкімші аккаунтыңыз үшін құпиясөзді ауыстыруды бастады. Жаңа құпиясөз орнату үшін сілтемені ашыңыз. Сілтеме 1 сағат жарамды және бір рет қолданылады. Құпиясөз ауысқанда барлық сеанстар аяқталады.",
+		"Администратор начал смену пароля вашего аккаунта. Чтобы задать новый пароль, откройте ссылку. Ссылка действует 1 час и работает один раз. После смены пароля все сеансы завершатся."),
+	KindConfirmNewEmail: linked("жаңа email растау / подтверждение нового email",
+		"Әкімші бұл адресті аккаунтыңыздың жаңа email-і ретінде көрсетті. Растау үшін сілтемені ашыңыз. Сілтеме 1 сағат жарамды. Растағанға дейін бұрынғы email жұмыс істейді. Егер сіз күтпеген болсаңыз, хатты елемеңіз.",
+		"Администратор указал этот адрес как новый email вашего аккаунта. Чтобы подтвердить его, откройте ссылку. Ссылка действует 1 час. До подтверждения работает прежний email. Если вы этого не ожидали, просто проигнорируйте письмо."),
+	KindCompanyInvite: linked("компанияға шақыру / приглашение в компанию",
+		"Сізді QURYLYS B2B платформасында компанияға шақырды. Шақыруды қабылдау немесе бас тарту үшін кабинетке кіріңіз.",
+		"Вас пригласили в компанию на платформе QURYLYS B2B. Чтобы принять или отклонить приглашение, войдите в кабинет."),
+}
+
 // mailText falls back to Kazakh, the primary language. No user-supplied text is
 // included, so the mail cannot be abused to send someone else's content.
 func mailText(m Message) (subject, text string) {
 	if t, ok := verificationTemplates[m.Kind]; ok {
 		return t.subject, t.text
+	}
+	if t, ok := linkTemplates[m.Kind]; ok {
+		return t.subject, fmt.Sprintf(t.text, m.Link)
 	}
 	set, ok := templates[m.Locale]
 	if !ok {

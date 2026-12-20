@@ -4,6 +4,7 @@ import (
 	"log/slog"
 	"net/http"
 	"slices"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 
@@ -31,6 +32,9 @@ func (h *Handler) Register(rg *gin.RouterGroup) {
 	a.POST("/logout", h.logout)
 	a.POST("/password/forgot", h.forgot)
 	a.POST("/password/reset", h.reset)
+	// Links from the SA's emails; the token travels in the body, never in a URL.
+	a.POST("/links/inspect", h.inspectLink)
+	a.POST("/links/use", h.useLink)
 
 	m := rg.Group("/me", httpx.NoStore, h.RequireUser)
 	m.GET("", h.me)
@@ -48,7 +52,15 @@ func (h *Handler) Register(rg *gin.RouterGroup) {
 	ad.PUT("/users/:id/sa", func(c *gin.Context) { h.setRole(c, RoleSA) })
 	ad.PUT("/users/:id/status", h.adminSetStatus)
 	ad.POST("/users/:id/sessions/revoke", h.adminRevokeSessions)
+	ad.POST("/users/:id/delete", h.adminDeleteUser)
+	ad.POST("/users/:id/restore", h.adminRestoreUser)
 	ad.PUT("/users/:id/permissions/:permission", h.adminSetPermission)
+	ad.PATCH("/users/:id", h.adminUpdateUser)
+	ad.POST("/users/:id/email", h.adminChangeEmail)
+	ad.POST("/users/:id/password-reset", h.adminPasswordReset)
+	ad.GET("/invites", h.adminInvites)
+	ad.POST("/invites/:id/resend", h.adminResendInvite)
+	ad.POST("/invites/:id/cancel", h.adminCancelInvite)
 	// Kept for existing clients: the same as permissions/catalog.moderate.
 	ad.PUT("/users/:id/catalog-moderate", func(c *gin.Context) { h.setPermission(c, PermCatalogModerate) })
 }
@@ -285,6 +297,24 @@ func (h *Handler) adminSetStatus(c *gin.Context) {
 	h.respond(c, 0, nil, h.svc.repo.setStatus(c.Request.Context(), Current(c).UserID, id, b.Blocked))
 }
 
+// adminDeleteUser: logical deletion with a required reason (migration 00021).
+func (h *Handler) adminDeleteUser(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	var b struct {
+		Reason string `json:"reason"`
+	}
+	if !ok || !httpx.BindJSON(c, &b) {
+		return
+	}
+	h.respond(c, 0, nil, h.svc.repo.deleteUser(c.Request.Context(), Current(c).UserID, id, b.Reason))
+}
+
+func (h *Handler) adminRestoreUser(c *gin.Context) {
+	if id, ok := httpx.PathID(c, "id"); ok {
+		h.respond(c, 0, nil, h.svc.repo.restoreUser(c.Request.Context(), Current(c).UserID, id))
+	}
+}
+
 func (h *Handler) adminSetPermission(c *gin.Context) {
 	perm := c.Param("permission")
 	if !slices.Contains(GrantablePermissions, perm) {
@@ -303,6 +333,91 @@ func (h *Handler) setPermission(c *gin.Context, perm string) {
 		return
 	}
 	h.respond(c, 0, nil, h.svc.repo.setPermission(c.Request.Context(), Current(c).UserID, id, perm, b.Enabled))
+}
+
+func (h *Handler) inspectLink(c *gin.Context) {
+	var b struct {
+		Token string `json:"token"`
+	}
+	if !httpx.BindJSON(c, &b) {
+		return
+	}
+	info, err := h.svc.InspectLink(c.Request.Context(), b.Token, c.ClientIP())
+	h.respond(c, http.StatusOK, info, err)
+}
+
+// useLink: an activation signs the person in (the session cookie is set);
+// a reset or an email change answers 204 and the person signs in as usual.
+func (h *Handler) useLink(c *gin.Context) {
+	var b struct {
+		Token    string   `json:"token"`
+		Password string   `json:"password"`
+		Consents Consents `json:"consents"`
+	}
+	if !httpx.BindJSON(c, &b) {
+		return
+	}
+	res, err := h.svc.UseLink(c.Request.Context(), b.Token, b.Password, b.Consents, c.ClientIP(), c.Request.UserAgent())
+	if err == nil && res.Session != "" {
+		h.session(c, res.Session, nil)
+		return
+	}
+	h.respond(c, 0, nil, err)
+}
+
+func (h *Handler) adminUpdateUser(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	var b Profile
+	if !ok || !httpx.BindJSON(c, &b) {
+		return
+	}
+	h.respond(c, 0, nil, h.svc.UpdateProfile(c.Request.Context(), Current(c).UserID, id, b))
+}
+
+func (h *Handler) adminChangeEmail(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	var b struct {
+		Email string `json:"email"`
+	}
+	if !ok || !httpx.BindJSON(c, &b) {
+		return
+	}
+	sent, err := h.svc.RequestEmailChange(c.Request.Context(), Current(c).UserID, id, b.Email)
+	h.respond(c, http.StatusAccepted, gin.H{"sent": sent}, err)
+}
+
+func (h *Handler) adminPasswordReset(c *gin.Context) {
+	if id, ok := httpx.PathID(c, "id"); ok {
+		sent, err := h.svc.RequestPasswordReset(c.Request.Context(), Current(c).UserID, id)
+		h.respond(c, http.StatusAccepted, gin.H{"sent": sent}, err)
+	}
+}
+
+func (h *Handler) adminInvites(c *gin.Context) {
+	var companyID int64
+	if raw := c.Query("company"); raw != "" {
+		n, err := strconv.ParseInt(raw, 10, 64)
+		if err != nil || n < 1 {
+			httpx.BadRequest(c, "invalid_company", "company: must be a positive id")
+			return
+		}
+		companyID = n
+	}
+	list, err := h.svc.Invites(c.Request.Context(), companyID)
+	h.respond(c, http.StatusOK, list, err)
+}
+
+func (h *Handler) adminResendInvite(c *gin.Context) {
+	if id, ok := httpx.PathID(c, "id"); ok {
+		sent, err := h.svc.ResendInvite(c.Request.Context(), Current(c).UserID, id)
+		h.respond(c, http.StatusAccepted, gin.H{"sent": sent}, err)
+	}
+}
+
+func (h *Handler) adminCancelInvite(c *gin.Context) {
+	if id, ok := httpx.PathID(c, "id"); ok {
+		h.respond(c, 0, nil, h.svc.CancelInvite(c.Request.Context(), Current(c).UserID, id))
+	}
 }
 
 func (h *Handler) adminRevokeSessions(c *gin.Context) {
