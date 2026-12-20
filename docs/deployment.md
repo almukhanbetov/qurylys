@@ -409,11 +409,13 @@ printf '%s' "$P" | docker compose --env-file state/current.env -f compose.prod.y
 3. **sync** — копии ещё раз проверяются так, как их увидит CI (`registry-preflight.sh`); только после этого Dockerfile, `backend/.go-version` и `frontend/.nvmrc` закрепляются на новые ссылки одним коммитом в ветку PR, проверяется `check-image-sources.sh`, и запускается полный `ci` на этом коммите.
 4. **report** — комментарий в PR с результатом. PR ждёт решения заказчика; слияния и деплоя нет.
 
-Если версия вне политики (например, Alpine 3.25, Go 1.28, PostgreSQL 18), шаг plan останавливается, в PR — комментарий «решение заказчика»; ничего не копируется. Политику расширяет отдельный PR в `main`.
+Если версия вне политики (например, Alpine 3.25, Go 1.28, PostgreSQL 18), ничего не копируется и не закрепляется: PR получает метку `base-image:needs-decision` и комментарий «решение заказчика», а его CI остаётся красным в `registry-preflight` (тег GHCR не совпадает с новой версией, версия вне политики). Решение заказчика — закрыть PR либо расширить политику отдельным проверенным PR в `main`; из самого PR политика не расширяется.
 
-Безопасность: `base-image-sync` запускается событием `pull_request_target`, то есть файлом из `main` и с токеном, который может писать. Поэтому код из PR не выполняется никогда: список из PR читается командой `git show` как данные, все скрипты, политика и допустимые источники берутся из `main`, файлы PR только правятся и коммитятся. Права по заданиям: plan — чтение; mirror — `packages: write`; sync — `contents: write` и `actions: write` (запуск `ci`); report — `pull-requests: write`. Секретов, кроме `GITHUB_TOKEN`, нет. `ci.yml` не правится (`GITHUB_TOKEN` не может менять workflow): ссылки на PostgreSQL и BuildKit `ci.yml` берёт из списка через `registry-preflight`. Коммит, сделанный `GITHUB_TOKEN`, сам CI не запускает — поэтому sync запускает `ci` вручную (`workflow_dispatch` на ветке PR: проверки и `images-build`, без `publish` и `deploy`, которые только для `main`).
+Безопасность: `base-image-sync` запускается событием `pull_request_target`, то есть файлом из `main` и с токеном, который может писать. Поэтому код из PR не выполняется никогда: список из PR читается командой `git show` как данные, все скрипты, политика и допустимые источники берутся из `main`, файлы PR только правятся и коммитятся. Права по заданиям: plan — чтение; mirror — `packages: write`; sync — `contents: write` и `actions: write` (запуск `ci`); report — `pull-requests: write` и `issues: write` (метка `base-image:needs-decision`). Секретов, кроме `GITHUB_TOKEN`, нет. `ci.yml` не правится (`GITHUB_TOKEN` не может менять workflow): ссылки на PostgreSQL и BuildKit `ci.yml` берёт из списка через `registry-preflight`. Коммит, сделанный `GITHUB_TOKEN`, сам CI не запускает — поэтому sync запускает `ci` вручную (`workflow_dispatch` на ветке PR: проверки и `images-build`, без `publish` и `deploy`, которые только для `main`).
 
-Если автоматический запуск не состоялся (например, PR пришлось пересоздать): Actions → **base-image-sync** → **Run workflow** на `main`, номер PR. Если PR отстаёт от `main` — комментарий `@dependabot rebase` в PR, затем снова.
+GitHub по умолчанию блокирует `pull_request_target` в публичных репозиториях: без разрешающей политики Actions (Settings → Actions → Policies) автоматический запуск заканчивается «Startup failure» и ничего не делает. Включать ли эту политику — решение заказчика.
+
+Если автоматический запуск не состоялся (политика выше не включена, или PR пришлось пересоздать): Actions → **base-image-sync** → **Run workflow** на `main`, номер PR. Если PR отстаёт от `main` — комментарий `@dependabot rebase` в PR, затем снова.
 
 **Вручную** (новый образ, PR, изменённый руками, или если автоматизация недоступна):
 
@@ -432,7 +434,7 @@ docker buildx imagetools inspect mirror.gcr.io/library/<имя>@<digest> --forma
 Проверки локально (нужен только Docker; ничего не записывается):
 
 ```bash
-.github/scripts/tests/base-images-test.sh                                  # самотест, без сети
+.github/scripts/tests/base-images-test.sh                                  # самотест, без сети; не зависит от списка и политики репозитория
 .github/scripts/check-image-sources.sh
 .github/scripts/registry-preflight.sh                                      # копии в GHCR
 .github/scripts/mirror-base-images.sh ci/base-images/Dockerfile almukhanbetov --check
