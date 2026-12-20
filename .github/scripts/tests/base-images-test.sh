@@ -8,7 +8,14 @@
 # rebuilt (twice on one day); failed publication; a published tag with other
 # content; wrong provenance; a version outside the policy; a pull request that
 # changes more than FROM lines; pins synchronised after publication; and the
-# source check on the real files.
+# source check on mutated copies of a test checkout.
+#
+# The tests are isolated from the state of the repository: the list, the policy
+# and the checkout they check are built here. Only the scripts, ci.yml and the
+# non-FROM lines of the two Dockerfiles are taken from the repository. So a
+# pull request whose list is wrong (for example a Dependabot update outside the
+# policy) fails in check-image-sources and registry-preflight, which CI runs on
+# the real files right after this self-test, and not in here.
 set -euo pipefail
 
 ROOT=$(pwd)
@@ -16,7 +23,16 @@ S=$ROOT/.github/scripts
 T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
 export FAKE_REGISTRY=$T/registry PATH="$S/tests/fake-docker:$PATH"
-export BASE_IMAGES_POLICY=$ROOT/ci/base-images/policy BASE_IMAGES_DATE=20261220
+export BASE_IMAGES_POLICY=$T/policy BASE_IMAGES_DATE=20261220
+# The approved policy, as a fixture (ci/base-images/policy may differ in a pull request).
+cat > "$BASE_IMAGES_POLICY" <<'EOF'
+postgres16 ^16\.[0-9]+-trixie$ commit
+postgres17 ^17\.[0-9]+-alpine3\.24$ commit
+golang ^1\.27\.[0-9]+-alpine3\.24$ commit
+node ^26\.[0-9]+\.[0-9]+-alpine3\.24$ commit
+alpine ^3\.24\.[0-9]+$ commit
+buildkit ^v0\.35\.[0-9]+$ tag https://github.com/opencontainers/runc.git https://github.com/containers/dnsname.git
+EOF
 export GITHUB_OUTPUT=/dev/null GITHUB_STEP_SUMMARY=/dev/null
 pass=0
 failed=0
@@ -219,7 +235,8 @@ grep -q "^# mirror: qurylys-postgres:16.16-trixie-20261220.2 " "$T/re2.out" 2>/d
 # Refusals.
 pr_list "$T/major.list" postgres16 "$(upstream postgres16 18.7-trixie)"
 expect_fail "resolve: PostgreSQL 18 is outside the policy" "outside the policy" "$S/resolve-base-images.sh" "$T/main.list" "$T/major.list" "$T/x"
-pr_list "$T/alp.list" alpine "$(upstream alpine 3.25.1)"
+A25=$(upstream alpine 3.25.1)
+pr_list "$T/alp.list" alpine "$A25"
 expect_fail "resolve: Alpine 3.25 is outside the policy" "outside the policy" "$S/resolve-base-images.sh" "$T/main.list" "$T/alp.list" "$T/x"
 sed 's#docker-library/golang.git#evil/golang.git#' "$T/main.list" > "$T/edit.list"
 expect_fail "resolve: a change beyond FROM lines" "changes more than FROM lines" "$S/resolve-base-images.sh" "$T/main.list" "$T/edit.list" "$T/x"
@@ -228,10 +245,10 @@ expect_fail "resolve: another source image" "stages or sources" "$S/resolve-base
 sed 's#^FROM mirror.gcr.io/library/alpine:#FROM docker.io/library/alpine:#' "$T/main.list" > "$T/reg.list"
 expect_fail "list: a registry other than mirror.gcr.io" "unexpected FROM" "$S/registry-preflight.sh" "$T/reg.list"
 
-# check-image-sources on mutated copies of the real files.
+# check-image-sources on mutated copies of the synchronised test checkout
+# (checked above), never of the repository's own files.
 for case in hub expr nvmrc buildx; do
-  rm -rf "$T/r"; mkdir -p "$T/r"
-  (cd "$ROOT" && cp -r --parents ci/base-images backend/Dockerfile backend/.go-version frontend/Dockerfile frontend/.nvmrc .github/workflows/ci.yml "$T/r/")
+  rm -rf "$T/r"; cp -r "$T/co" "$T/r"
   case $case in
     hub) sed -i '0,/^FROM ghcr/s#^FROM ghcr\.io/[^ ]*#FROM docker.io/library/golang:1.27#' "$T/r/backend/Dockerfile"; want="not a pinned image" ;;
     expr) sed -i 's#\${{ needs.registry-preflight.outputs.postgres16 }}#${{ vars.PG }}#' "$T/r/.github/workflows/ci.yml"; want="only registry-preflight outputs" ;;
@@ -240,7 +257,15 @@ for case in hub expr nvmrc buildx; do
   esac
   expect_fail "check-image-sources: $case" "$want" bash -c "cd '$T/r' && '$S/check-image-sources.sh'"
 done
-expect_ok "check-image-sources: the real files" "$S/check-image-sources.sh"
+# A version bumped in the list without its GHCR tag (Dependabot's Alpine 3.25.1
+# in #37): refused, as is the version itself once the tag matches.
+rm -rf "$T/r"; cp -r "$T/co" "$T/r"
+sed -i -E 's#^(FROM mirror\.gcr\.io/library/alpine):[^@]+@\S+ AS alpine$#\1:3.25.1@'"${A25#*@}"' AS alpine#' "$T/r/ci/base-images/Dockerfile"
+grep -q 'alpine:3.25.1@' "$T/r/ci/base-images/Dockerfile" || no "test setup: Alpine 3.25.1 in the list"
+expect_fail "check-image-sources: version bumped without its GHCR tag" "does not match upstream tag 3.25.1" \
+  bash -c "cd '$T/r' && '$S/check-image-sources.sh'"
+sed -i -E 's#^(\# mirror: qurylys-alpine):\S+#\1:3.25.1#' "$T/r/ci/base-images/Dockerfile"
+expect_fail "preflight: Alpine 3.25 is outside the policy" "outside the policy" "$S/registry-preflight.sh" "$T/r/ci/base-images/Dockerfile"
 
 echo "$pass passed, $failed failed"
 (( failed == 0 ))

@@ -12,6 +12,17 @@
 #   report  a comment on the pull request with the result.
 # The pull request then waits for the owner. Nothing is merged or deployed here.
 #
+# An update the policy does not allow (for example Alpine 3.25 while the policy
+# allows 3.24.x, or a new PostgreSQL major) is not copied and not pinned: the
+# pull request gets the label base-image:needs-decision and a comment, and its
+# CI keeps failing in registry-preflight until the owner decides (close it, or
+# change the policy on main in a separate reviewed pull request).
+#
+# Trigger. GitHub blocks pull_request_target in public repositories unless an
+# Actions policy allows it (Settings -> Actions -> Policies). Without that
+# policy the automatic run ends in "startup failure" and nothing happens; run
+# it by hand instead (below).
+#
 # Security. pull_request_target runs THIS file from main with a token that can
 # write, so it never runs code from the pull request: the pull request's list is
 # read with git show as data, every script, the policy and the allowed sources
@@ -63,6 +74,7 @@ jobs:
       changed: ${{ steps.resolve.outputs.changed }}
       changes: ${{ steps.resolve.outputs.changes }}
       list: ${{ steps.resolve.outputs.list }}
+      decision: ${{ steps.resolve.outputs.decision }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -125,8 +137,17 @@ jobs:
         run: |
           # The pull request's list, read as data; nothing from the pull request runs.
           git -C trusted show "$HEAD_SHA:$LIST" > "$RUNNER_TEMP/pr.list"
-          trusted/.github/scripts/resolve-base-images.sh "trusted/$LIST" "$RUNNER_TEMP/pr.list" "$RUNNER_TEMP/resolved.list" \
-            > "$RUNNER_TEMP/changes"
+          if ! trusted/.github/scripts/resolve-base-images.sh "trusted/$LIST" "$RUNNER_TEMP/pr.list" "$RUNNER_TEMP/resolved.list" \
+            > "$RUNNER_TEMP/changes" 2> "$RUNNER_TEMP/errors"; then
+            cat "$RUNNER_TEMP/errors" >&2
+            # Outside the policy: the owner's decision. Nothing is copied or pinned.
+            if grep -q 'is outside the policy' "$RUNNER_TEMP/errors"; then
+              echo "decision=$(grep 'is outside the policy' "$RUNNER_TEMP/errors" | sed 's/^::error:://' | base64 -w0)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/errors" >&2
           cat "$RUNNER_TEMP/changes"
           if [[ -s $RUNNER_TEMP/changes ]]; then
             {
@@ -231,11 +252,14 @@ jobs:
 
   report:
     needs: [plan, mirror, sync]
-    if: always() && needs.plan.result != 'skipped' && (needs.plan.outputs.changed == 'true' || needs.plan.result == 'failure')
+    if: >-
+      always() && needs.plan.result != 'skipped' && (needs.plan.outputs.changed == 'true'
+      || needs.plan.outputs.decision != '' || needs.plan.result == 'failure')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       pull-requests: write
+      issues: write # create the label base-image:needs-decision once
     steps:
       - name: Comment on the pull request
         env:
@@ -245,8 +269,25 @@ jobs:
           MIRROR: ${{ needs.mirror.result }}
           SYNC: ${{ needs.sync.result }}
           CHANGES: ${{ needs.plan.outputs.changes }}
+          DECISION: ${{ needs.plan.outputs.decision }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          LABEL=base-image:needs-decision
+          if [[ -n $DECISION ]]; then
+            gh label create "$LABEL" --repo "$GITHUB_REPOSITORY" --color D93F0B \
+              --description "Base-image update outside ci/base-images/policy: the owner decides" 2> /dev/null || true
+            gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --add-label "$LABEL"
+            {
+              echo "**base-image-sync:** outside the approved policy (\`ci/base-images/policy\` on main). Nothing was copied to GHCR or pinned; CI stays red in registry-preflight. Decision for the owner: close this pull request, or change the policy on main in a separate reviewed pull request."
+              echo ""
+              echo '```'
+              base64 -d <<< "$DECISION"
+              echo '```'
+              echo "Run: $RUN"
+            } > "$RUNNER_TEMP/body"
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body"
+            exit 0
+          fi
           if [[ $SYNC == success ]]; then
             head="Base images copied to GHCR, checked and pinned; full CI started. Waiting for the owner's review."
           elif [[ $PLAN == failure ]]; then
