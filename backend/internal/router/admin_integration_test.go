@@ -10,14 +10,23 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/auth"
 )
 
-func newAdmin(t *testing.T) *client {
+// newSA creates a super administrator signed in with the SA code and the second factor.
+func newSA(t *testing.T) *client {
 	t.Helper()
 	mail := newEmail()
-	_, err := auth.NewRepository(testDB).CreateAdmin(context.Background(), "Админ", "email", mail, auth.HashPassword(pass))
+	_, err := auth.NewRepository(testDB).CreateSA(context.Background(), "Суперадмин", "email", mail, auth.HashPassword(pass))
 	must(err)
-	ad := newClient(t)
-	ad.do("POST", "/auth/login", m{"contact": mail, "password": pass}, 204, "", nil)
-	return ad
+	return loginSA(t, mail)
+}
+
+// loginSA signs in with the SA code: password, then the code sent by mail.
+func loginSA(t *testing.T, mail string) *client {
+	t.Helper()
+	c := newClient(t)
+	var x ch
+	c.do("POST", "/auth/login", m{"contact": mail, "password": pass, "role_code": "SA"}, 202, "", &x)
+	c.do("POST", "/auth/login/confirm", m{"challenge": x.Challenge, "code": lastCode(t, mail)}, 204, "", nil)
+	return c
 }
 
 func withPermission(t *testing.T, perms ...string) *client {
@@ -74,7 +83,7 @@ type adminPage struct {
 }
 
 func TestAdminUsersAndGrants(t *testing.T) {
-	ad := newAdmin(t)
+	ad := newSA(t)
 	u, mail := registered(t)
 	uid := u.me().ID
 	company := u.createCompany()
@@ -140,7 +149,7 @@ func TestAdminUsersAndGrants(t *testing.T) {
 		}
 	}
 	ad.do("GET", fmt.Sprintf("/admin/users/%d", uid), nil, 200, "", &d)
-	if d.Email != mail || d.EmailVerifiedAt == nil || len(d.Grants) != 2 || len(d.History) != 2 || d.History[0].Actor != "Админ" ||
+	if d.Email != mail || d.EmailVerifiedAt == nil || len(d.Grants) != 2 || len(d.History) != 2 || d.History[0].Actor != "Суперадмин" ||
 		len(d.Memberships) != 1 || d.Memberships[0].CompanyID != company || d.Memberships[0].Role != "owner" {
 		t.Fatalf("detail: %+v", d)
 	}
@@ -158,7 +167,7 @@ func TestAdminUsersAndGrants(t *testing.T) {
 }
 
 func TestAdminSectionsNeedTheirOwnPermission(t *testing.T) {
-	ad := newAdmin(t)
+	ad := newSA(t)
 	mrx := newMRX(t)
 	mod := withPermission(t, auth.PermCatalogModerate)
 	cats := withPermission(t, auth.PermCatalogCategories)
@@ -184,7 +193,7 @@ func TestAdminSectionsNeedTheirOwnPermission(t *testing.T) {
 }
 
 func TestAdminCompanyStaff(t *testing.T) {
-	ad := newAdmin(t)
+	ad := newSA(t)
 	owner, ownerMail := registered(t)
 	company := owner.createCompany()
 	emp, empMail := registered(t)

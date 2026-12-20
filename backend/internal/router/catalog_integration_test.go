@@ -15,7 +15,6 @@ import (
 
 	"github.com/pressly/goose/v3"
 
-	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/catalog"
 	"github.com/qurylys/qurylys/backend/migrations"
 )
@@ -145,14 +144,9 @@ func TestGTINRuleInSQL(t *testing.T) {
 }
 
 func TestCatalogPermissionGrant(t *testing.T) {
-	ctx := context.Background()
 	u, _ := registered(t)
 	uid := u.me().ID
-	mail := newEmail()
-	_, err := auth.NewRepository(testDB).CreateAdmin(ctx, "Админ", "email", mail, auth.HashPassword(pass))
-	must(err)
-	ad := newClient(t)
-	ad.do("POST", "/auth/login", m{"contact": mail, "password": pass}, 204, "", nil)
+	ad := newSA(t)
 	mrx := newMRX(t)
 	path := fmt.Sprintf("/admin/users/%d/catalog-moderate", uid)
 	// Neither admin nor mrx implies the permission; only an admin can grant it.
@@ -302,9 +296,7 @@ func TestCatalogRequestPermissions(t *testing.T) {
 	emp.do("GET", "/me/invitations", nil, 200, "", &inv)
 	emp.do("POST", fmt.Sprintf("/me/invitations/%d/accept", inv[0].ID), nil, 204, "", nil)
 	stranger, strangerCompany, _, _ := inReview(t)
-	mrx, admin := newMRX(t), newMRX(t)
-	_, err := testDB.Exec(`UPDATE platform_roles SET role = 'admin' WHERE user_id = $1`, admin.me().ID)
-	must(err)
+	mrx, admin := newMRX(t), newSA(t)
 
 	emp.do("GET", cr(company), nil, 403, "forbidden", nil)
 	emp.do("GET", path, nil, 403, "forbidden", nil)

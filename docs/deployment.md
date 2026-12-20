@@ -177,7 +177,7 @@ chmod 600 api.env migrate.env backup.env
 
 Пароли лучше генерировать как `openssl rand -hex 32`: такие пароли не нужно экранировать в URL. Драйвер pgx принимает и URL с `?host=/var/run/postgresql`, и форму `host=/var/run/postgresql dbname=… user=… password=…`; обе проверены.
 
-Ссылки на образы в эти файлы не пишутся: их ведёт `deploy.sh` в `state/` (`releases/<sha>.env`, `current.env`, `previous.env`, `history.log`).
+Ссылки на образы в эти файлы не пишутся: их ведёт `deploy.sh` в `state/` (`releases/<sha>.env`, `current.env`, `previous.env`, `history.log`). В файл релиза `deploy.sh` пишет и `APP_VERSION=<sha>` — sha ревизии образов из GHCR; `compose.prod.yml` передаёт его в `api` и `web`, кабинет SA показывает его в «Настройках». В старых файлах релиза строки нет — версия показывается как «не задана». Секретов в нём нет.
 
 ### 3.7 Доступ VPS к GHCR (только чтение)
 
@@ -366,7 +366,7 @@ tail -n 20 /opt/qurylys/state/history.log
 - Cookie сессии в production — `__Host-…; Secure`, поэтому **вход работает только по HTTPS**. До первого входа проверьте HTTPS (раздел 3.10).
 - Лимиты входа считаются по адресу клиента: системный Nginx обязан передавать `X-Forwarded-For`, как в шаблоне.
 
-Создание администратора (интерактивно на сервере, пароль не попадает в историю и аргументы):
+Создание первого суперадминистратора SA, если его ещё нет (интерактивно на сервере, пароль не попадает в историю и аргументы). Существующему аккаунту роль выдаёт `admin grant -contact <EMAIL>`; последнего действующего SA снять нельзя:
 
 ```bash
 cd /opt/qurylys

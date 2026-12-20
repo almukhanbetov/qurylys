@@ -293,9 +293,7 @@ func TestVerificationPermissions(t *testing.T) {
 	stranger.do("GET", fmt.Sprintf("%s/documents/%d", ver(strangerID), ov.Documents[0].ID), nil, 404, "not_found", nil)
 
 	// Reviewer endpoints: role only.
-	admin, _ := registered(t)
-	_, err := testDB.Exec(`INSERT INTO platform_roles (user_id, role) VALUES ($1, 'admin')`, admin.me().ID)
-	must(err)
+	admin := newSA(t)
 	for _, c := range []*client{owner, emp, stranger, admin} {
 		c.do("GET", "/mrx/requests", nil, 403, "forbidden", nil)
 		c.do("GET", fmt.Sprintf("/mrx/requests/%d", rid), nil, 403, "forbidden", nil)
@@ -342,7 +340,7 @@ func TestVerificationPermissions(t *testing.T) {
 		t.Fatalf("snapshot: %+v", r.Requisites)
 	}
 	// Revoked role takes effect at once; a suspended company cannot be approved.
-	_, err = testDB.Exec(`UPDATE companies SET status = 'suspended' WHERE id = $1`, id)
+	_, err := testDB.Exec(`UPDATE companies SET status = 'suspended' WHERE id = $1`, id)
 	must(err)
 	mrx.decide(rid, 1, "approve", "", 403, "company_suspended")
 	_, err = testDB.Exec(`DELETE FROM platform_roles WHERE user_id = $1`, mrx.me().ID)

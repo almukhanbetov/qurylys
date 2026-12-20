@@ -27,6 +27,7 @@ func (h *Handler) Register(rg *gin.RouterGroup) {
 	a.POST("/register", h.register)
 	a.POST("/register/confirm", h.registerConfirm)
 	a.POST("/login", h.login)
+	a.POST("/login/confirm", h.loginConfirm)
 	a.POST("/logout", h.logout)
 	a.POST("/password/forgot", h.forgot)
 	a.POST("/password/reset", h.reset)
@@ -42,8 +43,11 @@ func (h *Handler) Register(rg *gin.RouterGroup) {
 	m.POST("/sessions/revoke-others", h.revokeOthers)
 	m.PUT("/active-company", h.setActive)
 
-	ad := rg.Group("/admin", httpx.NoStore, h.RequireUser, h.RequireRole(RoleAdmin))
-	ad.PUT("/users/:id/mrx", h.adminSetMRX)
+	ad := rg.Group("/admin", httpx.NoStore, h.RequireUser, h.RequireRole(RoleSA))
+	ad.PUT("/users/:id/mrx", func(c *gin.Context) { h.setRole(c, RoleMRX) })
+	ad.PUT("/users/:id/sa", func(c *gin.Context) { h.setRole(c, RoleSA) })
+	ad.PUT("/users/:id/status", h.adminSetStatus)
+	ad.POST("/users/:id/sessions/revoke", h.adminRevokeSessions)
 	ad.PUT("/users/:id/permissions/:permission", h.adminSetPermission)
 	// Kept for existing clients: the same as permissions/catalog.moderate.
 	ad.PUT("/users/:id/catalog-moderate", func(c *gin.Context) { h.setPermission(c, PermCatalogModerate) })
@@ -132,7 +136,21 @@ func (h *Handler) login(c *gin.Context) {
 	if !httpx.BindJSON(c, &b) {
 		return
 	}
-	token, err := h.svc.Login(c.Request.Context(), b.Contact, b.Password, b.RoleCode, c.ClientIP(), c.Request.UserAgent())
+	res, err := h.svc.Login(c.Request.Context(), b.Contact, b.Password, b.RoleCode, c.ClientIP(), c.Request.UserAgent(), locale(c))
+	if err == nil && res.Challenge != "" {
+		// SA: the session opens only after the code (POST /auth/login/confirm).
+		h.challenge(c, res.Challenge, nil)
+		return
+	}
+	h.session(c, res.Token, err)
+}
+
+func (h *Handler) loginConfirm(c *gin.Context) {
+	var b codeBody
+	if !httpx.BindJSON(c, &b) {
+		return
+	}
+	token, err := h.svc.ConfirmLogin(c.Request.Context(), b.Challenge, b.Code, c.ClientIP(), c.Request.UserAgent())
 	h.session(c, token, err)
 }
 
@@ -244,7 +262,8 @@ func (h *Handler) setActive(c *gin.Context) {
 	h.respond(c, 0, nil, h.svc.repo.setActiveCompany(c.Request.Context(), Current(c), b.CompanyID))
 }
 
-func (h *Handler) adminSetMRX(c *gin.Context) {
+// setRole grants or revokes a platform role (mrx or sa) of another user.
+func (h *Handler) setRole(c *gin.Context, role string) {
 	id, ok := httpx.PathID(c, "id")
 	var b struct {
 		Enabled bool `json:"enabled"`
@@ -252,7 +271,18 @@ func (h *Handler) adminSetMRX(c *gin.Context) {
 	if !ok || !httpx.BindJSON(c, &b) {
 		return
 	}
-	h.respond(c, 0, nil, h.svc.repo.setRole(c.Request.Context(), Current(c).UserID, id, RoleMRX, b.Enabled))
+	h.respond(c, 0, nil, h.svc.repo.setRole(c.Request.Context(), Current(c).UserID, id, role, b.Enabled))
+}
+
+func (h *Handler) adminSetStatus(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	var b struct {
+		Blocked bool `json:"blocked"`
+	}
+	if !ok || !httpx.BindJSON(c, &b) {
+		return
+	}
+	h.respond(c, 0, nil, h.svc.repo.setStatus(c.Request.Context(), Current(c).UserID, id, b.Blocked))
 }
 
 func (h *Handler) adminSetPermission(c *gin.Context) {
@@ -273,4 +303,13 @@ func (h *Handler) setPermission(c *gin.Context, perm string) {
 		return
 	}
 	h.respond(c, 0, nil, h.svc.repo.setPermission(c.Request.Context(), Current(c).UserID, id, perm, b.Enabled))
+}
+
+func (h *Handler) adminRevokeSessions(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	if !ok {
+		return
+	}
+	n, err := h.svc.repo.revokeSessions(c.Request.Context(), Current(c).UserID, id)
+	h.respond(c, http.StatusOK, gin.H{"sessions": n}, err)
 }

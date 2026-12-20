@@ -7,7 +7,7 @@ package roles
 
 // How a role is held now. Keep in sync with the frontend dictionary.
 const (
-	ViaPlatformRole     = "platform_role"     // platform_roles, granted by an administrator
+	ViaPlatformRole     = "platform_role"     // platform_roles, granted by a super administrator
 	ViaCompanyDirection = "company_direction" // membership in a company with this direction
 	ViaNone             = "none"              // directory only, assignment not available
 )
@@ -19,7 +19,7 @@ type Role struct {
 	BranchScope string `json:"branch_scope"`
 	Status      string `json:"status"`
 	Via         string `json:"via"`
-	// Assignable: an administrator can assign it now (only MRX).
+	// Assignable: a super administrator can assign it now (MRX and SA).
 	Assignable bool `json:"assignable"`
 	// Holders: users who hold it through Via; Companies: for directions.
 	Holders   int `json:"holders"`
@@ -28,7 +28,7 @@ type Role struct {
 
 // Mechanism is current access that is not a role of the specification.
 type Mechanism struct {
-	Key     string `json:"key"` // owner, employee, admin, catalog.moderate, ...
+	Key     string `json:"key"` // owner, employee, catalog.moderate, ...
 	Holders int    `json:"holders"`
 }
 

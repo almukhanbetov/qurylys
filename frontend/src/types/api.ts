@@ -328,7 +328,7 @@ export type Me = {
   full_name: string;
   email: string | null;
   phone: string | null;
-  platform_roles: ("mrx" | "admin")[];
+  platform_roles: ("mrx" | "sa")[];
   platform_permissions: PlatformPermission[];
   companies: Membership[];
   active_company_id: number | null;
@@ -428,7 +428,7 @@ export type MyInvitation = {
 /** Granted by an administrator; no role implies them. Keep in sync with auth.GrantablePermissions. */
 export const PLATFORM_PERMISSIONS = ["catalog.moderate", "catalog.categories", "catalog.brands"] as const;
 export type PlatformPermission = (typeof PLATFORM_PERMISSIONS)[number];
-export type PlatformRole = "mrx" | "admin";
+export type PlatformRole = "mrx" | "sa";
 
 export type Paged<T> = { items: T[]; page: number; total: number; total_pages: number };
 
@@ -457,6 +457,8 @@ export type AdminUserDetail = {
   status: "active" | "blocked";
   created_at: string;
   last_seen_at: string | null;
+  /** Live sessions of the user (all devices). */
+  sessions: number;
   grants: { kind: "role" | "permission"; value: string; granted_at: string }[];
   history: { action: string; value: string; actor: string; created_at: string }[];
   memberships: {
@@ -470,6 +472,22 @@ export type AdminUserDetail = {
   }[];
 };
 
+/** Counts on the SA home page (GET /admin/dashboard); demo data is counted apart. */
+export type AdminDashboard = {
+  users: { total: number; active: number; blocked: number; new_7d: number; without_company: number };
+  access: { sa: number; mrx: number; permissions: Partial<Record<PlatformPermission, number>> };
+  companies: { total: number; buyers: number; suppliers: number; verified: number; suspended: number; demo: number };
+  verification: { in_review: number; needs_changes: number };
+  catalog: {
+    requests_in_review: number;
+    cards: number;
+    cards_needs_review: number;
+    cards_blocked: number;
+    public_offers: number;
+    demo_cards: number;
+  };
+};
+
 export type AdminCompanyItem = {
   id: number;
   name: string;
@@ -481,6 +499,103 @@ export type AdminCompanyItem = {
   is_demo: boolean;
   verification: VerificationStatus;
   member_count: number;
+};
+
+export type AdminCompanyFilter = {
+  q: string;
+  type: "" | "buyer" | "supplier";
+  status: "" | "active" | "suspended";
+  verification: "" | VerificationStatus;
+  demo: "" | "real" | "demo";
+  page: number;
+};
+
+export type AdminNamed = { code: string; name_kk: string; name_ru: string };
+
+/** The company card for SA (decision SA14): requisites, contacts and members, no documents content. */
+export type AdminCompanyCard = AdminCompanyItem & {
+  slug: string;
+  legal_form: string | null;
+  commercial_name: string | null;
+  oked: AdminNamed | null;
+  vat_payer: boolean | null;
+  tax_regime: AdminNamed | null;
+  kato: AdminNamed | null;
+  legal_address: string | null;
+  actual_address: string | null;
+  work_phone: string | null;
+  contact_email: string | null;
+  representative_name: string | null;
+  contact_position: string | null;
+  created_at: string;
+  updated_at: string;
+  verification_request_id: number | null;
+  submitted_request_id: number | null;
+  members: {
+    user_id: number;
+    full_name: string;
+    email: string | null;
+    phone: string | null;
+    user_status: "active" | "blocked";
+    role: CompanyRole;
+    joined_at: string;
+  }[];
+  offers: { total: number; published: number; public: number };
+  catalog_requests: { total: number; in_review: number };
+};
+
+export type SAReviewItem = {
+  id: number;
+  company_id: number;
+  company_name: string;
+  bin: string;
+  city: string;
+  status: ReviewStatus;
+  submission_no: number;
+  submitted_at: string | null;
+  decided_at: string | null;
+  is_demo: boolean;
+};
+
+export type SAReview = Review & { company_id: number; company_name: string; is_demo: boolean };
+
+export const AUDIT_SOURCES = ["security", "verification", "catalog", "offers"] as const;
+export type AuditSource = (typeof AUDIT_SOURCES)[number];
+
+export type AuditFilter = {
+  source: "" | AuditSource;
+  action: string;
+  user: string;
+  company: string;
+  from: string;
+  to: string;
+  page: number;
+};
+
+export type AuditRef = { id: number; name: string };
+
+export type AuditEntry = {
+  source: AuditSource;
+  id: number;
+  created_at: string;
+  action: string;
+  /** null: a server command, not a person. */
+  actor: AuditRef | null;
+  company: AuditRef | null;
+  target: AuditRef | null;
+  comment: string;
+  details: Record<string, unknown> | null;
+};
+
+export type AuditAction = { source: AuditSource; action: string };
+
+export type AdminSettings = {
+  backend_version: string;
+  environment: string;
+  migrations: { applied: number; expected: number };
+  mail: { mode: "disabled" | "smtp" | "local"; host: string; port: string; tls: string; daily_limit: number; sent_today: number };
+  sms: { mode: "none" | "local" };
+  sa_sessions: { user_id: number; full_name: string; device: string; signed_in_at: string; last_seen_at: string; current: boolean }[];
 };
 
 export type AdminCompanyMembers = {
@@ -607,7 +722,7 @@ export type SystemRole = {
   companies: number;
 };
 
-export type AccessMechanism = { key: "owner" | "employee" | "admin" | PlatformPermission; holders: number };
+export type AccessMechanism = { key: "owner" | "employee" | PlatformPermission; holders: number };
 export type RoleDirectory = { roles: SystemRole[]; mechanisms: AccessMechanism[] };
 
 /** Public brand: only brands with publicly shown cards. */

@@ -14,7 +14,8 @@ import { Pagination } from "@/features/catalog/Pagination";
 import { QueryState } from "@/features/account/QueryState";
 import { GtinBadge, RequestBadge } from "./parts";
 
-export function ModerationListView() {
+/** `base`: the route this list lives under (the cabinet or the administration). */
+export function ModerationListView({ base = "/account/catalog-moderation" }: { base?: string }) {
   const { t, locale } = useI18n();
   const c = t.catalogRequests;
   const [status, setStatus] = useState<ReviewStatus | "">("in_review");
@@ -67,7 +68,7 @@ export function ModerationListView() {
                       </p>
                     </div>
                     {r.conflict ? null : (
-                      <Link href={`/account/catalog-moderation/${r.id}`} className="inline-flex min-h-11 items-center font-semibold text-brand-700 hover:underline">
+                      <Link href={`${base}/${r.id}`} className="inline-flex min-h-11 items-center font-semibold text-brand-700 hover:underline">
                         {t.verification.open}
                       </Link>
                     )}

@@ -1,17 +1,17 @@
--- Test data for the supplier-cabinet visual tests ONLY (docs/testing/visual.md,
--- «Кабинет поставщика»). An unverified test supplier with an owner and an
--- employee, one draft offer on the test card and two draft catalogue requests.
--- Nothing here is public: the company is not verified, the offer is a draft.
+-- Test data for the cabinet visual tests ONLY (docs/testing/visual.md,
+-- «Кабинет поставщика» and «Кабинет SA»). An unverified test supplier with an
+-- owner and an employee, one draft offer on the test card and two draft
+-- catalogue requests. For the SA cabinet: one test buyer under review (decision
+-- 7 of SA stage 3) with a one-page test PDF; its applicant cannot sign in.
+-- Nothing here is public: the companies are not verified, the offer is a draft.
 -- Everything is marked «ТЕСТ». Never load into production or any shared
 -- database: the script refuses to run outside the database qurylys_visual.
 --
 -- Load after visual-stand.sql and after the two users exist. They are created
 -- by the server command with the password on stdin, so no password is stored
--- anywhere; the administrator role is removed right after:
---   printf '%s' "$VISUAL_PASSWORD" | admin create -contact cabinet-owner@visual.test -name "ТЕСТ Владелец"
---   printf '%s' "$VISUAL_PASSWORD" | admin create -contact cabinet-employee@visual.test -name "ТЕСТ Сотрудник"
---   admin revoke -contact cabinet-owner@visual.test
---   admin revoke -contact cabinet-employee@visual.test
+-- anywhere; -plain creates them without any platform role:
+--   printf '%s' "$VISUAL_PASSWORD" | admin create -plain -contact cabinet-owner@visual.test -name "ТЕСТ Владелец"
+--   printf '%s' "$VISUAL_PASSWORD" | admin create -plain -contact cabinet-employee@visual.test -name "ТЕСТ Сотрудник"
 
 DO $$
 BEGIN
@@ -51,5 +51,41 @@ SELECT c.id, u.id, v.name, v.name, 'piece', v.at, v.at
 FROM companies c, users u,
   (VALUES ('ТЕСТ цемент М500', timestamptz '2026-01-22'), ('ТЕСТ шпаклёвка', timestamptz '2026-01-23')) AS v(name, at)
 WHERE c.slug = 'test-visual-cabinet' AND u.email = 'cabinet-owner@visual.test';
+
+-- SA stage 3: one request under review, read-only for SA. BIN of zeros is not
+-- a real company. The applicant has no password ('!no-login'), like the reviewer.
+INSERT INTO users (full_name, email, email_verified_at, password_hash, created_at)
+VALUES ('ТЕСТ Заявитель', 'applicant@visual.test', '2026-01-24', '!no-login', '2026-01-24');
+
+INSERT INTO companies (slug, name, bin, city, is_buyer, legal_form, legal_address, actual_address, work_phone,
+  representative_name, created_at, updated_at)
+VALUES ('test-visual-verification', 'ТОО «ТЕСТ Проверка»', '000000000000', 'Астана', TRUE, 'too',
+  'ТЕСТ, ул. 1', 'ТЕСТ, ул. 2', '+77000000000', 'ТЕСТ Директор', '2026-01-24', '2026-01-24');
+
+INSERT INTO company_members (company_id, user_id, role, created_at)
+SELECT c.id, u.id, 'owner', '2026-01-24'
+FROM companies c, users u WHERE c.slug = 'test-visual-verification' AND u.email = 'applicant@visual.test';
+
+INSERT INTO verification_requests (company_id, created_at)
+SELECT id, '2026-01-25' FROM companies WHERE slug = 'test-visual-verification';
+
+INSERT INTO verification_documents (request_id, kind, filename, content_type, size, sha256, data, added_after, created_at)
+SELECT r.id, 'registration', 'ТЕСТ справка.pdf', 'application/pdf', octet_length(f.data), sha256(f.data), f.data, 0, '2026-01-25'
+FROM verification_requests r JOIN companies c ON c.id = r.company_id,
+  (SELECT convert_to(E'%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF\n', 'UTF8') AS data) f
+WHERE c.slug = 'test-visual-verification';
+
+UPDATE verification_requests r SET status = 'in_review', submission_no = 1, submitted_at = '2026-01-25 10:00+05',
+  snapshot = jsonb_build_object('name', c.name, 'bin', c.bin, 'city', c.city, 'legal_address', c.legal_address,
+    'actual_address', c.actual_address, 'work_phone', c.work_phone, 'representative_name', c.representative_name,
+    'is_buyer', TRUE, 'is_supplier', FALSE, 'legal_form', 'too')
+FROM companies c WHERE c.id = r.company_id AND c.slug = 'test-visual-verification';
+
+INSERT INTO verification_events (request_id, company_id, submission_no, actor_user_id, actor_name, action, from_status, to_status, created_at)
+SELECT r.id, r.company_id, v.n, u.id, u.full_name, v.action, v.from_status, v.to_status, v.at
+FROM verification_requests r JOIN companies c ON c.id = r.company_id, users u,
+  (VALUES (0, 'created', NULL, 'draft', timestamptz '2026-01-25 09:50+05'),
+          (1, 'submitted', 'draft', 'in_review', timestamptz '2026-01-25 10:00+05')) AS v(n, action, from_status, to_status, at)
+WHERE c.slug = 'test-visual-verification' AND u.email = 'applicant@visual.test';
 
 COMMIT;

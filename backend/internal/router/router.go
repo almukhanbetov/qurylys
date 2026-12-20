@@ -3,6 +3,7 @@ package router
 
 import (
 	"database/sql"
+	"io/fs"
 	"log/slog"
 	"net/http"
 
@@ -28,6 +29,7 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/selleroffers"
 	"github.com/qurylys/qurylys/backend/internal/suppliers"
 	"github.com/qurylys/qurylys/backend/internal/verification"
+	"github.com/qurylys/qurylys/backend/migrations"
 )
 
 func New(cfg config.Config, db *sql.DB, log *slog.Logger, sender delivery.Sender) *gin.Engine {
@@ -58,8 +60,10 @@ func New(cfg config.Config, db *sql.DB, log *slog.Logger, sender delivery.Sender
 	authHandler := auth.NewHandler(auth.NewService(auth.NewRepository(db), sender, limiter, log, cfg.EmailDailyLimit), log, cfg.IsProduction())
 	authHandler.Register(v1)
 	companies.NewHandler(companies.NewService(companies.NewRepository(db), limiter), log).Register(v1, authHandler.RequireUser)
-	verification.NewHandler(verification.NewService(verification.NewRepository(db), limiter, sender, log), log).
-		Register(v1, authHandler.RequireUser, authHandler.RequireRole(auth.RoleMRX))
+	verificationHandler := verification.NewHandler(verification.NewService(verification.NewRepository(db), limiter, sender, log), log)
+	verificationHandler.Register(v1, authHandler.RequireUser, authHandler.RequireRole(auth.RoleMRX))
+	// SA: the same requests, read-only; decisions stay with MRX.
+	verificationHandler.RegisterSA(v1, authHandler.RequireUser, authHandler.RequireRole(auth.RoleSA))
 
 	catalog.NewHandler(catalog.NewService(catalog.NewRepository(db), limiter), log).
 		Register(v1, authHandler.RequireUser, authHandler.RequirePermission(auth.PermCatalogModerate))
@@ -71,16 +75,36 @@ func New(cfg config.Config, db *sql.DB, log *slog.Logger, sender delivery.Sender
 		Register(v1, authHandler.RequireUser)
 
 	// Administration: each section has its own permission; none follows from a role.
-	admin.NewHandler(admin.NewRepository(db), log).Register(v1, authHandler.RequireUser, authHandler.RequireRole(auth.RoleAdmin))
+	admin.NewHandler(admin.NewRepository(db), log, adminInfo(cfg, limiter)).
+		Register(v1, authHandler.RequireUser, authHandler.RequireRole(auth.RoleSA))
 	categoriesHandler.RegisterAdmin(v1, authHandler.RequireUser, authHandler.RequirePermission(auth.PermCatalogCategories))
 	brandsHandler := brands.NewHandler(brands.NewService(brands.NewRepository(db), limiter), log)
 	brandsHandler.RegisterPublic(v1)
 	brandsHandler.Register(v1, authHandler.RequireUser,
 		authHandler.RequirePermission(auth.PermCatalogBrands),
 		authHandler.RequireAnyPermission(auth.PermCatalogBrands, auth.PermCatalogModerate))
-	roles.NewHandler(roles.NewRepository(db), log).Register(v1, authHandler.RequireUser, authHandler.RequireRole(auth.RoleAdmin))
+	roles.NewHandler(roles.NewRepository(db), log).Register(v1, authHandler.RequireUser, authHandler.RequireRole(auth.RoleSA))
 	cards.NewHandler(cards.NewService(cards.NewRepository(db), limiter), log).
 		Register(v1, authHandler.RequireUser, authHandler.RequirePermission(auth.PermCatalogModerate))
 
 	return r
+}
+
+// adminInfo is the part of the configuration the SA settings page shows:
+// never the SMTP user name or password, nor any connection string.
+func adminInfo(cfg config.Config, limiter *ratelimit.Limiter) admin.Info {
+	info := admin.Info{Version: cfg.AppVersion, Environment: cfg.AppEnv, MailMode: cfg.ContactDelivery,
+		DailyLimit: cfg.EmailDailyLimit, SMSMode: "none", Limiter: limiter}
+	if cfg.ContactDelivery == delivery.ModeSMTP {
+		info.MailHost, info.MailPort, info.MailTLS = cfg.SMTP.Host, cfg.SMTP.Port, cfg.SMTP.TLS
+	}
+	if cfg.ContactDelivery == delivery.ModeLocal {
+		info.SMSMode = "local"
+	}
+	if entries, err := fs.ReadDir(migrations.FS, "."); err == nil {
+		for _, e := range entries {
+			info.Migrations = append(info.Migrations, e.Name())
+		}
+	}
+	return info
 }

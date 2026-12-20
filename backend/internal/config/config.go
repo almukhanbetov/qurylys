@@ -38,6 +38,10 @@ type Config struct {
 	ContactDelivery string
 	ContactLocalDir string
 	SMTP            delivery.SMTPConfig
+	// AppVersion is the image tag deploy.sh sets (APP_VERSION); shown to the SA
+	// on the settings page. Empty when not set (local runs).
+	AppVersion string
+
 	// EmailDailyLimit caps code requests per day across all visitors (0 = no cap),
 	// so abuse cannot get the mailbox suspended.
 	EmailDailyLimit int
@@ -71,6 +75,7 @@ func Load() (Config, error) {
 	cfg.DBConnMaxLifetime = getDuration("DB_CONN_MAX_LIFETIME", 30*time.Minute, &errs)
 	cfg.DBConnMaxIdleTime = getDuration("DB_CONN_MAX_IDLE_TIME", 5*time.Minute, &errs)
 	cfg.CORSAllowedOrigins = getList("CORS_ALLOWED_ORIGINS")
+	cfg.AppVersion = getString("APP_VERSION", "")
 
 	cfg.ContactDelivery = getString("CONTACT_DELIVERY", "disabled")
 	cfg.ContactLocalDir = getString("CONTACT_LOCAL_DIR", filepath.Join(os.TempDir(), "qurylys-outbox"))

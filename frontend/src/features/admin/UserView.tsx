@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { adminApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n/client";
 import { format } from "@/lib/i18n";
@@ -63,6 +64,7 @@ export function UserView({ id }: { id: number }) {
               <p className="mt-4 text-xs text-ink-500">{a.user.contactsNote}</p>
             </Card>
             <Grants user={u} onChanged={result.retry} />
+            <Access user={u} onChanged={result.retry} />
             <Card title={a.user.memberships}>
               {u.memberships.length === 0 ? (
                 <p className="text-sm text-ink-500">{a.user.noMemberships}</p>
@@ -95,8 +97,13 @@ export function UserView({ id }: { id: number }) {
                   {u.history.map((h, i) => (
                     <li key={i} className="wrap-anywhere">
                       <span className="text-ink-500">{formatDate(h.created_at, locale)}</span>{" "}
-                      {a.user.actions[h.action as keyof typeof a.user.actions] ?? h.action}:{" "}
-                      <span className="font-medium">{label(a, h.value)}</span> · {h.actor || a.user.operator}
+                      {a.user.actions[h.action as keyof typeof a.user.actions] ?? h.action}
+                      {h.value ? (
+                        <>
+                          :{" "}<span className="font-medium">{label(a, h.value)}</span>
+                        </>
+                      ) : null}{" "}
+                      · {h.actor || a.user.operator}
                     </li>
                   ))}
                 </ol>
@@ -112,7 +119,9 @@ export function UserView({ id }: { id: number }) {
 type AdminDict = ReturnType<typeof useI18n>["t"]["admin"];
 
 function label(a: AdminDict, value: string): string {
-  if (value === "admin" || value === "mrx") return a.roles[value];
+  if (value === "sa" || value === "mrx") return a.roles[value];
+  // Entries made before migration 00019 replaced admin with SA.
+  if (value === "admin") return a.user.legacyAdmin;
   return a.permissions[value as PlatformPermission] ?? value;
 }
 
@@ -123,7 +132,6 @@ function Grants({ user: u, onChanged }: { user: AdminUserDetail; onChanged: () =
   const router = useRouter();
   const { pending, error, run } = useSubmit();
   const granted = (kind: "role" | "permission", value: string) => u.grants.find((g) => g.kind === kind && g.value === value);
-  const admin = granted("role", "admin");
 
   function change(action: () => Promise<unknown>) {
     void run(action).then((ok) => {
@@ -135,6 +143,7 @@ function Grants({ user: u, onChanged }: { user: AdminUserDetail; onChanged: () =
   }
 
   const rows: { key: string; title: string; text?: string; held: ReturnType<typeof granted>; toggle: (on: boolean) => Promise<unknown> }[] = [
+    { key: "sa", title: a.roles.sa, held: granted("role", "sa"), toggle: (on) => adminApi.setSA(u.id, on) },
     { key: "mrx", title: a.roles.mrx, held: granted("role", "mrx"), toggle: (on) => adminApi.setMrx(u.id, on) },
     ...PLATFORM_PERMISSIONS.map((p) => ({
       key: p,
@@ -149,12 +158,6 @@ function Grants({ user: u, onChanged }: { user: AdminUserDetail; onChanged: () =
     <Card title={a.user.grants}>
       {error ? <div className="mb-3"><Alert>{error}</Alert></div> : null}
       <ul className="divide-y divide-ink-100">
-        {admin ? (
-          <li className="py-3 text-sm">
-            <Badge>{a.roles.admin}</Badge>{" "}
-            <span className="text-ink-500">{format(a.user.grantedAt, { date: formatDate(admin.granted_at, locale) })}</span>
-          </li>
-        ) : null}
         {rows.map((r) => (
           <li key={r.key} className="flex flex-wrap items-center justify-between gap-3 py-3">
             <div className="min-w-0 flex-1 basis-60 text-sm">
@@ -166,6 +169,7 @@ function Grants({ user: u, onChanged }: { user: AdminUserDetail; onChanged: () =
               variant="secondary"
               disabled={pending}
               onClick={() => {
+                if (!r.held && r.key === "sa" && !window.confirm(format(a.user.confirmSA, { name: u.full_name }))) return;
                 if (!r.held && u.id === me.id && !window.confirm(format(a.confirmSelf, { name: r.title }))) return;
                 change(() => r.toggle(!r.held));
               }}
@@ -176,6 +180,69 @@ function Grants({ user: u, onChanged }: { user: AdminUserDetail; onChanged: () =
         ))}
       </ul>
       <p className="mt-3 text-xs text-ink-500">{a.user.adminNote}</p>
+    </Card>
+  );
+}
+
+/** Blocking ends every session of the account; the API refuses it for oneself and for the last SA. */
+function Access({ user: u, onChanged }: { user: AdminUserDetail; onChanged: () => void }) {
+  const { t } = useI18n();
+  const a = t.admin;
+  const me = useMe();
+  const { pending, error, run } = useSubmit();
+  const blocked = u.status === "blocked";
+  const self = u.id === me.id;
+  const [signedOut, setSignedOut] = useState<number | null>(null);
+
+  return (
+    <Card title={a.user.access}>
+      {error ? <div className="mb-3"><Alert>{error}</Alert></div> : null}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0 flex-1 basis-60 text-sm">
+          <p>
+            <Badge tone={blocked ? "danger" : "brand"}>{a.users.statusOptions[u.status]}</Badge>
+          </p>
+          <p className="mt-2 text-ink-500">{self ? a.user.self : a.user.accessText}</p>
+        </div>
+        {self ? null : (
+          <Button
+            variant="secondary"
+            disabled={pending}
+            onClick={() => {
+              if (!blocked && !window.confirm(format(a.user.confirmBlock, { name: u.full_name }))) return;
+              void run(() => adminApi.setBlocked(u.id, !blocked)).then((ok) => {
+                if (ok) onChanged();
+              });
+            }}
+          >
+            {blocked ? a.user.unblock : a.user.block}
+          </Button>
+        )}
+      </div>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 pt-4">
+        <div className="min-w-0 flex-1 basis-60 text-sm">
+          <p className="font-medium">{format(a.user.sessions, { count: u.sessions })}</p>
+          <p className="mt-1 text-ink-500">{self ? a.user.sessionsSelf : a.user.sessionsText}</p>
+          {signedOut !== null ? <p className="mt-1 text-brand-800" role="status">{format(a.user.signedOut, { count: signedOut })}</p> : null}
+        </div>
+        {self || u.sessions === 0 ? null : (
+          <Button
+            variant="secondary"
+            disabled={pending}
+            onClick={() => {
+              if (!window.confirm(format(a.user.confirmSignOut, { name: u.full_name }))) return;
+              void run(async () => {
+                const r = await adminApi.revokeSessions(u.id);
+                setSignedOut(r.sessions);
+              }).then((ok) => {
+                if (ok) onChanged();
+              });
+            }}
+          >
+            {a.user.signOut}
+          </Button>
+        )}
+      </div>
     </Card>
   );
 }

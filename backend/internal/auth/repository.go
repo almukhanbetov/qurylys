@@ -172,20 +172,54 @@ func (r *Repository) setContact(ctx context.Context, c challenge) error {
 	})
 }
 
-// createSession selects the company automatically when the user has exactly one.
 // createSession starts a session in companyID (already checked to be the
 // user's) or, when it is 0, in the only company of the user, if there is one.
 func (r *Repository) createSession(ctx context.Context, userID, companyID int64, tokenHash []byte, userAgent string) error {
-	_, err := r.db.ExecContext(ctx, `
-		INSERT INTO sessions (user_id, token_hash, user_agent, expires_at, active_company_id)
-		VALUES ($1, $2, $3, now() + make_interval(secs => $4), COALESCE(
+	return insertSession(ctx, r.db, userID, companyID, tokenHash, userAgent, false)
+}
+
+// insertSession stores a session; mfa marks one opened with the second factor.
+func insertSession(ctx context.Context, q database.Querier, userID, companyID int64, tokenHash []byte, userAgent string, mfa bool) error {
+	_, err := q.ExecContext(ctx, `
+		INSERT INTO sessions (user_id, token_hash, user_agent, expires_at, mfa_at, active_company_id)
+		VALUES ($1, $2, $3, now() + make_interval(secs => $4), CASE WHEN $6 THEN now() END, COALESCE(
 			(SELECT company_id FROM company_members WHERE user_id = $1 AND company_id = $5),
 			(SELECT min(company_id) FROM company_members WHERE user_id = $1 HAVING count(*) = 1)))`,
-		userID, tokenHash, userAgent, sessionLifetime.Seconds(), companyID)
+		userID, tokenHash, userAgent, sessionLifetime.Seconds(), companyID, mfa)
 	if err != nil {
 		return fmt.Errorf("create session: %w", err)
 	}
 	return nil
+}
+
+// contacts returns the confirmed contacts of an account (stored ones are always confirmed).
+func (r *Repository) contacts(ctx context.Context, userID int64) (email, phone *string, err error) {
+	err = r.db.QueryRowContext(ctx, `SELECT email, phone FROM users WHERE id = $1`, userID).Scan(&email, &phone)
+	return email, phone, err
+}
+
+// mfaSession spends the SA sign-in code and opens a session marked with the
+// second factor, if the account is still active and still holds SA.
+func (r *Repository) mfaSession(ctx context.Context, c challenge, tokenHash []byte, userAgent string) error {
+	return database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
+		if err := consume(ctx, tx, c.ID); err != nil {
+			return err
+		}
+		var ok bool
+		if err := tx.QueryRowContext(ctx, `
+			SELECT EXISTS (SELECT 1 FROM users u JOIN platform_roles r ON r.user_id = u.id
+				WHERE u.id = $1 AND u.status = 'active' AND r.role = $2)`, *c.UserID, RoleSA).Scan(&ok); err != nil {
+			return err
+		}
+		if !ok {
+			return errBadCode
+		}
+		if err := insertSession(ctx, tx, *c.UserID, 0, tokenHash, userAgent, true); err != nil {
+			return err
+		}
+		return audit.Write(ctx, tx, audit.Event{ActorID: *c.UserID, TargetUserID: *c.UserID, Action: "user.signed_in_sa",
+			Details: map[string]any{"channel": c.ContactType}})
+	})
 }
 
 func (r *Repository) roleCodeExists(ctx context.Context, code string) (bool, error) {
@@ -207,10 +241,12 @@ const roleCompanySQL = `
 // the user worked in most recently, else the oldest.
 func (r *Repository) roleHeld(ctx context.Context, userID int64, code string) (bool, int64, error) {
 	switch code {
-	case RoleCodeMRX:
-		var ok bool
-		err := r.db.QueryRowContext(ctx,
-			`SELECT EXISTS (SELECT 1 FROM platform_roles WHERE user_id = $1 AND role = 'mrx')`, userID).Scan(&ok)
+	case RoleCodeMRX, RoleCodeSA:
+		role := RoleMRX
+		if code == RoleCodeSA {
+			role = RoleSA
+		}
+		ok, err := HasRole(ctx, r.db, userID, role)
 		return ok, 0, err
 	case RoleCodeBuyer, RoleCodeSeller:
 		var id int64
@@ -230,7 +266,7 @@ func (r *Repository) roleHeld(ctx context.Context, userID int64, code string) (b
 // roleCodes are the sign-in codes the account can use now.
 func (r *Repository) roleCodes(ctx context.Context, userID int64) ([]string, error) {
 	codes := []string{}
-	for _, code := range []string{RoleCodeBuyer, RoleCodeSeller, RoleCodeMRX} {
+	for _, code := range roleCodesHeld {
 		ok, _, err := r.roleHeld(ctx, userID, code)
 		if err != nil {
 			return nil, err
@@ -248,7 +284,9 @@ func (r *Repository) principal(ctx context.Context, tokenHash []byte) (*Principa
 	var stale bool
 	err := r.db.QueryRowContext(ctx, `
 		SELECT s.id, s.user_id, COALESCE(s.active_company_id, 0), s.last_seen_at < now() - interval '5 minutes',
-			COALESCE((SELECT string_agg(role, ',' ORDER BY role) FROM platform_roles pr WHERE pr.user_id = u.id), ''),
+			-- SA acts only in a session opened with the second factor.
+			COALESCE((SELECT string_agg(role, ',' ORDER BY role) FROM platform_roles pr
+				WHERE pr.user_id = u.id AND (pr.role <> 'sa' OR s.mfa_at IS NOT NULL)), ''),
 			COALESCE((SELECT string_agg(permission, ',' ORDER BY permission) FROM platform_permissions pp WHERE pp.user_id = u.id), '')
 		FROM sessions s JOIN users u ON u.id = s.user_id
 		WHERE s.token_hash = $1 AND s.expires_at > now() AND u.status = 'active'
@@ -386,15 +424,25 @@ func (r *Repository) setPermission(ctx context.Context, actorID, userID int64, p
 		`DELETE FROM platform_permissions WHERE user_id = $1 AND permission = $2`)
 }
 
-// setGrant changes a role or permission and records it. The queries are constants.
+// setGrant changes a role or permission and records it. The queries are
+// constants. actorID 0 is the operator command; any other actor must still be
+// a super administrator when the change is made.
 func (r *Repository) setGrant(ctx context.Context, actorID, userID int64, kind, key, value string, enabled bool, grant, revoke string) error {
-	return database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
-		var exists bool
-		if err := tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM users WHERE id = $1)`, userID).Scan(&exists); err != nil {
+	err := database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
+		if err := stillSA(ctx, tx, actorID); err != nil {
 			return err
 		}
-		if !exists {
+		var status string
+		err := tx.QueryRowContext(ctx, `SELECT status FROM users WHERE id = $1`, userID).Scan(&status)
+		if errors.Is(err, sql.ErrNoRows) {
 			return errNotFound
+		}
+		if err != nil {
+			return err
+		}
+		// A blocked account cannot become a super administrator.
+		if enabled && value == RoleSA && status != "active" {
+			return errBlocked
 		}
 		q, action := grant, kind+".granted"
 		if !enabled {
@@ -407,9 +455,81 @@ func (r *Repository) setGrant(ctx context.Context, actorID, userID int64, kind, 
 		if n, _ := res.RowsAffected(); n == 0 {
 			return nil // already in the requested state
 		}
+		if !enabled && value == RoleSA {
+			// An SA session of the account stops being one at once.
+			if _, err := tx.ExecContext(ctx, `UPDATE sessions SET mfa_at = NULL WHERE user_id = $1`, userID); err != nil {
+				return err
+			}
+		}
 		return audit.Write(ctx, tx, audit.Event{ActorID: actorID, TargetUserID: userID, Action: action,
 			Details: map[string]any{key: value}})
 	})
+	return lastSA(err)
+}
+
+// stillSA re-checks the actor's role inside the transaction (0 = operator command).
+func stillSA(ctx context.Context, q database.Querier, actorID int64) error {
+	if actorID == 0 {
+		return nil
+	}
+	ok, err := HasRole(ctx, q, actorID, RoleSA)
+	if err != nil {
+		return err
+	}
+	if !ok {
+		return errForbidden
+	}
+	return nil
+}
+
+// lastSA turns the refusal of the platform_last_sa trigger (migration 00019) into an API error.
+func lastSA(err error) error {
+	if database.Violation(err, "23514") == "platform_last_sa" {
+		return errLastSA
+	}
+	return err
+}
+
+// setStatus blocks or unblocks an account. A blocked account loses its
+// sessions and outstanding codes at once; nobody blocks themselves, and the
+// last active super administrator cannot be blocked (trigger).
+func (r *Repository) setStatus(ctx context.Context, actorID, userID int64, blocked bool) error {
+	if actorID == userID {
+		return errSelf
+	}
+	status, action := "active", "user.unblocked"
+	if blocked {
+		status, action = "blocked", "user.blocked"
+	}
+	err := database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
+		if err := stillSA(ctx, tx, actorID); err != nil {
+			return err
+		}
+		var exists bool
+		if err := tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM users WHERE id = $1)`, userID).Scan(&exists); err != nil {
+			return err
+		}
+		if !exists {
+			return errNotFound
+		}
+		res, err := tx.ExecContext(ctx, `UPDATE users SET status = $2 WHERE id = $1 AND status <> $2`, userID, status)
+		if err != nil {
+			return err
+		}
+		if n, _ := res.RowsAffected(); n == 0 {
+			return nil // already in the requested state
+		}
+		if blocked {
+			if _, err := tx.ExecContext(ctx, `DELETE FROM sessions WHERE user_id = $1`, userID); err != nil {
+				return err
+			}
+			if _, err := tx.ExecContext(ctx, `UPDATE auth_challenges SET consumed_at = now() WHERE user_id = $1 AND consumed_at IS NULL`, userID); err != nil {
+				return err
+			}
+		}
+		return audit.Write(ctx, tx, audit.Event{ActorID: actorID, TargetUserID: userID, Action: action})
+	})
+	return lastSA(err)
 }
 
 // HasPermission re-checks a permission inside a transaction, like HasRole.
@@ -425,23 +545,68 @@ func HasRole(ctx context.Context, q database.Querier, userID int64, role string)
 	return ok, err
 }
 
-// CreateAdmin is used only by the operator command.
-func (r *Repository) CreateAdmin(ctx context.Context, fullName, kind, contact, hash string) (id int64, err error) {
+// revokeSessions signs a user out everywhere: every session ends at once and
+// outstanding sign-in codes stop working. Not for oneself (the security page
+// does that and keeps the current session).
+func (r *Repository) revokeSessions(ctx context.Context, actorID, userID int64) (n int64, err error) {
+	if actorID == userID {
+		return 0, errSelf
+	}
+	err = database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
+		if err := stillSA(ctx, tx, actorID); err != nil {
+			return err
+		}
+		var exists bool
+		if err := tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM users WHERE id = $1)`, userID).Scan(&exists); err != nil {
+			return err
+		}
+		if !exists {
+			return errNotFound
+		}
+		res, err := tx.ExecContext(ctx, `DELETE FROM sessions WHERE user_id = $1`, userID)
+		if err != nil {
+			return err
+		}
+		n, _ = res.RowsAffected()
+		if _, err := tx.ExecContext(ctx, `UPDATE auth_challenges SET consumed_at = now()
+			WHERE user_id = $1 AND purpose = $2 AND consumed_at IS NULL`, userID, purposeLoginMFA); err != nil {
+			return err
+		}
+		return audit.Write(ctx, tx, audit.Event{ActorID: actorID, TargetUserID: userID, Action: "user.sessions_revoked",
+			Details: map[string]any{"sessions": n}})
+	})
+	return n, err
+}
+
+// CreateSA is used only by the operator command: a new account holding SA.
+func (r *Repository) CreateSA(ctx context.Context, fullName, kind, contact, hash string) (id int64, err error) {
 	err = database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
 		if id, err = insertUser(ctx, tx, fullName, kind, contact, hash); err != nil {
 			return err
 		}
-		if _, err := tx.ExecContext(ctx, `INSERT INTO platform_roles (user_id, role) VALUES ($1, $2)`, id, RoleAdmin); err != nil {
+		if _, err := tx.ExecContext(ctx, `INSERT INTO platform_roles (user_id, role) VALUES ($1, $2)`, id, RoleSA); err != nil {
 			return err
 		}
 		return audit.Write(ctx, tx, audit.Event{TargetUserID: id, Action: "platform_role.granted",
-			Details: map[string]any{"role": RoleAdmin, "source": "admin command"}})
+			Details: map[string]any{"role": RoleSA, "source": "admin command"}})
 	})
 	return id, err
 }
 
-// SetAdmin grants or revokes the administrator role of an existing user (operator command).
-func (r *Repository) SetAdmin(ctx context.Context, kind, contact string, enabled bool) error {
+// CreateUser is used only by the operator command on test stands: an account without platform roles.
+func (r *Repository) CreateUser(ctx context.Context, fullName, kind, contact, hash string) (id int64, err error) {
+	err = database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
+		if id, err = insertUser(ctx, tx, fullName, kind, contact, hash); err != nil {
+			return err
+		}
+		return audit.Write(ctx, tx, audit.Event{TargetUserID: id, Action: "user.registered",
+			Details: map[string]any{"source": "admin command"}})
+	})
+	return id, err
+}
+
+// SetSA grants or revokes the super administrator role of an existing user (operator command).
+func (r *Repository) SetSA(ctx context.Context, kind, contact string, enabled bool) error {
 	u, err := r.userByContact(ctx, kind, contact)
 	if err != nil {
 		return err
@@ -449,5 +614,5 @@ func (r *Repository) SetAdmin(ctx context.Context, kind, contact string, enabled
 	if u == nil {
 		return errNotFound
 	}
-	return r.setRole(ctx, 0, u.ID, RoleAdmin, enabled)
+	return r.setRole(ctx, 0, u.ID, RoleSA, enabled)
 }

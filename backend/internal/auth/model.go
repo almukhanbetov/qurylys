@@ -9,10 +9,12 @@ import (
 )
 
 const (
-	RoleMRX   = "mrx"
-	RoleAdmin = "admin"
+	RoleMRX = "mrx"
+	// RoleSA is the super administrator (TZ code SA). It acts only in a session
+	// opened with the SA code and a second factor (sessions.mfa_at).
+	RoleSA = "sa"
 
-	// Permissions are not roles: no role implies them. An administrator grants
+	// Permissions are not roles: no role implies them. The super administrator grants
 	// and revokes them (GrantablePermissions); keep in sync with platform_permissions_valid.
 	PermCatalogModerate   = "catalog.moderate"   // requests, shared cards, GTIN, blocking
 	PermCatalogCategories = "catalog.categories" // category tree
@@ -21,6 +23,7 @@ const (
 	purposeRegister   = "register"
 	purposeReset      = "reset_password"
 	purposeAddContact = "add_contact"
+	purposeLoginMFA   = "login_mfa"
 
 	sessionLifetime = 30 * 24 * time.Hour
 	sessionIdle     = 7 * 24 * time.Hour
@@ -43,6 +46,9 @@ var (
 	errWrongPassword = httpx.NewError(http.StatusBadRequest, "wrong_password", "The current password is wrong")
 	errRoleCode      = httpx.NewError(http.StatusBadRequest, "invalid_role_code", "Unknown role code")
 	errRoleMissing   = httpx.NewError(http.StatusForbidden, "role_not_assigned", "This role is not assigned to the account")
+	errLastSA        = httpx.NewError(http.StatusConflict, "last_super_admin", "The last active super administrator cannot lose the role or be blocked")
+	errSelf          = httpx.NewError(http.StatusConflict, "self_action", "You cannot do this to your own account")
+	errBlocked       = httpx.NewError(http.StatusConflict, "user_blocked", "The account is blocked")
 )
 
 // Role codes accepted at sign-in (docs/migration/didar-login.md). A code is
@@ -53,9 +59,17 @@ const (
 	RoleCodeBuyer  = "MP"  // member of an active buyer company
 	RoleCodeSeller = "SL"  // member of an active supplier company
 	RoleCodeMRX    = "MRX" // platform role mrx
+	RoleCodeSA     = "SA"  // platform role sa; needs a second factor
 )
 
+// roleCodesHeld are the codes an account can hold now, in display order.
+var roleCodesHeld = []string{RoleCodeBuyer, RoleCodeSeller, RoleCodeMRX, RoleCodeSA}
+
 // Principal is the authenticated user of a request.
+// EmailDailyKey is the rate-limit key of the daily cap on emails sent with
+// codes (EMAIL_DAILY_LIMIT); the SA settings page reads how much is used.
+const EmailDailyKey = "send:email:all"
+
 type Principal struct {
 	UserID          int64
 	SessionID       int64

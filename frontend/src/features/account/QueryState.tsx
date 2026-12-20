@@ -10,7 +10,16 @@ import { Alert } from "@/components/ui/Field";
 import { ButtonLink } from "@/components/ui/Button";
 
 /** Loading and error states shared by cabinet screens. */
-export function QueryState<T>({ result, children }: { result: QueryResult<T>; children: (data: T) => ReactNode }) {
+export function QueryState<T>({
+  result,
+  loading,
+  children,
+}: {
+  result: QueryResult<T>;
+  /** Optional skeleton shaped like the screen; the default is two bars. */
+  loading?: ReactNode;
+  children: (data: T) => ReactNode;
+}) {
   const { t } = useI18n();
   if (result.status === "error") {
     const code = result.error instanceof ApiError ? result.error.code : "";
@@ -27,6 +36,7 @@ export function QueryState<T>({ result, children }: { result: QueryResult<T>; ch
     return <ErrorState onRetry={result.retry} />;
   }
   if (result.data === undefined) {
+    if (loading) return loading;
     return (
       <div role="status" className="space-y-3">
         <span className="sr-only">{t.common.loading}</span>

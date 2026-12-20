@@ -241,7 +241,10 @@ cmd_deploy() {
   pull_and_verify "$frontend_ref" "$sha"
 
   release="$RELEASES/$sha.env"
-  printf 'BACKEND_IMAGE=%s\nFRONTEND_IMAGE=%s\n' "$backend_ref" "$frontend_ref" > "$release.tmp"
+  # APP_VERSION: the GHCR image tag (the commit both images were built from),
+  # shown to the SA on the settings page. Older release files lack it; the
+  # containers then report the version as not set.
+  printf 'BACKEND_IMAGE=%s\nFRONTEND_IMAGE=%s\nAPP_VERSION=%s\n' "$backend_ref" "$frontend_ref" "$sha" > "$release.tmp"
   mv "$release.tmp" "$release"
 
   # Re-run safety: an older release must not run against a newer schema, and a

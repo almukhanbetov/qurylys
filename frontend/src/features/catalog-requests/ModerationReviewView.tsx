@@ -14,14 +14,14 @@ import { Alert, Card, Field } from "@/components/ui/Field";
 import { QueryState } from "@/features/account/QueryState";
 import { controlClass, GtinBadge, RequestBadge, RequestDetails, RequestEvents } from "./parts";
 
-export function ModerationReviewView({ id }: { id: number }) {
+export function ModerationReviewView({ id, base = "/account/catalog-moderation" }: { id: number; base?: string }) {
   const { t, locale } = useI18n();
   const c = t.catalogRequests;
   const result = useApiQuery(`moderation-request:${id}`, (signal) => moderationApi.get(id, signal));
 
   return (
     <div className="space-y-4">
-      <Link href="/account/catalog-moderation" className="text-sm font-semibold text-brand-700 hover:underline">
+      <Link href={base} className="text-sm font-semibold text-brand-700 hover:underline">
         {t.verification.backToList}
       </Link>
       <QueryState result={result}>

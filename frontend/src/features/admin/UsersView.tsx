@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { adminApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n/client";
@@ -14,11 +15,33 @@ import { Pagination } from "@/features/catalog/Pagination";
 import { QueryState } from "@/features/account/QueryState";
 import { SearchBar, Select } from "./parts";
 
-/** Users list; `staff` fixes the filter to holders of any platform right. */
+const ACCESS: readonly string[] = ["staff", "none", "sa", "mrx", ...PLATFORM_PERMISSIONS];
+
+/** The filter a link may open with (?q=, ?access=, ?membership=, ?status=); unknown values are ignored. */
+function filterFrom(params: URLSearchParams, staff: boolean): UserFilter {
+  const pick = <T extends string>(name: string, allowed: readonly string[]) => {
+    const v = params.get(name) ?? "";
+    return (allowed.includes(v) ? v : "") as T;
+  };
+  return {
+    q: (params.get("q") ?? "").trim().slice(0, 100),
+    access: staff ? "staff" : pick<UserAccessFilter>("access", ACCESS),
+    membership: pick<UserFilter["membership"]>("membership", ["with", "without"]),
+    status: pick<UserFilter["status"]>("status", ["active", "blocked"]),
+    page: 1,
+  };
+}
+
+/** Users list; `staff` fixes the filter to holders of any platform right. A new link (header search) starts over. */
 export function UsersView({ staff = false }: { staff?: boolean }) {
+  const params = useSearchParams();
+  return <UsersList key={params.toString()} staff={staff} initial={filterFrom(params, staff)} />;
+}
+
+function UsersList({ staff, initial }: { staff: boolean; initial: UserFilter }) {
   const { t, locale } = useI18n();
   const a = t.admin;
-  const [f, setF] = useState<UserFilter>({ q: "", access: staff ? "staff" : "", membership: "", status: "", page: 1 });
+  const [f, setF] = useState<UserFilter>(initial);
   const set = (patch: Partial<UserFilter>) => setF((prev) => ({ ...prev, page: 1, ...patch }));
   const result = useApiQuery(`admin-users:${JSON.stringify(f)}`, (signal) => adminApi.users(f, signal));
 
@@ -32,7 +55,7 @@ export function UsersView({ staff = false }: { staff?: boolean }) {
             <option value="">{a.all}</option>
             <option value="staff">{a.users.accessOptions.staff}</option>
             <option value="none">{a.users.accessOptions.none}</option>
-            <option value="admin">{a.roles.admin}</option>
+            <option value="sa">{a.roles.sa}</option>
             <option value="mrx">{a.roles.mrx}</option>
             {PLATFORM_PERMISSIONS.map((p) => (
               <option key={p} value={p}>{a.permissions[p]}</option>

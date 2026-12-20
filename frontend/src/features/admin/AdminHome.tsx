@@ -8,11 +8,15 @@ import { adminSections } from "./access";
 
 export function AdminHome() {
   const { t } = useI18n();
-  const sections = adminSections(useMe());
+  const me = useMe();
+  const sections = adminSections(me);
+  // SA is held but this session was opened without the SA code and second factor.
+  const saElsewhere = me.role_codes.includes("SA") && !me.platform_roles.includes("sa");
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t.admin.title}</h1>
       <p className="text-sm text-ink-600">{t.admin.intro}</p>
+      {saElsewhere ? <Alert tone="info">{t.admin.saSignIn}</Alert> : null}
       {sections.length === 0 ? (
         <Alert tone="info">{t.admin.noSections}</Alert>
       ) : (

@@ -6,6 +6,8 @@ import { defineConfig } from "@playwright/test";
  */
 export default defineConfig({
   testDir: "e2e",
+  // Clears the test accounts' sign-in limits on the local stand only (VISUAL_DATABASE_URL).
+  globalSetup: "./e2e/global-setup.ts",
   snapshotPathTemplate: "{testDir}/__screenshots__/{platform}/{arg}{ext}",
   fullyParallel: true,
   workers: 4,

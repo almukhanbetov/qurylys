@@ -1,6 +1,6 @@
 # Визуальные regression-тесты
 
-Тесты в [frontend/e2e/pages.spec.ts](../../frontend/e2e/pages.spec.ts) снимают утверждённые страницы, [frontend/e2e/cabinet.spec.ts](../../frontend/e2e/cabinet.spec.ts) — кабинет поставщика с тестовым входом. Оба сравнивают снимки с эталонами в `frontend/e2e/__screenshots__/linux/`. Список страниц и эталонов — [design-system.md](../design-system.md), раздел 9.
+Тесты в [frontend/e2e/pages.spec.ts](../../frontend/e2e/pages.spec.ts) снимают утверждённые страницы, [frontend/e2e/cabinet.spec.ts](../../frontend/e2e/cabinet.spec.ts) — кабинет поставщика с тестовым входом, [frontend/e2e/super-admin.spec.ts](../../frontend/e2e/super-admin.spec.ts) — кабинет SA. Все сравнивают снимки с эталонами в `frontend/e2e/__screenshots__/linux/`. Список страниц и эталонов — [design-system.md](../design-system.md), раздел 9.
 
 Сейчас тесты запускаются локально, перед сдачей задачи, которая меняет интерфейс. В CI их нет; предложение — в конце документа.
 
@@ -24,7 +24,16 @@
 
 - **Кабинет поставщика** (`cabinet.spec.ts`). Вход тестовыми владельцем и сотрудником из [visual-cabinet.sql](../../frontend/e2e/fixtures/visual-cabinet.sql); каждый входит один раз за прогон (API ограничивает повторные входы). Снимки: главная владельца (1440×900, русский; 390×844, казахский), «Черновики» с активным пунктом меню, свёрнутое меню, главная сотрудника. Проверки: у владельца есть «Добавить товар», у сотрудника нет «Добавить товар» и заявок (решение N2), у кабинета поставщика нет подвала маркетплейса. Эталоны `cabinet-*` ждут приёмки этапа 2.
 
-Остальные страницы кабинета и администрирование не снимаются.
+- **Кабинет SA** (`super-admin.spec.ts`). Один вход за прогон: `sa-test@visual.test` с кодом SA, одноразовый код тест читает из файла, куда его пишет API стенда (`CONTACT_DELIVERY=local`, переменная `VISUAL_OUTBOX`). Код не выводится и в репозиторий не попадает. Действия SA выполняются над `sa-target@visual.test`, пользователи кабинета поставщика не меняются.
+  - Снимки: главная (1920×1080 русский; 1440×900 русский и казахский; 390×844 казахский и русский), свёрнутое меню, меню на телефоне, пользователи (1440 русский; держатели SA, 390 казахский), карточка пользователя, роли, полномочия (русский и казахский; после выдачи разрешения), блок «Доступ к аккаунту» до и после принудительного выхода.
+  - Проверки: свой макет без подвала маркетплейса, предупреждение о единственном SA (на стенде SA один), поиск из шапки и фильтры из адреса, выдача и снятие разрешения с появлением держателя, после принудительного выхода сессия пользователя получает 401, обычному пользователю `GET /admin/dashboard` — 403.
+  - Этап 3: снимки списка компаний, карточки тестовой компании «ТОО «ТЕСТ Проверка»» (1440 русский, 390 казахский), очереди проверки и карточки заявки (1440 русский, 390 казахский), журнала с фильтром по постоянному событию стенда (1440 русский, 390 казахский), карточек «Версии» и «Почта» настроек, модерации каталога без разрешения. Проверки: пункты меню этапа 3 открыты, фильтр компаний из адреса, у SA нет кнопок и маршрута решения по заявке (`/mrx/**` — 403), открытие документа отдаёт PDF с `no-store` и добавляет ровно одну запись `verification.document_viewed`, просмотр журнала записывается, без фильтра «Предложения» событий предложений нет, в настройках нет секретов, старый адрес модерации работает. Сессии SA в настройках копятся между прогонами, поэтому они не снимаются.
+  - Перед каждым снимком указатель мыши уводится в угол (`calm`): иначе кнопка, на которой он остался после клика, снимается с подсветкой наведения.
+  - Журнал: дата строки и поля «С даты»/«По дату» — `дд.мм.гггг` на обоих языках (только журнал SA); тест проверяет строку «25.01.2026, 10:00», отбор по датам, ошибку периода и неверную дату.
+  - Даты, «последняя активность», ненулевые счётчики сессий и «новые за 7 дней» перед снимком заменяются постоянным текстом (`freeze`): они зависят от дня и от предыдущих прогонов.
+  - API ограничивает отправку кодов: 5 за 15 минут и 15 в сутки на адрес. Лимиты тестовых аккаунтов стенда очищает перед прогоном `globalSetup` ([global-setup.ts](../../frontend/e2e/global-setup.ts)), если задан `VISUAL_DATABASE_URL` (решение 8 этапа 3 SA). Без этой переменной ничего не очищается: тогда чаще 15 прогонов в сутки не запускать.
+
+Остальные страницы кабинета и администрирования не снимаются.
 
 ## Стенд
 
@@ -33,7 +42,7 @@
 1. Миграции.
 2. Демо-данные (`seed`).
 3. Набор [visual-stand.sql](../../frontend/e2e/fixtures/visual-stand.sql). Это один проверенный поставщик, один бренд и одно предложение с пометкой «ТЕСТ»; без них страницы поставщика и бренда пусты.
-4. Пользователи кабинета и набор [visual-cabinet.sql](../../frontend/e2e/fixtures/visual-cabinet.sql): непроверенный тестовый поставщик «ТЕСТ Кабинет», черновик предложения, две заявки-черновика, владелец и сотрудник. Ничего из этого не публично. Пользователей создаёт серверная команда `admin` с паролем из stdin, роль администратора сразу снимается. Пароль придумывается при сборке стенда и хранится только в переменной `VISUAL_PASSWORD`.
+4. Пользователи кабинета и набор [visual-cabinet.sql](../../frontend/e2e/fixtures/visual-cabinet.sql): непроверенный тестовый поставщик «ТЕСТ Кабинет», черновик предложения, две заявки-черновика, владелец и сотрудник; для кабинета SA — тестовый покупатель «ТОО «ТЕСТ Проверка»» (БИН из нулей) с одной заявкой на проверке и тестовым PDF, заявитель «ТЕСТ Заявитель» без пароля. Ничего из этого не публично. Пользователей создаёт серверная команда `admin create -plain` с паролем из stdin, без ролей платформы. Пароль придумывается при сборке стенда и хранится только в переменной `VISUAL_PASSWORD`.
 
 Набор загружается только в базу с именем `qurylys_visual`, в любой другой отказывается работать. На VPS и в общие базы его не загружать.
 
@@ -44,12 +53,27 @@ export DATABASE_URL=postgres://…/qurylys_visual
 go run ./cmd/migrate up && go run ./cmd/seed
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f ../frontend/e2e/fixtures/visual-stand.sql
 export VISUAL_PASSWORD='<пароль стенда, 10+ символов>'
-for u in cabinet-owner cabinet-employee; do
-  printf '%s' "$VISUAL_PASSWORD" | go run ./cmd/admin create -contact $u@visual.test -name "ТЕСТ $u"
-  go run ./cmd/admin revoke -contact $u@visual.test
-done
+printf '%s' "$VISUAL_PASSWORD" | go run ./cmd/admin create -plain -contact cabinet-owner@visual.test -name "ТЕСТ Владелец"
+printf '%s' "$VISUAL_PASSWORD" | go run ./cmd/admin create -plain -contact cabinet-employee@visual.test -name "ТЕСТ Сотрудник"
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f ../frontend/e2e/fixtures/visual-cabinet.sql
-APP_ENV=development HTTP_ADDR=127.0.0.1:8193 CORS_ALLOWED_ORIGINS=http://localhost:3193 go run ./cmd/api
+# Кабинет SA: единственный SA стенда и пользователь, над которым он действует.
+printf '%s' "$VISUAL_PASSWORD" | go run ./cmd/admin create -contact sa-test@visual.test -name "ТЕСТ Суперадмин"
+printf '%s' "$VISUAL_PASSWORD" | go run ./cmd/admin create -plain -contact sa-target@visual.test -name "ТЕСТ Пользователь"
+export VISUAL_OUTBOX="$(mktemp -d)/outbox.jsonl"   # вне репозитория; коды есть только в этом файле
+# Очистка лимитов: метка базы и отдельная роль только с SELECT, DELETE на rate_limits.
+# Пароль роли — случайный, только в VISUAL_DATABASE_URL; в репозиторий не попадает.
+export CLEANER_PASSWORD="$(openssl rand -hex 24)"
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -v pw="$CLEANER_PASSWORD" <<'SQL'
+CREATE ROLE qurylys_visual_cleaner LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT PASSWORD :'pw';
+REVOKE ALL ON DATABASE qurylys_visual FROM PUBLIC;
+GRANT CONNECT ON DATABASE qurylys_visual TO qurylys_visual_cleaner;
+GRANT USAGE ON SCHEMA public TO qurylys_visual_cleaner;
+GRANT SELECT, DELETE ON rate_limits TO qurylys_visual_cleaner;
+COMMENT ON DATABASE qurylys_visual IS 'qurylys-visual-stand: local visual tests only';
+SQL
+export VISUAL_DATABASE_URL="postgres://qurylys_visual_cleaner:$CLEANER_PASSWORD@127.0.0.1:<порт>/qurylys_visual?sslmode=disable"
+APP_ENV=development HTTP_ADDR=127.0.0.1:8193 CORS_ALLOWED_ORIGINS=http://localhost:3193 \
+  CONTACT_DELIVERY=local CONTACT_LOCAL_DIR="$(dirname "$VISUAL_OUTBOX")" go run ./cmd/api
 
 cd ../frontend
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8193/api/v1 npm run build
@@ -63,10 +87,12 @@ API_INTERNAL_URL=http://127.0.0.1:8193/api/v1 npx next start -p 3193
 ```bash
 cd frontend
 npx playwright install chromium   # один раз; либо PLAYWRIGHT_CHROMIUM_PATH=<путь к chrome>
-VISUAL_PASSWORD=… npm run test:visual   # адрес стенда: VISUAL_BASE_URL, по умолчанию http://localhost:3193
+VISUAL_PASSWORD=… VISUAL_OUTBOX=… VISUAL_DATABASE_URL=… npm run test:visual   # стенд: VISUAL_BASE_URL (http://localhost:3193), API: VISUAL_API_URL (http://localhost:8193/api/v1)
 ```
 
-Без `VISUAL_PASSWORD` тесты кабинета падают с понятным сообщением (не пропускаются).
+Без `VISUAL_PASSWORD` тесты кабинетов, без `VISUAL_OUTBOX` тесты кабинета SA падают с понятным сообщением (не пропускаются).
+
+`VISUAL_DATABASE_URL` необязательна. Если она задана, `globalSetup` удаляет из `rate_limits` только ключи входа и отправки кодов тестовых аккаунтов (`sa-test`, `sa-target`, `cabinet-owner`, `cabinet-employee` `@visual.test`) и адресов `127.0.0.1`/`::1`. Перед этим проверяется: адрес `127.0.0.1`, база `qurylys_visual`, роль `qurylys_visual_cleaner` без лишних прав (не суперпользователь, нет доступа к `users`, нет INSERT/UPDATE в `rate_limits`) и метка базы (`COMMENT ON DATABASE`). Любое несовпадение или ошибка останавливает прогон. Лимиты API и их проверка в production не меняются.
 
 Если тест упал, Playwright кладёт в `frontend/test-results/` три снимка: ожидаемый, полученный и разницу.
 

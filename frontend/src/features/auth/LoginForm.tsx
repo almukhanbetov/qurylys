@@ -10,6 +10,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
 import { afterLogin, normalizeRoleCode } from "@/lib/roleCode";
+import { CodeForm } from "./CodeForm";
 
 export function LoginForm({ next }: { next: string }) {
   const { t } = useI18n();
@@ -18,6 +19,28 @@ export function LoginForm({ next }: { next: string }) {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [roleCode, setRoleCode] = useState("");
+  // The SA code: the password was right, the one-time code comes next.
+  const [challenge, setChallenge] = useState("");
+
+  if (challenge) {
+    return (
+      <div className="space-y-3">
+        <h2 className="text-base font-bold text-brand-900">{t.auth.saCodeTitle}</h2>
+        <CodeForm
+          contact={contact}
+          text={t.auth.saCodeText}
+          onBack={() => {
+            setChallenge("");
+            setPassword("");
+          }}
+          onConfirm={async (code) => {
+            await authApi.confirmLogin({ challenge, code });
+            hardNavigate(afterLogin(next, "SA"));
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <form
@@ -27,7 +50,11 @@ export function LoginForm({ next }: { next: string }) {
         void run(async () => {
           const role_code = normalizeRoleCode(roleCode);
           // Without a code the request is the same as before (existing accounts, mobile app).
-          await authApi.login(role_code ? { contact, password, role_code } : { contact, password });
+          const res = await authApi.login(role_code ? { contact, password, role_code } : { contact, password });
+          if (res?.challenge) {
+            setChallenge(res.challenge);
+            return;
+          }
           // Full load: nothing cached for the previous visitor survives.
           hardNavigate(afterLogin(next, role_code));
         });

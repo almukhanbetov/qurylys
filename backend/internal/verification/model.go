@@ -193,3 +193,40 @@ type CompanyBrands struct {
 	// Added lists the brands the last action allowed; empty when all were allowed before.
 	Added []brands.Option `json:"added,omitempty"`
 }
+
+// Super administrator: read-only view of verification (decision SA14). The SA
+// sees requests, requisites, documents and history of every company but never
+// decides: decisions stay with MRX (/mrx/requests). Every opened document is
+// written to the audit log, without its content.
+
+var errForbidden = httpx.NewError(http.StatusForbidden, "forbidden", "Not allowed")
+
+// SAListItem is a request in the SA list; there is no conflict of interest to
+// show because the SA cannot decide.
+type SAListItem struct {
+	ID           int64   `json:"id"`
+	CompanyID    int64   `json:"company_id"`
+	CompanyName  string  `json:"company_name"`
+	BIN          string  `json:"bin"`
+	City         string  `json:"city"`
+	Status       string  `json:"status"`
+	SubmissionNo int     `json:"submission_no"`
+	SubmittedAt  *string `json:"submitted_at"`
+	DecidedAt    *string `json:"decided_at"`
+	IsDemo       bool    `json:"is_demo"`
+}
+
+type SAListPage struct {
+	Items      []SAListItem `json:"items"`
+	Page       int          `json:"page"`
+	Total      int          `json:"total"`
+	TotalPages int          `json:"total_pages"`
+}
+
+// SAView is ReviewView plus the company it belongs to.
+type SAView struct {
+	ReviewView
+	CompanyID   int64  `json:"company_id"`
+	CompanyName string `json:"company_name"`
+	IsDemo      bool   `json:"is_demo"`
+}

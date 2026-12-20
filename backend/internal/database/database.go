@@ -65,3 +65,13 @@ func UniqueViolation(err error) string {
 	}
 	return ""
 }
+
+// Violation returns the constraint named by an error with the given SQLSTATE
+// (for example 23514 check_violation, also raised by triggers), or "".
+func Violation(err error, code string) string {
+	var pg *pgconn.PgError
+	if errors.As(err, &pg) && pg.Code == code {
+		return pg.ConstraintName
+	}
+	return ""
+}

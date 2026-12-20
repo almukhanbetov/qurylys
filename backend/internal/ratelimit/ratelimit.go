@@ -63,3 +63,15 @@ func (l *Limiter) Reset(ctx context.Context, keys ...string) error {
 	}
 	return nil
 }
+
+// Used returns how many hits the key has in its current window (0 when the
+// window is over or there were none). Read-only: for the SA settings page.
+func (l *Limiter) Used(ctx context.Context, key string) (int, error) {
+	var n int
+	err := l.db.QueryRowContext(ctx, `
+		SELECT COALESCE((SELECT count FROM rate_limits WHERE key = $1 AND expires_at > now()), 0)`, hashKey(key)).Scan(&n)
+	if err != nil {
+		return 0, fmt.Errorf("rate limit used: %w", err)
+	}
+	return n, nil
+}
