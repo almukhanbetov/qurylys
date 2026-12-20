@@ -1,6 +1,8 @@
 # Copies the official base images listed in ci/base-images/Dockerfile
-# (PostgreSQL 16 and 17, Go, Alpine, Node.js) to our GHCR, so that CI and image
-# builds depend on no other registry. Nothing is built or changed: every image
+# (PostgreSQL 16 and 17, Go, Alpine, Node.js, BuildKit) to our GHCR, so that CI
+# and image builds depend on no other registry. Dependabot updates are copied by
+# base-image-sync.yml; this workflow is the manual way and re-checks the list
+# after every change on main. Nothing is built or changed: every image
 # index keeps its digest, with all architectures and attestations. The source
 # is mirror.gcr.io only; the script checks the digest and the build provenance
 # before copying and never replaces a published tag with other content.
@@ -17,6 +19,8 @@ on:
     branches: [main]
     paths:
       - ci/base-images/Dockerfile
+      - ci/base-images/policy
+      - .github/scripts/base-images-lib.sh
       - .github/scripts/mirror-base-images.sh
       - .github/workflows/mirror-base-images.yml
 

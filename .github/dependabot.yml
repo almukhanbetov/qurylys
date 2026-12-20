@@ -7,10 +7,10 @@ updates:
     schedule:
       interval: weekly
   # Base images: Dependabot watches the official images (through mirror.gcr.io)
-  # in the list that mirror-base-images.yml copies to GHCR. backend/Dockerfile,
-  # frontend/Dockerfile and ci.yml use only those GHCR copies, so an update PR is
-  # finished by hand: new GHCR tag, copy, then the pins (docs/deployment.md,
-  # section 11). Until then images-build fails on purpose.
+  # in the list ci/base-images/Dockerfile. Its pull request changes only a FROM
+  # line; base-image-sync.yml then checks the policy, copies the image to GHCR,
+  # verifies the copy, pins the references and starts CI (docs/deployment.md,
+  # section 11). Until the copy exists, registry-preflight stops CI on purpose.
   # The list is outside .github/ on purpose: Dependabot may change files under
   # .github/ only in the github-actions ecosystem (other ecosystems fail with
   # 400 "invalid or unauthorized changes" / dependency_file_not_supported).

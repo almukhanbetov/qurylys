@@ -1,0 +1,267 @@
+# Finishes a Dependabot update of the base-image list (ci/base-images/Dockerfile)
+# in this order, each step only after the previous one succeeded:
+#   plan    the pull request is a Dependabot update of the list and nothing else;
+#           the new versions are allowed by ci/base-images/policy; every
+#           changed image gets a free, immutable GHCR tag;
+#   mirror  the official images are checked (digest, provenance) and copied to
+#           GHCR, and every copy is read back in full (all platforms);
+#   sync    the copies are checked once more as CI will see them; only then
+#           the Dockerfiles, backend/.go-version and frontend/.nvmrc are pinned
+#           to them in one commit on the pull request, and the full ci workflow
+#           is started on that commit;
+#   report  a comment on the pull request with the result.
+# The pull request then waits for the owner. Nothing is merged or deployed here.
+#
+# Security. pull_request_target runs THIS file from main with a token that can
+# write, so it never runs code from the pull request: the pull request's list is
+# read with git show as data, every script, the policy and the allowed sources
+# come from main (at the commit "plan" recorded), and the pull request's files
+# are only edited and committed. Only open Dependabot pull requests from this
+# repository whose commits are all Dependabot's and which change nothing but
+# the list are processed. Each job has only the permissions it needs; there are
+# no secrets besides GITHUB_TOKEN. ci.yml is never edited (GITHUB_TOKEN may not
+# change workflow files): CI reads the references from the list.
+#
+# By hand (for example if the automatic run was skipped): Actions ->
+# base-image-sync -> Run workflow on main, with the pull request number.
+name: base-image-sync
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+    paths: [ci/base-images/Dockerfile]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Number of the Dependabot pull request to finish"
+        required: true
+        type: number
+
+permissions: {}
+
+concurrency:
+  group: base-image-sync-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: false
+
+env:
+  LIST: ci/base-images/Dockerfile
+
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      packages: read
+    outputs:
+      pr: ${{ steps.pr.outputs.pr }}
+      branch: ${{ steps.pr.outputs.branch }}
+      head: ${{ steps.pr.outputs.head }}
+      main: ${{ steps.pr.outputs.main }}
+      changed: ${{ steps.resolve.outputs.changed }}
+      changes: ${{ steps.resolve.outputs.changes }}
+      list: ${{ steps.resolve.outputs.list }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: trusted
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The pull request is a Dependabot update of the list only
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+          REPO: ${{ github.repository }}
+        run: |
+          [[ $PR =~ ^[0-9]+$ ]] || { echo "::error::bad pull request number"; exit 1; }
+          gh api "repos/$REPO/pulls/$PR" > "$RUNNER_TEMP/pr.json"
+          gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename' > "$RUNNER_TEMP/files"
+          gh api --paginate "repos/$REPO/pulls/$PR/commits" --jq '.[].author.login // "?"' > "$RUNNER_TEMP/authors"
+          python3 - "$RUNNER_TEMP/pr.json" "$REPO" <<'PY'
+          import json, re, sys
+          p, repo = json.load(open(sys.argv[1])), sys.argv[2]
+          checks = {
+              "open": p["state"] == "open",
+              "opened by Dependabot": p["user"]["login"] == "dependabot[bot]",
+              "branch of this repository": p["head"]["repo"]["full_name"] == repo,
+              "into main": p["base"]["ref"] == "main",
+              "branch name": re.fullmatch(r"dependabot/docker/ci/base-images/[A-Za-z0-9._/-]+", p["head"]["ref"]) is not None,
+          }
+          bad = [k for k, v in checks.items() if not v]
+          if bad:
+              sys.exit("::error::not a Dependabot base-image pull request: " + ", ".join(bad))
+          PY
+          head=$(jq -r .head.sha "$RUNNER_TEMP/pr.json")
+          branch=$(jq -r .head.ref "$RUNNER_TEMP/pr.json")
+          [[ $head =~ ^[0-9a-f]{40}$ ]] || { echo "::error::bad head"; exit 1; }
+          if [[ $(cat "$RUNNER_TEMP/files") != "$LIST" ]] || grep -qvx 'dependabot\[bot\]' "$RUNNER_TEMP/authors"; then
+            echo "::notice::#$PR changes more than $LIST or has commits by others (already synchronised or edited by hand): nothing to do"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -C trusted -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags origin "$head"
+          main=$(git -C trusted rev-parse HEAD)
+          git -C trusted merge-base --is-ancestor "$main" "$head" \
+            || { echo "::error::#$PR is behind main: comment '@dependabot rebase' on it, then run this again"; exit 1; }
+          { echo "pr=$PR"; echo "branch=$branch"; echo "head=$head"; echo "main=$main"; } >> "$GITHUB_OUTPUT"
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        if: steps.pr.outputs.skip != 'true'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Policy, sources and free GHCR tags
+        id: resolve
+        if: steps.pr.outputs.skip != 'true'
+        env:
+          HEAD_SHA: ${{ steps.pr.outputs.head }}
+          BASE_IMAGES_POLICY: trusted/ci/base-images/policy
+          BASE_IMAGES_NAMESPACE: ${{ github.repository_owner }}
+        run: |
+          # The pull request's list, read as data; nothing from the pull request runs.
+          git -C trusted show "$HEAD_SHA:$LIST" > "$RUNNER_TEMP/pr.list"
+          trusted/.github/scripts/resolve-base-images.sh "trusted/$LIST" "$RUNNER_TEMP/pr.list" "$RUNNER_TEMP/resolved.list" \
+            > "$RUNNER_TEMP/changes"
+          cat "$RUNNER_TEMP/changes"
+          if [[ -s $RUNNER_TEMP/changes ]]; then
+            {
+              echo "changed=true"
+              echo "list=$(base64 -w0 "$RUNNER_TEMP/resolved.list")"
+              echo "changes=$(base64 -w0 "$RUNNER_TEMP/changes")"
+            } >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::the list did not change: nothing to do"
+          fi
+
+  mirror:
+    needs: plan
+    if: needs.plan.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.main }}
+          persist-credentials: false
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check, copy and read back the images
+        env:
+          RESOLVED: ${{ needs.plan.outputs.list }}
+          BASE_IMAGES_POLICY: ci/base-images/policy
+        run: |
+          base64 -d <<< "$RESOLVED" > "$RUNNER_TEMP/resolved.list"
+          .github/scripts/mirror-base-images.sh "$RUNNER_TEMP/resolved.list" "${GITHUB_REPOSITORY_OWNER,,}"
+
+  sync:
+    needs: [plan, mirror]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      packages: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.main }}
+          path: trusted
+          persist-credentials: false
+      # The pull request's files, to edit and commit. Nothing in pr/ is run.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.head }}
+          path: pr
+          persist-credentials: false
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: The copies are in GHCR as CI will pull them
+        env:
+          RESOLVED: ${{ needs.plan.outputs.list }}
+          BASE_IMAGES_POLICY: ${{ github.workspace }}/trusted/ci/base-images/policy
+        run: |
+          base64 -d <<< "$RESOLVED" > "$RUNNER_TEMP/resolved.list"
+          trusted/.github/scripts/registry-preflight.sh "$RUNNER_TEMP/resolved.list"
+      - name: Pin the published references
+        env:
+          BASE_IMAGES_POLICY: ${{ github.workspace }}/trusted/ci/base-images/policy
+        run: |
+          trusted/.github/scripts/sync-base-image-pins.sh "trusted/$LIST" "$RUNNER_TEMP/resolved.list" pr
+          (cd pr && ../trusted/.github/scripts/check-image-sources.sh)
+      - name: Commit, push and start CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ needs.plan.outputs.branch }}
+          PR: ${{ needs.plan.outputs.pr }}
+          CHANGES: ${{ needs.plan.outputs.changes }}
+        run: |
+          cd pr
+          git add -- "$LIST" backend/Dockerfile frontend/Dockerfile backend/.go-version frontend/.nvmrc
+          [[ -z $(git status --porcelain --untracked-files=no -- . ':!'"$LIST" ':!backend/Dockerfile' ':!frontend/Dockerfile' ':!backend/.go-version' ':!frontend/.nvmrc') ]] \
+            || { echo "::error::unexpected changes"; git status; exit 1; }
+          {
+            echo "pin base images published in GHCR"
+            echo ""
+            echo "Copied and checked by base-image-sync (run $GITHUB_RUN_ID):"
+            base64 -d <<< "$CHANGES" | sed 's/^/  /'
+          } > "$RUNNER_TEMP/message"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -F "$RUNNER_TEMP/message"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          # Fast-forward only: if Dependabot pushed meanwhile, this fails and nothing is lost.
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:refs/heads/$BRANCH"
+          # A push made with GITHUB_TOKEN starts no workflow; a dispatch does.
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+          echo "Pinned and pushed $(git rev-parse --short HEAD) to $BRANCH; ci started." >> "$GITHUB_STEP_SUMMARY"
+
+  report:
+    needs: [plan, mirror, sync]
+    if: always() && needs.plan.result != 'skipped' && (needs.plan.outputs.changed == 'true' || needs.plan.result == 'failure')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+          PLAN: ${{ needs.plan.result }}
+          MIRROR: ${{ needs.mirror.result }}
+          SYNC: ${{ needs.sync.result }}
+          CHANGES: ${{ needs.plan.outputs.changes }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [[ $SYNC == success ]]; then
+            head="Base images copied to GHCR, checked and pinned; full CI started. Waiting for the owner's review."
+          elif [[ $PLAN == failure ]]; then
+            head="Not updated automatically: the pull request or the new version is outside the rules (policy, sources or branch). Decision for the owner."
+          else
+            head="Stopped: plan $PLAN, copy $MIRROR, pin $SYNC. Nothing was pinned to unpublished images."
+          fi
+          {
+            echo "**base-image-sync:** $head"
+            echo ""
+            if [[ -n $CHANGES ]]; then
+              echo '```'
+              base64 -d <<< "$CHANGES"
+              echo '```'
+            fi
+            echo "Run: $RUN"
+          } > "$RUNNER_TEMP/body"
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body"

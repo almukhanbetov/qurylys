@@ -5,97 +5,90 @@
 #
 #   mirror-base-images.sh <list> <namespace> [--check]
 #
+# The version policy is ci/base-images/policy next to the list, or the file
+# named by BASE_IMAGES_POLICY (base-image-sync.yml passes the one from main).
+#
 # For every image, before anything is written:
+#   - its version must be allowed by the policy, and its GHCR tag must be the
+#     upstream tag or the upstream tag with a rebuild date;
 #   - the source (mirror.gcr.io only) must serve exactly the pinned digest;
-#   - its build attestation (SLSA provenance) must name only the expected
-#     source repository, at full commit hashes;
+#   - its build attestation (SLSA provenance) must name the expected source
+#     repository (at a full commit hash, or for BuildKit at the release tag)
+#     and no repository the policy does not allow;
 #   - an existing GHCR tag must already hold the same digest (a published tag
 #     is never given other content).
-# --check stops there and writes nothing. Without it the image is copied and
-# the copy is checked again.
+# --check stops there and writes nothing. Without it the image is copied.
+# After copying, and for every copy already there, the GHCR index and every
+# manifest it lists (all platforms and attestations) are fetched by digest and
+# their bytes checked: an incomplete copy fails.
 set -euo pipefail
-
-die() { echo "::error::$*" >&2; exit 1; }
+# shellcheck source=base-images-lib.sh
+source "$(dirname "${BASH_SOURCE[0]}")/base-images-lib.sh"
 
 [[ $# -ge 2 && $# -le 3 ]] || die "usage: $0 <list> <namespace> [--check]"
 LIST=$1 NS=$2 CHECK=false
 [[ ${3:-} == --check ]] && CHECK=true
 [[ -z ${3:-} || $CHECK == true ]] || die "unknown option $3"
 [[ $NS =~ ^[a-z0-9-]+$ ]] || die "bad namespace '$NS'"
-[[ -r $LIST ]] || die "cannot read $LIST"
+POLICY=${BASE_IMAGES_POLICY:-$(dirname "$LIST")/policy}
 SUMMARY=${GITHUB_STEP_SUMMARY:-/dev/null}
 
-digest_of() { docker buildx imagetools inspect "$1" --format '{{.Manifest.Digest}}'; }
+entries=$(parse_list "$LIST") || exit 1
+# shellcheck disable=SC2046 # one word per stage
+check_stages "$POLICY" $(cut -d' ' -f1 <<< "$entries") || exit 1
 
 {
   echo "### Base images in GHCR"
   echo ""
-  echo "| GHCR image | digest | source | provenance | access |"
+  echo "| GHCR image | source | provenance | platforms | access |"
   echo "|---|---|---|---|---|"
 } >> "$SUMMARY"
 
 mirror_one() {
-  local target=$1 repo=$2 source=$3 tag=$4 digest=$5
-  local src="$source@$digest" dst="ghcr.io/$NS/$target"
-  echo "== $dst <- $source:$tag@$digest"
+  local stage=$1 pkg=$2 tag=$3 repo=$4 source=$5 up=$6 digest=$7
+  local src="$source@$digest" dst="ghcr.io/$NS/$pkg:$tag" got prov origin current platforms
+  echo "== $dst <- $source:$up@$digest"
 
-  local got
-  got=$(digest_of "$src") || die "$src is not available"
+  check_policy "$POLICY" "$stage" "$up"
+  got=$(tag_digest "$src") || exit 1
+  [[ -n $got ]] || die "$src is not available"
   [[ $got == "$digest" ]] || die "$src serves $got"
 
-  # Every source reference in the attestation must be the expected repository
-  # at a full commit hash; an attestation without any reference is refused.
-  local prov refs
   prov=$(docker buildx imagetools inspect "$src" --format '{{json .Provenance}}') \
     || die "$src: cannot read provenance"
-  refs=$(grep -oE '"https://github\.com/[^"]*\.git(#[^"]*)?"' <<< "$prov" | tr -d '"' | sed 's/#.*//' | sort -u)
-  [[ -n $refs ]] || die "$src: no source repository in provenance"
-  [[ $refs == "$repo" ]] || die "$src: provenance names $(tr '\n' ' ' <<< "$refs"), expected $repo"
-  local commits
-  commits=$(grep -oE "${repo//./\\.}#[0-9a-f]{40}" <<< "$prov" | sed 's/.*#//' | sort -u | cut -c1-12 | paste -sd ' ')
-  [[ -n $commits ]] || die "$src: provenance has no commit for $repo"
-  echo "   provenance: $repo @ $commits"
+  origin=$(check_provenance "$POLICY" "$stage" "$repo" "$up" "$prov") || exit 1
+  echo "   provenance: $repo @ $origin"
 
-  local current=""
-  if current=$(digest_of "$dst" 2>/dev/null); then
+  current=$(tag_digest "$dst") || exit 1
+  if [[ -n $current ]]; then
     [[ $current == "$digest" ]] || die "$dst already exists with another digest: $current"
     echo "   already in GHCR"
   elif [[ $CHECK == true ]]; then
     echo "   not in GHCR yet (check only, nothing copied)"
+    echo "| \`$dst@$digest\` | \`$source:$up\` | $repo @ $origin | not copied | - |" >> "$SUMMARY"
+    return
   else
-    docker buildx imagetools create -t "$dst" "$src"
-    got=$(digest_of "$dst") || die "$dst: cannot read the copy"
-    [[ $got == "$digest" ]] || die "$dst: copy has digest $got"
+    docker buildx imagetools create -t "$dst" "$src" || die "$dst: copy failed"
+    current=$(tag_digest "$dst") || exit 1
+    [[ $current == "$digest" ]] || die "$dst: the copy has digest '${current:-none}', expected $digest"
     echo "   copied"
   fi
 
-  local access="not published"
-  if [[ -n $current || $CHECK == false ]]; then
-    # Anonymous read: tells whether the package is public.
-    if DOCKER_CONFIG=$(mktemp -d) docker buildx imagetools inspect "$dst@$digest" > /dev/null 2>&1; then
-      access="public"
-    else
-      access="private"
-      echo "::warning::$dst is private: see docs/deployment.md, section 11"
-    fi
+  platforms=$(verify_copy "ghcr.io/$NS/$pkg" "$digest" "$dst") || exit 1
+  echo "   complete: $platforms"
+
+  # Anonymous read: tells whether the package is public.
+  local access="public"
+  if ! DOCKER_CONFIG=$(mktemp -d) docker buildx imagetools inspect "$dst@$digest" > /dev/null 2>&1; then
+    access="private"
+    echo "::warning::$dst is private: see docs/deployment.md, section 11"
   fi
-  echo "| \`$dst@$digest\` | \`$digest\` | \`$source:$tag\` | $repo @ $commits | $access |" >> "$SUMMARY"
+  echo "| \`$dst@$digest\` | \`$source:$up\` | $repo @ $origin | $platforms | $access |" >> "$SUMMARY"
 }
 
-target="" repo="" n=0
-while IFS= read -r line || [[ -n $line ]]; do
-  if [[ $line =~ ^#\ mirror:\ ([a-z0-9-]+:[A-Za-z0-9._-]+)\ (https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+\.git)$ ]]; then
-    [[ -z $target ]] || die "mirror line for $target has no FROM"
-    target=${BASH_REMATCH[1]} repo=${BASH_REMATCH[2]}
-    continue
-  fi
-  [[ $line =~ ^FROM ]] || continue
-  [[ -n $target ]] || die "FROM without a mirror line: $line"
-  [[ $line =~ ^FROM\ (mirror\.gcr\.io/library/[a-z0-9-]+):([A-Za-z0-9._-]+)@(sha256:[0-9a-f]{64})(\ AS\ [a-z0-9]+)?$ ]] \
-    || die "unexpected FROM (only mirror.gcr.io/library/<name>:<tag>@sha256:<digest>): $line"
-  mirror_one "$target" "$repo" "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}"
-  target="" n=$((n + 1))
-done < "$LIST"
-[[ -z $target ]] || die "mirror line for $target has no FROM"
-(( n > 0 )) || die "no images in $LIST"
+n=0
+while read -r stage pkg tag repo source up digest; do
+  mirror_one "$stage" "$pkg" "$tag" "$repo" "$source" "$up" "$digest"
+  n=$((n + 1))
+done <<< "$entries"
 echo "$n images OK"

@@ -2,11 +2,17 @@
 #
 #   pull_request       -> checks only (no secrets; GITHUB_TOKEN may only read
 #                         packages, to pull our base images from GHCR)
+#   registry-preflight runs first: it proves that every base image of
+#   ci/base-images/Dockerfile is published in GHCR as pinned and hands the
+#   checked references to the jobs that pull PostgreSQL or BuildKit.
 #   flutter, flutter-integration check the mobile app (flutter/); they do not
 #   gate publish or deploy, which ship only the backend and frontend images.
 #   push to main       -> checks -> publish backend/frontend images to GHCR
 #   workflow_dispatch  -> checks -> publish -> (deploy=true) production deploy
-#                         of exactly this revision, using the digests built here
+#                         of exactly this revision, using the digests built here.
+#                         On a branch other than main: checks and images-build
+#                         only (base-image-sync.yml starts it after pinning a
+#                         base-image update).
 #
 # Third-party actions are pinned to full commit SHAs (the tag is in the comment);
 # Dependabot (.github/dependabot.yml) proposes updates.
@@ -34,27 +40,55 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # Keep in sync with backend/Dockerfile (qurylys-golang:1.27.4-alpine3.24).
-  GO_VERSION: "1.27.4"
   # Same Flutter as flutter/README.md (3.44.0 stable, Dart 3.12, revision
   # 559ffa3f75); SHA-256 of the archive from releases_linux.json.
   FLUTTER_VERSION: "3.44.0"
   FLUTTER_SHA256: e1ec95e6c550458a34de93580cb85dac24da0e9bedb9bb42811f050ac5a0c7d5
   BACKEND_IMAGE: ghcr.io/almukhanbetov/qurylys-backend
   FRONTEND_IMAGE: ghcr.io/almukhanbetov/qurylys-frontend
-  # BuildKit for image builds: our copy of the official moby/buildkit, made by
-  # mirror-buildkit.yml. Update and rollback: docs/deployment.md, section 11.
-  BUILDKIT_IMAGE: ghcr.io/almukhanbetov/qurylys-buildkit:v0.35.2@sha256:806a47f64ca083ba5729962932a9a5221cce2caf09948e20e671161835091f0c
   # Every image CI uses comes from our GHCR (docs/deployment.md, section 11).
-  # PostgreSQL, Go, Alpine and Node.js are unchanged copies of the official
-  # images with the same digests, made by mirror-base-images.yml from
-  # ci/base-images/Dockerfile. images-build checks that nothing else is used.
+  # PostgreSQL, Go, Alpine, Node.js and BuildKit are unchanged copies of the
+  # official images with the same digests, listed in ci/base-images/Dockerfile
+  # (versions and digests are written down only there). Go and Node.js for the
+  # test jobs: backend/.go-version and frontend/.nvmrc, the same versions.
 
 jobs:
+  # Before anything pulls a base image: the list, the Dockerfiles and this file
+  # agree, and every listed image is in GHCR with its exact digest and a
+  # linux/amd64 image. A missing copy fails here with the way to fix it,
+  # instead of "manifest unknown" in a service container.
+  registry-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      postgres16: ${{ steps.preflight.outputs.postgres16 }}
+      postgres17: ${{ steps.preflight.outputs.postgres17 }}
+      buildkit: ${{ steps.preflight.outputs.buildkit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Base-image scripts (self-test)
+        run: .github/scripts/tests/base-images-test.sh
+      - name: Images come only from our GHCR
+        run: .github/scripts/check-image-sources.sh
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Base images are published in GHCR
+        id: preflight
+        run: .github/scripts/registry-preflight.sh
+
   backend:
     name: backend (${{ matrix.db.name }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    needs: [registry-preflight]
     # packages: read lets GITHUB_TOKEN pull the PostgreSQL image from GHCR.
     permissions:
       contents: read
@@ -65,11 +99,11 @@ jobs:
         db:
           # Production: system PostgreSQL 16 on Ubuntu, libc provider, C.UTF-8 (glibc).
           - name: pg16-libc-c-utf8
-            image: ghcr.io/almukhanbetov/qurylys-postgres:16.16-trixie@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
+            image: ${{ needs.registry-preflight.outputs.postgres16 }}
             initdb: --encoding=UTF8 --locale-provider=libc --locale=C.UTF-8
           # Local development stack (compose.yml): PostgreSQL 17, builtin provider.
           - name: pg17-builtin
-            image: ghcr.io/almukhanbetov/qurylys-postgres:17.11-alpine3.24@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73
+            image: ${{ needs.registry-preflight.outputs.postgres17 }}
             initdb: --encoding=UTF8 --locale-provider=builtin --builtin-locale=C.UTF-8
     services:
       postgres:
@@ -97,7 +131,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: ${{ env.GO_VERSION }}
+          go-version-file: backend/.go-version
           cache-dependency-path: backend/go.sum
       - name: gofmt
         run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
@@ -165,6 +199,7 @@ jobs:
   flutter-integration:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    needs: [registry-preflight]
     # packages: read lets GITHUB_TOKEN pull the PostgreSQL image from GHCR.
     permissions:
       contents: read
@@ -172,7 +207,7 @@ jobs:
     services:
       postgres:
         # Same image as backend (pg16-libc-c-utf8).
-        image: ghcr.io/almukhanbetov/qurylys-postgres:16.16-trixie@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
+        image: ${{ needs.registry-preflight.outputs.postgres16 }}
         credentials:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
@@ -198,7 +233,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: ${{ env.GO_VERSION }}
+          go-version-file: backend/.go-version
           cache-dependency-path: backend/go.sum
       - name: Install Flutter ${{ env.FLUTTER_VERSION }}
         run: .github/scripts/install-flutter.sh
@@ -237,11 +272,12 @@ jobs:
         if: failure()
         run: tail -n 200 "$RUNNER_TEMP/api.log"
 
-  # Pull requests: make sure both images still build. Nothing is pushed: the
-  # token can only read packages (base images from GHCR).
+  # Pull requests (and runs started on a branch other than main): make sure both
+  # images still build. Nothing is pushed: the token can only read packages
+  # (base images from GHCR).
   images-build:
-    if: github.event_name == 'pull_request'
-    needs: [backend, frontend]
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
+    needs: [registry-preflight, backend, frontend]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -260,7 +296,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
         with:
-          driver-opts: image=${{ env.BUILDKIT_IMAGE }}
+          driver-opts: image=${{ needs.registry-preflight.outputs.buildkit }}
       - name: Build backend (no push)
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -278,7 +314,7 @@ jobs:
   publish:
     # Only trusted code from main reaches the registry.
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [backend, frontend]
+    needs: [registry-preflight, backend, frontend]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -299,7 +335,7 @@ jobs:
           echo "version=$v" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
         with:
-          driver-opts: image=${{ env.BUILDKIT_IMAGE }}
+          driver-opts: image=${{ needs.registry-preflight.outputs.buildkit }}
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io

@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""A stand-in for `docker buildx imagetools` over a registry kept in files,
+for .github/scripts/tests/base-images-test.sh. Nothing leaves the machine.
+
+State in $FAKE_REGISTRY:
+  blobs/<repo>/<hex>   manifest bytes (the digest is their SHA-256)
+  tags/<repo>/<tag>    the digest a tag points to
+  prov/<hex>.json      provenance of an image index
+<repo> is the repository with "/" replaced by "_".
+Failure switches: FAKE_CREATE_FAIL=1 (the copy fails), FAKE_PARTIAL=1 (the copy
+writes the index but not the manifests it lists), FAKE_INSPECT_FAIL=<prefix>
+(reading references with that prefix fails as on a network error).
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(os.environ["FAKE_REGISTRY"])
+
+
+def split(ref):
+    digest = None
+    if "@" in ref:
+        ref, digest = ref.split("@", 1)
+    tag = None
+    slash = ref.rfind("/")
+    colon = ref.rfind(":")
+    if colon > slash:
+        ref, tag = ref[:colon], ref[colon + 1:]
+    return ref.replace("/", "_"), tag, digest
+
+
+def resolve(ref):
+    repo, tag, digest = split(ref)
+    if digest is None:
+        t = ROOT / "tags" / repo / (tag or "latest")
+        if not t.exists():
+            return repo, None
+        digest = t.read_text().strip()
+    if not (ROOT / "blobs" / repo / digest.split(":")[1]).exists():
+        return repo, None
+    return repo, digest
+
+
+def blob(repo, digest):
+    return (ROOT / "blobs" / repo / digest.split(":")[1]).read_bytes()
+
+
+def fail(msg):
+    print(f"ERROR: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+
+args = sys.argv[1:]
+if args[:2] != ["buildx", "imagetools"]:
+    fail(f"fake docker: unsupported {args}")
+cmd, rest = args[2], args[3:]
+
+if cmd == "inspect":
+    raw = "--raw" in rest
+    fmt = None
+    if "--format" in rest:
+        fmt = rest[rest.index("--format") + 1]
+    refs = [a for a in rest if not a.startswith("--") and a != fmt]
+    if os.environ.get("FAKE_INSPECT_FAIL") and refs[0].startswith(os.environ["FAKE_INSPECT_FAIL"]):
+        fail("failed to do request: dial tcp: i/o timeout")
+    repo, digest = resolve(refs[0])
+    if digest is None:
+        fail(f"{refs[0]}: not found")
+    if raw:
+        sys.stdout.buffer.write(blob(repo, digest))
+    elif fmt == "{{.Manifest.Digest}}":
+        print(digest)
+    elif fmt == "{{json .Provenance}}":
+        p = ROOT / "prov" / (digest.split(":")[1] + ".json")
+        if not p.exists():
+            fail("cannot read provenance")
+        print(p.read_text())
+    else:
+        print(f"Name: {refs[0]}\nDigest: {digest}")
+elif cmd == "create":
+    dst = rest[rest.index("-t") + 1]
+    src = [a for a in rest if a not in ("-t", dst)][0]
+    if os.environ.get("FAKE_CREATE_FAIL") == "1":
+        fail("failed to push: 500 Internal Server Error")
+    srepo, digest = resolve(src)
+    if digest is None:
+        fail(f"{src}: not found")
+    drepo, dtag, _ = split(dst)
+    index = blob(srepo, digest)
+    (ROOT / "blobs" / drepo).mkdir(parents=True, exist_ok=True)
+    (ROOT / "blobs" / drepo / digest.split(":")[1]).write_bytes(index)
+    if os.environ.get("FAKE_PARTIAL") != "1":
+        for m in json.loads(index).get("manifests", []):
+            (ROOT / "blobs" / drepo / m["digest"].split(":")[1]).write_bytes(blob(srepo, m["digest"]))
+    (ROOT / "tags" / drepo).mkdir(parents=True, exist_ok=True)
+    (ROOT / "tags" / drepo / dtag).write_text(digest)
+else:
+    fail(f"fake docker: unsupported {cmd}")
