@@ -11,7 +11,10 @@ updates:
   # frontend/Dockerfile and ci.yml use only those GHCR copies, so an update PR is
   # finished by hand: new GHCR tag, copy, then the pins (docs/deployment.md,
   # section 11). Until then images-build fails on purpose.
+  # The list is outside .github/ on purpose: Dependabot may change files under
+  # .github/ only in the github-actions ecosystem (other ecosystems fail with
+  # 400 "invalid or unauthorized changes" / dependency_file_not_supported).
   - package-ecosystem: docker
-    directory: /.github/base-images
+    directory: /ci/base-images
     schedule:
       interval: weekly

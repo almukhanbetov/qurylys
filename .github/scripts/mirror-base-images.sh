@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies the official base images listed in .github/base-images/Dockerfile to
+# Copies the official base images listed in ci/base-images/Dockerfile to
 # GHCR without changes: the image index keeps its digest, with all
 # architectures and build attestations.
 #

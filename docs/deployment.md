@@ -388,18 +388,18 @@ printf '%s' "$P" | docker compose --env-file state/current.env -f compose.prod.y
 | `qurylys-buildkit` | `v0.35.2` | `sha256:806a47f6…091f0c` | `moby/buildkit` | `github.com/moby/buildkit` | CI: `images-build`, `publish` |
 | `qurylys-backend`, `qurylys-frontend` | SHA коммита | см. Summary `publish` | собираются в CI | этот репозиторий | production |
 
-Полные суммы — в [.github/base-images/Dockerfile](../.github/base-images/Dockerfile) и `ci.yml`. Параметры PostgreSQL в CI не менялись: PostgreSQL 16 — `--locale-provider=libc --locale=C.UTF-8` (как production), PostgreSQL 17 — `--locale-provider=builtin --builtin-locale=C.UTF-8` (как `compose.yml`).
+Полные суммы — в [ci/base-images/Dockerfile](../ci/base-images/Dockerfile) и `ci.yml`. Параметры PostgreSQL в CI не менялись: PostgreSQL 16 — `--locale-provider=libc --locale=C.UTF-8` (как production), PostgreSQL 17 — `--locale-provider=builtin --builtin-locale=C.UTF-8` (как `compose.yml`).
 
 **Как это устроено.**
 
-- Базовые образы — неизменённые копии официальных: индекс образа копируется целиком (`docker buildx imagetools create`), без пересборки, поэтому digest совпадает с официальным. Копирует workflow `mirror-base-images` по списку [.github/base-images/Dockerfile](../.github/base-images/Dockerfile) (скрипт `.github/scripts/mirror-base-images.sh`). Источник — только `mirror.gcr.io` (публичный кэш Docker Hub от Google). Перед копированием скрипт проверяет, что источник отдаёт ровно закреплённый digest, а запись о сборке (SLSA provenance) называет только ожидаемый репозиторий. Опубликованный тег никогда не получает другое содержимое.
+- Базовые образы — неизменённые копии официальных: индекс образа копируется целиком (`docker buildx imagetools create`), без пересборки, поэтому digest совпадает с официальным. Копирует workflow `mirror-base-images` по списку [ci/base-images/Dockerfile](../ci/base-images/Dockerfile) (скрипт `.github/scripts/mirror-base-images.sh`). Источник — только `mirror.gcr.io` (публичный кэш Docker Hub от Google). Перед копированием скрипт проверяет, что источник отдаёт ровно закреплённый digest, а запись о сборке (SLSA provenance) называет только ожидаемый репозиторий. Опубликованный тег никогда не получает другое содержимое.
 - BuildKit копирует отдельный workflow `mirror-buildkit` (см. ниже).
 - CI получает PostgreSQL как service container с `credentials` через `GITHUB_TOKEN`; у джобов `backend`, `flutter-integration` и `images-build` есть только `packages: read`, у `publish` и `mirror-*` — `packages: write`. Секретов в коде нет.
 - Шаг `Images come only from our GHCR` в `images-build` (`.github/scripts/check-image-sources.sh`) не пропускает в `ci.yml` и Dockerfile образ не из `ghcr.io/almukhanbetov`, без digest или отсутствующий в списке копирования, а также любое упоминание `public.ecr.aws`, `docker.io` или `mirror.gcr.io`.
 - Пакеты базовых образов публичные: в них только официальные образы без данных и секретов проекта. `qurylys-backend` и `qurylys-frontend` — по-прежнему с прежней видимостью. Если пакет базового образа окажется приватным, CI всё равно работает (чтение через `GITHUB_TOKEN`): в настройках пакета у репозитория `qurylys` должен быть доступ (Package settings → Manage Actions access).
 - Вне CI пока остаются Docker Hub: `deploy/bin/rehearse-migration.sh` (тот же digest PostgreSQL 16) и локальный `compose.yml` — отдельная задача.
 
-**Обновление базового образа.** Dependabot раз в неделю сверяет список `.github/base-images/Dockerfile` с официальными образами (через `mirror.gcr.io`) и открывает PR с новым digest. Такой PR сам по себе не проходит `images-build` — это намеренно. Довести его до конца:
+**Обновление базового образа.** Dependabot раз в неделю сверяет список `ci/base-images/Dockerfile` с официальными образами (через `mirror.gcr.io`) и открывает PR с новым digest. Такой PR сам по себе не проходит `images-build` — это намеренно. Список лежит вне `.github/`: файлы в `.github/` Dependabot может менять только для экосистемы `github-actions`, для `docker` GitHub отклоняет PR (`400 … invalid or unauthorized changes`, в журнале — `dependency_file_not_supported`). Довести PR до конца:
 
 1. Проверить, что изменилось (версия, release notes). Если версия та же, а digest новый — это пересборка образа (обновлённая база ОС).
 2. В ветке PR в строке `# mirror:` над изменённым `FROM` указать новый тег GHCR. Если точная версия не изменилась, добавить суффикс даты пересборки (например, `16.16-trixie-20261220`): старый тег нельзя занимать другим содержимым.
@@ -417,7 +417,7 @@ docker buildx imagetools inspect mirror.gcr.io/library/<имя>@<digest> --forma
 Проверить список без записи в GHCR (локально, нужен только Docker):
 
 ```bash
-.github/scripts/mirror-base-images.sh .github/base-images/Dockerfile almukhanbetov --check
+.github/scripts/mirror-base-images.sh ci/base-images/Dockerfile almukhanbetov --check
 .github/scripts/check-image-sources.sh
 ```
 
