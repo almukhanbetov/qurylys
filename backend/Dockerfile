@@ -1,6 +1,6 @@
 # One image, four binaries: api (default), migrate, seed, admin.
 # Base images: unchanged copies of the official images in our GHCR, pinned by
-# digest (.github/base-images/Dockerfile, docs/deployment.md section 11).
+# digest (ci/base-images/Dockerfile, docs/deployment.md section 11).
 # Go must stay in sync with .github/workflows/ci.yml (GO_VERSION).
 FROM ghcr.io/almukhanbetov/qurylys-golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 WORKDIR /src

@@ -9,7 +9,8 @@
 # a new digest needs a new tag. The provenance repository is the only source
 # repository allowed in the image's build attestation.
 #
-# Update and rollback: docs/deployment.md, section 11.
+# Kept outside .github/: Dependabot may not change files there for the docker
+# ecosystem. Update and rollback: docs/deployment.md, section 11.
 
 # PostgreSQL 16.16 (Debian trixie, libc): production-like CI database.
 # mirror: qurylys-postgres:16.16-trixie https://github.com/docker-library/postgres.git

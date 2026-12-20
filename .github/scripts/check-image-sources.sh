@@ -5,11 +5,11 @@
 #   - every FROM (except earlier build stages) and every image: is
 #     ghcr.io/almukhanbetov/qurylys-<name>:<tag>@sha256:<digest>;
 #   - every base image is one that mirror-base-images.yml copies
-#     (.github/base-images/Dockerfile), with the same tag and digest.
+#     (ci/base-images/Dockerfile), with the same tag and digest.
 # Run from the repository root.
 set -euo pipefail
 
-LIST=.github/base-images/Dockerfile
+LIST=ci/base-images/Dockerfile
 DOCKERFILES=(backend/Dockerfile frontend/Dockerfile)
 WORKFLOW=.github/workflows/ci.yml
 REF='ghcr\.io/almukhanbetov/qurylys-[a-z0-9-]+:[A-Za-z0-9._-]+@sha256:[0-9a-f]{64}'

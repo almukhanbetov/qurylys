@@ -1,4 +1,4 @@
-# Copies the official base images listed in .github/base-images/Dockerfile
+# Copies the official base images listed in ci/base-images/Dockerfile
 # (PostgreSQL 16 and 17, Go, Alpine, Node.js) to our GHCR, so that CI and image
 # builds depend on no other registry. Nothing is built or changed: every image
 # index keeps its digest, with all architectures and attestations. The source
@@ -11,13 +11,12 @@ name: mirror-base-images
 
 on:
   workflow_dispatch:
-  # A change to the list copies the new images. Main gets it only through a
-  # reviewed pull request; the first copy is made by the push of the branch
-  # that adds this file ("Run workflow" appears only once it is on main).
+  # A change to the list on main copies the new images (main gets it only
+  # through a reviewed pull request). For a pull request branch: "Run workflow".
   push:
-    branches: [main, ci/ghcr-base-images]
+    branches: [main]
     paths:
-      - .github/base-images/Dockerfile
+      - ci/base-images/Dockerfile
       - .github/scripts/mirror-base-images.sh
       - .github/workflows/mirror-base-images.yml
 
@@ -45,4 +44,4 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Check and copy
-        run: .github/scripts/mirror-base-images.sh .github/base-images/Dockerfile "${GITHUB_REPOSITORY_OWNER,,}"
+        run: .github/scripts/mirror-base-images.sh ci/base-images/Dockerfile "${GITHUB_REPOSITORY_OWNER,,}"

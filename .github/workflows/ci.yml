@@ -48,7 +48,7 @@ env:
   # Every image CI uses comes from our GHCR (docs/deployment.md, section 11).
   # PostgreSQL, Go, Alpine and Node.js are unchanged copies of the official
   # images with the same digests, made by mirror-base-images.yml from
-  # .github/base-images/Dockerfile. images-build checks that nothing else is used.
+  # ci/base-images/Dockerfile. images-build checks that nothing else is used.
 
 jobs:
   backend:
