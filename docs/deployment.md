@@ -374,16 +374,58 @@ read -rsp 'Password: ' P; echo
 printf '%s' "$P" | docker compose --env-file state/current.env -f compose.prod.yml exec -T api admin create -contact <EMAIL> -name "<ФИО>"; unset P
 ```
 
-## 11. Образы для CI и обновление BuildKit
+## 11. Реестр образов: только GHCR
 
-CI не скачивает образы с Docker Hub:
+Единственный реестр образов для CI/CD — GHCR (`ghcr.io/almukhanbetov`). Обычные прогоны CI и сборка образов не обращаются к Amazon ECR Public и Docker Hub (решение заказчика от 20.12.2026: оба реестра отказывали раннерам с `429 Too Many Requests`).
 
-| Образ | Откуда |
-|---|---|
-| `postgres`, `golang`, `alpine`, `node` | Amazon ECR Public, `public.ecr.aws/docker/library/…` |
-| BuildKit (собирает образы в `images-build` и `publish`) | `ghcr.io/almukhanbetov/qurylys-buildkit` — копия официального `moby/buildkit` без изменений |
+| Пакет GHCR | Тег | Digest | Официальный образ | Происхождение (provenance) | Где используется |
+|---|---|---|---|---|---|
+| `qurylys-postgres` | `16.16-trixie` | `sha256:3950ad7c…0382f` | `postgres:16` (Debian trixie, libc) | `github.com/docker-library/postgres` | CI: `backend (pg16-libc-c-utf8)`, `flutter-integration` |
+| `qurylys-postgres` | `17.11-alpine3.24` | `sha256:18cfe3ef…d73` | `postgres:17-alpine` | `github.com/docker-library/postgres` | CI: `backend (pg17-builtin)` |
+| `qurylys-golang` | `1.27.4-alpine3.24` | `sha256:70bd7dde…b280` | `golang:1.27-alpine3.24` | `github.com/docker-library/golang` | `backend/Dockerfile` (сборка) |
+| `qurylys-alpine` | `3.24.4` | `sha256:f59abe65…71bf` | `alpine:3.24` | `github.com/alpinelinux/docker-alpine` | `backend/Dockerfile` (запуск) |
+| `qurylys-node` | `26.13.1-alpine3.24` | `sha256:6bd9ab43…ffb5` | `node:26-alpine3.24` | `github.com/nodejs/docker-node` | `frontend/Dockerfile` |
+| `qurylys-buildkit` | `v0.35.2` | `sha256:806a47f6…091f0c` | `moby/buildkit` | `github.com/moby/buildkit` | CI: `images-build`, `publish` |
+| `qurylys-backend`, `qurylys-frontend` | SHA коммита | см. Summary `publish` | собираются в CI | этот репозиторий | production |
 
-Все образы закреплены по SHA-256. Копию BuildKit делает workflow `mirror-buildkit`: он запускается вручную, проверяет сумму и не заменяет уже опубликованную версию другим содержимым. Пакет должен быть публичным: job `images-build` работает без доступа к реестру.
+Полные суммы — в [.github/base-images/Dockerfile](../.github/base-images/Dockerfile) и `ci.yml`. Параметры PostgreSQL в CI не менялись: PostgreSQL 16 — `--locale-provider=libc --locale=C.UTF-8` (как production), PostgreSQL 17 — `--locale-provider=builtin --builtin-locale=C.UTF-8` (как `compose.yml`).
+
+**Как это устроено.**
+
+- Базовые образы — неизменённые копии официальных: индекс образа копируется целиком (`docker buildx imagetools create`), без пересборки, поэтому digest совпадает с официальным. Копирует workflow `mirror-base-images` по списку [.github/base-images/Dockerfile](../.github/base-images/Dockerfile) (скрипт `.github/scripts/mirror-base-images.sh`). Источник — только `mirror.gcr.io` (публичный кэш Docker Hub от Google). Перед копированием скрипт проверяет, что источник отдаёт ровно закреплённый digest, а запись о сборке (SLSA provenance) называет только ожидаемый репозиторий. Опубликованный тег никогда не получает другое содержимое.
+- BuildKit копирует отдельный workflow `mirror-buildkit` (см. ниже).
+- CI получает PostgreSQL как service container с `credentials` через `GITHUB_TOKEN`; у джобов `backend`, `flutter-integration` и `images-build` есть только `packages: read`, у `publish` и `mirror-*` — `packages: write`. Секретов в коде нет.
+- Шаг `Images come only from our GHCR` в `images-build` (`.github/scripts/check-image-sources.sh`) не пропускает в `ci.yml` и Dockerfile образ не из `ghcr.io/almukhanbetov`, без digest или отсутствующий в списке копирования, а также любое упоминание `public.ecr.aws`, `docker.io` или `mirror.gcr.io`.
+- Пакеты базовых образов публичные: в них только официальные образы без данных и секретов проекта. `qurylys-backend` и `qurylys-frontend` — по-прежнему с прежней видимостью. Если пакет базового образа окажется приватным, CI всё равно работает (чтение через `GITHUB_TOKEN`): в настройках пакета у репозитория `qurylys` должен быть доступ (Package settings → Manage Actions access).
+- Вне CI пока остаются Docker Hub: `deploy/bin/rehearse-migration.sh` (тот же digest PostgreSQL 16) и локальный `compose.yml` — отдельная задача.
+
+**Обновление базового образа.** Dependabot раз в неделю сверяет список `.github/base-images/Dockerfile` с официальными образами (через `mirror.gcr.io`) и открывает PR с новым digest. Такой PR сам по себе не проходит `images-build` — это намеренно. Довести его до конца:
+
+1. Проверить, что изменилось (версия, release notes). Если версия та же, а digest новый — это пересборка образа (обновлённая база ОС).
+2. В ветке PR в строке `# mirror:` над изменённым `FROM` указать новый тег GHCR. Если точная версия не изменилась, добавить суффикс даты пересборки (например, `16.16-trixie-20261220`): старый тег нельзя занимать другим содержимым.
+3. GitHub → Actions → **mirror-base-images** → **Run workflow** → эта ветка. Дождаться зелёного результата; в Summary — копии, digest, коммит provenance, доступ.
+4. Новый пакет (если создан впервые) сделать публичным: Package settings → Change visibility → Public.
+5. Заменить ссылку на образ в `ci.yml` или Dockerfile на новый тег и digest, обновить таблицу выше. **Re-run** CI.
+
+Добавить новый образ — то же самое: строка `# mirror: <пакет>:<тег> <репозиторий provenance>` и `FROM mirror.gcr.io/library/<имя>:<тег>@<digest>`. Репозиторий берётся из provenance официального образа:
+
+```bash
+docker buildx imagetools inspect mirror.gcr.io/library/<имя>@<digest> --format '{{json .Provenance}}' \
+  | grep -oE 'https://github.com/[^"#]+\.git' | sort -u
+```
+
+Проверить список без записи в GHCR (локально, нужен только Docker):
+
+```bash
+.github/scripts/mirror-base-images.sh .github/base-images/Dockerfile almukhanbetov --check
+.github/scripts/check-image-sources.sh
+```
+
+**Откат базового образа.** Вернуть прежние тег и digest в `ci.yml` или Dockerfile через PR. Копировать заново не нужно: старые версии остаются в пакетах, поэтому не удаляйте их.
+
+**Если mirror.gcr.io не отдаёт нужный образ** — остановиться и согласовать другой источник с заказчиком. Docker Hub и Amazon ECR Public без отдельного согласования не использовать.
+
+### Обновление BuildKit
 
 **Когда обновлять.** Раз в квартал и при уязвимости уровня high или critical в [GitHub Security Advisories BuildKit](https://github.com/moby/buildkit/security/advisories). Автоматического обновления нет; Dependabot за этим образом не следит.
 
@@ -391,12 +433,12 @@ CI не скачивает образы с Docker Hub:
 
 1. Выбрать стабильную версию в [релизах BuildKit](https://github.com/moby/buildkit/releases), прочитать изменения. Получить сумму и сверить источник сборки (должен быть `https://github.com/moby/buildkit.git#refs/tags/<версия>`):
    ```bash
-   docker buildx imagetools inspect moby/buildkit:<версия> --format '{{.Manifest.Digest}}'
-   docker buildx imagetools inspect moby/buildkit:<версия> --format '{{json .Provenance}}' \
+   docker buildx imagetools inspect mirror.gcr.io/moby/buildkit:<версия> --format '{{.Manifest.Digest}}'
+   docker buildx imagetools inspect mirror.gcr.io/moby/buildkit:<версия> --format '{{json .Provenance}}' \
      | grep -o 'https://github.com/moby/buildkit.git#refs/tags/[^"]*' | sort -u
    ```
 2. В новой ветке изменить `BUILDKIT_VERSION` и `BUILDKIT_DIGEST` в `.github/workflows/mirror-buildkit.yml` и `BUILDKIT_IMAGE` в `.github/workflows/ci.yml`. Отправить ветку.
-3. GitHub → Actions → **mirror-buildkit** → **Run workflow** → выбрать эту ветку. Дождаться зелёного результата.
+3. GitHub → Actions → **mirror-buildkit** → **Run workflow** → выбрать эту ветку. Дождаться зелёного результата. (Workflow сначала пробует Docker Hub, затем `mirror.gcr.io`; перевод на один `mirror.gcr.io` — вместе со следующим обновлением.)
 4. Открыть PR. Job `images-build` соберёт оба образа новой версией. Если он запустился раньше копирования — **Re-run failed jobs**.
 
 **Откат.** Вернуть прежнее значение `BUILDKIT_IMAGE` в `ci.yml` (и версию с суммой в `mirror-buildkit.yml`) через PR. Копировать заново не нужно: старые версии остаются в пакете, поэтому не удаляйте их.

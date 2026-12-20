@@ -1,4 +1,14 @@
-# Текущая задача: кабинет SA, этап 4 — перенос на VPS
+# Текущая задача: CI — образы только из GHCR
+
+Состояние на 20.12.2026. Ветка `ci/ghcr-base-images`. Причина: ручной запуск `ci` на `main` (8f2335f, deploy=true) упал в `backend (pg17-builtin)` — Amazon ECR Public не отдал PostgreSQL (`429 Too Many Requests`); Docker Hub отвечал так же. Решение заказчика: GHCR — единый реестр образов CI/CD.
+
+Сделано: workflow `mirror-base-images` копирует пять официальных базовых образов (PostgreSQL 16.16 и 17.11, Go 1.27.4, Alpine 3.24.4, Node.js 26.13.1) из `mirror.gcr.io` в GHCR с теми же digest и проверкой provenance; `ci.yml` и Dockerfile backend/frontend берут образы только из GHCR (`GITHUB_TOKEN`, `packages: read`); `images-build` проверяет источники образов (`check-image-sources.sh`); Dependabot следит за списком `.github/base-images/Dockerfile`. Порядок — [deployment.md](deployment.md), раздел 11. Бизнес-логика, Flutter, интерфейс, миграции и VPS не менялись.
+
+**Следующий шаг:** PR из `ci/ghcr-base-images`, все шесть проверок зелёные → слияние и затем повтор этапа 4 кабинета SA (ниже) — только по отдельному разрешению заказчика. Предыдущий запуск с deploy=true не перезапускать. Отдельная задача: `deploy/bin/rehearse-migration.sh` и локальный `compose.yml` тоже перевести на GHCR.
+
+---
+
+# Задача: кабинет SA, этап 4 — перенос на VPS (ждёт исправления CI)
 
 Состояние на 20.12.2026. Этапы 1–3 кабинета суперадминистратора SA приняты заказчиком (ветка `feature/super-admin`, PR в `main`). Решения — [decisions/super-admin.md](decisions/super-admin.md), этап 3 — [plans/sa-stage-3.md](plans/sa-stage-3.md). Production: схема 18, нужны миграции 00019 (роль `admin` → `sa`, MFA-сессии) и 00020 (индексы журнала).
 

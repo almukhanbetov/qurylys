@@ -1,7 +1,8 @@
 # One image, four binaries: api (default), migrate, seed, admin.
-# Base images are pinned by digest; Dependabot (docker ecosystem) proposes updates.
+# Base images: unchanged copies of the official images in our GHCR, pinned by
+# digest (.github/base-images/Dockerfile, docs/deployment.md section 11).
 # Go must stay in sync with .github/workflows/ci.yml (GO_VERSION).
-FROM public.ecr.aws/docker/library/golang:1.27-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
+FROM ghcr.io/almukhanbetov/qurylys-golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 WORKDIR /src
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local
 
@@ -15,7 +16,7 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
     go build -trimpath -ldflags="-s -w" -o /out/seed ./cmd/seed && \
     go build -trimpath -ldflags="-s -w" -o /out/admin ./cmd/admin
 
-FROM public.ecr.aws/docker/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM ghcr.io/almukhanbetov/qurylys-alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 # ca-certificates: outgoing TLS; tzdata: Asia/Almaty etc.; busybox wget is used by the healthcheck.
 RUN apk add --no-cache ca-certificates tzdata && \
     addgroup -S -g 10001 app && adduser -S -D -H -u 10001 -G app app

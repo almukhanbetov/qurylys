@@ -6,7 +6,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  # Base images: Dependabot watches the official images (through mirror.gcr.io)
+  # in the list that mirror-base-images.yml copies to GHCR. backend/Dockerfile,
+  # frontend/Dockerfile and ci.yml use only those GHCR copies, so an update PR is
+  # finished by hand: new GHCR tag, copy, then the pins (docs/deployment.md,
+  # section 11). Until then images-build fails on purpose.
   - package-ecosystem: docker
-    directories: [/backend, /frontend]
+    directory: /.github/base-images
     schedule:
       interval: weekly
