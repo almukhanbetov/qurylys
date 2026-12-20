@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
 )
 
@@ -100,6 +101,8 @@ type User struct {
 	Grants      []Grant      `json:"grants"`
 	History     []GrantEvent `json:"history"`
 	Memberships []Membership `json:"memberships"`
+	// PendingLinks: open password reset and email change links (00022).
+	PendingLinks []auth.PendingLink `json:"pending_links"`
 }
 
 type CompanyItem struct {
@@ -197,6 +200,17 @@ type CardMember struct {
 	JoinedAt   time.Time `json:"joined_at"`
 }
 
+// CardInvitation is a pending invitation to the company (stage 2).
+type CardInvitation struct {
+	ID          int64     `json:"id"`
+	Contact     string    `json:"contact"`
+	Role        string    `json:"role"`
+	InvitedBy   *string   `json:"invited_by"`
+	InvitedBySA bool      `json:"invited_by_sa"`
+	CreatedAt   time.Time `json:"created_at"`
+	ExpiresAt   time.Time `json:"expires_at"`
+}
+
 // CompanyCard: requisites, people, verification and catalogue figures of one
 // company for the SA (decision SA14). No documents here: they are opened in
 // the verification section, and each opening is audited.
@@ -221,7 +235,10 @@ type CompanyCard struct {
 	VerificationRequestID *int64       `json:"verification_request_id"`
 	SubmittedRequestID    *int64       `json:"submitted_request_id"`
 	Members               []CardMember `json:"members"`
-	Offers                struct {
+	// Invitations: pending invitations of existing accounts. Activation links
+	// of new people are listed by GET /admin/invites?company=.
+	Invitations []CardInvitation `json:"invitations"`
+	Offers      struct {
 		Total     int `json:"total"`
 		Published int `json:"published"`
 		Public    int `json:"public"`

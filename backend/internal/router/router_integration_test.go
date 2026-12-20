@@ -74,7 +74,7 @@ func TestMain(m *testing.M) {
 	testDB = db
 	outboxDir, err = os.MkdirTemp("", "qurylys-outbox")
 	must(err)
-	testRouter = New(config.Config{AppEnv: config.EnvTest}, db, slog.New(slog.NewTextHandler(io.Discard, nil)),
+	testRouter = New(config.Config{AppEnv: config.EnvTest, PublicSiteURL: testSite}, db, slog.New(slog.NewTextHandler(io.Discard, nil)),
 		delivery.New(delivery.ModeLocal, outboxDir, delivery.SMTPConfig{}, nil))
 
 	code := m.Run()

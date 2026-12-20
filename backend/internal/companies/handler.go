@@ -164,8 +164,18 @@ func (h *Handler) myInvitations(c *gin.Context) {
 	h.respond(c, http.StatusOK, v, err)
 }
 
+// answer: the body is optional ({"consents": {...}}, needed to become the
+// owner of a company the SA invited into); older clients send none.
 func (h *Handler) answer(c *gin.Context, accept bool) {
-	if id, ok := httpx.PathID(c, "id"); ok {
-		h.respond(c, 0, nil, h.svc.repo.answerInvitation(c.Request.Context(), auth.Current(c), id, accept))
+	id, ok := httpx.PathID(c, "id")
+	if !ok {
+		return
 	}
+	var b struct {
+		Consents Consents `json:"consents"`
+	}
+	if c.Request.ContentLength != 0 && !httpx.BindJSON(c, &b) {
+		return
+	}
+	h.respond(c, 0, nil, h.svc.repo.answerInvitation(c.Request.Context(), auth.Current(c), id, accept, b.Consents))
 }

@@ -11,7 +11,6 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/database"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
-	"github.com/qurylys/qurylys/backend/internal/locations"
 	"github.com/qurylys/qurylys/backend/internal/validate"
 )
 
@@ -119,30 +118,13 @@ func addMember(ctx context.Context, tx *sql.Tx, companyID, userID int64, role st
 }
 
 func (r *Repository) get(ctx context.Context, p auth.Principal, id int64) (Company, error) {
-	c := Company{ID: id}
 	role, err := Authorize(ctx, r.db, p, id, false, false)
 	if err != nil {
-		return c, err
+		return Company{ID: id}, err
 	}
+	c, err := ReadForSA(ctx, r.db, id)
 	c.Role = role
-	g := &c.Registration
-	err = r.db.QueryRowContext(ctx, `
-		SELECT name, COALESCE(bin, ''), COALESCE(city, ''), COALESCE(legal_address, ''), COALESCE(actual_address, ''),
-			COALESCE(work_phone, ''), COALESCE(representative_name, ''), is_buyer, is_supplier, c.status, v.status,
-			legal_form, oked, vat_payer, tax_regime, commercial_name, contact_position, contact_email, COALESCE(kato_code, '')
-		FROM companies c JOIN company_verification v ON v.company_id = c.id WHERE c.id = $1`, id).
-		Scan(&c.Name, &c.BIN, &c.City, &c.LegalAddress, &c.ActualAddress, &c.WorkPhone, &c.Representative, &c.IsBuyer, &c.IsSupplier, &c.Status, &c.Verification,
-			&g.LegalForm, &g.OKED, &g.VATPayer, &g.TaxRegime, &g.CommercialName, &g.ContactPosition, &g.ContactEmail, &c.kato)
-	c.LocationUnits = []locations.Unit{}
-	if err != nil || c.kato == "" {
-		return c, err
-	}
-	path, err := locations.Read(ctx, r.db, c.kato)
-	if err != nil || path == nil {
-		return c, err
-	}
-	c.Location, c.LocationUnits = &path.Choice, path.Units
-	return c, nil
+	return c, err
 }
 
 func (r *Repository) katoCode(ctx context.Context, id int64) (string, error) {
@@ -156,39 +138,46 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, d D
 		if _, err := Authorize(ctx, tx, p, id, true, true); err != nil {
 			return err
 		}
-		if !d.IsSupplier {
-			if err := supplierRemoved(ctx, tx, p, id); err != nil {
-				return err
-			}
-		}
-		if err := keyChange(ctx, tx, p, id, d); err != nil {
-			return err
-		}
-		if err := references(ctx, tx, id, d.Registration); err != nil {
-			return err
-		}
-		// A field that was not sent keeps its value (COALESCE): older clients do not know the new fields.
-		g := d.Registration
-		_, err := tx.ExecContext(ctx, `
-			UPDATE companies SET name = $2, bin = $3, city = $4, legal_address = $5, actual_address = $6,
-				work_phone = $7, representative_name = $8, is_buyer = $9, is_supplier = $10,
-				legal_form = COALESCE($11, legal_form), oked = COALESCE($12, oked), vat_payer = COALESCE($13, vat_payer),
-				tax_regime = COALESCE($14, tax_regime), commercial_name = COALESCE($15, commercial_name),
-				contact_position = COALESCE($16, contact_position), contact_email = COALESCE($17, contact_email),
-				-- A checked location replaces the code; a typed city that differs
-				-- from the stored one (older clients) drops it, so the two never disagree.
-				kato_code = CASE WHEN $18 <> '' THEN $18 WHEN city IS DISTINCT FROM $4 THEN NULL ELSE kato_code END
-			WHERE id = $1`,
-			id, d.Name, d.BIN, d.City, d.LegalAddress, d.ActualAddress, d.WorkPhone, d.Representative, d.IsBuyer, d.IsSupplier,
-			g.LegalForm, g.OKED, g.VATPayer, g.TaxRegime, g.CommercialName, g.ContactPosition, g.ContactEmail, d.kato)
-		if database.UniqueViolation(err) == "companies_bin_key" {
-			return errBINTaken
-		}
-		if err != nil {
+		if err := applyUpdate(ctx, tx, p, id, d); err != nil {
 			return err
 		}
 		return audit.Write(ctx, tx, audit.Event{ActorID: p.UserID, CompanyID: id, Action: "company.updated"})
 	})
+}
+
+// applyUpdate writes checked details by the owner's rules (C10 supplier
+// removal, key changes and verification, references); the caller authorises,
+// holds the company row lock and writes the journal entry.
+func applyUpdate(ctx context.Context, tx *sql.Tx, p auth.Principal, id int64, d Details) error {
+	if !d.IsSupplier {
+		if err := supplierRemoved(ctx, tx, p, id); err != nil {
+			return err
+		}
+	}
+	if err := keyChange(ctx, tx, p, id, d); err != nil {
+		return err
+	}
+	if err := references(ctx, tx, id, d.Registration); err != nil {
+		return err
+	}
+	// A field that was not sent keeps its value (COALESCE): older clients do not know the new fields.
+	g := d.Registration
+	_, err := tx.ExecContext(ctx, `
+		UPDATE companies SET name = $2, bin = $3, city = $4, legal_address = $5, actual_address = $6,
+			work_phone = $7, representative_name = $8, is_buyer = $9, is_supplier = $10,
+			legal_form = COALESCE($11, legal_form), oked = COALESCE($12, oked), vat_payer = COALESCE($13, vat_payer),
+			tax_regime = COALESCE($14, tax_regime), commercial_name = COALESCE($15, commercial_name),
+			contact_position = COALESCE($16, contact_position), contact_email = COALESCE($17, contact_email),
+			-- A checked location replaces the code; a typed city that differs
+			-- from the stored one (older clients) drops it, so the two never disagree.
+			kato_code = CASE WHEN $18 <> '' THEN $18 WHEN city IS DISTINCT FROM $4 THEN NULL ELSE kato_code END
+		WHERE id = $1`,
+		id, d.Name, d.BIN, d.City, d.LegalAddress, d.ActualAddress, d.WorkPhone, d.Representative, d.IsBuyer, d.IsSupplier,
+		g.LegalForm, g.OKED, g.VATPayer, g.TaxRegime, g.CommercialName, g.ContactPosition, g.ContactEmail, d.kato)
+	if database.UniqueViolation(err) == "companies_bin_key" {
+		return errBINTaken
+	}
+	return err
 }
 
 // supplierRemoved (C10): the owner may drop the supplier direction while the
@@ -503,7 +492,7 @@ func (r *Repository) cancelInvitation(ctx context.Context, p auth.Principal, id,
 
 func (r *Repository) myInvitations(ctx context.Context, userID int64) ([]MyInvitation, error) {
 	rows, err := r.db.QueryContext(ctx, `
-		SELECT i.id, c.name, c.bin, inviter.full_name, i.expires_at
+		SELECT i.id, c.name, c.bin, inviter.full_name, i.expires_at, i.role, i.role = 'owner' AND i.invited_by_sa
 		FROM company_invitations i
 		JOIN users u ON u.id = $1 AND i.contact IN (u.email, u.phone)
 		JOIN companies c ON c.id = i.company_id
@@ -516,7 +505,7 @@ func (r *Repository) myInvitations(ctx context.Context, userID int64) ([]MyInvit
 	out := []MyInvitation{}
 	for rows.Next() {
 		var i MyInvitation
-		if err := rows.Scan(&i.ID, &i.CompanyName, &i.BIN, &i.InvitedBy, &i.ExpiresAt); err != nil {
+		if err := rows.Scan(&i.ID, &i.CompanyName, &i.BIN, &i.InvitedBy, &i.ExpiresAt, &i.Role, &i.NeedsConsents); err != nil {
 			return nil, err
 		}
 		out = append(out, i)
@@ -524,37 +513,57 @@ func (r *Repository) myInvitations(ctx context.Context, userID int64) ([]MyInvit
 	return out, rows.Err()
 }
 
-// answerInvitation works only for an invitation sent to a confirmed contact of the user.
-func (r *Repository) answerInvitation(ctx context.Context, p auth.Principal, invitationID int64, accept bool) error {
+// answerInvitation works only for an invitation sent to a confirmed contact
+// of the user. The member gets the role of the invitation (owners invite
+// employees; the SA invites with either role, migration 00022). Becoming the
+// owner of a company the SA invited into needs both consents (decision Q9);
+// they are recorded with the company.
+func (r *Repository) answerInvitation(ctx context.Context, p auth.Principal, invitationID int64, accept bool, consents Consents) error {
 	status := "declined"
 	if accept {
 		status = "accepted"
 	}
 	return database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
 		var companyID int64
+		var role string
+		var needsConsents bool
 		err := tx.QueryRowContext(ctx, `
-			UPDATE company_invitations i SET status = $3
-			FROM users u, companies c
+			SELECT i.company_id, i.role, i.role = 'owner' AND i.invited_by_sa
+			FROM company_invitations i, users u, companies c
 			WHERE i.id = $1 AND u.id = $2 AND i.contact IN (u.email, u.phone)
 				AND c.id = i.company_id AND c.status = 'active'
 				AND i.status = 'pending' AND i.expires_at > now()
-			RETURNING i.company_id`, invitationID, p.UserID, status).Scan(&companyID)
+			FOR UPDATE OF i`, invitationID, p.UserID).Scan(&companyID, &role, &needsConsents)
 		if errors.Is(err, sql.ErrNoRows) {
 			return errMemberNotFound
 		}
 		if err != nil {
 			return err
 		}
+		if accept && needsConsents && (!consents.PersonalData || !consents.Terms) {
+			return errConsentRequired
+		}
+		if _, err := tx.ExecContext(ctx, `UPDATE company_invitations SET status = $2 WHERE id = $1`, invitationID, status); err != nil {
+			return err
+		}
 		if !accept {
 			return nil
 		}
-		if err := addMember(ctx, tx, companyID, p.UserID, RoleEmployee); err != nil {
+		if err := addMember(ctx, tx, companyID, p.UserID, role); err != nil {
 			return err
+		}
+		if needsConsents {
+			if _, err := tx.ExecContext(ctx, `
+				INSERT INTO user_consents (user_id, company_id, kind, version)
+				VALUES ($1, $2, 'personal_data', $3), ($1, $2, 'terms', $4)`, p.UserID, companyID, PersonalDataVersion, TermsVersion); err != nil {
+				return err
+			}
 		}
 		if _, err := tx.ExecContext(ctx, `
 			UPDATE sessions SET active_company_id = $2 WHERE id = $1 AND active_company_id IS NULL`, p.SessionID, companyID); err != nil {
 			return err
 		}
-		return audit.Write(ctx, tx, audit.Event{ActorID: p.UserID, CompanyID: companyID, TargetUserID: p.UserID, Action: "company.member_joined"})
+		return audit.Write(ctx, tx, audit.Event{ActorID: p.UserID, CompanyID: companyID, TargetUserID: p.UserID, Action: "company.member_joined",
+			Details: map[string]any{"role": role}})
 	})
 }

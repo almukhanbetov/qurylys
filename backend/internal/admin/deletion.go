@@ -76,8 +76,16 @@ func (r *Repository) deleteCompany(ctx context.Context, actorID, companyID int64
 			return err
 		}
 		cancelled, _ := res.RowsAffected()
+		// Activation links into the company (00022) close with it.
+		res, err = tx.ExecContext(ctx, `
+			UPDATE auth_links SET cancelled_at = now()
+			WHERE company_id = $1 AND consumed_at IS NULL AND cancelled_at IS NULL`, companyID)
+		if err != nil {
+			return err
+		}
+		links, _ := res.RowsAffected()
 		return audit.Write(ctx, tx, audit.Event{ActorID: actorID, CompanyID: companyID, Action: "company.deleted",
-			Details: map[string]any{"reason": reason, "previous_status": status, "invitations_cancelled": cancelled}})
+			Details: map[string]any{"reason": reason, "previous_status": status, "invitations_cancelled": cancelled, "links_cancelled": links}})
 	})
 }
 

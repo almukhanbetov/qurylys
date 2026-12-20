@@ -140,7 +140,9 @@ func (r *Repository) user(ctx context.Context, id int64) (*User, error) {
 		FROM audit_events a LEFT JOIN users actor ON actor.id = a.actor_user_id
 		WHERE a.target_user_id = $1 AND a.action IN
 			('platform_role.granted', 'platform_role.revoked', 'platform_role.renamed', 'platform_permission.granted', 'platform_permission.revoked',
-			 'user.blocked', 'user.unblocked', 'user.sessions_revoked', 'user.deleted', 'user.restored')
+			 'user.blocked', 'user.unblocked', 'user.sessions_revoked', 'user.deleted', 'user.restored',
+			 'user.activated', 'user.updated', 'user.email_change_requested', 'user.email_changed',
+			 'user.password_reset_requested', 'user.password_reset')
 		ORDER BY a.id DESC LIMIT 50`, id)
 	if err != nil {
 		return nil, err
@@ -175,7 +177,11 @@ func (r *Repository) user(ctx context.Context, id int64) (*User, error) {
 		}
 		u.Memberships = append(u.Memberships, m)
 	}
-	return &u, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	u.PendingLinks, err = auth.PendingLinks(ctx, r.db, id)
+	return &u, err
 }
 
 const companyColumns = `c.id, c.name, c.bin, c.city, c.is_buyer, c.is_supplier, c.status, c.is_demo, v.status,
@@ -318,7 +324,7 @@ func (r *Repository) dashboard(ctx context.Context) (Dashboard, error) {
 // names of their reference codes, members with their confirmed contacts,
 // verification and catalogue figures. Documents are not here.
 func (r *Repository) company(ctx context.Context, id int64) (*CompanyCard, error) {
-	out := CompanyCard{Members: []CardMember{}}
+	out := CompanyCard{Members: []CardMember{}, Invitations: []CardInvitation{}}
 	var del deletionRow
 	var okedCode, okedKK, okedRU, taxCode, taxKK, taxRU, katoCode, katoKK, katoRU sql.NullString
 	err := r.db.QueryRowContext(ctx, `
@@ -365,13 +371,34 @@ func (r *Repository) company(ctx context.Context, id int64) (*CompanyCard, error
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
 	for rows.Next() {
 		var m CardMember
 		if err := rows.Scan(&m.UserID, &m.FullName, &m.Email, &m.Phone, &m.UserStatus, &m.Role, &m.JoinedAt); err != nil {
+			rows.Close()
 			return nil, err
 		}
 		out.Members = append(out.Members, m)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	rows, err = r.db.QueryContext(ctx, `
+		SELECT i.id, i.contact, i.role, u.full_name, i.invited_by_sa, i.created_at, i.expires_at
+		FROM company_invitations i LEFT JOIN users u ON u.id = i.invited_by
+		WHERE i.company_id = $1 AND i.status = 'pending' AND i.expires_at > now()
+		ORDER BY i.id DESC`, id)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var i CardInvitation
+		if err := rows.Scan(&i.ID, &i.Contact, &i.Role, &i.InvitedBy, &i.InvitedBySA, &i.CreatedAt, &i.ExpiresAt); err != nil {
+			return nil, err
+		}
+		out.Invitations = append(out.Invitations, i)
 	}
 	return &out, rows.Err()
 }
@@ -447,6 +474,8 @@ var auditDetailKeys = map[string]bool{
 	"from": true, "to": true, "document_id": true, "filters": true, "page": true,
 	// Logical deletion (00021): the reason is typed by the SA and is required by the customer.
 	"reason": true, "previous_status": true, "restored_status": true, "invitations_cancelled": true,
+	// SA stage 2 (00022): names of changed fields, never their values.
+	"fields": true, "scenario": true, "purpose": true, "sent": true, "links_cancelled": true,
 }
 
 func cleanDetails(raw []byte) map[string]any {

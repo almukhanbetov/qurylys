@@ -46,3 +46,25 @@ func TestSMTPConfig(t *testing.T) {
 		})
 	}
 }
+
+func TestCheckSiteURL(t *testing.T) {
+	for _, c := range []struct {
+		v          string
+		production bool
+		ok         bool
+	}{
+		{"", true, true},
+		{"https://qurylys-b2b.kz", true, true},
+		{"http://localhost:3193", false, true},
+		{"http://qurylys-b2b.kz", true, false},
+		{"https://qurylys-b2b.kz/account", true, false},
+		{"https://qurylys-b2b.kz?x=1", true, false},
+		{"https://user@qurylys-b2b.kz", true, false},
+		{"javascript:alert(1)", false, false},
+		{"qurylys-b2b.kz", false, false},
+	} {
+		if err := checkSiteURL(c.v, c.production); (err == nil) != c.ok {
+			t.Errorf("checkSiteURL(%q, %v) = %v, want ok=%v", c.v, c.production, err, c.ok)
+		}
+	}
+}

@@ -531,6 +531,9 @@ func (r *Repository) setStatus(ctx context.Context, actorID, userID int64, block
 			if _, err := tx.ExecContext(ctx, `DELETE FROM sessions WHERE user_id = $1`, userID); err != nil {
 				return err
 			}
+			if err := cancelUserLinks(ctx, tx, userID); err != nil {
+				return err
+			}
 			if _, err := tx.ExecContext(ctx, `UPDATE auth_challenges SET consumed_at = now() WHERE user_id = $1 AND consumed_at IS NULL`, userID); err != nil {
 				return err
 			}

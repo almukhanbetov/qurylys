@@ -57,7 +57,10 @@ func New(cfg config.Config, db *sql.DB, log *slog.Logger, sender delivery.Sender
 	locations.NewHandler(locations.NewRepository(db), log).Register(v1)
 
 	limiter := ratelimit.New(db)
-	authHandler := auth.NewHandler(auth.NewService(auth.NewRepository(db), sender, limiter, log, cfg.EmailDailyLimit), log, cfg.IsProduction())
+	// Links in mail (activation, password reset, email change) are built on
+	// PUBLIC_SITE_URL; without it the SA cannot invite people (links_unavailable).
+	authService := auth.NewService(auth.NewRepository(db), sender, limiter, log, cfg.EmailDailyLimit).WithSite(cfg.PublicSiteURL)
+	authHandler := auth.NewHandler(authService, log, cfg.IsProduction())
 	authHandler.Register(v1)
 	companies.NewHandler(companies.NewService(companies.NewRepository(db), limiter), log).Register(v1, authHandler.RequireUser)
 	verificationHandler := verification.NewHandler(verification.NewService(verification.NewRepository(db), limiter, sender, log), log)
@@ -76,6 +79,7 @@ func New(cfg config.Config, db *sql.DB, log *slog.Logger, sender delivery.Sender
 
 	// Administration: each section has its own permission; none follows from a role.
 	admin.NewHandler(admin.NewRepository(db), log, adminInfo(cfg, limiter)).
+		WithManager(admin.NewManager(db, authService, limiter)).
 		Register(v1, authHandler.RequireUser, authHandler.RequireRole(auth.RoleSA))
 	categoriesHandler.RegisterAdmin(v1, authHandler.RequireUser, authHandler.RequirePermission(auth.PermCatalogCategories))
 	brandsHandler := brands.NewHandler(brands.NewService(brands.NewRepository(db), limiter), log)

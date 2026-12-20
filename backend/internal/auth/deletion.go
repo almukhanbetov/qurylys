@@ -89,6 +89,9 @@ func (r *Repository) deleteUser(ctx context.Context, actorID, userID int64, reas
 		if _, err := tx.ExecContext(ctx, `UPDATE auth_challenges SET consumed_at = now() WHERE user_id = $1 AND consumed_at IS NULL`, userID); err != nil {
 			return err
 		}
+		if err := cancelUserLinks(ctx, tx, userID); err != nil {
+			return err
+		}
 		return audit.Write(ctx, tx, audit.Event{ActorID: actorID, TargetUserID: userID, Action: "user.deleted",
 			Details: map[string]any{"reason": reason, "previous_status": status}})
 	})
