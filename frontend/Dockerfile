@@ -1,6 +1,7 @@
 # Node must stay in sync with frontend/.nvmrc (used by CI).
-# Base image is pinned by digest; Dependabot (docker ecosystem) proposes updates.
-FROM public.ecr.aws/docker/library/node:26-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS base
+# Base image: unchanged copy of the official node image in our GHCR, pinned by
+# digest (.github/base-images/Dockerfile, docs/deployment.md section 11).
+FROM ghcr.io/almukhanbetov/qurylys-node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS base
 
 FROM base AS deps
 WORKDIR /app
