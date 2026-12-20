@@ -160,6 +160,70 @@ test.describe("SA cabinet", () => {
     await expect(phone).toHaveScreenshot("sa-drawer-mobile-ru.png");
   });
 
+  // Stage 2 (migration 00022): the SA's forms. Nothing is sent here, so the
+  // stand's lists stay as the other snapshots expect; the flow itself (link,
+  // activation, invitation) is covered by the API integration tests.
+  test("new user: scenarios and the shared registration fields", async ({ browser }) => {
+    const page = await open(browser, "ru", DESKTOP, "/account/admin/users/new");
+    await expect(menu(page).locator("a[href='/account/admin/users']")).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("#reg-person-email")).toBeVisible();
+    await expect(page.locator("#reg-bin")).toHaveCount(0);
+    await calm(page);
+    await expect(page).toHaveScreenshot("sa-user-new-desktop-ru.png", { fullPage: true });
+    // Into a company: the picker and the role.
+    await page.getByText("В существующую компанию").click();
+    await expect(page.locator("#reg-company-search")).toBeVisible();
+    await expect(page.locator("input[name=member-role]")).toHaveCount(2);
+    // With a new company: the fields of the public registration form, checked before sending.
+    const kk = await open(browser, "kk", MOBILE, "/account/admin/users/new");
+    await kk.getByText("Жаңа компаниямен бірге").click();
+    await expect(kk.locator("#reg-bin")).toBeVisible();
+    await kk.getByRole("button", { name: "Компания жасау" }).click();
+    await expect(kk.locator("#reg-person-email-error")).toBeVisible();
+    await expect(kk.locator("#reg-bin-error")).toBeVisible();
+    await calm(kk);
+    await expect(kk).toHaveScreenshot("sa-user-new-company-mobile-kk.png", { fullPage: true });
+  });
+
+  test("new company, invited people, company edit", async ({ browser }) => {
+    const page = await open(browser, "ru", DESKTOP, "/account/admin/companies/new");
+    await expect(page.locator("#reg-bin")).toBeVisible();
+    await expect(page.locator("#reg-person-email")).toBeVisible();
+    await calm(page);
+    await expect(page).toHaveScreenshot("sa-company-new-desktop-ru.png", { fullPage: true });
+
+    await page.goto("/account/admin/users/invites", { waitUntil: "networkidle" });
+    await expect(page.getByRole("heading", { name: "Приглашённые" })).toBeVisible();
+    await calm(page);
+    await expect(page).toHaveScreenshot("sa-invites-desktop-ru.png", { fullPage: true });
+
+    // The company under review: the form opens with its details; key details stay frozen by the API.
+    await page.goto("/account/admin/companies?verification=in_review", { waitUntil: "networkidle" });
+    await page.locator("main li").getByRole("link").click();
+    await page.getByRole("heading", { name: CHECKED }).waitFor();
+    await page.getByRole("link", { name: "Изменить данные" }).click();
+    await page.waitForURL(/\/account\/admin\/companies\/\d+\/edit$/);
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator("#reg-bin")).toHaveValue("000000000000");
+    await calm(page);
+    await expect(page).toHaveScreenshot("sa-company-edit-desktop-ru.png", { fullPage: true });
+  });
+
+  test("link page: no session needed, a bad link is refused without details", async ({ browser }) => {
+    for (const [locale, viewport, name] of [["ru", DESKTOP, "activate-invalid-desktop-ru.png"], ["kk", MOBILE, "activate-invalid-mobile-kk.png"]] as const) {
+      const context = await browser.newContext({ viewport });
+      await context.addCookies([{ name: "qurylys_locale", value: locale, url: test.info().project.use.baseURL! }]);
+      const page = await context.newPage();
+      await page.goto(`/activate#${"A".repeat(43)}`, { waitUntil: "networkidle" });
+      await expect(page.locator("main [role=alert]")).toBeVisible();
+      // The token leaves the address bar at once.
+      expect(new URL(page.url()).hash).toBe("");
+      await calm(page);
+      await expect(page).toHaveScreenshot(name, { fullPage: true });
+      await context.close();
+    }
+  });
+
   test("users, header search and URL filters", async ({ browser }) => {
     const page = await open(browser, "ru", DESKTOP, "/account/admin/users");
     await expect(page.getByText(EMPLOYEE)).toBeVisible();

@@ -50,7 +50,7 @@ func linkToken(t *testing.T, to, kind string) string {
 		if all[i].Kind != kind {
 			continue
 		}
-		prefix := testSite + "/account/activate#"
+		prefix := testSite + "/activate#"
 		if !strings.HasPrefix(all[i].Link, prefix) || all[i].Code != "" {
 			t.Fatalf("link of %s: %q", kind, all[i].Link)
 		}

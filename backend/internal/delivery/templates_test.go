@@ -6,7 +6,7 @@ import (
 )
 
 func TestLinkTemplates(t *testing.T) {
-	const link = "https://qurylys-b2b.kz/account/activate#abc"
+	const link = "https://qurylys-b2b.kz/activate#abc"
 	for _, kind := range []string{KindAccountInvite, KindAdminPasswordReset, KindConfirmNewEmail, KindCompanyInvite} {
 		subject, text := mailText(Message{Kind: kind, Link: link, Locale: "ru"})
 		if !strings.HasPrefix(subject, "QURYLYS B2B: ") {

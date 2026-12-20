@@ -18,7 +18,7 @@ import (
 
 // Links sent by email on behalf of the super administrator (migration 00022,
 // docs/plans/sa-user-company-management.md). The token is only in the email;
-// the database keeps its SHA-256. The link points to /account/activate with
+// the database keeps its SHA-256. The link points to /activate with
 // the token after "#", so it never reaches a server or its logs: the page
 // sends it in the body of POST /auth/links/inspect and /auth/links/use.
 const (
@@ -31,7 +31,7 @@ const (
 	ShortLinkTTL    = time.Hour
 
 	// LinkPage is the page of the site that opens every link.
-	LinkPage = "/account/activate"
+	LinkPage = "/activate"
 )
 
 var (

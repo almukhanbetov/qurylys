@@ -10,6 +10,7 @@ import { formatDate } from "@/lib/format";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import { PLATFORM_PERMISSIONS, type UserAccessFilter, type UserFilter } from "@/types/api";
 import { Badge } from "@/components/ui/Badge";
+import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/StateMessage";
 import { Pagination } from "@/features/catalog/Pagination";
 import { QueryState } from "@/features/account/QueryState";
@@ -27,7 +28,7 @@ function filterFrom(params: URLSearchParams, staff: boolean): UserFilter {
     q: (params.get("q") ?? "").trim().slice(0, 100),
     access: staff ? "staff" : pick<UserAccessFilter>("access", ACCESS),
     membership: pick<UserFilter["membership"]>("membership", ["with", "without"]),
-    status: pick<UserFilter["status"]>("status", ["active", "blocked"]),
+    status: pick<UserFilter["status"]>("status", ["active", "blocked", "deleted"]),
     page: 1,
   };
 }
@@ -47,7 +48,15 @@ function UsersList({ staff, initial }: { staff: boolean; initial: UserFilter }) 
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{staff ? a.sections.staff : a.sections.users}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">{staff ? a.sections.staff : a.sections.users}</h1>
+        {staff ? null : (
+          <span className="flex flex-wrap gap-2">
+            <ButtonLink href="/account/admin/users/invites" variant="secondary">{t.manage.invites}</ButtonLink>
+            <ButtonLink href="/account/admin/users/new">{t.manage.newUser}</ButtonLink>
+          </span>
+        )}
+      </div>
       {staff ? <p className="text-sm text-ink-600">{a.staff.text}</p> : null}
       <SearchBar label={a.users.searchLabel} initial={f.q} onSearch={(q) => set({ q })}>
         {staff ? null : (
@@ -71,6 +80,7 @@ function UsersList({ staff, initial }: { staff: boolean; initial: UserFilter }) 
           <option value="">{a.all}</option>
           <option value="active">{a.users.statusOptions.active}</option>
           <option value="blocked">{a.users.statusOptions.blocked}</option>
+          <option value="deleted">{a.users.statusOptions.deleted}</option>
         </Select>
       </SearchBar>
       <QueryState result={result}>
@@ -90,7 +100,7 @@ function UsersList({ staff, initial }: { staff: boolean; initial: UserFilter }) 
                         {format(a.users.companies, { count: u.company_count })} · {format(a.users.registered, { date: formatDate(u.created_at, locale) })}
                       </p>
                       <p className="mt-2 flex flex-wrap gap-2">
-                        {u.status === "blocked" ? <Badge tone="danger">{a.users.statusOptions.blocked}</Badge> : null}
+                        {u.status === "blocked" || u.status === "deleted" ? <Badge tone="danger">{a.users.statusOptions[u.status]}</Badge> : null}
                         {u.platform_roles.map((r) => (
                           <Badge key={r}>{a.roles[r]}</Badge>
                         ))}

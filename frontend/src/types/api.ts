@@ -423,6 +423,9 @@ export type MyInvitation = {
   bin: string | null;
   invited_by: string | null;
   expires_at: string;
+  role: CompanyRole;
+  /** An owner invitation from the SA: the person gives the consents on accepting (decision Q9). */
+  needs_consents: boolean;
 };
 
 /** Granted by an administrator; no role implies them. Keep in sync with auth.GrantablePermissions. */
@@ -437,7 +440,7 @@ export type AdminUserItem = {
   full_name: string;
   email: string | null;
   phone: string | null;
-  status: "active" | "blocked";
+  status: "active" | "blocked" | "deleted";
   created_at: string;
   platform_roles: PlatformRole[];
   platform_permissions: PlatformPermission[];
@@ -445,7 +448,7 @@ export type AdminUserItem = {
 };
 
 export type UserAccessFilter = "" | "staff" | "none" | PlatformRole | PlatformPermission;
-export type UserFilter = { q: string; access: UserAccessFilter; membership: "" | "with" | "without"; status: "" | "active" | "blocked"; page: number };
+export type UserFilter = { q: string; access: UserAccessFilter; membership: "" | "with" | "without"; status: "" | "active" | "blocked" | "deleted"; page: number };
 
 export type AdminUserDetail = {
   id: number;
@@ -454,9 +457,12 @@ export type AdminUserDetail = {
   email_verified_at: string | null;
   phone: string | null;
   phone_verified_at: string | null;
-  status: "active" | "blocked";
+  status: "active" | "blocked" | "deleted";
   created_at: string;
   last_seen_at: string | null;
+  deletion: AdminDeletion | null;
+  /** Open password reset and email change links (migration 00022). */
+  pending_links: { id: number; purpose: "reset_password" | "change_email"; email: string; expires_at: string; sent_at: string | null }[];
   /** Live sessions of the user (all devices). */
   sessions: number;
   grants: { kind: "role" | "permission"; value: string; granted_at: string }[];
@@ -495,16 +501,62 @@ export type AdminCompanyItem = {
   city: string | null;
   is_buyer: boolean;
   is_supplier: boolean;
-  status: "active" | "suspended";
+  status: "active" | "suspended" | "deleted";
   is_demo: boolean;
   verification: VerificationStatus;
   member_count: number;
 };
 
+/** Logical deletion by the SA (migration 00021). */
+export type AdminDeletion = {
+  deleted_at: string;
+  deleted_by: { id: number; name: string } | null;
+  reason: string;
+  previous_status: string;
+};
+
+/** What the SA's creation made (migration 00022): an activation link or an invitation of an existing account. */
+export type AdminCreated = {
+  outcome: "activation" | "invitation";
+  invite_id?: number;
+  user_id?: number;
+  company_id?: number;
+  /** false: the email did not go out; the invitation can be sent again. */
+  sent: boolean;
+};
+
+export type AdminPerson = { full_name: string; email: string };
+export type AdminScenario = "standalone" | "existing_company" | "new_company";
+
+/** An open activation link of a new person. */
+export type AdminInvite = {
+  id: number;
+  email: string;
+  full_name: string;
+  company: { id: number; name: string } | null;
+  company_role: CompanyRole | null;
+  created_by: { id: number; name: string } | null;
+  created_at: string;
+  expires_at: string;
+  sent_at: string | null;
+  send_count: number;
+  expired: boolean;
+};
+
+/** What the activation page shows before the person acts; the email is masked. */
+export type LinkInfo = {
+  purpose: "activate" | "reset_password" | "change_email";
+  full_name?: string;
+  email: string;
+  company_name: string | null;
+  company_role: CompanyRole | null;
+  expires_at: string;
+};
+
 export type AdminCompanyFilter = {
   q: string;
   type: "" | "buyer" | "supplier";
-  status: "" | "active" | "suspended";
+  status: "" | "active" | "suspended" | "deleted";
   verification: "" | VerificationStatus;
   demo: "" | "real" | "demo";
   page: number;
@@ -542,6 +594,9 @@ export type AdminCompanyCard = AdminCompanyItem & {
   }[];
   offers: { total: number; published: number; public: number };
   catalog_requests: { total: number; in_review: number };
+  deletion: AdminDeletion | null;
+  /** Pending invitations of existing accounts. */
+  invitations: { id: number; contact: string; role: CompanyRole; invited_by: string | null; invited_by_sa: boolean; created_at: string; expires_at: string }[];
 };
 
 export type SAReviewItem = {

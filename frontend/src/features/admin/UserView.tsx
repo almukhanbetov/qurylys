@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { Alert, Card } from "@/components/ui/Field";
 import { useMe } from "@/features/account/MeContext";
 import { QueryState } from "@/features/account/QueryState";
+import { DeletionCard, ProfileCard } from "./people";
 
 export function UserView({ id }: { id: number }) {
   const { t, locale } = useI18n();
@@ -30,6 +31,7 @@ export function UserView({ id }: { id: number }) {
         {(u) => (
           <>
             <h1 className="text-2xl font-bold wrap-anywhere">{u.full_name}</h1>
+            {u.status === "deleted" ? <Badge tone="danger">{a.users.statusOptions.deleted}</Badge> : null}
             <Card title={a.user.contacts}>
               <dl className="grid gap-3 text-sm sm:grid-cols-2">
                 {(
@@ -63,8 +65,9 @@ export function UserView({ id }: { id: number }) {
               </dl>
               <p className="mt-4 text-xs text-ink-500">{a.user.contactsNote}</p>
             </Card>
+            <ProfileCard key={`${u.full_name}:${u.email}`} user={u} onChanged={result.retry} />
             <Grants user={u} onChanged={result.retry} />
-            <Access user={u} onChanged={result.retry} />
+            {u.status === "deleted" ? null : <Access user={u} onChanged={result.retry} />}
             <Card title={a.user.memberships}>
               {u.memberships.length === 0 ? (
                 <p className="text-sm text-ink-500">{a.user.noMemberships}</p>
@@ -109,10 +112,21 @@ export function UserView({ id }: { id: number }) {
                 </ol>
               )}
             </Card>
+            <UserDeletion user={u} onChanged={result.retry} />
           </>
         )}
       </QueryState>
     </div>
+  );
+}
+
+/** Logical deletion (migration 00021); the API refuses it for oneself and for the last SA. */
+function UserDeletion({ user: u, onChanged }: { user: AdminUserDetail; onChanged: () => void }) {
+  const { t } = useI18n();
+  const me = useMe();
+  return (
+    <DeletionCard name={u.full_name} text={t.manage.deleteUserText} deletion={u.deletion} canDelete={u.id !== me.id}
+      onDelete={(reason) => adminApi.deleteUser(u.id, reason)} onRestore={() => adminApi.restoreUser(u.id)} onChanged={onChanged} />
   );
 }
 

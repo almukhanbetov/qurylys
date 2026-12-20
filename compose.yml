@@ -68,6 +68,7 @@ services:
       SMTP_FROM_NAME: ${SMTP_FROM_NAME:-}
       SMTP_REPLY_TO: ${SMTP_REPLY_TO:-}
       EMAIL_DAILY_LIMIT: ${EMAIL_DAILY_LIMIT:-}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-}
     depends_on:
       migrate:
         condition: service_completed_successfully
