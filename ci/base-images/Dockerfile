@@ -28,6 +28,6 @@ FROM mirror.gcr.io/library/golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943
 # mirror: qurylys-alpine:3.24.4 https://github.com/alpinelinux/docker-alpine.git
 FROM mirror.gcr.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS alpine
 
-# Node.js 26.13.1 (Alpine 3.24): frontend build and runtime.
-# mirror: qurylys-node:26.13.1-alpine3.24 https://github.com/nodejs/docker-node.git
-FROM mirror.gcr.io/library/node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS node
+# Node.js 26.15.0 (Alpine 3.24): frontend build and runtime.
+# mirror: qurylys-node:26.15.0-alpine3.24 https://github.com/nodejs/docker-node.git
+FROM mirror.gcr.io/library/node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS node
