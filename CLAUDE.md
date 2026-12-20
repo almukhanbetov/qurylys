@@ -78,14 +78,17 @@ B2B-маркетплейс строительных материалов для 
 - Визуальные эталоны (`frontend/e2e/__screenshots__`) нельзя перезаписывать ради прохождения тестов. Изменение утверждённого дизайна и его эталона — только после согласования с пользователем, в том числе когда эталон изменился из-за новых тестовых данных стенда. До согласования показать снимки до и после. Без согласования допустим только `--update-snapshots=missing` (эталоны новых страниц).
 - Тестовые данные визуального стенда — только [visual-stand.sql](frontend/e2e/fixtures/visual-stand.sql) и [visual-cabinet.sql](frontend/e2e/fixtures/visual-cabinet.sql) в локальной базе `qurylys_visual`; на VPS и в общие базы не загружать. Пароль тестовых пользователей кабинета — только в `VISUAL_PASSWORD`, в репозиторий не попадает.
 
-## Проверки перед сдачей
+## Рабочий процесс и проверки
+
+Скрипты и уровни — [docs/development.md](docs/development.md). Результаты, журналы и отчёты — в `.work/` (не в git).
 
 ```bash
-make check-backend   # gofmt, vet, build
-make test            # unit + интеграционные тесты на qurylys_test
-make check-frontend  # eslint, tsc, next build
-cd frontend && npm test
-cd frontend && npm run test:visual   # при изменении интерфейса, на демо-стенде: docs/testing/visual.md
+make check-fast      # после каждой правки: только изменённое относительно origin/main (~15 с)
+make test-backend PG=both PKG=./internal/router RUN=TestSA   # модуль; также test-frontend, test-sa, test-visual, test-flow, test-migrations
+make check-all       # один раз на окончательном коммите перед приёмкой: PG16+17, frontend, визуальные ×2, сценарий SA, миграции, отчёт
+make report          # отчёт в .work/reports — основа отчёта заказчику
 ```
 
-Не заявлять об успешной проверке, если она не запускалась.
+- Не повторять проверки неизменённого кода; повторять полную проверку, если после неё менялся код.
+- Не заявлять об успешной проверке, если она не запускалась.
+- Состояние задачи — только в [docs/current-task.md](docs/current-task.md) (кратко: задача, ветка, коммит, результаты, ожидающие решения, следующий шаг); история — в `docs/task-history.md`. Секреты в документы не писать.

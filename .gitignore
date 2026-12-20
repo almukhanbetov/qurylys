@@ -64,3 +64,6 @@ docs/specifications/*.pdf
 # Playwright visual tests: run output (snapshots in frontend/e2e/__screenshots__ are tracked)
 frontend/test-results/
 frontend/playwright-report/
+
+# Local check results, logs, screenshots, reports and stand secrets (scripts/)
+.work/

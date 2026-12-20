@@ -79,3 +79,65 @@ check-frontend: ## Lint, typecheck and production build of the frontend
 	cd frontend && npm run lint && npm run typecheck && npm run build
 
 check: check-backend check-frontend test ## Everything above
+
+# --- Scripted checks and the test stand (scripts/, docs/development.md) --------
+# Three levels: check-fast after a small change, test-* for the affected module,
+# check-all once on the final commit. Results, logs, screenshots and reports go
+# to .work/ (not in git); `make report` summarises them.
+.PHONY: check-fast check-all test-backend test-frontend test-flutter test-sa test-visual visual-compare \
+	test-flow test-migrations stand-up stand-down stand-status pg-up pg-down shots report clean-work
+PG ?= 17
+check-fast: ## Fast level: only what changed against origin/main (Go, frontend, Flutter)
+	scripts/check-fast.sh
+
+check-all: ## Full acceptance of the final commit: PG16+PG17, frontend, Flutter*, visual x2, SA flow, migrations*, report
+	scripts/check-all.sh
+
+test-backend: ## Backend tests: make test-backend PG=16|17|both PKG=./internal/router RUN=TestSA
+	scripts/test-backend.sh --pg $(PG) $(if $(PKG),--pkg $(PKG)) $(if $(RUN),--run '$(RUN)')
+
+test-frontend: ## Frontend lint, typecheck, unit tests (BUILD=1: also next build)
+	scripts/test-frontend.sh $(if $(BUILD),--build)
+
+test-flutter: ## Flutter as in CI: format, l10n, analyze, unit and widget tests
+	scripts/test-flutter.sh
+
+test-sa: ## SA module: its integration tests on PostgreSQL $(PG) and the SA functional flow
+	scripts/test-backend.sh --pg $(PG) --pkg ./internal/router --run 'TestSA|TestSuperAdmin|TestAdmin|TestAuthLinks'
+	scripts/flow.sh
+
+test-visual: ## Visual suite on the stand (TIMES=2 for two runs in a row)
+	scripts/visual.sh run --times $(or $(TIMES),1)
+
+visual-compare: ## Fresh snapshots vs references: before/after/diff in .work/visual/compare (references untouched)
+	scripts/visual.sh compare
+
+test-flow: ## SA functional flow on the stand (changes the stand data)
+	scripts/flow.sh
+
+test-migrations: ## New migrations on copies of the stand DB: up, down to origin/main, up; data compared
+	scripts/migrations.sh
+
+stand-up: ## Start the visual stand (FRESH=1: rebuild its database)
+	scripts/stand.sh up $(if $(FRESH),--fresh)
+
+stand-down: ## Stop the stand's API and web
+	scripts/stand.sh down
+
+stand-status: ## Stand state
+	scripts/stand.sh status
+
+pg-up: ## Throwaway PostgreSQL 16 and 17 from GHCR (127.0.0.1:55416, :55417)
+	scripts/pg.sh up both
+
+pg-down: ## Remove them
+	scripts/pg.sh down both
+
+shots: ## Screenshots ru/kk x desktop/phone: make shots PAGES='/,/catalog' [AS=sa]
+	scripts/shots.sh --as $(or $(AS),guest) '$(PAGES)'
+
+report: ## Report from the recorded results (.work/reports)
+	scripts/report.sh
+
+clean-work: ## Stop the stand and test containers, remove secrets (ALL=1: all of .work)
+	scripts/clean.sh $(if $(ALL),--all)
