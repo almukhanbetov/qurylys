@@ -31,13 +31,14 @@ const InvolvedSQL = `(
 func IsNotFound(err error) bool { return errors.Is(err, errNotFound) }
 
 // access returns the user's role and the company status. Non-members get
-// "not found", so ids of foreign companies reveal nothing. With lock the company
+// "not found", so ids of foreign companies reveal nothing; so do members of a
+// deleted company (migration 00021): it is gone for them until restored. With lock the company
 // row is locked, which serialises membership changes.
 func access(ctx context.Context, q database.Querier, userID, companyID int64, lock bool) (role, status string, err error) {
 	query := `
 		SELECT cm.role, c.status FROM companies c
 		JOIN company_members cm ON cm.company_id = c.id AND cm.user_id = $2
-		WHERE c.id = $1`
+		WHERE c.id = $1 AND c.status <> 'deleted'`
 	if lock {
 		// Lock first, read the role afterwards: a concurrent demotion must be visible.
 		if _, err := q.ExecContext(ctx, `SELECT 1 FROM companies WHERE id = $1 FOR UPDATE`, companyID); err != nil {
@@ -374,11 +375,13 @@ func (r *Repository) members(ctx context.Context, p auth.Principal, id int64) ([
 	return out, rows.Err()
 }
 
-// keepOwner fails when userID is the only owner. The company row is already locked.
+// keepOwner fails when userID is the only owner. A deleted account (migration
+// 00021) does not count as an owner. The company row is already locked.
 func keepOwner(ctx context.Context, tx *sql.Tx, companyID, userID int64) error {
 	var ok bool
 	err := tx.QueryRowContext(ctx, `
-		SELECT EXISTS (SELECT 1 FROM company_members WHERE company_id = $1 AND role = 'owner' AND user_id <> $2)`,
+		SELECT EXISTS (SELECT 1 FROM company_members m JOIN users u ON u.id = m.user_id
+			WHERE m.company_id = $1 AND m.role = 'owner' AND m.user_id <> $2 AND u.status <> 'deleted')`,
 		companyID, userID).Scan(&ok)
 	if err == nil && !ok {
 		return errLastOwner

@@ -48,6 +48,8 @@ func (h *Handler) Register(rg *gin.RouterGroup) {
 	ad.PUT("/users/:id/sa", func(c *gin.Context) { h.setRole(c, RoleSA) })
 	ad.PUT("/users/:id/status", h.adminSetStatus)
 	ad.POST("/users/:id/sessions/revoke", h.adminRevokeSessions)
+	ad.POST("/users/:id/delete", h.adminDeleteUser)
+	ad.POST("/users/:id/restore", h.adminRestoreUser)
 	ad.PUT("/users/:id/permissions/:permission", h.adminSetPermission)
 	// Kept for existing clients: the same as permissions/catalog.moderate.
 	ad.PUT("/users/:id/catalog-moderate", func(c *gin.Context) { h.setPermission(c, PermCatalogModerate) })
@@ -283,6 +285,24 @@ func (h *Handler) adminSetStatus(c *gin.Context) {
 		return
 	}
 	h.respond(c, 0, nil, h.svc.repo.setStatus(c.Request.Context(), Current(c).UserID, id, b.Blocked))
+}
+
+// adminDeleteUser: logical deletion with a required reason (migration 00021).
+func (h *Handler) adminDeleteUser(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	var b struct {
+		Reason string `json:"reason"`
+	}
+	if !ok || !httpx.BindJSON(c, &b) {
+		return
+	}
+	h.respond(c, 0, nil, h.svc.repo.deleteUser(c.Request.Context(), Current(c).UserID, id, b.Reason))
+}
+
+func (h *Handler) adminRestoreUser(c *gin.Context) {
+	if id, ok := httpx.PathID(c, "id"); ok {
+		h.respond(c, 0, nil, h.svc.repo.restoreUser(c.Request.Context(), Current(c).UserID, id))
+	}
 }
 
 func (h *Handler) adminSetPermission(c *gin.Context) {

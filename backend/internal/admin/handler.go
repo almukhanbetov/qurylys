@@ -57,6 +57,36 @@ func (h *Handler) Register(rg *gin.RouterGroup, requireUser, requireSA gin.Handl
 	g.GET("/audit/actions", h.auditActions)
 	g.GET("/settings", h.settings)
 	g.PUT("/companies/:id/status", h.setCompanyStatus)
+	g.POST("/companies/:id/delete", h.deleteCompany)
+	g.POST("/companies/:id/restore", h.restoreCompany)
+}
+
+// deleteCompany: logical deletion with a required reason (migration 00021).
+func (h *Handler) deleteCompany(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	var b struct {
+		Reason string `json:"reason"`
+	}
+	if !ok || !httpx.BindJSON(c, &b) {
+		return
+	}
+	if err := h.repo.deleteCompany(c.Request.Context(), auth.Current(c).UserID, id, b.Reason); err != nil {
+		httpx.Fail(c, h.log, err)
+		return
+	}
+	c.Status(http.StatusNoContent)
+}
+
+func (h *Handler) restoreCompany(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	if !ok {
+		return
+	}
+	if err := h.repo.restoreCompany(c.Request.Context(), auth.Current(c).UserID, id); err != nil {
+		httpx.Fail(c, h.log, err)
+		return
+	}
+	c.Status(http.StatusNoContent)
 }
 
 func (h *Handler) setCompanyStatus(c *gin.Context) {
@@ -126,7 +156,7 @@ func (h *Handler) users(c *gin.Context) {
 	if f.Membership, ok = oneOf(c, "membership", "with", "without"); !ok {
 		return
 	}
-	if f.Status, ok = oneOf(c, "status", "active", "blocked"); !ok {
+	if f.Status, ok = oneOf(c, "status", "active", "blocked", "deleted"); !ok {
 		return
 	}
 	v, err := h.repo.users(c.Request.Context(), f)
@@ -152,7 +182,7 @@ func (h *Handler) companies(c *gin.Context) {
 	if f.Type, ok = oneOf(c, "type", "buyer", "supplier"); !ok {
 		return
 	}
-	if f.Status, ok = oneOf(c, "status", "active", "suspended"); !ok {
+	if f.Status, ok = oneOf(c, "status", "active", "suspended", "deleted"); !ok {
 		return
 	}
 	if f.Verification, ok = oneOf(c, "verification", "none", "draft", "in_review", "needs_changes", "rejected", "approved", "reverification"); !ok {

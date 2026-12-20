@@ -1,4 +1,14 @@
-# Текущая задача: CI — образы только из GHCR
+# Текущая задача: SA — управление пользователями и компаниями
+
+Состояние на 20.12.2026. Ветка `feature/sa-user-company-management` от `main` (5bc703b). План и решения заказчика — [plans/sa-user-company-management.md](plans/sa-user-company-management.md).
+
+Этап 1 сделан локально: миграция 00021 (мягкое удаление пользователей и компаний), API удаления и восстановления для SA, защиты (себя, последний SA, единственный владелец, демо, заявка на проверке), журнал; тесты на PostgreSQL 16 и 17. Интерфейса нет. Описание — [accounts.md](accounts.md), откат 00021 — [deployment.md](deployment.md), раздел 7.
+
+**Следующий шаг:** этап 2 (00022: ссылки активации, создание и редактирование) — только после согласования заказчиком. Push, слияние и деплой — по отдельному разрешению.
+
+---
+
+# Предыдущая задача: CI — образы только из GHCR
 
 Состояние на 20.12.2026. PR #32 (`ci/ghcr-base-images`) слит заказчиком; CI на PR и на `main` (5bc703b) зелёный. Исправление Dependabot — ветка `fix/dependabot-base-images`: список образов перенесён из `.github/base-images/` в `ci/base-images/`, потому что Dependabot (docker) не может менять файлы в `.github/` (запуск 50605079740: `dependency_file_not_supported`, 400 «invalid or unauthorized changes» для node, golang, alpine). Причина перехода: ручной запуск `ci` на `main` (8f2335f, deploy=true) упал в `backend (pg17-builtin)` — Amazon ECR Public не отдал PostgreSQL (`429 Too Many Requests`); Docker Hub отвечал так же. Решение заказчика: GHCR — единый реестр образов CI/CD.
 

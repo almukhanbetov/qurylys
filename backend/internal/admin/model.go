@@ -17,14 +17,25 @@ var (
 	errNotFound  = httpx.NewError(http.StatusNotFound, "not_found", "Not found")
 	errForbidden = httpx.NewError(http.StatusForbidden, "forbidden", "Not allowed")
 	errDemo      = httpx.NewError(http.StatusConflict, "demo_company", "Demo companies are changed only by the seed")
+	errInReview  = httpx.NewError(http.StatusConflict, "company_in_review", "The company is under review: wait for the MRX decision")
+	errDeleted   = httpx.NewError(http.StatusConflict, "company_deleted", "The company is deleted; restore it first")
 )
+
+// Deletion is the logical deletion of a user or company (migration 00021):
+// when, by whom, why and the status a restore returns to.
+type Deletion struct {
+	DeletedAt      time.Time `json:"deleted_at"`
+	DeletedBy      *Ref      `json:"deleted_by"`
+	Reason         string    `json:"reason"`
+	PreviousStatus string    `json:"previous_status"`
+}
 
 // UserFilter values come from fixed sets (see the handler); q is a parameter.
 type UserFilter struct {
 	Q          string
 	Access     string // "", staff, none, admin, mrx or a grantable permission
 	Membership string // "", with, without
-	Status     string // "", active, blocked
+	Status     string // "": all but deleted; active, blocked, deleted
 	Page       int
 }
 
@@ -81,6 +92,7 @@ type User struct {
 	Phone           *string    `json:"phone"`
 	PhoneVerifiedAt *time.Time `json:"phone_verified_at"`
 	Status          string     `json:"status"`
+	Deletion        *Deletion  `json:"deletion"`
 	CreatedAt       time.Time  `json:"created_at"`
 	LastSeenAt      *time.Time `json:"last_seen_at"`
 	// Live sessions (not expired, not idle too long); no tokens or addresses.
@@ -124,6 +136,7 @@ type Dashboard struct {
 		Total          int `json:"total"`
 		Active         int `json:"active"`
 		Blocked        int `json:"blocked"`
+		Deleted        int `json:"deleted"`
 		New7d          int `json:"new_7d"`
 		WithoutCompany int `json:"without_company"`
 	} `json:"users"`
@@ -138,6 +151,7 @@ type Dashboard struct {
 		Suppliers int `json:"suppliers"`
 		Verified  int `json:"verified"`
 		Suspended int `json:"suspended"`
+		Deleted   int `json:"deleted"`
 		Demo      int `json:"demo"`
 	} `json:"companies"`
 	Verification struct {
@@ -158,7 +172,7 @@ type Dashboard struct {
 type CompanyFilter struct {
 	Q            string
 	Type         string // "", buyer, supplier
-	Status       string // "", active, suspended
+	Status       string // "": all but deleted; active, suspended, deleted
 	Verification string // "", none, draft, in_review, needs_changes, rejected, approved, reverification
 	Demo         string // "", real, demo
 	Page         int
@@ -189,6 +203,7 @@ type CardMember struct {
 type CompanyCard struct {
 	CompanyItem
 	Slug                  string       `json:"slug"`
+	Deletion              *Deletion    `json:"deletion"`
 	LegalForm             *string      `json:"legal_form"`
 	CommercialName        *string      `json:"commercial_name"`
 	OKED                  *Named       `json:"oked"`
