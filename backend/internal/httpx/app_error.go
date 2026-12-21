@@ -17,6 +17,7 @@ type AppError struct {
 	Code       string
 	Message    string
 	RetryAfter int // seconds, for 429
+	Fields     any // optional details, see ErrorBody
 }
 
 func (e *AppError) Error() string { return e.Code }
@@ -40,7 +41,7 @@ func Fail(c *gin.Context, log *slog.Logger, err error) {
 	if ae.RetryAfter > 0 {
 		c.Header("Retry-After", strconv.Itoa(ae.RetryAfter))
 	}
-	Error(c, ae.Status, ae.Code, ae.Message)
+	c.AbortWithStatusJSON(ae.Status, gin.H{"error": ErrorBody{Code: ae.Code, Message: ae.Message, Fields: ae.Fields}})
 }
 
 const maxBody = 64 << 10

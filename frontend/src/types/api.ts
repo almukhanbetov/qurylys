@@ -4,11 +4,11 @@
 export type Money = { amount_tiyn: number; currency: "KZT" };
 
 export const UNITS = [
-  "piece", "kg", "tonne", "bag", "m", "m2", "m3", "litre", "pack", "roll", "sheet", "pallet",
+  "piece", "set", "kg", "tonne", "bag", "m", "m2", "m3", "litre", "pack", "roll", "sheet", "pallet",
 ] as const;
 
 export type Unit =
-  | "piece" | "kg" | "tonne" | "bag" | "m" | "m2" | "m3" | "litre" | "pack" | "roll" | "sheet" | "pallet";
+  | "piece" | "set" | "kg" | "tonne" | "bag" | "m" | "m2" | "m3" | "litre" | "pack" | "roll" | "sheet" | "pallet";
 
 export type CategoryNode = {
   id: number;
@@ -54,7 +54,34 @@ export type ProductListItem = {
   created_at: string;
 };
 
-export type ProductAttribute = { key: string; name_kk: string; name_ru: string; value: string };
+/** value_kk and value_ru: cards filled in by a template; older ones have only `value`. */
+export type ProductAttribute = { key: string; name_kk: string; name_ru: string; value: string; value_kk?: string; value_ru?: string };
+
+export type PackKind = "coil" | "reel" | "box" | "balloon" | "bucket" | "canister" | "pallet" | "bag";
+
+export type TemplateField = {
+  code: string;
+  type: "text" | "integer" | "number" | "boolean" | "enum" | "groups";
+  name_kk: string;
+  name_ru: string;
+  unit_kk?: string;
+  unit_ru?: string;
+  min?: string;
+  max?: string;
+  options?: { code: string; name_kk: string; name_ru: string }[];
+  required: boolean;
+  show_if?: { attribute: string; in: string[] };
+};
+
+/** The published characteristics template of a leaf category. */
+export type CategoryTemplate = {
+  code: string;
+  version: number;
+  units: Unit[];
+  packages: PackKind[];
+  gtin_optional: boolean;
+  attributes: TemplateField[];
+};
 
 export type ProductDetail = ProductListItem & {
   description_kk: string;
@@ -204,6 +231,9 @@ export type CatalogRequestFields = {
   gtin: string | null;
   gtin_source_kind: GtinSourceKind | null;
   gtin_source: string;
+  /** Instead of the GTIN, where the category allows it. */
+  no_gtin_reason: string;
+  characteristics: Record<string, string>;
 };
 
 export type CatalogRequest = CatalogRequestFields & {
@@ -213,6 +243,9 @@ export type CatalogRequest = CatalogRequestFields & {
   category_kk: string;
   category_ru: string;
   gtin_confirmed: boolean;
+  no_gtin_confirmed: boolean;
+  /** Characteristics as text; single requests only. */
+  attributes?: ProductAttribute[];
   comment: string;
   product_id: number | null;
   catalog_no: string | null;
@@ -224,7 +257,7 @@ export type CatalogRequest = CatalogRequestFields & {
 export type CatalogEvent = {
   id: number;
   submission_no: number;
-  action: "created" | "submitted" | "gtin_confirmed" | "changes_requested" | "approved" | "rejected";
+  action: "created" | "submitted" | "gtin_confirmed" | "no_gtin_confirmed" | "changes_requested" | "approved" | "rejected";
   actor: string;
   comment: string;
   created_at: string;
@@ -279,6 +312,7 @@ export type OfferCard = {
   unit: Unit;
   gtin: string;
   has_offer: boolean;
+  packages: PackKind[];
 };
 
 export type VatStatus = "" | "with_vat" | "without_vat";
@@ -287,6 +321,7 @@ export type SellerOfferInput = {
   seller_sku: string;
   vat_status: VatStatus;
   pack_size: string;
+  pack_kind: PackKind | "";
   stock_quantity: string;
   city: string;
   retail: OfferLevel;
@@ -731,7 +766,8 @@ export type CardFields = {
   description_kk: string;
   description_ru: string;
   brand_id: number | null;
-  unit: Unit;
+  unit: Unit | "";
+  characteristics: Record<string, string>;
 };
 
 export type GtinConfirmation = { gtin: string; source_kind: GtinSourceKind; source: string };
@@ -748,7 +784,9 @@ export type CardEvent = {
 export type AdminCard = AdminCardItem & {
   description_kk: string;
   description_ru: string;
-  attributes: { key: string; name_kk: string; name_ru: string; value: string }[];
+  attributes: ProductAttribute[];
+  characteristics: Record<string, string>;
+  no_gtin_reason: string | null;
   gtin_source_kind: GtinSourceKind | null;
   gtin_source: string | null;
   gtin_confirmed_at: string | null;

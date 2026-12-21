@@ -18,7 +18,7 @@ import { OfferForm } from "./OfferForm";
 import { CardLine } from "./parts";
 
 const emptyOffer: SellerOfferInput = {
-  seller_sku: "", vat_status: "", pack_size: "", stock_quantity: "0", city: "",
+  seller_sku: "", vat_status: "", pack_size: "", pack_kind: "", stock_quantity: "0", city: "",
   retail: { price_tiyn: null, sale_mode: "piece", min_quantity: "1", step_quantity: "1" },
   wholesale: null, large_wholesale: null,
 };
@@ -46,6 +46,7 @@ export function NewOfferView() {
             <OfferForm
               initial={emptyOffer}
               unit={card.unit}
+              packages={card.packages}
               onSave={async (f) => {
                 const created = await sellerOfferApi.create(active.id, card.id, f);
                 router.replace(`/account/offers/${created.id}`);

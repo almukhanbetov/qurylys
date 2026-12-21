@@ -7,14 +7,14 @@ import { format } from "@/lib/i18n";
 import { formatMoney } from "@/lib/format";
 import { lineTotal, moneyInput, parseMoney, parseQuantity } from "@/lib/quantity";
 import { useSubmit } from "@/hooks/useSubmit";
-import { PRICE_LEVELS, type OfferLevel, type PriceLevel, type SaleMode, type SellerOfferInput, type Unit, type VatStatus } from "@/types/api";
+import { PRICE_LEVELS, type OfferLevel, type PackKind, type PriceLevel, type SaleMode, type SellerOfferInput, type Unit, type VatStatus } from "@/types/api";
 import { Button } from "@/components/ui/Button";
 import { Alert, Field } from "@/components/ui/Field";
 import { controlClass } from "@/features/catalog-requests/parts";
 
 type LevelText = { on: boolean; price: string; mode: SaleMode; min: string; step: string };
 type FormState = {
-  sku: string; vat: VatStatus; pack: string; stock: string; city: string;
+  sku: string; vat: VatStatus; pack: string; packKind: PackKind | ""; stock: string; city: string;
   levels: Record<PriceLevel, LevelText>;
 };
 
@@ -28,7 +28,7 @@ function levelText(l: OfferLevel | null): LevelText {
 
 function toState(i: SellerOfferInput): FormState {
   return {
-    sku: i.seller_sku, vat: i.vat_status, pack: show(i.pack_size), stock: show(i.stock_quantity), city: i.city,
+    sku: i.seller_sku, vat: i.vat_status, pack: show(i.pack_size), packKind: i.pack_kind, stock: show(i.stock_quantity), city: i.city,
     levels: { retail: levelText(i.retail), wholesale: levelText(i.wholesale), large_wholesale: levelText(i.large_wholesale) },
   };
 }
@@ -54,7 +54,7 @@ function toInput(f: FormState): SellerOfferInput {
   const retail = level("retail");
   if (!retail) throw bad("invalid_number");
   return {
-    seller_sku: f.sku, vat_status: f.vat, pack_size: pack, stock_quantity: stock, city: f.city,
+    seller_sku: f.sku, vat_status: f.vat, pack_size: pack, pack_kind: pack === "" ? "" : f.packKind, stock_quantity: stock, city: f.city,
     retail, wholesale: level("wholesale"), large_wholesale: level("large_wholesale"),
   };
 }
@@ -62,12 +62,15 @@ function toInput(f: FormState): SellerOfferInput {
 export function OfferForm({
   initial,
   unit,
+  packages,
   disabled = false,
   onSave,
   onDirty,
 }: {
   initial: SellerOfferInput;
   unit: Unit;
+  /** Kinds of packs of the category. */
+  packages: PackKind[];
   disabled?: boolean;
   onSave: (f: SellerOfferInput) => Promise<void>;
   onDirty?: (dirty: boolean) => void;
@@ -75,6 +78,8 @@ export function OfferForm({
   const { t } = useI18n();
   const o = t.offers;
   const u = t.units[unit];
+  // A kind saved before stays selectable.
+  const kinds = initial.pack_kind && !packages.includes(initial.pack_kind) ? [initial.pack_kind, ...packages] : packages;
   const { pending, error, run } = useSubmit();
   const [f, setF] = useState(() => toState(initial));
   const set = (patch: Partial<FormState>) => {
@@ -110,6 +115,17 @@ export function OfferForm({
             </select>
           </label>
           <Field label={format(o.packSize, { unit: u })} name="pack_size" inputMode="decimal" value={f.pack} onChange={(e) => set({ pack: e.target.value })} />
+          {kinds.length > 0 ? (
+            <label className="min-w-0 text-sm font-medium">
+              {o.packKind}
+              <select name="pack_kind" value={f.packKind} onChange={(e) => set({ packKind: e.target.value as PackKind | "" })} className={controlClass}>
+                <option value="">{t.productForm.notSet}</option>
+                {kinds.map((k) => (
+                  <option key={k} value={k}>{t.packages[k]}</option>
+                ))}
+              </select>
+            </label>
+          ) : null}
           <Field label={format(o.stock, { unit: u })} name="stock_quantity" inputMode="decimal" value={f.stock} onChange={(e) => set({ stock: e.target.value })} />
           <Field label={o.city} name="city" value={f.city} maxLength={100} onChange={(e) => set({ city: e.target.value })} />
         </div>

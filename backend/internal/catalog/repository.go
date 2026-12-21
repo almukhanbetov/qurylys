@@ -14,6 +14,8 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/brands"
 	"github.com/qurylys/qurylys/backend/internal/companies"
 	"github.com/qurylys/qurylys/backend/internal/database"
+	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/templates"
 )
 
 type Repository struct{ db *sql.DB }
@@ -23,7 +25,8 @@ func NewRepository(db *sql.DB) *Repository { return &Repository{db: db} }
 const columns = `r.id, r.status, r.submission_no, r.category_id, r.name_kk, r.name_ru, r.brand, r.brand_id, r.unit,
 	r.description_kk, r.description_ru, r.gtin, r.gtin_source_kind, r.gtin_source,
 	COALESCE(cat.name_kk, ''), COALESCE(cat.name_ru, ''), r.gtin_confirmed_at IS NOT NULL, r.comment,
-	r.product_id, p.catalog_no, r.submitted_at, r.decided_at, r.updated_at, r.company_id, c.name, r.author_user_id`
+	r.product_id, p.catalog_no, r.submitted_at, r.decided_at, r.updated_at, r.company_id, c.name, r.author_user_id,
+	r.no_gtin_reason, r.no_gtin_confirmed_at IS NOT NULL, r.characteristics, r.template_version_id`
 
 const from = ` FROM catalog_requests r
 	JOIN companies c ON c.id = r.company_id
@@ -37,7 +40,8 @@ func dest(r *Request) []any {
 	return []any{&r.ID, &r.Status, &r.SubmissionNo, &r.CategoryID, &r.NameKK, &r.NameRU, &r.Brand, &r.BrandID, &r.Unit,
 		&r.DescriptionKK, &r.DescriptionRU, &r.GTIN, &r.SourceKind, &r.Source,
 		&r.CategoryKK, &r.CategoryRU, &r.GTINConfirmed, &r.Comment,
-		&r.ProductID, &r.CatalogNo, &r.SubmittedAt, &r.DecidedAt, &r.UpdatedAt, &r.companyID, &r.companyName, &r.authorID}
+		&r.ProductID, &r.CatalogNo, &r.SubmittedAt, &r.DecidedAt, &r.UpdatedAt, &r.companyID, &r.companyName, &r.authorID,
+		&r.NoGTINReason, &r.NoGTINConfirmed, &r.Characteristics, &r.version}
 }
 
 func one(row *sql.Row) (*Request, error) {
@@ -73,7 +77,7 @@ func writeEvent(ctx context.Context, tx *sql.Tx, r *Request, actorID int64, acti
 func (r *Repository) events(ctx context.Context, requestID int64, forCompany bool) ([]Event, error) {
 	rows, err := r.db.QueryContext(ctx, `
 		SELECT id, submission_no, action,
-			CASE WHEN $2 AND action IN ('gtin_confirmed', 'changes_requested', 'approved', 'rejected') THEN '' ELSE actor_name END,
+			CASE WHEN $2 AND action IN ('gtin_confirmed', 'no_gtin_confirmed', 'changes_requested', 'approved', 'rejected') THEN '' ELSE actor_name END,
 			comment, created_at
 		FROM catalog_events WHERE request_id = $1 ORDER BY id DESC LIMIT 200`, requestID, forCompany)
 	if err != nil {
@@ -117,6 +121,9 @@ func (r *Repository) companyGet(ctx context.Context, p auth.Principal, companyID
 	}
 	req, err := ownRequest(ctx, r.db, companyID, id)
 	if err != nil {
+		return nil, err
+	}
+	if req.Attributes, err = templates.Describe(ctx, r.db, req.version, req.CategoryID, req.Characteristics); err != nil {
 		return nil, err
 	}
 	ev, err := r.events(ctx, id, true)
@@ -222,9 +229,11 @@ func (r *Repository) create(ctx context.Context, p auth.Principal, companyID int
 			return err
 		}
 		if err := tx.QueryRowContext(ctx, `
-			INSERT INTO catalog_requests (company_id, author_user_id, category_id, name_kk, name_ru, brand, brand_id, unit, description_kk, description_ru, gtin, gtin_source_kind, gtin_source)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING id`,
-			companyID, p.UserID, f.CategoryID, f.NameKK, f.NameRU, f.Brand, f.BrandID, f.Unit, f.DescriptionKK, f.DescriptionRU, f.GTIN, f.SourceKind, f.Source).Scan(&id); err != nil {
+			INSERT INTO catalog_requests (company_id, author_user_id, category_id, name_kk, name_ru, brand, brand_id, unit, description_kk, description_ru, gtin, gtin_source_kind, gtin_source,
+				no_gtin_reason, characteristics)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15::jsonb) RETURNING id`,
+			companyID, p.UserID, f.CategoryID, f.NameKK, f.NameRU, f.Brand, f.BrandID, f.Unit, f.DescriptionKK, f.DescriptionRU, f.GTIN, f.SourceKind, f.Source,
+			f.NoGTINReason, f.Characteristics).Scan(&id); err != nil {
 			return fmt.Errorf("create catalog request: %w", err)
 		}
 		return writeEvent(ctx, tx, &Request{ID: id, companyID: companyID}, p.UserID, "created", "", nil)
@@ -261,13 +270,24 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, companyID, id
 		if err := chooseBrand(ctx, tx, companyID, &f, &req.Fields); err != nil {
 			return err
 		}
+		if f.Characteristics == nil {
+			f.Characteristics = req.Characteristics
+		}
 		_, err = tx.ExecContext(ctx, `
 			UPDATE catalog_requests SET category_id = $2, name_kk = $3, name_ru = $4, brand = $5, brand_id = $6, unit = $7,
-				description_kk = $8, description_ru = $9, gtin = $10, gtin_source_kind = $11, gtin_source = $12
+				description_kk = $8, description_ru = $9, gtin = $10, gtin_source_kind = $11, gtin_source = $12,
+				no_gtin_reason = $13, characteristics = $14::jsonb, template_version_id = NULL
 			WHERE id = $1`,
-			id, f.CategoryID, f.NameKK, f.NameRU, f.Brand, f.BrandID, f.Unit, f.DescriptionKK, f.DescriptionRU, f.GTIN, f.SourceKind, f.Source)
+			id, f.CategoryID, f.NameKK, f.NameRU, f.Brand, f.BrandID, f.Unit, f.DescriptionKK, f.DescriptionRU, f.GTIN, f.SourceKind, f.Source,
+			f.NoGTINReason, f.Characteristics)
 		return err
 	})
+}
+
+// submission is what the journal keeps of a submitted request.
+type submission struct {
+	Fields
+	TemplateVersion *int64 `json:"template_version_id"`
 }
 
 func (r *Repository) submit(ctx context.Context, p auth.Principal, companyID, id int64) error {
@@ -279,20 +299,23 @@ func (r *Repository) submit(ctx context.Context, p auth.Principal, companyID, id
 		if err := req.Fields.complete(); err != nil {
 			return err
 		}
-		if err := checkCategory(ctx, tx, req.CategoryID); err != nil {
+		checked, err := templates.CheckProduct(ctx, tx, templates.Product{CategoryID: *req.CategoryID, Unit: req.Unit,
+			Values: req.Characteristics, NoGTIN: req.NoGTINReason != ""})
+		if err != nil {
 			return err
 		}
 		if err := gtinTaken(ctx, tx, req.GTIN); err != nil {
 			return err
 		}
+		req.Characteristics, req.version = checked.Values, checked.Version
 		if _, err := tx.ExecContext(ctx, `
 			UPDATE catalog_requests SET status = 'in_review', submission_no = submission_no + 1,
-				submitted_at = now(), decided_at = NULL, comment = ''
-			WHERE id = $1`, id); err != nil {
+				submitted_at = now(), decided_at = NULL, comment = '', characteristics = $2::jsonb, template_version_id = $3
+			WHERE id = $1`, id, req.Characteristics, req.version); err != nil {
 			return err
 		}
 		req.SubmissionNo++
-		return writeEvent(ctx, tx, req, p.UserID, "submitted", "", req.Fields)
+		return writeEvent(ctx, tx, req, p.UserID, "submitted", "", submission{req.Fields, req.version})
 	})
 }
 
@@ -347,14 +370,18 @@ func (r *Repository) review(ctx context.Context, p auth.Principal, id int64) (*R
 			SELECT details FROM catalog_events WHERE request_id = $1 AND action = 'submitted' ORDER BY id DESC LIMIT 1`, id).Scan(&raw); err != nil {
 			return nil, err
 		}
-		var f Fields
-		if err := json.Unmarshal(raw, &f); err != nil {
+		var s submission
+		if err := json.Unmarshal(raw, &s); err != nil {
 			return nil, err
 		}
-		req.Fields = f
+		f := s.Fields
+		req.Fields, req.version = f, s.TemplateVersion
 		if err := r.db.QueryRowContext(ctx, `SELECT name_kk, name_ru FROM categories WHERE id = $1`, f.CategoryID).Scan(&req.CategoryKK, &req.CategoryRU); err != nil {
 			return nil, err
 		}
+	}
+	if req.Attributes, err = templates.Describe(ctx, r.db, req.version, req.CategoryID, req.Characteristics); err != nil {
+		return nil, err
 	}
 	v := &Review{Request: *req, CompanyName: req.companyName, Similar: []SimilarProduct{}}
 	if err := r.db.QueryRowContext(ctx, `
@@ -428,6 +455,9 @@ func (r *Repository) confirmGTIN(ctx context.Context, p auth.Principal, id int64
 		if err != nil {
 			return err
 		}
+		if req.GTIN == nil {
+			return httpx.Invalid("gtin", "the request has no GTIN")
+		}
 		if err := gtinTaken(ctx, tx, req.GTIN); err != nil {
 			return err
 		}
@@ -444,6 +474,26 @@ func (r *Repository) confirmGTIN(ctx context.Context, p auth.Principal, id int64
 	})
 }
 
+func (r *Repository) confirmNoGTIN(ctx context.Context, p auth.Principal, id int64, submissionNo int) error {
+	return database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
+		req, err := lockForModeration(ctx, tx, p, id, submissionNo)
+		if err != nil {
+			return err
+		}
+		if req.NoGTINReason == "" {
+			return httpx.Invalid("no_gtin_reason", "the request has a GTIN")
+		}
+		if _, err := tx.ExecContext(ctx, `
+			UPDATE catalog_requests SET no_gtin_confirmed_at = now(), no_gtin_confirmed_by = $2 WHERE id = $1`, id, p.UserID); err != nil {
+			return err
+		}
+		if err := auditAction(ctx, tx, p, req, "catalog.no_gtin_confirmed"); err != nil {
+			return err
+		}
+		return writeEvent(ctx, tx, req, p.UserID, "no_gtin_confirmed", req.NoGTINReason, nil)
+	})
+}
+
 func (r *Repository) decide(ctx context.Context, p auth.Principal, id int64, submissionNo int, status, action, comment string) error {
 	return database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
 		req, err := lockForModeration(ctx, tx, p, id, submissionNo)
@@ -451,7 +501,7 @@ func (r *Repository) decide(ctx context.Context, p auth.Principal, id int64, sub
 			return err
 		}
 		if status == StatusApproved {
-			if !req.GTINConfirmed {
+			if !req.GTINConfirmed && !req.NoGTINConfirmed {
 				return errUnconfirmed
 			}
 			if err := req.Fields.complete(); err != nil {
@@ -464,16 +514,26 @@ func (r *Repository) decide(ctx context.Context, p auth.Principal, id int64, sub
 			var productID int64
 			err := tx.QueryRowContext(ctx, `
 				INSERT INTO products (category_id, slug, name_kk, name_ru, description_kk, description_ru, brand, brand_id, unit,
-					gtin, gtin_source_kind, gtin_source, gtin_confirmed_at, gtin_confirmed_by, needs_review)
+					gtin, gtin_source_kind, gtin_source, gtin_confirmed_at, gtin_confirmed_by,
+					no_gtin_reason, no_gtin_confirmed_at, no_gtin_confirmed_by, needs_review)
 				SELECT category_id, $2, name_kk, name_ru, description_kk, description_ru, NULLIF(brand, ''),
 					COALESCE(brand_id, (SELECT b.id FROM brands b WHERE lower(b.name) = lower(regexp_replace(btrim(catalog_requests.brand), '\s+', ' ', 'g')))), unit,
-					gtin, confirmed_source_kind, confirmed_source, gtin_confirmed_at, gtin_confirmed_by, FALSE
+					gtin, confirmed_source_kind, confirmed_source, gtin_confirmed_at, gtin_confirmed_by,
+					NULLIF(no_gtin_reason, ''), no_gtin_confirmed_at, no_gtin_confirmed_by, FALSE
 				FROM catalog_requests WHERE id = $1 RETURNING id`, id, "p-"+strings.ToLower(rand.Text())).Scan(&productID)
 			if database.UniqueViolation(err) == "products_gtin_key" {
 				return errGTINExists
 			}
 			if err != nil {
 				return fmt.Errorf("create product: %w", err)
+			}
+			// By the version the request was submitted with: a newer template does not send it back.
+			checked, err := templates.AtVersion(ctx, tx, req.version, req.Characteristics)
+			if err != nil {
+				return err
+			}
+			if err := checked.Save(ctx, tx, productID); err != nil {
+				return err
 			}
 			req.ProductID = &productID
 		}

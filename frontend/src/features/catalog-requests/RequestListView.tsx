@@ -79,7 +79,7 @@ function List({ id }: { id: number }) {
                       </p>
                       <p className="mt-2 flex flex-wrap gap-2">
                         <RequestBadge status={r.status} />
-                        {r.gtin ? <GtinBadge confirmed={r.gtin_confirmed} /> : null}
+                        {r.gtin || r.no_gtin_reason ? <GtinBadge value={r} /> : null}
                       </p>
                     </Link>
                   </li>

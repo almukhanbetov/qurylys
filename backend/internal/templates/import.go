@@ -337,8 +337,8 @@ func (im *importer) categories(ctx context.Context, t fileTemplate) []category {
 func (im *importer) publish(ctx context.Context, templateID int64, version int, t fileTemplate) error {
 	var id int64
 	if err := im.tx.QueryRowContext(ctx, `
-		INSERT INTO attribute_template_versions (template_id, version, units) VALUES ($1, $2, $3) RETURNING id`,
-		templateID, version, t.Units).Scan(&id); err != nil {
+		INSERT INTO attribute_template_versions (template_id, version, units, packages, gtin_optional) VALUES ($1, $2, $3, $4, $5) RETURNING id`,
+		templateID, version, t.Units, append([]string{}, t.Packages...), t.GTINOptional).Scan(&id); err != nil {
 		return err
 	}
 	for i, f := range t.Attributes {
@@ -409,10 +409,13 @@ func (im *importer) missing(ctx context.Context) error {
 	return rows.Err()
 }
 
-// content is what makes a new version: units, attributes, their order and use.
+// content is what makes a new version: units, packs, the GTIN rule, attributes,
+// their order and use.
 type content struct {
-	Units  []string
-	Fields []contentField
+	Units        []string
+	Packages     []string
+	GTINOptional bool
+	Fields       []contentField
 }
 
 type contentField struct {
@@ -421,7 +424,7 @@ type contentField struct {
 }
 
 func contentOf(t Template) content {
-	c := content{Units: t.Units}
+	c := content{Units: t.Units, Packages: append([]string{}, t.Packages...), GTINOptional: t.GTINOptional}
 	for _, f := range t.Attributes {
 		c.Fields = append(c.Fields, contentField{f.Code, f.Usage})
 	}
@@ -429,7 +432,7 @@ func contentOf(t Template) content {
 }
 
 func (t fileTemplate) content() content {
-	c := content{Units: t.Units}
+	c := content{Units: t.Units, Packages: append([]string{}, t.Packages...), GTINOptional: t.GTINOptional}
 	for _, f := range t.Attributes {
 		c.Fields = append(c.Fields, contentField{f.Attribute, f.Usage})
 	}

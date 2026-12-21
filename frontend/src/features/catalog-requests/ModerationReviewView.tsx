@@ -30,7 +30,7 @@ export function ModerationReviewView({ id, base = "/account/catalog-moderation" 
             <h1 className="text-2xl font-bold wrap-anywhere">{pick(locale, r.name_kk, r.name_ru)}</h1>
             <p className="flex flex-wrap items-center gap-2 text-sm text-ink-500">
               <RequestBadge status={r.status} />
-              <GtinBadge confirmed={r.gtin_confirmed} />
+              <GtinBadge value={r} />
               {format(t.verification.submission, { n: r.submission_no })}
               <span className="wrap-anywhere">{c.company}: {r.company_name}</span>
             </p>
@@ -68,7 +68,11 @@ export function ModerationReviewView({ id, base = "/account/catalog-moderation" 
             </Card>
             {r.status === "in_review" ? (
               <>
-                <ConfirmForm key={`g${r.submission_no}:${r.gtin_confirmed}`} review={r} onDone={result.retry} />
+                {r.no_gtin_reason ? (
+                  <ConfirmNoGtin review={r} onDone={result.retry} />
+                ) : (
+                  <ConfirmForm key={`g${r.submission_no}:${r.gtin_confirmed}`} review={r} onDone={result.retry} />
+                )}
                 <DecisionForm key={`d${r.submission_no}`} review={r} onDone={result.retry} />
               </>
             ) : (
@@ -120,11 +124,33 @@ function ConfirmForm({ review, onDone }: { review: ModerationReview; onDone: () 
   );
 }
 
+/** T1: the moderator agrees that the product has no GTIN. */
+function ConfirmNoGtin({ review, onDone }: { review: ModerationReview; onDone: () => void }) {
+  const { t } = useI18n();
+  const p = t.productForm;
+  const { pending, error, run } = useSubmit();
+  return (
+    <Card title={p.noGtinTitle}>
+      <div className="space-y-4">
+        <p className="text-sm text-ink-600">{p.noGtinCheck}</p>
+        <p className="text-sm wrap-anywhere"><span className="text-ink-500">{p.noGtinReason}: </span>{review.no_gtin_reason}</p>
+        {error ? <Alert>{error}</Alert> : null}
+        {review.no_gtin_confirmed ? <Alert tone="success">{p.noGtinConfirmed}</Alert> : (
+          <Button variant="secondary" disabled={pending} onClick={() => void run(() => moderationApi.confirmNoGtin(review.id, review.submission_no)).then((ok) => ok && onDone())}>
+            {p.noGtinConfirm}
+          </Button>
+        )}
+      </div>
+    </Card>
+  );
+}
+
 function DecisionForm({ review, onDone }: { review: ModerationReview; onDone: () => void }) {
   const { t } = useI18n();
   const { pending, error, run } = useSubmit();
   const [comment, setComment] = useState("");
   const missing = comment.trim() === "";
+  const confirmed = review.gtin_confirmed || review.no_gtin_confirmed;
   const decide = (decision: ReviewDecision) => {
     const question = decision === "approve" ? t.catalogRequests.confirmApprove : t.verification.confirm[decision];
     if (!window.confirm(question)) return;
@@ -138,10 +164,10 @@ function DecisionForm({ review, onDone }: { review: ModerationReview; onDone: ()
           <textarea value={comment} maxLength={2000} rows={4} onChange={(e) => setComment(e.target.value)} className={`${controlClass} py-2`} />
           <span className="mt-1 block text-xs text-ink-500">{t.verification.decisionHint}</span>
         </label>
-        {review.gtin_confirmed ? null : <Alert tone="info">{t.errors.gtin_unconfirmed}</Alert>}
+        {confirmed ? null : <Alert tone="info">{review.no_gtin_reason ? t.productForm.noGtinFirst : t.errors.gtin_unconfirmed}</Alert>}
         {error ? <Alert>{error}</Alert> : null}
         <div className="flex flex-wrap gap-3">
-          <Button disabled={pending || !review.gtin_confirmed} onClick={() => decide("approve")}>{t.verification.approve}</Button>
+          <Button disabled={pending || !confirmed} onClick={() => decide("approve")}>{t.verification.approve}</Button>
           <Button variant="secondary" disabled={pending || missing} onClick={() => decide("request_changes")}>
             {t.verification.requestChanges}
           </Button>

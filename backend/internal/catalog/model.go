@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/templates"
 )
 
 const (
@@ -30,6 +31,7 @@ var (
 	errConflict    = httpx.NewError(http.StatusForbidden, "conflict_of_interest", "You are or were a member of this company")
 	errGTINExists  = httpx.NewError(http.StatusConflict, "gtin_exists", "A catalogue card with this GTIN already exists")
 	errUnconfirmed = httpx.NewError(http.StatusConflict, "gtin_unconfirmed", "Confirm the GTIN first")
+	errGTINChoice  = httpx.Invalid("no_gtin_reason", "a product has either a GTIN or a reason why it has none")
 	errCategory    = httpx.Invalid("category", "unknown category")
 )
 
@@ -49,6 +51,10 @@ type Fields struct {
 	GTIN          *string `json:"gtin"`
 	SourceKind    *string `json:"gtin_source_kind"`
 	Source        string  `json:"gtin_source"`
+	// NoGTINReason instead of the GTIN, where the category allows it (T1).
+	NoGTINReason string `json:"no_gtin_reason"`
+	// Characteristics by the template of the category; absent in an update: unchanged.
+	Characteristics templates.Values `json:"characteristics"`
 }
 
 type Request struct {
@@ -56,19 +62,24 @@ type Request struct {
 	Status       string `json:"status"`
 	SubmissionNo int    `json:"submission_no"`
 	Fields
-	CategoryKK    string     `json:"category_kk"`
-	CategoryRU    string     `json:"category_ru"`
-	GTINConfirmed bool       `json:"gtin_confirmed"`
-	Comment       string     `json:"comment"`
-	ProductID     *int64     `json:"product_id"`
-	CatalogNo     *string    `json:"catalog_no"`
-	SubmittedAt   *time.Time `json:"submitted_at"`
-	DecidedAt     *time.Time `json:"decided_at"`
-	UpdatedAt     time.Time  `json:"updated_at"`
+	CategoryKK    string `json:"category_kk"`
+	CategoryRU    string `json:"category_ru"`
+	GTINConfirmed bool   `json:"gtin_confirmed"`
+	// NoGTINConfirmed: the moderator agreed that the product has no GTIN.
+	NoGTINConfirmed bool `json:"no_gtin_confirmed"`
+	// Attributes are the characteristics as people read them (single requests only).
+	Attributes  []templates.Shown `json:"attributes,omitempty"`
+	Comment     string            `json:"comment"`
+	ProductID   *int64            `json:"product_id"`
+	CatalogNo   *string           `json:"catalog_no"`
+	SubmittedAt *time.Time        `json:"submitted_at"`
+	DecidedAt   *time.Time        `json:"decided_at"`
+	UpdatedAt   time.Time         `json:"updated_at"`
 
 	companyID   int64
 	companyName string
 	authorID    int64
+	version     *int64 // template version since the last submission
 }
 
 type Event struct {

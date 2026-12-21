@@ -97,11 +97,13 @@ func (h *Handler) create(c *gin.Context) {
 	var b struct {
 		Fields
 		GTIN GTIN `json:"gtin"`
+		// NoGTINReason instead of the GTIN, where the category allows it (T1).
+		NoGTINReason string `json:"no_gtin_reason"`
 	}
 	if !httpx.BindJSON(c, &b) {
 		return
 	}
-	id, err := h.svc.Create(c.Request.Context(), auth.Current(c), b.Fields, b.GTIN)
+	id, err := h.svc.Create(c.Request.Context(), auth.Current(c), b.Fields, b.GTIN, b.NoGTINReason)
 	h.respond(c, http.StatusCreated, gin.H{"id": id}, err)
 }
 

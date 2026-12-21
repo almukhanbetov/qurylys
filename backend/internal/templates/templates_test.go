@@ -15,7 +15,7 @@ func TestEmbeddedFiles(t *testing.T) {
 	if err != nil || len(problems) > 0 {
 		t.Fatalf("%v\n%s", err, strings.Join(problems, "\n"))
 	}
-	if len(set.templates) != 7 {
+	if len(set.templates) != 8 {
 		t.Fatalf("templates: %d", len(set.templates))
 	}
 }
@@ -165,6 +165,8 @@ func TestPilotTemplates(t *testing.T) {
 		bad  vals // changes to ok; "" removes a value
 		errs []FieldError
 	}{
+		"drill-bits": {vals{"drill_supply_form": "single", "drill_purpose": "concrete", "drill_diameter_mm": "10", "working_length_mm": "100", "shank_type": "sds_plus"},
+			vals{"drill_supply_form": "set", "set_pieces": "1"}, []FieldError{{"drill_diameter_mm", ReasonNotApplicable}, {"working_length_mm", ReasonNotApplicable}, {"set_pieces", ReasonRange}}},
 		"screwdrivers": {vals{"power_source": "battery", "battery_voltage_v": "18", "torque_nm": "60", "chuck_type": "keyless", "battery_capacity_ah": "2,0"},
 			vals{"power_source": "mains"}, []FieldError{{"battery_voltage_v", ReasonNotApplicable}, {"power_w", ReasonRequired}, {"battery_capacity_ah", ReasonNotApplicable}}},
 		"mounting-foams": {vals{"foam_type": "professional", "volume_ml": "750", "foam_yield_l": "65", "season": "winter", "application_temp_min_c": "-10"},
@@ -210,5 +212,36 @@ func TestPilotTemplates(t *testing.T) {
 	}
 	if _, errs := Check(cement, vals{"cement_type": "cem_i", "cement_strength": "m500", "bulk_supply_form": "loose"}); len(errs) > 0 {
 		t.Errorf("bulk cement: %v", errs)
+	}
+}
+
+// Show: the text people read, in both languages and in the order of the template.
+func TestShow(t *testing.T) {
+	tp := Template{Attributes: []Field{
+		{Attribute: Attribute{Code: "kind", Type: TypeEnum, NameKK: "Түрі", NameRU: "Вид", Options: []Option{{Code: "a", NameKK: "бір", NameRU: "один"}}}},
+		{Attribute: Attribute{Code: "size", Type: TypeNumber, NameKK: "Салмағы", NameRU: "Масса", UnitKK: "т", UnitRU: "тонн"}},
+		{Attribute: Attribute{Code: "flag", Type: TypeBoolean, NameKK: "Бар", NameRU: "Есть"}},
+		{Attribute: Attribute{Code: "none", Type: TypeText}},
+	}}
+	got := Show(tp, Values{"flag": "false", "size": "2.5", "kind": "a"})
+	want := []Shown{{"kind", "Түрі", "Вид", "один", "бір", "один"}, {"size", "Салмағы", "Масса", "2,5 тонн", "2,5 т", "2,5 тонн"},
+		{"flag", "Бар", "Есть", "нет", "жоқ", "нет"}}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("%+v", got)
+	}
+}
+
+func TestValuesTrim(t *testing.T) {
+	got, err := Values{"a_b": "  x ", "empty": " "}.Trim()
+	if err != nil || !reflect.DeepEqual(got, Values{"a_b": "x"}) {
+		t.Errorf("%v %v", got, err)
+	}
+	for _, bad := range []Values{{"Bad Code": "x"}, {"ok": strings.Repeat("я", 501)}, {"ok": "a\x00b"}} {
+		if _, err := bad.Trim(); err == nil {
+			t.Errorf("accepted: %v", bad)
+		}
+	}
+	if v, err := Values(nil).Trim(); v != nil || err != nil {
+		t.Error("absent values must stay absent")
 	}
 }

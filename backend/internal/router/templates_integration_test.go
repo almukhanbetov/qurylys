@@ -21,7 +21,7 @@ import (
 )
 
 // The slugs of the pilot categories, as on production.
-var pilotSlugs = []string{"screwdrivers", "mounting-foams", "construction-sand", "cement", "bricks", "ceramic-tiles", "cables-wires"}
+var pilotSlugs = []string{"drill-bits", "screwdrivers", "mounting-foams", "construction-sand", "cement", "bricks", "ceramic-tiles", "cables-wires"}
 
 // pilotCategories makes sure every pilot category exists; the demo seed has some.
 func pilotCategories(t *testing.T) {
@@ -297,7 +297,8 @@ func TestTemplateVersionsImmutable(t *testing.T) {
 // 00023 down and up on a database with cards, offers and requests: nothing else changes.
 func TestTemplateMigrationKeepsData(t *testing.T) {
 	pilotCategories(t)
-	importTemplates(t, templates.Files(), templates.Options{Apply: true, AllowDraft: true})
+	// Without the unit "set": 00024 refuses to go down while a template uses it.
+	importTemplates(t, edited(t, "001-drill-bits.json", `["piece", "set"]`, `["piece"]`), templates.Options{Apply: true, AllowDraft: true})
 	before := catalogSum()
 	ctx := context.Background()
 	goose.SetBaseFS(migrations.FS)

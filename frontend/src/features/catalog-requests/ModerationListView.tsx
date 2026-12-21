@@ -63,7 +63,7 @@ export function ModerationListView({ base = "/account/catalog-moderation" }: { b
                       </p>
                       <p className="mt-2 flex flex-wrap gap-2">
                         <RequestBadge status={r.status} />
-                        <GtinBadge confirmed={r.gtin_confirmed} />
+                        <GtinBadge value={r} />
                         {r.conflict ? <Badge tone="muted">{t.verification.conflict}</Badge> : null}
                       </p>
                     </div>

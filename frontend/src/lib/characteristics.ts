@@ -1,0 +1,110 @@
+import type { CategoryTemplate, ProductAttribute, TemplateField, Unit } from "../types/api";
+import type { Locale } from "./i18n";
+
+/**
+ * Pure logic of the product form (docs/decisions/catalog-templates.md). The
+ * same rules as backend/internal/templates/check.go, for hints before sending;
+ * the server decides.
+ */
+export type Values = Record<string, string>;
+export type Reason =
+  | "unknown_attribute" | "required" | "not_applicable" | "not_a_number" | "not_an_integer" | "out_of_range"
+  | "not_a_boolean" | "unknown_option" | "invalid_text" | "invalid_groups";
+export type Problems = Record<string, Reason>;
+
+const NUMBER = /^-?\d{1,12}(?:[.,]\d{1,6})?$/;
+const GROUP = /^(\d{1,5})\s*[×xXхХ*]\s*(\d{1,12}(?:[.,]\d{1,6})?)$/;
+const num = (s: string) => Number(s.replace(",", "."));
+
+/** Fields whose condition is met, in the order of the template. */
+export function visibleFields(t: CategoryTemplate, values: Values): TemplateField[] {
+  const shown = new Set<string>();
+  return t.attributes.filter((f) => {
+    // The controlling field always stands earlier in the template.
+    const on = !f.show_if || (shown.has(f.show_if.attribute) && f.show_if.in.includes(values[f.show_if.attribute] ?? ""));
+    if (on) shown.add(f.code);
+    return on;
+  });
+}
+
+/**
+ * What is sent: filled-in visible fields. The form keeps everything that was
+ * typed, so returning to a category or an option brings the values back.
+ */
+export function applicable(t: CategoryTemplate | null, values: Values): Values {
+  if (!t) return {};
+  const out: Values = {};
+  for (const f of visibleFields(t, values)) {
+    let v = (values[f.code] ?? "").trim();
+    if (f.type === "groups") v = v.split("+").filter((part) => part !== "×").join("+");
+    if (f.type === "enum" && !f.options?.some((o) => o.code === v)) v = "";
+    if (v) out[f.code] = v;
+  }
+  return out;
+}
+
+/** Filled-in values that belong to another category and will not be saved. */
+export function leftOver(t: CategoryTemplate | null, values: Values): number {
+  const known = new Set(t?.attributes.map((f) => f.code));
+  return Object.entries(values).filter(([code, v]) => v.trim() !== "" && !known.has(code)).length;
+}
+
+export function problems(t: CategoryTemplate | null, values: Values): Problems {
+  if (!t) return {};
+  const sent = applicable(t, values);
+  const out: Problems = {};
+  for (const f of visibleFields(t, values)) {
+    const v = sent[f.code];
+    const reason = v === undefined ? (f.required ? "required" : null) : problem(f, v);
+    if (reason) out[f.code] = reason;
+  }
+  return out;
+}
+
+function problem(f: TemplateField, v: string): Reason | null {
+  const outside = (n: number) => (f.min !== undefined && n < Number(f.min)) || (f.max !== undefined && n > Number(f.max));
+  switch (f.type) {
+    case "integer":
+    case "number":
+      if (!NUMBER.test(v)) return "not_a_number";
+      if (f.type === "integer" && !Number.isInteger(num(v))) return "not_an_integer";
+      return outside(num(v)) ? "out_of_range" : null;
+    case "groups": {
+      const parts = v.split("+").map((p) => GROUP.exec(p.trim()));
+      const sizes = parts.map((m) => num(m?.[2] ?? "0"));
+      if (parts.length > 10 || parts.some((m) => !m || Number(m[1]) < 1 || Number(m[1]) > 10000) || sizes.includes(0) || new Set(sizes).size < sizes.length) {
+        return "invalid_groups";
+      }
+      return sizes.some(outside) ? "out_of_range" : null;
+    }
+    case "text":
+      return v.length > 200 ? "invalid_text" : null;
+    default:
+      return null;
+  }
+}
+
+/** Rows of a "count × number" field; there is always one to fill in. */
+export function groupRows(v: string): { count: string; size: string }[] {
+  return v.split("+").map((part) => {
+    const [count = "", size = ""] = part.split(/[×xXхХ*]/);
+    return { count: count.trim(), size: size.trim() };
+  });
+}
+
+export function joinRows(rows: { count: string; size: string }[]): string {
+  const clean = (s: string) => s.replace(/[^\d.,]/g, "");
+  const text = rows.map((r) => `${clean(r.count)}×${clean(r.size)}`).join("+");
+  return text === "×" ? "" : text;
+}
+
+/** The chosen unit when the category uses it; the only possible unit is chosen at once. */
+export function allowedUnit(t: CategoryTemplate | null, unit: Unit | ""): Unit | "" {
+  if (!t || (unit !== "" && t.units.includes(unit))) return unit;
+  return t.units.length === 1 ? (t.units[0] ?? "") : "";
+}
+
+/** Older and demo cards have one text for both languages. */
+export function attributeText(locale: Locale, a: ProductAttribute): string {
+  return (locale === "kk" ? a.value_kk : a.value_ru) || a.value;
+}

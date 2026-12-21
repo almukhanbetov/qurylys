@@ -36,9 +36,16 @@ func newGTIN() string {
 	return fmt.Sprintf("%s%d", base, (10-sum%10)%10)
 }
 
+// leafCategory returns a category products may be created in; tests without a
+// template import have no characteristics there.
+func leafCategory() (id int64) {
+	must(testDB.QueryRow(`SELECT min(id) FROM categories c WHERE is_active AND slug NOT LIKE 't-%'
+		AND NOT EXISTS (SELECT 1 FROM categories ch WHERE ch.parent_id = c.id)`).Scan(&id))
+	return id
+}
+
 func cardFields(t *testing.T) m {
-	var cat int64
-	must(testDB.QueryRow(`SELECT min(id) FROM categories WHERE is_active`).Scan(&cat))
+	cat := leafCategory()
 	return m{"category_id": cat, "name_kk": "Монтаж көбігі 750 мл", "name_ru": "Монтажная пена 750 мл", "brand": "", "unit": "piece",
 		"description_kk": "", "description_ru": "", "gtin": newGTIN(), "gtin_source_kind": "packaging", "gtin_source": "ТЕСТ"}
 }

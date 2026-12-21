@@ -13,6 +13,8 @@ import (
 	"slices"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/qurylys/qurylys/backend/internal/products"
 )
 
 //go:embed data/*.json
@@ -40,8 +42,8 @@ var (
 	optionCode    = regexp.MustCompile(`^[a-z0-9][a-z0-9_]{0,59}$`)
 	templateCode  = regexp.MustCompile(`^[a-z][a-z0-9-]{1,79}$`)
 	filters       = []string{"none", "primary", "secondary"}
-	// The list of products.unit (00004), attribute_template_versions_units (00023).
-	units = []string{"piece", "kg", "tonne", "bag", "m", "m2", "m3", "litre", "pack", "roll", "sheet", "pallet"}
+	// attribute_template_versions_packages and offers_pack_kind_valid (00024).
+	packages = []string{"coil", "reel", "box", "balloon", "bucket", "canister", "pallet", "bag"}
 )
 
 type dictionary struct {
@@ -59,16 +61,19 @@ type fileField struct {
 }
 
 type fileTemplate struct {
-	Schema     int         `json:"schema"`
-	Code       string      `json:"code"`
-	PDFNo      int         `json:"pdf_no"`
-	Status     string      `json:"status"`
-	NameKK     string      `json:"name_kk"`
-	NameRU     string      `json:"name_ru"`
-	Categories []string    `json:"categories"` // slugs of leaf categories
-	Units      []string    `json:"units"`
-	Attributes []fileField `json:"attributes"`
-	Omitted    []struct {
+	Schema     int      `json:"schema"`
+	Code       string   `json:"code"`
+	PDFNo      int      `json:"pdf_no"`
+	Status     string   `json:"status"`
+	NameKK     string   `json:"name_kk"`
+	NameRU     string   `json:"name_ru"`
+	Categories []string `json:"categories"` // slugs of leaf categories
+	Units      []string `json:"units"`
+	Packages   []string `json:"packages,omitempty"`
+	// GTINOptional: products of the category may have no GTIN (T1).
+	GTINOptional bool        `json:"gtin_optional,omitempty"`
+	Attributes   []fileField `json:"attributes"`
+	Omitted      []struct {
 		Source string `json:"source"`
 		Reason string `json:"reason"`
 	} `json:"omitted,omitempty"` // PDF fields left out on purpose
@@ -244,8 +249,13 @@ func (s *Set) checkTemplates(bad report) {
 			bad(w, "no units")
 		}
 		for i, u := range t.Units {
-			if !slices.Contains(units, u) || slices.Contains(t.Units[:i], u) {
+			if !slices.Contains(products.Units, u) || slices.Contains(t.Units[:i], u) {
 				bad(w, "unit %q is unknown or repeated", u)
+			}
+		}
+		for i, p := range t.Packages {
+			if !slices.Contains(packages, p) || slices.Contains(t.Packages[:i], p) {
+				bad(w, "package %q is unknown or repeated", p)
 			}
 		}
 		if len(t.Attributes) == 0 {

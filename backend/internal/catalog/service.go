@@ -50,7 +50,7 @@ func clean(f Fields) (Fields, error) {
 	}{
 		{"name_kk", &f.NameKK, 200, false}, {"name_ru", &f.NameRU, 200, false}, {"brand", &f.Brand, 100, false},
 		{"description_kk", &f.DescriptionKK, 2000, true}, {"description_ru", &f.DescriptionRU, 2000, true},
-		{"gtin_source", &f.Source, 500, false},
+		{"gtin_source", &f.Source, 500, false}, {"no_gtin_reason", &f.NoGTINReason, 500, false},
 	} {
 		if *x.value, err = text(x.field, *x.value, x.max, x.multi); err != nil {
 			return f, err
@@ -75,7 +75,11 @@ func clean(f Fields) (Fields, error) {
 	if f.SourceKind != nil && !slices.Contains(SourceKinds, *f.SourceKind) {
 		return f, httpx.Invalid("gtin_source", "unknown source")
 	}
-	return f, nil
+	if f.GTIN != nil && f.NoGTINReason != "" {
+		return f, errGTINChoice
+	}
+	f.Characteristics, err = f.Characteristics.Trim()
+	return f, err
 }
 
 // complete lists what a moderator needs. The GTIN is declared, not yet confirmed.
@@ -89,6 +93,8 @@ func (f Fields) complete() error {
 		return httpx.Invalid("name_ru", "is required")
 	case f.Unit == "":
 		return httpx.Invalid("unit", "is required")
+	case f.NoGTINReason != "":
+		return nil
 	case f.GTIN == nil:
 		return httpx.Invalid("gtin", "is required")
 	case f.SourceKind == nil || f.Source == "":

@@ -60,10 +60,14 @@ type Field struct {
 
 // Template is one version of a template, ready for the form.
 type Template struct {
-	Code       string   `json:"code"`
-	Version    int      `json:"version"`
-	NameKK     string   `json:"name_kk"`
-	NameRU     string   `json:"name_ru"`
-	Units      []string `json:"units"`
-	Attributes []Field  `json:"attributes"`
+	Code    string   `json:"code"`
+	Version int      `json:"version"`
+	NameKK  string   `json:"name_kk"`
+	NameRU  string   `json:"name_ru"`
+	Units   []string `json:"units"`
+	// Packages are the kinds of packs an offer may name; the unit stays the base unit.
+	Packages []string `json:"packages"`
+	// GTINOptional: a product may have no GTIN, with a reason and a moderator's check (T1).
+	GTINOptional bool    `json:"gtin_optional"`
+	Attributes   []Field `json:"attributes"`
 }

@@ -65,6 +65,9 @@ func (f Fields) clean() (Fields, error) {
 	if !slices.Contains(products.Units, f.Unit) {
 		return f, httpx.Invalid("unit", "unknown unit")
 	}
+	if f.Characteristics, err = f.Characteristics.Trim(); err != nil {
+		return f, err
+	}
 	return f, nil
 }
 
@@ -112,18 +115,26 @@ func (s *Service) hit(ctx context.Context, p auth.Principal) error {
 	return s.limit.Hit(ctx, ratelimit.Rule{Key: fmt.Sprintf("cards:write:%d", p.UserID), Max: 600, Window: time.Hour})
 }
 
-func (s *Service) Create(ctx context.Context, p auth.Principal, f Fields, g GTIN) (int64, error) {
+func (s *Service) Create(ctx context.Context, p auth.Principal, f Fields, g GTIN, noGTIN string) (int64, error) {
 	f, err := f.clean()
 	if err != nil {
 		return 0, err
 	}
-	if g, err = g.clean(); err != nil {
+	if noGTIN, err = text("no_gtin_reason", noGTIN, 500, false, false); err != nil {
 		return 0, err
+	}
+	switch {
+	case noGTIN == "":
+		if g, err = g.clean(); err != nil {
+			return 0, err
+		}
+	case g != (GTIN{}):
+		return 0, httpx.Invalid("no_gtin_reason", "a product has either a GTIN or a reason why it has none")
 	}
 	if err := s.hit(ctx, p); err != nil {
 		return 0, err
 	}
-	return s.repo.create(ctx, p, f, g)
+	return s.repo.create(ctx, p, f, g, noGTIN)
 }
 
 func (s *Service) Update(ctx context.Context, p auth.Principal, id int64, version int, f Fields, why string) error {

@@ -1,5 +1,6 @@
 "use client";
 
+import { attributeText } from "@/lib/characteristics";
 import { useI18n } from "@/lib/i18n/client";
 import { format, pick } from "@/lib/i18n";
 import { formatDate } from "@/lib/format";
@@ -13,15 +14,19 @@ export function RequestBadge({ status }: { status: CatalogRequestStatus }) {
   return <Badge tone={tones[status]}>{t.catalogRequests.status[status]}</Badge>;
 }
 
-export function GtinBadge({ confirmed }: { confirmed: boolean }) {
+export function GtinBadge({ value: r }: { value: Pick<CatalogRequest, "gtin_confirmed" | "no_gtin_reason" | "no_gtin_confirmed"> }) {
   const { t } = useI18n();
+  if (r.no_gtin_reason) {
+    return <Badge tone={r.no_gtin_confirmed ? "brand" : "muted"}>{r.no_gtin_confirmed ? t.productForm.noGtinConfirmed : t.productForm.noGtinDeclared}</Badge>;
+  }
+  const confirmed = r.gtin_confirmed;
   return <Badge tone={confirmed ? "brand" : "muted"}>{confirmed ? t.catalogRequests.gtinConfirmed : t.catalogRequests.gtinDeclared}</Badge>;
 }
 
 /** Flat list for a select; indentation shows the tree. */
-export function flattenCategories(nodes: CategoryNode[], locale: "kk" | "ru"): { id: number; label: string }[] {
+export function flattenCategories(nodes: CategoryNode[], locale: "kk" | "ru"): { id: number; label: string; leaf: boolean }[] {
   return nodes.flatMap((n) => [
-    { id: n.id, label: "\u00a0\u00a0".repeat(n.depth) + pick(locale, n.name_kk, n.name_ru) },
+    { id: n.id, label: "\u00a0\u00a0".repeat(n.depth) + pick(locale, n.name_kk, n.name_ru), leaf: n.children.length === 0 },
     ...flattenCategories(n.children, locale),
   ]);
 }
@@ -35,20 +40,35 @@ export function RequestDetails({ value: r }: { value: CatalogRequest }) {
     [c.nameKk, r.name_kk],
     [c.nameRu, r.name_ru],
     [c.brand, r.brand],
-    [c.gtin, r.gtin ?? ""],
-    [c.declared, [r.gtin_source_kind ? c.sources[r.gtin_source_kind] : "", r.gtin_source].filter(Boolean).join(": ")],
+    ...(r.no_gtin_reason
+      ? ([[t.productForm.noGtinReason, r.no_gtin_reason]] as [string, string][])
+      : ([
+          [c.gtin, r.gtin ?? ""],
+          [c.declared, [r.gtin_source_kind ? c.sources[r.gtin_source_kind] : "", r.gtin_source].filter(Boolean).join(": ")],
+        ] as [string, string][])),
     [c.descriptionKk, r.description_kk],
     [c.descriptionRu, r.description_ru],
   ];
-  return (
+  const list = (items: [string, string][]) => (
     <dl className="grid gap-3 text-sm sm:grid-cols-2">
-      {rows.map(([label, value]) => (
+      {items.map(([label, value]) => (
         <div key={label} className="min-w-0">
           <dt className="text-ink-500">{label}</dt>
           <dd className="font-medium whitespace-pre-line wrap-anywhere">{value || t.account.notSet}</dd>
         </div>
       ))}
     </dl>
+  );
+  return (
+    <>
+      {list(rows)}
+      {r.attributes?.length ? (
+        <>
+          <h3 className="mt-6 mb-3 font-bold">{t.product.attributes}</h3>
+          {list(r.attributes.map((a) => [pick(locale, a.name_kk, a.name_ru), attributeText(locale, a)]))}
+        </>
+      ) : null}
+    </>
   );
 }
 

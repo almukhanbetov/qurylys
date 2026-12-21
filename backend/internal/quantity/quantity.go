@@ -52,7 +52,7 @@ func Total(priceTiyn int64, q Q) (int64, bool) {
 	return t.Int64(), true
 }
 
-var discrete = map[string]bool{"piece": true, "bag": true, "pack": true, "roll": true, "sheet": true, "pallet": true}
+var discrete = map[string]bool{"piece": true, "set": true, "bag": true, "pack": true, "roll": true, "sheet": true, "pallet": true}
 
 // Discrete reports whether the unit is sold only in whole numbers.
 func Discrete(unit string) bool { return discrete[unit] }

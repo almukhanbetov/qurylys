@@ -475,8 +475,7 @@ func cardEdit(v cardDTO, reason string, kv ...any) m {
 func TestCardAdministration(t *testing.T) {
 	hideRealCards(t)
 	mod := withPermission(t, auth.PermCatalogModerate)
-	var cat int64
-	must(testDB.QueryRow(`SELECT min(id) FROM categories WHERE is_active`).Scan(&cat))
+	cat := leafCategory()
 	gtin := newGTIN()
 	fields := m{"category_id": cat, "name_kk": "Шуруп 4,2×75", "name_ru": "Саморез 4,2×75", "description_kk": "", "description_ru": "",
 		"brand_id": nil, "unit": "piece"}

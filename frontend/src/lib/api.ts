@@ -28,6 +28,7 @@ import type {
   CatalogRequestFields,
   CategoryInput,
   CategoryNode,
+  CategoryTemplate,
   ClosedPrices,
   Company,
   CompanyBrands,
@@ -84,6 +85,8 @@ export class ApiError extends Error {
     public readonly status: number,
     public readonly code: string,
     message: string,
+    /** What is wrong in the characteristics of a product. */
+    public readonly fields: { code: string; reason: string }[] = [],
   ) {
     super(message);
     this.name = "ApiError";
@@ -138,8 +141,8 @@ async function request<T>(path: string, init: RequestOptions = {}): Promise<T> {
   if (res.status === 204) return undefined as T;
   const body: unknown = await res.json().catch(() => null);
   if (!res.ok) {
-    const e = (body as { error?: { code?: string; message?: string } } | null)?.error;
-    throw new ApiError(res.status, e?.code ?? (res.status === 413 ? "file_too_large" : "http_error"), e?.message ?? res.statusText);
+    const e = (body as { error?: { code?: string; message?: string; fields?: { code: string; reason: string }[] } } | null)?.error;
+    throw new ApiError(res.status, e?.code ?? (res.status === 413 ? "file_too_large" : "http_error"), e?.message ?? res.statusText, e?.fields);
   }
   return (body as { data: T }).data;
 }
@@ -180,6 +183,8 @@ export function productQueryString(q: ProductQuery): string {
 
 export const api = {
   categoryTree: (signal?: AbortSignal) => request<CategoryNode[]>("/categories/tree", { signal }),
+  /** null: the category has no characteristics template yet. */
+  categoryTemplate: (id: number, signal?: AbortSignal) => request<CategoryTemplate | null>(`/categories/${id}/template`, { signal }),
   products: (q: ProductQuery, signal?: AbortSignal) =>
     request<ProductPage>("/products" + productQueryString(q), { signal }),
   product: (id: number) => request<ProductDetail>(`/products/${id}`),
@@ -325,6 +330,7 @@ export const moderationApi = {
   get: (id: number, signal?: AbortSignal) => request<ModerationReview>(`/catalog/moderation/requests/${id}`, { signal }),
   confirmGtin: (id: number, b: { submission_no: number; source_kind: GtinSourceKind; source: string }) =>
     post(`/catalog/moderation/requests/${id}/gtin`, b),
+  confirmNoGtin: (id: number, submission_no: number) => post(`/catalog/moderation/requests/${id}/no-gtin`, { submission_no }),
   decide: (id: number, b: { submission_no: number; decision: ReviewDecision; comment: string }) =>
     post(`/catalog/moderation/requests/${id}/decision`, b),
 };
@@ -452,8 +458,8 @@ export const brandApi = {
 export const cardApi = {
   list: (f: CardFilter, signal?: AbortSignal) => request<Paged<AdminCardItem>>(`/admin/products?${query(f)}`, { signal }),
   get: (id: number, signal?: AbortSignal) => request<AdminCard>(`/admin/products/${id}`, { signal }),
-  create: (f: CardFields, gtin: GtinConfirmation) =>
-    request<{ id: number }>("/admin/products", { method: "POST", body: { ...f, gtin } }),
+  create: (f: CardFields, gtin: GtinConfirmation | { no_gtin_reason: string }) =>
+    request<{ id: number }>("/admin/products", { method: "POST", body: "no_gtin_reason" in gtin ? { ...f, ...gtin } : { ...f, gtin } }),
   update: (id: number, version: number, f: CardFields, reason: string) =>
     request<void>(`/admin/products/${id}`, { method: "PUT", body: { ...f, version, reason } }),
   confirmGtin: (id: number, version: number, g: GtinConfirmation, reason: string) =>

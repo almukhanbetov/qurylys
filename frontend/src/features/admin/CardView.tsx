@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { cardApi } from "@/lib/api";
+import { attributeText, problems } from "@/lib/characteristics";
 import { useI18n } from "@/lib/i18n/client";
 import { format, pick } from "@/lib/i18n";
 import { formatDate } from "@/lib/format";
@@ -12,6 +13,8 @@ import type { AdminCard, CardEvent, CardFields, GtinConfirmation } from "@/types
 import { Button } from "@/components/ui/Button";
 import { Alert, Card, Field } from "@/components/ui/Field";
 import { QueryState } from "@/features/account/QueryState";
+import { AttributeFields } from "@/features/product-form/ProductFields";
+import { useProductForm } from "@/features/product-form/useProductForm";
 import { CardFieldsForm, GtinFields, TextArea } from "./CardForm";
 import { CardBadges } from "./ProductsView";
 
@@ -49,17 +52,18 @@ export function CardView({ id }: { id: number }) {
               <EditCard key={`edit:${c.version}`} card={c} readOnly={readOnly} onSaved={result.retry} />
               <GtinCard key={`gtin:${c.version}`} card={c} readOnly={readOnly} onSaved={result.retry} />
               <BlockCard key={`block:${c.version}`} card={c} readOnly={readOnly} onSaved={result.retry} />
-              {c.attributes.length > 0 ? (
+              {/* A card filled in by a template shows them in the form above. */}
+              {c.attributes.length > 0 && (readOnly || Object.keys(c.characteristics).length === 0) ? (
                 <Card title={a.card.attributes}>
                   <dl className="grid gap-2 text-sm sm:grid-cols-2">
                     {c.attributes.map((x) => (
                       <div key={x.key}>
                         <dt className="text-ink-500">{pick(locale, x.name_kk, x.name_ru)}</dt>
-                        <dd className="font-medium">{x.value}</dd>
+                        <dd className="font-medium">{attributeText(locale, x)}</dd>
                       </div>
                     ))}
                   </dl>
-                  <p className="mt-3 text-xs text-ink-500">{a.card.attributesNote}</p>
+                  {readOnly ? null : <p className="mt-3 text-xs text-ink-500">{a.card.attributesNote}</p>}
                 </Card>
               ) : null}
               <Card title={a.card.events}>
@@ -82,10 +86,16 @@ function fieldsOf(c: AdminCard): CardFields {
     description_ru: c.description_ru,
     brand_id: c.brand_id,
     unit: c.unit,
+    characteristics: c.characteristics,
   };
 }
 
 type Props = { card: AdminCard; readOnly: boolean; onSaved: () => void };
+
+function sameValues(a: Record<string, string>, b: Record<string, string>): boolean {
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length && keys.every((k) => a[k] === b[k]);
+}
 
 function EditCard({ card: c, readOnly, onSaved }: Props) {
   const { t } = useI18n();
@@ -93,8 +103,15 @@ function EditCard({ card: c, readOnly, onSaved }: Props) {
   const [f, setF] = useState(fieldsOf(c));
   const [brandName, setBrandName] = useState(c.brand);
   const [reason, setReason] = useState("");
-  const { pending, error, run } = useSubmit();
+  const [checked, setChecked] = useState(false);
+  const { pending, error, fields, run } = useSubmit();
   const linked = c.offer_count > 0;
+  const form = useProductForm(f.category_id, f.unit, f.characteristics);
+  const moved = f.category_id !== c.category_id;
+  // An older card need not be filled in to correct something else.
+  const same = !moved && sameValues(form.values, c.characteristics);
+  const wrong = same ? {} : problems(form.template, f.characteristics);
+  const invalid = checked && Object.keys(wrong).length > 0;
 
   return (
     <Card title={a.card.fields}>
@@ -103,11 +120,16 @@ function EditCard({ card: c, readOnly, onSaved }: Props) {
         className="space-y-4"
         onSubmit={(e) => {
           e.preventDefault();
-          void run(() => cardApi.update(c.id, c.version, f, reason)).then((ok) => ok && onSaved());
+          setChecked(true);
+          if (Object.keys(wrong).length > 0) return;
+          const unit = form.unit || (moved ? "" : c.unit);
+          void run(() => cardApi.update(c.id, c.version, { ...f, unit, characteristics: same ? c.characteristics : form.values }, reason)).then((ok) => ok && onSaved());
         }}
       >
         <CardFieldsForm
           value={f}
+          form={form}
+          savedUnit={moved ? undefined : c.unit}
           brandName={brandName}
           locked={linked}
           disabled={readOnly || pending}
@@ -118,11 +140,23 @@ function EditCard({ card: c, readOnly, onSaved }: Props) {
         />
         {readOnly ? null : (
           <>
+            <fieldset disabled={pending} className="border-t border-ink-100 pt-4">
+              <legend className="sr-only">{a.card.attributes}</legend>
+              <h3 className="mb-3 font-bold">{a.card.attributes}</h3>
+              <AttributeFields
+                form={form}
+                chosen
+                values={f.characteristics}
+                problems={{ ...fields, ...(checked ? wrong : {}) }}
+                locked={linked ? Object.keys(c.characteristics) : []}
+                onChange={(characteristics) => setF({ ...f, characteristics })}
+              />
+            </fieldset>
             <TextArea label={a.card.reason} value={reason} rows={2} required onChange={setReason}>
               <span className="mt-1 block text-xs text-ink-500">{a.card.reasonHint}</span>
             </TextArea>
-            {error ? <Alert>{error}</Alert> : null}
-            <Button type="submit" disabled={pending}>{pending ? t.common.loading : a.save}</Button>
+            {error ? <Alert>{error}</Alert> : invalid ? <Alert>{t.errors.invalid_characteristics}</Alert> : null}
+            <Button type="submit" disabled={pending || !form.ready}>{pending ? t.common.loading : a.save}</Button>
           </>
         )}
       </form>
@@ -156,6 +190,8 @@ function GtinCard({ card: c, readOnly, onSaved }: Props) {
             </dd>
           </div>
         </dl>
+      ) : c.no_gtin_reason ? (
+        <Alert tone="info">{format(t.productForm.noGtinCard, { reason: c.no_gtin_reason })}</Alert>
       ) : (
         <Alert tone="info">{a.card.gtinNone}</Alert>
       )}

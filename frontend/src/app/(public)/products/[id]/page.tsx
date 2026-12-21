@@ -1,3 +1,4 @@
+import { attributeText } from "@/lib/characteristics";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -119,7 +120,7 @@ export default async function ProductPage({ params }: Props) {
                 {product.attributes.map((a) => (
                   <div key={a.key} className="grid grid-cols-2 gap-4 px-4 py-2.5 text-sm">
                     <dt className="text-ink-500">{pick(locale, a.name_kk, a.name_ru)}</dt>
-                    <dd className="font-medium text-ink-900">{a.value}</dd>
+                    <dd className="font-medium text-ink-900">{attributeText(locale, a)}</dd>
                   </div>
                 ))}
               </dl>

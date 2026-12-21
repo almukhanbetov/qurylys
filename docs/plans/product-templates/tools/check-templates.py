@@ -54,7 +54,8 @@ for t in templates:
 
 TYPES = {"text": "текст", "integer": "целое число", "number": "число", "boolean": "да/нет", "enum": "список", "groups": "группы: число × значение"}
 STATUS = {"draft": "ждёт утверждения", "approved": "утверждён"}
-UNITS = {"piece": "шт.", "kg": "кг", "tonne": "т", "bag": "мешок", "m": "м", "m2": "м²", "m3": "м³", "litre": "л", "pack": "упаковка", "roll": "рулон", "sheet": "лист", "pallet": "паллета"}
+UNITS = {"piece": "шт.", "set": "комплект (набор)", "kg": "кг", "tonne": "т", "bag": "мешок", "m": "м", "m2": "м²", "m3": "м³", "litre": "л", "pack": "упаковка", "roll": "рулон", "sheet": "лист", "pallet": "паллета"}
+PACKAGES = {"coil": "бухта", "reel": "катушка", "box": "коробка", "balloon": "баллон", "bucket": "ведро", "canister": "канистра", "pallet": "паллета", "bag": "мешок"}
 
 
 def review():
@@ -63,7 +64,9 @@ def review():
            "", "Казахские названия и отмеченные предложения в PDF отсутствуют: их нужно подтвердить или исправить."]
     for t in templates:
         out += ["", f"## {t['name_ru']} / {t['name_kk']}", "",
-                f"Шаблон PDF {t['pdf_no']:03d}, статус: {STATUS[t['status']]}. Единицы: {', '.join(UNITS[u] for u in t['units']).rstrip('.')}.", "",
+                f"Шаблон PDF {t['pdf_no']:03d}, статус: {STATUS[t['status']]}. Единицы: {', '.join(UNITS[u] for u in t['units']).rstrip('.')}."
+                + (f" Упаковка в предложении (предложено): {', '.join(PACKAGES[p] for p in t['packages'])}." if t.get("packages") else "")
+                + (" Товар без GTIN: разрешён с причиной и проверкой модератора (предложено)." if t.get("gtin_optional") else ""), "",
                 "| Характеристика (RU) | Атауы (KK) | Тип | Обяз. | Значения RU / KK | Предложение сверх PDF или решение | Условие показа |", "|---|---|---|---|---|---|---|"]
         for f in t["attributes"]:
             a = attrs[f["attribute"]]

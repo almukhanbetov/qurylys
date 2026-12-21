@@ -7,6 +7,7 @@
   "name_ru": "Цемент",
   "categories": ["cement"],
   "units": ["bag", "kg", "tonne"],
+  "packages": ["pallet"],
   "attributes": [
     {"attribute": "cement_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (ЦЕМ I/II и др.)", "proposal": "в PDF «ЦЕМ I/II и др.»; ЦЕМ III–V добавлены"},
     {"attribute": "cement_strength", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "класс прочности или марка по паспорту", "proposal": "список значений предложен, в PDF его нет"},

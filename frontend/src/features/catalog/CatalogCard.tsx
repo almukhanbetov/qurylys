@@ -1,3 +1,4 @@
+import { attributeText } from "@/lib/characteristics";
 import Link from "next/link";
 import type { CatalogBrand, ProductListItem } from "@/types/api";
 import { format, pick, type Dictionary, type Locale } from "@/lib/i18n";
@@ -33,7 +34,7 @@ export function CatalogCard({
   const unit = t.units[p.unit];
   const facts = p.attributes
     .slice(0, 3)
-    .map((a) => `${pick(locale, a.name_kk, a.name_ru)}: ${a.value}`)
+    .map((a) => `${pick(locale, a.name_kk, a.name_ru)}: ${attributeText(locale, a)}`)
     .join(" · ");
 
   return (
