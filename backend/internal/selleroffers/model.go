@@ -41,14 +41,17 @@ type Level struct {
 
 // Input is what the owner fills in. The base unit comes from the card.
 type Input struct {
-	SellerSKU      string `json:"seller_sku"`
-	VAT            string `json:"vat_status"`
-	PackSize       string `json:"pack_size"`
-	Stock          string `json:"stock_quantity"`
-	City           string `json:"city"`
-	Retail         Level  `json:"retail"`
-	Wholesale      *Level `json:"wholesale"`
-	LargeWholesale *Level `json:"large_wholesale"`
+	SellerSKU string `json:"seller_sku"`
+	VAT       string `json:"vat_status"`
+	PackSize  string `json:"pack_size"`
+	// PackKind names the pack (coil, bucket…) out of Card.Packages; "" for none,
+	// absent in an update (older clients): unchanged.
+	PackKind       *string `json:"pack_kind"`
+	Stock          string  `json:"stock_quantity"`
+	City           string  `json:"city"`
+	Retail         Level   `json:"retail"`
+	Wholesale      *Level  `json:"wholesale"`
+	LargeWholesale *Level  `json:"large_wholesale"`
 }
 
 type Card struct {
@@ -59,6 +62,8 @@ type Card struct {
 	Unit      string `json:"unit"`
 	GTIN      string `json:"gtin"`
 	HasOffer  bool   `json:"has_offer"`
+	// Packages are the kinds of packs the category uses.
+	Packages []string `json:"packages"`
 }
 
 // LevelView adds calculated amounts (half up, tiyn) and stock availability.
@@ -77,6 +82,7 @@ type Offer struct {
 	SellerSKU      string     `json:"seller_sku"`
 	VAT            string     `json:"vat_status"`
 	PackSize       string     `json:"pack_size"`
+	PackKind       string     `json:"pack_kind"`
 	Stock          string     `json:"stock_quantity"`
 	City           string     `json:"city"`
 	Retail         LevelView  `json:"retail"`

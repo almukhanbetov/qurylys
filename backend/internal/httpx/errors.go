@@ -15,6 +15,8 @@ import (
 type ErrorBody struct {
 	Code    string `json:"code"`
 	Message string `json:"message"`
+	// Fields lists what is wrong in a form whose fields are data, not code.
+	Fields any `json:"fields,omitempty"`
 }
 
 func Error(c *gin.Context, status int, code, message string) {

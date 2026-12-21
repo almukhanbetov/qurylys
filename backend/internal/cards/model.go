@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/templates"
 )
 
 const pageSize = 20
@@ -20,7 +21,7 @@ var (
 	errConflict    = httpx.NewError(http.StatusForbidden, "conflict_of_interest", "You are or were a member of a company linked to this card")
 	errStale       = httpx.NewError(http.StatusConflict, "card_conflict", "The card has changed, reload it")
 	errDemo        = httpx.NewError(http.StatusConflict, "card_demo", "Demo cards are maintained by the seed only")
-	errLocked      = httpx.NewError(http.StatusConflict, "card_locked", "The card has supplier offers: unit, GTIN, category and brand cannot change. Create a new card for another product")
+	errLocked      = httpx.NewError(http.StatusConflict, "card_locked", "The card has supplier offers: unit, GTIN, category, brand and filled-in characteristics cannot change. Create a new card for another product")
 	errIdentity    = httpx.NewError(http.StatusConflict, "card_identity_change", "Numbers in the name cannot change while the card has supplier offers. Create a new card for another product")
 	errGTINExists  = httpx.NewError(http.StatusConflict, "gtin_exists", "A catalogue card with this GTIN already exists")
 	errBlocked     = httpx.NewError(http.StatusConflict, "card_already_blocked", "The card is already blocked")
@@ -77,6 +78,8 @@ type Fields struct {
 	DescriptionRU string `json:"description_ru"`
 	BrandID       *int64 `json:"brand_id"`
 	Unit          string `json:"unit"`
+	// Characteristics by the template of the category; absent in an update: unchanged.
+	Characteristics templates.Values `json:"characteristics"`
 }
 
 // GTIN is a confirmation: the number and the source it was checked against.
@@ -107,18 +110,21 @@ type Event struct {
 // names ambiguous, and encoding/json drops ambiguous fields silently.
 type Card struct {
 	Item
-	DescriptionKK   string          `json:"description_kk"`
-	DescriptionRU   string          `json:"description_ru"`
-	Attributes      json.RawMessage `json:"attributes"`
-	GTINSourceKind  *string         `json:"gtin_source_kind"`
-	GTINSource      *string         `json:"gtin_source"`
-	GTINConfirmedAt *time.Time      `json:"gtin_confirmed_at"`
-	BlockedAt       *time.Time      `json:"blocked_at"`
-	BlockReason     *string         `json:"block_reason"`
-	Version         int             `json:"version"`
-	UpdatedAt       time.Time       `json:"updated_at"`
-	OfferStats      OfferStats      `json:"offer_stats"`
-	RequestID       *int64          `json:"request_id"`
+	DescriptionKK   string           `json:"description_kk"`
+	DescriptionRU   string           `json:"description_ru"`
+	Attributes      json.RawMessage  `json:"attributes"` // text for people
+	Characteristics templates.Values `json:"characteristics"`
+	// NoGTINReason: a moderator checked that the product has no GTIN (T1).
+	NoGTINReason    *string    `json:"no_gtin_reason"`
+	GTINSourceKind  *string    `json:"gtin_source_kind"`
+	GTINSource      *string    `json:"gtin_source"`
+	GTINConfirmedAt *time.Time `json:"gtin_confirmed_at"`
+	BlockedAt       *time.Time `json:"blocked_at"`
+	BlockReason     *string    `json:"block_reason"`
+	Version         int        `json:"version"`
+	UpdatedAt       time.Time  `json:"updated_at"`
+	OfferStats      OfferStats `json:"offer_stats"`
+	RequestID       *int64     `json:"request_id"`
 	// Conflict: the viewer is or was in a company linked to the card and may
 	// look but not act (R5, plan section 2).
 	Conflict bool    `json:"conflict"`

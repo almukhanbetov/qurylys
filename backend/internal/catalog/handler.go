@@ -32,6 +32,7 @@ func (h *Handler) Register(rg *gin.RouterGroup, requireUser, requireModerator gi
 	m.GET("", h.list)
 	m.GET("/:id", h.review)
 	m.POST("/:id/gtin", h.confirmGTIN)
+	m.POST("/:id/no-gtin", h.confirmNoGTIN)
 	m.POST("/:id/decision", h.decide)
 }
 
@@ -126,6 +127,18 @@ func (h *Handler) confirmGTIN(c *gin.Context) {
 		return
 	}
 	h.respond(c, 0, nil, h.svc.ConfirmGTIN(c.Request.Context(), auth.Current(c), id, b.SubmissionNo, b.SourceKind, b.Source))
+}
+
+// confirmNoGTIN: the moderator checked the reason and agrees that the product has no GTIN.
+func (h *Handler) confirmNoGTIN(c *gin.Context) {
+	id, ok := httpx.PathID(c, "id")
+	var b struct {
+		SubmissionNo int `json:"submission_no"`
+	}
+	if !ok || !httpx.BindJSON(c, &b) {
+		return
+	}
+	h.respond(c, 0, nil, h.svc.repo.confirmNoGTIN(c.Request.Context(), auth.Current(c), id, b.SubmissionNo))
 }
 
 func (h *Handler) decide(c *gin.Context) {

@@ -21,7 +21,7 @@ type Repository struct{ db *sql.DB }
 func NewRepository(db *sql.DB) *Repository { return &Repository{db: db} }
 
 // usableCard is a real card that a supplier may offer.
-const usableCard = `p.is_active AND cat.is_active AND NOT p.is_demo AND NOT p.needs_review AND p.gtin IS NOT NULL AND p.blocked_at IS NULL`
+const usableCard = `p.is_active AND cat.is_active AND NOT p.is_demo AND NOT p.needs_review AND (p.gtin IS NOT NULL OR p.no_gtin_reason IS NOT NULL) AND p.blocked_at IS NULL`
 
 // reasonsSQL lists unmet publication conditions. It is the only definition;
 // offers.PublicView (migration 00013) shows an offer exactly when none is unmet
@@ -34,12 +34,24 @@ const reasonsSQL = `array_to_string(ARRAY[
 	CASE WHEN p.is_demo THEN 'card_demo' END,
 	CASE WHEN p.blocked_at IS NOT NULL THEN 'card_blocked' END,
 	CASE WHEN p.needs_review THEN 'card_needs_review' END,
-	CASE WHEN p.gtin IS NULL THEN 'card_gtin_unconfirmed' END,
+	CASE WHEN p.gtin IS NULL AND p.no_gtin_reason IS NULL THEN 'card_gtin_unconfirmed' END,
 	CASE WHEN o.price_tiyn IS NULL THEN 'price_missing' END,
 	CASE WHEN o.seller_sku IS NULL THEN 'seller_sku_missing' END,
 	CASE WHEN o.vat_status IS NULL THEN 'vat_missing' END], ',')`
 
-const offerColumns = `o.id, p.id, p.catalog_no, p.name_kk, p.name_ru, p.unit, COALESCE(p.gtin, ''),
+// packagesSQL: kinds of packs of the card's category, comma separated.
+const packagesSQL = `COALESCE((SELECT array_to_string(v.packages, ',') FROM category_templates ct
+	JOIN attribute_template_versions v ON v.template_id = ct.template_id AND v.status = 'active'
+	WHERE ct.category_id = p.category_id), '')`
+
+func packages(s string) []string {
+	if s == "" {
+		return []string{}
+	}
+	return strings.Split(s, ",")
+}
+
+const offerColumns = `o.id, p.id, p.catalog_no, p.name_kk, p.name_ru, p.unit, COALESCE(p.gtin, ''), ` + packagesSQL + `, COALESCE(o.pack_kind, ''),
 	o.owner_state, COALESCE(o.seller_sku, ''), COALESCE(o.vat_status, ''), COALESCE(trim_scale(o.pack_size)::text, ''),
 	trim_scale(o.stock_quantity)::text, COALESCE(o.city, ''),
 	o.price_tiyn, o.retail_sale_mode, trim_scale(o.min_order_quantity)::text, trim_scale(o.retail_step)::text,
@@ -61,13 +73,13 @@ func (r *Repository) load(ctx context.Context, q database.Querier, companyID int
 	out, index := []Offer{}, map[int64]int{}
 	for rows.Next() {
 		var o Offer
-		var reasons string
-		if err := rows.Scan(&o.ID, &o.Card.ID, &o.Card.CatalogNo, &o.Card.NameKK, &o.Card.NameRU, &o.Card.Unit, &o.Card.GTIN,
+		var reasons, packs string
+		if err := rows.Scan(&o.ID, &o.Card.ID, &o.Card.CatalogNo, &o.Card.NameKK, &o.Card.NameRU, &o.Card.Unit, &o.Card.GTIN, &packs, &o.PackKind,
 			&o.OwnerState, &o.SellerSKU, &o.VAT, &o.PackSize, &o.Stock, &o.City,
 			&o.Retail.PriceTiyn, &o.Retail.SaleMode, &o.Retail.Min, &o.Retail.Step, &o.Version, &o.UpdatedAt, &reasons, &o.Public); err != nil {
 			return nil, err
 		}
-		o.Card.HasOffer, o.Reasons = true, []string{}
+		o.Card.HasOffer, o.Card.Packages, o.Reasons = true, packages(packs), []string{}
 		if reasons != "" {
 			o.Reasons = strings.Split(reasons, ",")
 		}
@@ -179,7 +191,7 @@ func (r *Repository) cards(ctx context.Context, p auth.Principal, companyID int6
 		return nil, err
 	}
 	rows, err := r.db.QueryContext(ctx, `
-		SELECT p.id, p.catalog_no, p.name_kk, p.name_ru, p.unit, p.gtin,
+		SELECT p.id, p.catalog_no, p.name_kk, p.name_ru, p.unit, COALESCE(p.gtin, ''), `+packagesSQL+`,
 			EXISTS (SELECT 1 FROM offers o WHERE o.product_id = p.id AND o.supplier_company_id = $1)
 		FROM products p JOIN categories cat ON cat.id = p.category_id
 		WHERE `+usableCard+` AND ($2 = '' OR p.name_kk ILIKE $3 OR p.name_ru ILIKE $3 OR p.brand ILIKE $3
@@ -192,9 +204,11 @@ func (r *Repository) cards(ctx context.Context, p auth.Principal, companyID int6
 	out := []Card{}
 	for rows.Next() {
 		var c Card
-		if err := rows.Scan(&c.ID, &c.CatalogNo, &c.NameKK, &c.NameRU, &c.Unit, &c.GTIN, &c.HasOffer); err != nil {
+		var packs string
+		if err := rows.Scan(&c.ID, &c.CatalogNo, &c.NameKK, &c.NameRU, &c.Unit, &c.GTIN, &packs, &c.HasOffer); err != nil {
 			return nil, err
 		}
+		c.Packages = packages(packs)
 		out = append(out, c)
 	}
 	return out, rows.Err()
@@ -238,27 +252,29 @@ func (r *Repository) create(ctx context.Context, p auth.Principal, companyID, pr
 			return err
 		}
 		// The share lock keeps the card and its unit until the offer exists.
-		var unit string
+		var card Card
+		var packs string
 		err := tx.QueryRowContext(ctx, `
-			SELECT p.unit FROM products p JOIN categories cat ON cat.id = p.category_id
-			WHERE p.id = $1 AND `+usableCard+` FOR SHARE OF p`, productID).Scan(&unit)
+			SELECT p.unit, `+packagesSQL+` FROM products p JOIN categories cat ON cat.id = p.category_id
+			WHERE p.id = $1 AND `+usableCard+` FOR SHARE OF p`, productID).Scan(&card.Unit, &packs)
 		if errors.Is(err, sql.ErrNoRows) {
 			return errCard
 		}
 		if err != nil {
 			return err
 		}
-		v, err := in.validate(unit)
+		card.Packages = packages(packs)
+		v, err := in.validate(card, "")
 		if err != nil {
 			return err
 		}
 		if err := tx.QueryRowContext(ctx, `
 			INSERT INTO offers (product_id, supplier_company_id, is_active, owner_state, seller_sku, vat_status, pack_size, stock_quantity, city,
-				price_tiyn, retail_sale_mode, min_order_quantity, retail_step)
-			VALUES ($1, $2, FALSE, 'draft', NULLIF($3, ''), NULLIF($4, ''), NULLIF($5, '')::numeric, $6::numeric, NULLIF($7, ''), $8, $9, $10::numeric, $11::numeric)
+				price_tiyn, retail_sale_mode, min_order_quantity, retail_step, pack_kind)
+			VALUES ($1, $2, FALSE, 'draft', NULLIF($3, ''), NULLIF($4, ''), NULLIF($5, '')::numeric, $6::numeric, NULLIF($7, ''), $8, $9, $10::numeric, $11::numeric, NULLIF($12, ''))
 			RETURNING id`,
 			productID, companyID, v.SellerSKU, v.VAT, v.PackSize, v.Stock, v.City,
-			v.Retail.PriceTiyn, v.Retail.SaleMode, v.Retail.Min, v.Retail.Step).Scan(&id); err != nil {
+			v.Retail.PriceTiyn, v.Retail.SaleMode, v.Retail.Min, v.Retail.Step, *v.PackKind).Scan(&id); err != nil {
 			return mapUnique(err)
 		}
 		if err := writeTiers(ctx, tx, id, v); err != nil {
@@ -299,7 +315,7 @@ func writeEvent(ctx context.Context, tx *sql.Tx, p auth.Principal, companyID, pr
 }
 
 func (o *Offer) input() Input {
-	in := Input{SellerSKU: o.SellerSKU, VAT: o.VAT, PackSize: o.PackSize, Stock: o.Stock, City: o.City, Retail: o.Retail.Level}
+	in := Input{SellerSKU: o.SellerSKU, VAT: o.VAT, PackSize: o.PackSize, PackKind: &o.PackKind, Stock: o.Stock, City: o.City, Retail: o.Retail.Level}
 	if o.Wholesale != nil {
 		in.Wholesale = &o.Wholesale.Level
 	}
@@ -331,7 +347,7 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, companyID, id
 		if err != nil {
 			return err
 		}
-		v, err := in.validate(o.Card.Unit)
+		v, err := in.validate(o.Card, o.PackKind)
 		if err != nil {
 			return err
 		}
@@ -346,9 +362,9 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, companyID, id
 		if _, err := tx.ExecContext(ctx, `
 			UPDATE offers SET seller_sku = NULLIF($2, ''), vat_status = NULLIF($3, ''), pack_size = NULLIF($4, '')::numeric,
 				stock_quantity = $5::numeric, city = NULLIF($6, ''), price_tiyn = $7, retail_sale_mode = $8,
-				min_order_quantity = $9::numeric, retail_step = $10::numeric, version = version + 1
+				min_order_quantity = $9::numeric, retail_step = $10::numeric, pack_kind = NULLIF($11, ''), version = version + 1
 			WHERE id = $1`,
-			id, v.SellerSKU, v.VAT, v.PackSize, v.Stock, v.City, v.Retail.PriceTiyn, v.Retail.SaleMode, v.Retail.Min, v.Retail.Step); err != nil {
+			id, v.SellerSKU, v.VAT, v.PackSize, v.Stock, v.City, v.Retail.PriceTiyn, v.Retail.SaleMode, v.Retail.Min, v.Retail.Step, *v.PackKind); err != nil {
 			return mapUnique(err)
 		}
 		if err := writeTiers(ctx, tx, id, v); err != nil {

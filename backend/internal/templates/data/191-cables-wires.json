@@ -7,6 +7,7 @@
   "name_ru": "Кабели и провода",
   "categories": ["cables-wires"],
   "units": ["m"],
+  "packages": ["coil", "reel"],
   "attributes": [
     {"attribute": "cable_mark", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "марка", "proposal": "текст: полного списка марок в PDF нет, поэтому фильтра по марке пока нет"},
     {"attribute": "cable_marking", "required": true, "filter": "none", "searchable": true, "variant": true, "source": "марка", "decision": "решение заказчика 21.12.2026: полная маркировка сохраняется, например ВВГнг(А)-LS 3×25+1×16"},

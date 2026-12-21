@@ -6,7 +6,7 @@ import (
 )
 
 // Units allowed by the products_unit_valid constraint (migration 00004).
-var Units = []string{"piece", "kg", "tonne", "bag", "m", "m2", "m3", "litre", "pack", "roll", "sheet", "pallet"}
+var Units = []string{"piece", "set", "kg", "tonne", "bag", "m", "m2", "m3", "litre", "pack", "roll", "sheet", "pallet"}
 
 // Money is an exact amount in tiyn (1 KZT = 100 tiyn). See docs/money.md.
 type Money struct {
@@ -58,7 +58,11 @@ type Attribute struct {
 	Key    string `json:"key"`
 	NameKK string `json:"name_kk"`
 	NameRU string `json:"name_ru"`
-	Value  string `json:"value"`
+	// Value is the text of older and demo cards and of clients without the
+	// two fields below; a card filled in by a template has the text by language.
+	Value   string `json:"value"`
+	ValueKK string `json:"value_kk,omitempty"`
+	ValueRU string `json:"value_ru,omitempty"`
 }
 
 // Detail is the full product card for GET /products/:id.

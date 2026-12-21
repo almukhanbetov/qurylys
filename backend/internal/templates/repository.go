@@ -20,24 +20,39 @@ func NewRepository(db *sql.DB) *Repository { return &Repository{db: db} }
 // ForCategory returns the published template of an active leaf category; nil if
 // there is none. found is false for an unknown or inactive category.
 func (r *Repository) ForCategory(ctx context.Context, categoryID int64) (t *Template, found bool, err error) {
+	c, err := forCategory(ctx, r.db, categoryID)
+	return c.template, c.found, err
+}
+
+type categoryTemplate struct {
+	found, leaf bool
+	versionID   int64
+	template    *Template
+}
+
+func forCategory(ctx context.Context, q database.Querier, categoryID int64) (c categoryTemplate, err error) {
 	var version sql.NullInt64
-	err = r.db.QueryRowContext(ctx, `
-		SELECT v.id FROM categories c
+	err = q.QueryRowContext(ctx, `
+		SELECT v.id, NOT EXISTS (SELECT 1 FROM categories ch WHERE ch.parent_id = c.id) FROM categories c
 		LEFT JOIN category_templates ct ON ct.category_id = c.id
 			AND NOT EXISTS (SELECT 1 FROM categories ch WHERE ch.parent_id = c.id)
 		LEFT JOIN attribute_template_versions v ON v.template_id = ct.template_id AND v.status = 'active'
-		WHERE c.id = $1 AND c.is_active`, categoryID).Scan(&version)
+		WHERE c.id = $1 AND c.is_active`, categoryID).Scan(&version, &c.leaf)
 	if errors.Is(err, sql.ErrNoRows) {
-		return nil, false, nil
+		return c, nil
 	}
 	if err != nil {
-		return nil, false, fmt.Errorf("category template: %w", err)
+		return c, fmt.Errorf("category template: %w", err)
 	}
-	if !version.Valid {
-		return nil, true, nil
+	c.found = true
+	if version.Valid {
+		t, err := Load(ctx, q, version.Int64)
+		if err != nil {
+			return c, err
+		}
+		c.versionID, c.template = version.Int64, &t
 	}
-	got, err := Load(ctx, r.db, version.Int64)
-	return &got, true, err
+	return c, nil
 }
 
 // Load reads one version by its id, an archived one as well: cards and requests
@@ -45,9 +60,9 @@ func (r *Repository) ForCategory(ctx context.Context, categoryID int64) (t *Temp
 func Load(ctx context.Context, q database.Querier, versionID int64) (Template, error) {
 	t := Template{Attributes: []Field{}}
 	if err := q.QueryRowContext(ctx, `
-		SELECT t.code, v.version, t.name_kk, t.name_ru, v.units
+		SELECT t.code, v.version, t.name_kk, t.name_ru, v.units, v.packages, v.gtin_optional
 		FROM attribute_template_versions v JOIN attribute_templates t ON t.id = v.template_id
-		WHERE v.id = $1`, versionID).Scan(&t.Code, &t.Version, &t.NameKK, &t.NameRU, pgtype.NewMap().SQLScanner(&t.Units)); err != nil {
+		WHERE v.id = $1`, versionID).Scan(&t.Code, &t.Version, &t.NameKK, &t.NameRU, pgtype.NewMap().SQLScanner(&t.Units), pgtype.NewMap().SQLScanner(&t.Packages), &t.GTINOptional); err != nil {
 		return t, fmt.Errorf("template version: %w", err)
 	}
 	options, err := loadOptions(ctx, q, `SELECT attribute_id FROM template_attributes WHERE version_id = $1`, versionID)

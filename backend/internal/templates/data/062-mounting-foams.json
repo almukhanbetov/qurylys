@@ -7,6 +7,7 @@
   "name_ru": "Монтажные пены",
   "categories": ["mounting-foams"],
   "units": ["piece"],
+  "packages": ["balloon", "box"],
   "attributes": [
     {"attribute": "foam_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (профессиональная/бытовая)"},
     {"attribute": "volume_ml", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "объём, мл"},

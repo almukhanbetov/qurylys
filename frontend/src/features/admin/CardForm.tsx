@@ -4,9 +4,11 @@ import type { ReactNode } from "react";
 import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n/client";
 import { useApiQuery } from "@/hooks/useApiQuery";
-import { UNITS, type CardFields, type GtinConfirmation, GTIN_SOURCE_KINDS, type GtinSourceKind, type Unit } from "@/types/api";
+import { type CardFields, type GtinConfirmation, GTIN_SOURCE_KINDS, type GtinSourceKind, type Unit } from "@/types/api";
 import { Field } from "@/components/ui/Field";
-import { controlClass, flattenCategories } from "@/features/catalog-requests/parts";
+import { controlClass } from "@/features/catalog-requests/parts";
+import { CategorySelect, UnitSelect } from "@/features/product-form/ProductFields";
+import type { ProductFormState } from "@/features/product-form/useProductForm";
 import { BrandPicker } from "./BrandPicker";
 import { Select } from "./parts";
 
@@ -16,37 +18,31 @@ import { Select } from "./parts";
  */
 export function CardFieldsForm({
   value: f,
+  form,
+  savedUnit,
   brandName,
   onChange,
   locked = false,
   disabled = false,
 }: {
   value: CardFields;
+  form: ProductFormState;
+  /** The unit of a saved card in its own category. */
+  savedUnit?: Unit;
   brandName: string | null;
   onChange: (f: CardFields, brandName?: string | null) => void;
   locked?: boolean;
   disabled?: boolean;
 }) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const c = t.catalogRequests;
   const tree = useApiQuery("category-tree", (signal) => api.categoryTree(signal));
-  const categories = tree.data ? flattenCategories(tree.data, locale) : [];
   const set = (patch: Partial<CardFields>) => onChange({ ...f, ...patch });
 
   return (
     <fieldset disabled={disabled} className="grid gap-3 sm:grid-cols-2">
-      <Select label={c.category} value={f.category_id ? String(f.category_id) : ""} disabled={locked} onChange={(v) => set({ category_id: Number(v) })}>
-        <option value="" disabled>{c.choose}</option>
-        {categories.some((x) => x.id === f.category_id) || !f.category_id ? null : <option value={f.category_id}>#{f.category_id}</option>}
-        {categories.map((x) => (
-          <option key={x.id} value={x.id}>{x.label}</option>
-        ))}
-      </Select>
-      <Select label={c.unit} value={f.unit} disabled={locked} onChange={(v) => set({ unit: v as Unit })}>
-        {UNITS.map((u) => (
-          <option key={u} value={u}>{t.units[u]}</option>
-        ))}
-      </Select>
+      <CategorySelect nodes={tree.data ?? []} value={f.category_id || null} disabled={locked} onChange={(id) => set({ category_id: id ?? 0 })} />
+      <UnitSelect form={form} saved={savedUnit} disabled={locked} onChange={(unit) => set({ unit })} />
       <Field label={c.nameKk} value={f.name_kk} maxLength={200} required onChange={(e) => set({ name_kk: e.target.value })} />
       <Field label={c.nameRu} value={f.name_ru} maxLength={200} required onChange={(e) => set({ name_ru: e.target.value })} />
       <div className="sm:col-span-2">

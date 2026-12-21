@@ -7,6 +7,7 @@
   "name_ru": "Строительный песок",
   "categories": ["construction-sand"],
   "units": ["tonne", "m3", "bag"],
+  "gtin_optional": true,
   "attributes": [
     {"attribute": "sand_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "grain_size_basis", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "фракция или модуль крупности", "proposal": "поле выбора: в PDF «фракция или модуль крупности»"},

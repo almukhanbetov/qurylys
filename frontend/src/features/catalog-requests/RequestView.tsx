@@ -86,7 +86,7 @@ function Loaded({ companyId, id, canEdit }: { companyId: number; id: number; can
           <Card>
             <p className="flex flex-wrap gap-2">
               <RequestBadge status={r.status} />
-              {r.gtin ? <GtinBadge confirmed={r.gtin_confirmed} /> : null}
+              {r.gtin || r.no_gtin_reason ? <GtinBadge value={r} /> : null}
             </p>
             <p className="mt-3 text-sm text-ink-600">{c.hint[r.status]}</p>
             {r.comment ? (
@@ -110,6 +110,7 @@ function Loaded({ companyId, id, canEdit }: { companyId: number; id: number; can
                   category_id: r.category_id, name_kk: r.name_kk, name_ru: r.name_ru, brand: r.brand, brand_id: r.brand_id, unit: r.unit,
                   description_kk: r.description_kk, description_ru: r.description_ru, gtin: r.gtin,
                   gtin_source_kind: r.gtin_source_kind, gtin_source: r.gtin_source,
+                  no_gtin_reason: r.no_gtin_reason, characteristics: r.characteristics,
                 }}
                 onSave={async (f) => {
                   await catalogRequestApi.update(companyId, id, f);

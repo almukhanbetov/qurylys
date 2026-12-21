@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "drill-bits",
+  "pdf_no": 1,
+  "status": "draft",
+  "name_kk": "Бұрғы ұштары",
+  "name_ru": "Свёрла и буры",
+  "categories": ["drill-bits"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "drill_supply_form", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр, мм", "source_also": ["рабочая длина, мм"], "proposal": "поле «Форма поставки» предложено: у набора нет одного диаметра и одной длины"},
+    {"attribute": "drill_purpose", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение (бетон/металл/дерево)"},
+    {"attribute": "drill_diameter_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "show_if": {"attribute": "drill_supply_form", "in": ["single"]}, "source": "диаметр, мм", "proposal": "показывать только у штучного товара"},
+    {"attribute": "working_length_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "show_if": {"attribute": "drill_supply_form", "in": ["single"]}, "source": "рабочая длина, мм", "proposal": "показывать только у штучного товара"},
+    {"attribute": "shank_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип хвостовика", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "total_length_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "show_if": {"attribute": "drill_supply_form", "in": ["single"]}, "source": "общая длина, мм", "proposal": "показывать только у штучного товара"},
+    {"attribute": "drill_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "drill_coating", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "set_pieces", "required": false, "filter": "secondary", "searchable": false, "variant": false, "show_if": {"attribute": "drill_supply_form", "in": ["set"]}, "source": "количество в наборе", "proposal": "показывать только у набора"}
+  ]
+}

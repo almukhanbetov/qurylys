@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"strconv"
 	"strings"
 
@@ -14,6 +15,7 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/companies"
 	"github.com/qurylys/qurylys/backend/internal/database"
+	"github.com/qurylys/qurylys/backend/internal/templates"
 )
 
 type Repository struct{ db *sql.DB }
@@ -110,14 +112,14 @@ func (r *Repository) list(ctx context.Context, f Filter) (Page, error) {
 }
 
 const cardColumns = itemColumns + `, p.description_kk, p.description_ru, p.attributes, p.gtin_source_kind, p.gtin_source,
-	p.gtin_confirmed_at, p.blocked_at, p.block_reason, p.version, p.updated_at,
+	p.gtin_confirmed_at, p.blocked_at, p.block_reason, p.version, p.updated_at, p.no_gtin_reason,
 	(SELECT min(id) FROM catalog_requests r WHERE r.product_id = p.id)`
 
 func scanCard(row *sql.Row) (*Card, error) {
 	var c Card
 	var attrs []byte
 	err := row.Scan(append(itemDest(&c.Item), &c.DescriptionKK, &c.DescriptionRU, &attrs, &c.GTINSourceKind, &c.GTINSource,
-		&c.GTINConfirmedAt, &c.BlockedAt, &c.BlockReason, &c.Version, &c.UpdatedAt, &c.RequestID)...)
+		&c.GTINConfirmedAt, &c.BlockedAt, &c.BlockReason, &c.Version, &c.UpdatedAt, &c.NoGTINReason, &c.RequestID)...)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, errNotFound
 	}
@@ -144,6 +146,9 @@ func (r *Repository) get(ctx context.Context, p auth.Principal, id int64) (*Card
 		return nil, err
 	}
 	if err := r.db.QueryRowContext(ctx, `SELECT `+conflictSQL, p.UserID, id).Scan(&c.Conflict); err != nil {
+		return nil, err
+	}
+	if c.Characteristics, err = templates.ProductValues(ctx, r.db, id); err != nil {
 		return nil, err
 	}
 	rows, err := r.db.QueryContext(ctx, `
@@ -210,6 +215,9 @@ func lockCard(ctx context.Context, tx *sql.Tx, p auth.Principal, id int64, versi
 	if c.Version != version {
 		return nil, errStale
 	}
+	if c.Characteristics, err = templates.ProductValues(ctx, tx, id); err != nil {
+		return nil, err
+	}
 	return &locked{Card: *c, linked: c.Offers > 0}, nil
 }
 
@@ -244,7 +252,7 @@ func checkRefs(ctx context.Context, tx *sql.Tx, f Fields) error {
 	return nil
 }
 
-func (r *Repository) create(ctx context.Context, p auth.Principal, f Fields, g GTIN) (id int64, err error) {
+func (r *Repository) create(ctx context.Context, p auth.Principal, f Fields, g GTIN, noGTIN string) (id int64, err error) {
 	err = database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
 		if err := editor(ctx, tx, p); err != nil {
 			return err
@@ -252,19 +260,36 @@ func (r *Repository) create(ctx context.Context, p auth.Principal, f Fields, g G
 		if err := checkRefs(ctx, tx, f); err != nil {
 			return err
 		}
-		err := tx.QueryRowContext(ctx, `
+		checked, err := templates.CheckProduct(ctx, tx, templates.Product{CategoryID: f.CategoryID, Unit: f.Unit, Values: f.Characteristics, NoGTIN: noGTIN != ""})
+		if err != nil {
+			return err
+		}
+		f.Characteristics = checked.Values
+		err = tx.QueryRowContext(ctx, `
 			INSERT INTO products (category_id, slug, name_kk, name_ru, description_kk, description_ru, brand_id, unit,
-				gtin, gtin_source_kind, gtin_source, gtin_confirmed_at, gtin_confirmed_by, needs_review)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, now(), $12, FALSE) RETURNING id`,
+				gtin, gtin_source_kind, gtin_source, gtin_confirmed_at, gtin_confirmed_by,
+				no_gtin_reason, no_gtin_confirmed_at, no_gtin_confirmed_by, needs_review)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8,
+				NULLIF($9, ''), NULLIF($10, ''), NULLIF($11, ''), CASE WHEN $13 = '' THEN now() END, CASE WHEN $13 = '' THEN $12::bigint END,
+				NULLIF($13, ''), CASE WHEN $13 <> '' THEN now() END, CASE WHEN $13 <> '' THEN $12::bigint END, FALSE) RETURNING id`,
 			f.CategoryID, "p-"+strings.ToLower(rand.Text()), f.NameKK, f.NameRU, f.DescriptionKK, f.DescriptionRU, f.BrandID, f.Unit,
-			g.GTIN, g.SourceKind, g.Source, p.UserID).Scan(&id)
+			g.GTIN, g.SourceKind, g.Source, p.UserID, noGTIN).Scan(&id)
 		if database.UniqueViolation(err) == "products_gtin_key" {
 			return errGTINExists
 		}
 		if err != nil {
 			return err
 		}
-		return writeEvent(ctx, tx, p, id, "card_created", "", map[string]any{"new": f, "gtin": g})
+		if err := checked.Save(ctx, tx, id); err != nil {
+			return err
+		}
+		details := map[string]any{"new": f}
+		if noGTIN == "" {
+			details["gtin"] = g
+		} else {
+			details["no_gtin_reason"] = noGTIN
+		}
+		return writeEvent(ctx, tx, p, id, "card_created", "", details)
 	})
 	return id, err
 }
@@ -294,6 +319,25 @@ func changes(c *locked, f Fields) (old, new map[string]any) {
 	return old, new
 }
 
+// changedValues adds the changed characteristics to old and new by their codes.
+// It reports whether nothing was changed or removed, only filled in: that is
+// all a card with supplier offers allows (N3).
+func changedValues(before, after templates.Values, old, new map[string]any) (onlyFilled bool) {
+	onlyFilled = true
+	for code, v := range before {
+		if after[code] != v {
+			old[code], new[code] = v, after[code]
+			onlyFilled = false
+		}
+	}
+	for code, v := range after {
+		if _, ok := before[code]; !ok {
+			old[code], new[code] = "", v
+		}
+	}
+	return onlyFilled
+}
+
 // update applies N3: with supplier offers only cosmetic changes are allowed.
 func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, version int, f Fields, reason string) error {
 	return database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
@@ -302,18 +346,37 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, ver
 			return err
 		}
 		old, new := changes(c, f)
+		// Characteristics are checked when they or the category change; other
+		// edits of a card that an older template or none describes stay possible.
+		_, moved := new["category_id"]
+		_, unit := new["unit"]
+		if _, brand := new["brand_id"]; c.linked && (moved || unit || (brand && c.BrandID != nil)) {
+			return errLocked
+		}
+		if f.Characteristics == nil {
+			f.Characteristics = c.Characteristics
+		}
+		var checked *templates.Checked
+		if moved || !maps.Equal(f.Characteristics, c.Characteristics) {
+			if checked, err = templates.CheckProduct(ctx, tx, templates.Product{CategoryID: f.CategoryID, Unit: f.Unit,
+				Values: f.Characteristics, NoGTIN: c.NoGTINReason != nil}); err != nil {
+				return err
+			}
+			filled := changedValues(c.Characteristics, checked.Values, old, new)
+			if c.linked && !filled {
+				return errLocked
+			}
+		} else if unit {
+			if err := templates.CheckUnit(ctx, tx, f.CategoryID, f.Unit); err != nil {
+				return err
+			}
+		}
 		if len(new) == 0 {
 			return errNoChange
 		}
 		kind := "correction"
 		if c.linked {
 			kind = "cosmetic"
-			_, category := new["category_id"]
-			_, unit := new["unit"]
-			_, brand := new["brand_id"]
-			if category || unit || (brand && c.BrandID != nil) {
-				return errLocked
-			}
 			if !sameNumbers(c.NameKK, f.NameKK) || !sameNumbers(c.NameRU, f.NameRU) {
 				return errIdentity
 			}
@@ -326,6 +389,11 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, ver
 				brand_id = $7, brand = CASE WHEN $7::bigint IS NULL AND brand_id IS NOT NULL THEN NULL ELSE brand END, unit = $8
 			WHERE id = $1`, id, f.CategoryID, f.NameKK, f.NameRU, f.DescriptionKK, f.DescriptionRU, f.BrandID, f.Unit); err != nil {
 			return err
+		}
+		if checked != nil {
+			if err := checked.Save(ctx, tx, id); err != nil {
+				return err
+			}
 		}
 		if _, ok := old["brand_id"]; ok && c.Brand != nil {
 			old["brand"] = *c.Brand // the text shown before, also for unlinked cards
@@ -348,7 +416,8 @@ func (r *Repository) confirmGTIN(ctx context.Context, p auth.Principal, id int64
 		}
 		_, err = tx.ExecContext(ctx, `
 			UPDATE products SET gtin = $2, gtin_source_kind = $3, gtin_source = $4, gtin_confirmed_at = now(),
-				gtin_confirmed_by = $5, needs_review = FALSE WHERE id = $1`, id, g.GTIN, g.SourceKind, g.Source, p.UserID)
+				gtin_confirmed_by = $5, needs_review = FALSE,
+				no_gtin_reason = NULL, no_gtin_confirmed_at = NULL, no_gtin_confirmed_by = NULL WHERE id = $1`, id, g.GTIN, g.SourceKind, g.Source, p.UserID)
 		if database.UniqueViolation(err) == "products_gtin_key" {
 			return errGTINExists
 		}

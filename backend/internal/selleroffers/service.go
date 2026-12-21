@@ -3,6 +3,7 @@ package selleroffers
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 	"unicode"
@@ -33,7 +34,8 @@ func text(field, raw string, max int) (string, error) {
 
 // validate checks and normalises the input for the card's base unit. Nothing is
 // rounded or converted silently: wrong values are refused.
-func (in Input) validate(unit string) (Input, error) {
+func (in Input) validate(card Card, prevKind string) (Input, error) {
+	unit := card.Unit
 	var err error
 	if in.SellerSKU, err = text("seller_sku", in.SellerSKU, 64); err != nil {
 		return in, err
@@ -52,6 +54,19 @@ func (in Input) validate(unit string) (Input, error) {
 		}
 		in.PackSize = pack.String()
 	}
+	kind := prevKind
+	if in.PackKind != nil {
+		kind = *in.PackKind
+	}
+	switch {
+	case pack == 0 && in.PackKind == nil:
+		kind = ""
+	case kind != "" && pack == 0:
+		return in, httpx.Invalid("pack_size", "is required for a kind of pack")
+	case kind != "" && kind != prevKind && !slices.Contains(card.Packages, kind):
+		return in, httpx.Invalid("pack_kind", "is not used in this category")
+	}
+	in.PackKind = &kind
 	stock, ok := quantity.Parse(in.Stock)
 	if !ok || (quantity.Discrete(unit) && !stock.Whole()) {
 		return in, httpx.Invalid("stock_quantity", "does not fit the unit")

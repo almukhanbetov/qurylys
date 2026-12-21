@@ -7,6 +7,7 @@
   "name_ru": "Кирпич",
   "categories": ["bricks"],
   "units": ["piece", "pallet"],
+  "packages": ["pallet"],
   "attributes": [
     {"attribute": "brick_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "brick_purpose", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},

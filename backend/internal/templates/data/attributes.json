@@ -176,6 +176,37 @@
       {"code": "halogen_free", "name_kk": "галогенсіз полимер", "name_ru": "безгалогенный полимер"}
     ]},
     {"code": "coil_length_m", "type": "number", "name_kk": "Бухта ұзындығы", "name_ru": "Длина бухты", "unit_kk": "м", "unit_ru": "м", "min": "0.001"},
-    {"code": "fire_class", "type": "text", "name_kk": "Өрт сипаттамаларының класы (паспорт бойынша)", "name_ru": "Класс пожарных характеристик по паспорту"}
+    {"code": "fire_class", "type": "text", "name_kk": "Өрт сипаттамаларының класы (паспорт бойынша)", "name_ru": "Класс пожарных характеристик по паспорту"},
+    {"code": "drill_supply_form", "type": "enum", "name_kk": "Жеткізу түрі", "name_ru": "Форма поставки", "options": [
+      {"code": "single", "name_kk": "дана", "name_ru": "штучно"},
+      {"code": "set", "name_kk": "жинақ", "name_ru": "набор"}
+    ]},
+    {"code": "drill_purpose", "type": "enum", "name_kk": "Бұрғы ұшының мақсаты", "name_ru": "Назначение сверла или бура", "options": [
+      {"code": "concrete", "name_kk": "бетон", "name_ru": "бетон"},
+      {"code": "metal", "name_kk": "металл", "name_ru": "металл"},
+      {"code": "wood", "name_kk": "ағаш", "name_ru": "дерево"}
+    ]},
+    {"code": "drill_diameter_mm", "type": "number", "name_kk": "Диаметрі", "name_ru": "Диаметр", "unit_kk": "мм", "unit_ru": "мм", "min": "0.01", "max": "2000"},
+    {"code": "working_length_mm", "type": "number", "name_kk": "Жұмыс ұзындығы", "name_ru": "Рабочая длина", "unit_kk": "мм", "unit_ru": "мм", "min": "0.001"},
+    {"code": "shank_type", "type": "enum", "name_kk": "Құйрық түрі", "name_ru": "Тип хвостовика", "options": [
+      {"code": "cylindrical", "name_kk": "цилиндрлі", "name_ru": "цилиндрический"},
+      {"code": "hex", "name_kk": "алтықырлы", "name_ru": "шестигранный"},
+      {"code": "sds_plus", "name_kk": "SDS-plus", "name_ru": "SDS-plus"},
+      {"code": "sds_max", "name_kk": "SDS-max", "name_ru": "SDS-max"},
+      {"code": "morse_taper", "name_kk": "Морзе конусы", "name_ru": "конус Морзе"}
+    ]},
+    {"code": "total_length_mm", "type": "number", "name_kk": "Жалпы ұзындығы", "name_ru": "Общая длина", "unit_kk": "мм", "unit_ru": "мм", "min": "0.001"},
+    {"code": "drill_material", "type": "enum", "name_kk": "Бұрғы ұшының материалы", "name_ru": "Материал сверла или бура", "options": [
+      {"code": "hss", "name_kk": "HSS жылдам кескіш болат", "name_ru": "быстрорежущая сталь HSS"},
+      {"code": "hss_co", "name_kk": "HSS-Co кобальтты болат", "name_ru": "кобальтовая сталь HSS-Co"},
+      {"code": "carbide", "name_kk": "қатты қорытпа", "name_ru": "твёрдый сплав"},
+      {"code": "tool_steel", "name_kk": "аспаптық болат", "name_ru": "инструментальная сталь"}
+    ]},
+    {"code": "drill_coating", "type": "enum", "name_kk": "Жабыны", "name_ru": "Покрытие", "options": [
+      {"code": "none", "name_kk": "жабынсыз", "name_ru": "без покрытия"},
+      {"code": "tin", "name_kk": "титан нитриді (TiN)", "name_ru": "нитрид титана (TiN)"},
+      {"code": "black_oxide", "name_kk": "қара оксид", "name_ru": "чёрное оксидирование"}
+    ]},
+    {"code": "set_pieces", "type": "integer", "name_kk": "Жинақтағы дана саны", "name_ru": "Количество в наборе", "unit_kk": "дана", "unit_ru": "шт.", "min": "2", "max": "1000"}
   ]
 }

@@ -7,6 +7,7 @@
   "name_ru": "Керамическая плитка",
   "categories": ["ceramic-tiles"],
   "units": ["m2", "pack", "piece"],
+  "packages": ["box", "pallet"],
   "attributes": [
     {"attribute": "tile_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип плитки", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "length_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "размеры разделены на два числа"},

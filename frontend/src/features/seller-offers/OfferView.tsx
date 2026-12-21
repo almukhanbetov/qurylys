@@ -31,8 +31,8 @@ export function OfferView({ id }: { id: number }) {
 }
 
 function toInput(o: SellerOfferView): SellerOfferInput {
-  const { seller_sku, vat_status, pack_size, stock_quantity, city, retail, wholesale, large_wholesale } = o;
-  return { seller_sku, vat_status, pack_size, stock_quantity, city, retail, wholesale, large_wholesale };
+  const { seller_sku, vat_status, pack_size, pack_kind, stock_quantity, city, retail, wholesale, large_wholesale } = o;
+  return { seller_sku, vat_status, pack_size, pack_kind, stock_quantity, city, retail, wholesale, large_wholesale };
 }
 
 function Loaded({ companyId, id }: { companyId: number; id: number }) {
@@ -114,6 +114,7 @@ function Content({ companyId, o, reload }: { companyId: number; o: SellerOfferVi
         <OfferForm
           initial={toInput(o)}
           unit={o.card.unit}
+          packages={o.card.packages}
           disabled={!o.can_manage}
           onDirty={setDirty}
           onSave={async (f) => {

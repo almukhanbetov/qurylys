@@ -1,4 +1,4 @@
--- Reference rows for the SA functional flow (docs/testing/visual.md): one
+-- Reference rows for the functional flows (docs/testing/visual.md): one
 -- ОКЭД and one tax regime, so the company form can be filled. Only for the
 -- local stand database qurylys_visual, after the visual runs; the script
 -- refuses any other database. Load it again harmlessly: rows are kept.
@@ -11,3 +11,22 @@ END $$;
 
 INSERT INTO oked_codes (code, name_kk, name_ru) VALUES ('99.99.1', 'ТЕСТ ЭҚЖЖ', 'ТЕСТ ОКЭД') ON CONFLICT DO NOTHING;
 INSERT INTO tax_regimes (code, name_kk, name_ru) VALUES ('test_regime', 'ТЕСТ режим', 'ТЕСТ режим') ON CONFLICT DO NOTHING;
+
+-- The product form flow (product-form.spec.ts): pilot categories the demo seed
+-- does not have, with the names and parents they have on the site, and the
+-- moderator's permission for the test SA.
+INSERT INTO categories (slug, name_kk, name_ru) VALUES
+  ('flow-tools', 'Құралдар', 'Инструменты'), ('flow-materials', 'Құрылыс материалдары', 'Строительные материалы')
+ON CONFLICT (slug) DO NOTHING;
+INSERT INTO categories (slug, parent_id, name_kk, name_ru)
+SELECT v.slug, p.id, v.kk, v.ru FROM (VALUES
+  ('drill-bits', 'flow-tools', 'Бұрғы ұштары', 'Свёрла и буры'),
+  ('screwdrivers', 'flow-tools', 'Сомын бұрағыштар', 'Шуруповёрты'),
+  ('mounting-foams', 'flow-materials', 'Монтаж көбіктері', 'Монтажные пены'),
+  ('construction-sand', 'flow-materials', 'Құрылыс құмы', 'Строительный песок'),
+  ('ceramic-tiles', 'flow-materials', 'Керамикалық тақташалар', 'Керамическая плитка'),
+  ('cables-wires', 'flow-materials', 'Кабельдер және сымдар', 'Кабели и провода')
+) AS v(slug, parent, kk, ru) JOIN categories p ON p.slug = v.parent
+ON CONFLICT (slug) DO NOTHING;
+INSERT INTO platform_permissions (user_id, permission)
+SELECT id, 'catalog.moderate' FROM users WHERE email = 'sa-test@visual.test' ON CONFLICT DO NOTHING;
