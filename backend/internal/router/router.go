@@ -28,6 +28,7 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/roles"
 	"github.com/qurylys/qurylys/backend/internal/selleroffers"
 	"github.com/qurylys/qurylys/backend/internal/suppliers"
+	"github.com/qurylys/qurylys/backend/internal/templates"
 	"github.com/qurylys/qurylys/backend/internal/verification"
 	"github.com/qurylys/qurylys/backend/migrations"
 )
@@ -81,6 +82,7 @@ func New(cfg config.Config, db *sql.DB, log *slog.Logger, sender delivery.Sender
 	admin.NewHandler(admin.NewRepository(db), log, adminInfo(cfg, limiter)).
 		WithManager(admin.NewManager(db, authService, limiter)).
 		Register(v1, authHandler.RequireUser, authHandler.RequireRole(auth.RoleSA))
+	templates.NewHandler(templates.NewRepository(db), log).Register(v1, authHandler.RequireUser)
 	categoriesHandler.RegisterAdmin(v1, authHandler.RequireUser, authHandler.RequirePermission(auth.PermCatalogCategories))
 	brandsHandler := brands.NewHandler(brands.NewService(brands.NewRepository(db), limiter), log)
 	brandsHandler.RegisterPublic(v1)

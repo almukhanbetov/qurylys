@@ -1,0 +1,7261 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 1,
+  "name_ru": "Инструменты",
+  "templates": [
+    {
+      "no": 1,
+      "name_ru": "Свёрла и буры",
+      "group_ru": "Оснастка и расходники",
+      "category": {
+        "id": 60,
+        "slug": "drill-bits",
+        "path_ru": "Инструменты > Оснастка и расходники > Свёрла и буры",
+        "name_kk": "Бұрғы ұштары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "бетон",
+            "металл",
+            "дерево"
+          ],
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение (бетон/металл/дерево)",
+          "issues": []
+        },
+        {
+          "code": "diametr_mm",
+          "name_ru": "диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "rabochaya_dlina_mm",
+          "name_ru": "рабочая длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочая длина, мм",
+          "issues": []
+        },
+        {
+          "code": "tip_khvostovika",
+          "name_ru": "тип хвостовика",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип хвостовика",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "obshchaya_dlina_mm",
+          "name_ru": "общая длина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "общая длина, мм",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kolichestvo_v_nabore",
+          "name_ru": "количество в наборе",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "количество в наборе",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "name_ru": "Биты и держатели",
+      "group_ru": "Оснастка и расходники",
+      "category": {
+        "id": 61,
+        "slug": "bits-and-holders",
+        "path_ru": "Инструменты > Оснастка и расходники > Биты и держатели",
+        "name_kk": "Биталар және ұстағыштар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "tip_shlitsa",
+          "name_ru": "тип шлица",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "PH",
+            "PZ",
+            "TX",
+            "HEX"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип шлица (PH/PZ/TX/HEX)",
+          "issues": []
+        },
+        {
+          "code": "razmer",
+          "name_ru": "размер",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "tip_khvostovika",
+          "name_ru": "тип хвостовика",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип хвостовика",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "magnitnyy_derzhatel",
+          "name_ru": "магнитный держатель",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "магнитный держатель",
+          "issues": []
+        },
+        {
+          "code": "chislo_predmetov",
+          "name_ru": "число предметов",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число предметов",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "name_ru": "Коронки и алмазные коронки",
+      "group_ru": "Оснастка и расходники",
+      "category": {
+        "id": 62,
+        "slug": "core-bits",
+        "path_ru": "Инструменты > Оснастка и расходники > Коронки и алмазные коронки",
+        "name_kk": "Коронкалар және алмазды коронкалар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_mm",
+          "name_ru": "диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "glubina_sverleniya_mm",
+          "name_ru": "глубина сверления",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "глубина сверления, мм",
+          "issues": []
+        },
+        {
+          "code": "tip_krepleniya",
+          "name_ru": "тип крепления",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип крепления",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material_rezhushchey_chasti",
+          "name_ru": "материал режущей части",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал режущей части",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sukhoe_mokroe_sverlenie",
+          "name_ru": "сухое/мокрое сверление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "сухое",
+            "мокрое"
+          ],
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "сухое/мокрое сверление",
+          "issues": []
+        },
+        {
+          "code": "tsentrovochnoe_sverlo",
+          "name_ru": "центровочное сверло",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "центровочное сверло",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "name_ru": "Пильные и отрезные диски",
+      "group_ru": "Оснастка и расходники",
+      "category": {
+        "id": 63,
+        "slug": "cutting-discs",
+        "path_ru": "Инструменты > Оснастка и расходники > Пильные и отрезные диски",
+        "name_kk": "Аралау және кесу дискілері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naruzhnyy_diametr_mm",
+          "name_ru": "наружный диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "наружный диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "posadochnyy_diametr_mm",
+          "name_ru": "посадочный диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "посадочный диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "tolshchina_mm",
+          "name_ru": "толщина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина, мм",
+          "issues": []
+        },
+        {
+          "code": "chislo_zub_ev",
+          "name_ru": "число зубьев",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число зубьев",
+          "issues": []
+        },
+        {
+          "code": "dopustimye_oboroty_ob_min",
+          "name_ru": "допустимые обороты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "об/мин",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "допустимые обороты, об/мин",
+          "issues": []
+        },
+        {
+          "code": "material_diska",
+          "name_ru": "материал диска",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал диска",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "name_ru": "Шлифовальные диски и ленты",
+      "group_ru": "Оснастка и расходники",
+      "category": {
+        "id": 64,
+        "slug": "sanding-discs-belts",
+        "path_ru": "Инструменты > Оснастка и расходники > Шлифовальные диски и ленты",
+        "name_kk": "Тегістеу дискілері мен таспалары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "tip_izdeliya",
+          "name_ru": "тип изделия",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип изделия",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "zernistost",
+          "name_ru": "зернистость",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "зернистость",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_mm",
+          "name_ru": "размер",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_krepleniya",
+          "name_ru": "тип крепления",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип крепления",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material_abraziva",
+          "name_ru": "материал абразива",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал абразива",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "otverstiya_pyleotvoda",
+          "name_ru": "отверстия пылеотвода",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "отверстия пылеотвода",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "name_ru": "Фрезы",
+      "group_ru": "Инструменты Оснастка и расходники",
+      "category": {
+        "id": 65,
+        "slug": "router-bits",
+        "path_ru": "Инструменты > Оснастка и расходники > Фрезы",
+        "name_kk": "Фрезалар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "tip_frezy",
+          "name_ru": "тип фрезы",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип фрезы",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_rezhushchey_chasti_mm",
+          "name_ru": "диаметр режущей части",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр режущей части, мм",
+          "issues": []
+        },
+        {
+          "code": "khvostovik_mm",
+          "name_ru": "хвостовик",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "хвостовик, мм",
+          "issues": []
+        },
+        {
+          "code": "material_obrabotki",
+          "name_ru": "материал обработки",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал обработки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rabochaya_dlina_mm",
+          "name_ru": "рабочая длина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочая длина, мм",
+          "issues": []
+        },
+        {
+          "code": "chislo_rezhushchikh_kromok",
+          "name_ru": "число режущих кромок",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число режущих кромок",
+          "issues": []
+        },
+        {
+          "code": "profil",
+          "name_ru": "профиль",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "профиль",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "name_ru": "Полотна для лобзиков",
+      "group_ru": "Инструменты Оснастка и расходники",
+      "category": {
+        "id": 66,
+        "slug": "jigsaw-blades",
+        "path_ru": "Инструменты > Оснастка и расходники > Полотна для лобзиков",
+        "name_kk": "Ара жүздері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "material_reza",
+          "name_ru": "материал реза",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал реза",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_khvostovika",
+          "name_ru": "тип хвостовика",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип хвостовика",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rabochaya_dlina_mm",
+          "name_ru": "рабочая длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочая длина, мм",
+          "issues": []
+        },
+        {
+          "code": "shag_zub_ev_mm",
+          "name_ru": "шаг зубьев",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "шаг зубьев, мм",
+          "issues": []
+        },
+        {
+          "code": "material_polotna",
+          "name_ru": "материал полотна",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал полотна",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_reza",
+          "name_ru": "тип реза",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип реза",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kolichestvo",
+          "name_ru": "количество",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "количество",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "name_ru": "Насадки и венчики для миксеров",
+      "group_ru": "Инструменты Оснастка и расходники",
+      "category": {
+        "id": 67,
+        "slug": "mixing-paddles",
+        "path_ru": "Инструменты > Оснастка и расходники > Насадки и венчики для миксеров",
+        "name_kk": "Араластырғыш қондырмалары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "diametr_mm",
+          "name_ru": "диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "tip_krepleniya",
+          "name_ru": "тип крепления",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип крепления",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_smesi",
+          "name_ru": "тип смеси",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип смеси",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "podkhodyashchaya_vyazkost",
+          "name_ru": "подходящая вязкость",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "подходящая вязкость",
+          "issues": []
+        },
+        {
+          "code": "napravlenie_peremeshivaniya",
+          "name_ru": "направление перемешивания",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "направление перемешивания",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "name_ru": "Сварочные расходники",
+      "group_ru": "Инструменты Оснастка и расходники",
+      "category": {
+        "id": 69,
+        "slug": "welding-consumables",
+        "path_ru": "Инструменты > Оснастка и расходники > Сварочные расходники",
+        "name_kk": "Дәнекерлеуге арналған шығын материалдары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "кг",
+        "катушка"
+      ],
+      "units": [
+        "piece",
+        "kg"
+      ],
+      "units_not_supported": [
+        "катушка"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "электрод",
+            "проволока",
+            "флюс"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (электрод/проволока/флюс)",
+          "issues": []
+        },
+        {
+          "code": "marka",
+          "name_ru": "марка",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "марка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_mm",
+          "name_ru": "диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "material_svarki",
+          "name_ru": "материал сварки",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал сварки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "massa_upakovki_kg",
+          "name_ru": "масса упаковки",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "кг",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса упаковки, кг",
+          "issues": []
+        },
+        {
+          "code": "tip_zashchitnoy_sredy",
+          "name_ru": "тип защитной среды",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип защитной среды",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "name_ru": "Рулетки",
+      "group_ru": "Измерительные инструменты",
+      "category": {
+        "id": 71,
+        "slug": "tape-measures",
+        "path_ru": "Инструменты > Измерительные инструменты > Рулетки",
+        "name_kk": "Өлшеу таспалары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "dlina_m",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, м",
+          "issues": []
+        },
+        {
+          "code": "shirina_lenty_mm",
+          "name_ru": "ширина ленты",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "ширина ленты, мм",
+          "issues": []
+        },
+        {
+          "code": "tip_korpusa",
+          "name_ru": "тип корпуса",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип корпуса",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "klass_tochnosti",
+          "name_ru": "класс точности",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс точности",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "magnitnyy_zatsep",
+          "name_ru": "магнитный зацеп",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "магнитный зацеп",
+          "issues": []
+        },
+        {
+          "code": "fiksator",
+          "name_ru": "фиксатор",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "фиксатор",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "name_ru": "Лазерные уровни",
+      "group_ru": "Измерительные инструменты",
+      "category": {
+        "id": 72,
+        "slug": "laser-levels",
+        "path_ru": "Инструменты > Измерительные инструменты > Лазерные уровни",
+        "name_kk": "Лазерлік деңгейөлшегіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "rabochaya_dal_nost_m",
+          "name_ru": "рабочая дальность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочая дальность, м",
+          "issues": []
+        },
+        {
+          "code": "tochnost_mm_m",
+          "name_ru": "точность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм/м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "точность, мм/м",
+          "issues": []
+        },
+        {
+          "code": "chislo_liniy_ploskostey",
+          "name_ru": "число линий/плоскостей",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "число линий/плоскостей",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tsvet_lucha",
+          "name_ru": "цвет луча",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет луча",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "samovyravnivanie",
+          "name_ru": "самовыравнивание",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "самовыравнивание",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kreplenie",
+          "name_ru": "крепление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "klass_zashchity_korpusa",
+          "name_ru": "класс защиты корпуса",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс защиты корпуса",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "name_ru": "Нивелиры и теодолиты",
+      "group_ru": "Инструменты Измерительные инструменты",
+      "category": {
+        "id": 73,
+        "slug": "surveying-tools",
+        "path_ru": "Инструменты > Измерительные инструменты > Нивелиры и теодолиты",
+        "name_kk": "Нивелирлер және теодолиттер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_pribora",
+          "name_ru": "тип прибора",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип прибора",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tochnost",
+          "name_ru": "точность",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "точность",
+          "issues": []
+        },
+        {
+          "code": "rabochiy_diapazon",
+          "name_ru": "рабочий диапазон",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочий диапазон",
+          "issues": []
+        },
+        {
+          "code": "uvelichenie",
+          "name_ru": "увеличение",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "condition_ru": "для оптики",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "увеличение (для оптики)",
+          "issues": [
+            "unit_missing",
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "kompensator",
+          "name_ru": "компенсатор",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "компенсатор",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kreplenie",
+          "name_ru": "крепление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "komplektnost",
+          "name_ru": "комплектность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектность",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 13,
+      "name_ru": "Дальномеры",
+      "group_ru": "Инструменты Измерительные инструменты",
+      "category": {
+        "id": 74,
+        "slug": "distance-meters",
+        "path_ru": "Инструменты > Измерительные инструменты > Дальномеры",
+        "name_kk": "Қашықтық өлшегіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "diapazon_izmereniya_m",
+          "name_ru": "диапазон измерения",
+          "name_kk": null,
+          "required": true,
+          "type": "range",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон измерения, м",
+          "issues": []
+        },
+        {
+          "code": "tochnost_mm",
+          "name_ru": "точность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "точность, мм",
+          "issues": []
+        },
+        {
+          "code": "tip_pribora",
+          "name_ru": "тип прибора",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип прибора",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "edinitsy_izmereniya",
+          "name_ru": "единицы измерения",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "единицы измерения",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pamyat",
+          "name_ru": "память",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "память",
+          "issues": []
+        },
+        {
+          "code": "funktsii_ploshchadi_i_ob_ema",
+          "name_ru": "функции площади и объёма",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "функции площади и объёма",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 14,
+      "name_ru": "Штангенциркули и микрометры",
+      "group_ru": "Инструменты Измерительные инструменты",
+      "category": {
+        "id": 75,
+        "slug": "calipers-micrometers",
+        "path_ru": "Инструменты > Измерительные инструменты > Штангенциркули и микрометры",
+        "name_kk": "Штангенциркульдер және микрометрлер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_pribora",
+          "name_ru": "тип прибора",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип прибора",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diapazon_mm",
+          "name_ru": "диапазон",
+          "name_kk": null,
+          "required": true,
+          "type": "range",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон, мм",
+          "issues": []
+        },
+        {
+          "code": "tsena_deleniya_mm",
+          "name_ru": "цена деления",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "цена деления, мм",
+          "issues": []
+        },
+        {
+          "code": "pogreshnost",
+          "name_ru": "погрешность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "погрешность",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsifrovoy_displey",
+          "name_ru": "цифровой дисплей",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "цифровой дисплей",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 15,
+      "name_ru": "Уровни и угольники",
+      "group_ru": "Инструменты Измерительные инструменты",
+      "category": {
+        "id": 76,
+        "slug": "levels-squares",
+        "path_ru": "Инструменты > Измерительные инструменты > Уровни и угольники",
+        "name_kk": "Деңгей өлшегіштер және бұрыштық сызғыштар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_razmer_mm",
+          "name_ru": "длина/размер",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина/размер, мм",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tochnost_ili_ugol_gradusy",
+          "name_ru": "точность или угол",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "градусы",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "точность или угол, градусы",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_kolb",
+          "name_ru": "число колб",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число колб",
+          "issues": []
+        },
+        {
+          "code": "magnitnoe_osnovanie",
+          "name_ru": "магнитное основание",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "магнитное основание",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 16,
+      "name_ru": "Тестеры и детекторы",
+      "group_ru": "Инструменты Измерительные инструменты",
+      "category": {
+        "id": 77,
+        "slug": "testers-detectors",
+        "path_ru": "Инструменты > Измерительные инструменты > Тестеры и детекторы",
+        "name_kk": "Тестерлер және детекторлар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_pribora",
+          "name_ru": "тип прибора",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип прибора",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "izmeryaemaya_velichina_ili_obnaruzhivaemyy_material",
+          "name_ru": "измеряемая величина или обнаруживаемый материал",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "измеряемая величина или обнаруживаемый материал",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "diapazon",
+          "name_ru": "диапазон",
+          "name_kk": null,
+          "required": true,
+          "type": "range",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tochnost",
+          "name_ru": "точность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "точность",
+          "issues": []
+        },
+        {
+          "code": "glubina_obnaruzheniya_mm",
+          "name_ru": "глубина обнаружения",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "глубина обнаружения, мм",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kategoriya_izmereniy",
+          "name_ru": "категория измерений",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "категория измерений",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 17,
+      "name_ru": "Отвёртки",
+      "group_ru": "Ручные инструменты",
+      "category": {
+        "id": 80,
+        "slug": "manual-screwdrivers",
+        "path_ru": "Инструменты > Ручные инструменты > Отвёртки",
+        "name_kk": "Бұрауыштар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "tip_shlitsa",
+          "name_ru": "тип шлица",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип шлица",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_nakonechnika",
+          "name_ru": "размер наконечника",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер наконечника",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "dlina_sterzhnya_mm",
+          "name_ru": "длина стержня",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина стержня, мм",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rukoyatka",
+          "name_ru": "рукоятка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рукоятка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "izolyatsiya",
+          "name_ru": "изоляция",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "изоляция",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "komplektnost",
+          "name_ru": "комплектность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектность",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 18,
+      "name_ru": "Ключи и трещотки",
+      "group_ru": "Инструменты Ручные инструменты",
+      "category": {
+        "id": 81,
+        "slug": "wrenches-ratchets",
+        "path_ru": "Инструменты > Ручные инструменты > Ключи и трещотки",
+        "name_kk": "Кілттер және сартылдақ кілттер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "tip_klyucha",
+          "name_ru": "тип ключа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип ключа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rabochiy_razmer_mm",
+          "name_ru": "рабочий размер",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочий размер, мм",
+          "issues": []
+        },
+        {
+          "code": "razmer_privoda",
+          "name_ru": "размер привода",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "condition_ru": "если есть",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер привода (если есть)",
+          "issues": [
+            "split_dimensions",
+            "unit_missing",
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_zub_ev_treshchotki",
+          "name_ru": "число зубьев трещотки",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число зубьев трещотки",
+          "issues": []
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "komplektnost",
+          "name_ru": "комплектность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектность",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 19,
+      "name_ru": "Пассатижи и клещи",
+      "group_ru": "Инструменты Ручные инструменты",
+      "category": {
+        "id": 82,
+        "slug": "pliers",
+        "path_ru": "Инструменты > Ручные инструменты > Пассатижи и клещи",
+        "name_kk": "Тістеуіктер және қысқыштар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material_gubok",
+          "name_ru": "материал губок",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал губок",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "izolyatsiya_rukoyatok",
+          "name_ru": "изоляция рукояток",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "изоляция рукояток",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 20,
+      "name_ru": "Молотки и резиновые киянки",
+      "group_ru": "Инструменты Ручные инструменты",
+      "category": {
+        "id": 83,
+        "slug": "hammers-mallets",
+        "path_ru": "Инструменты > Ручные инструменты > Балғалар және резеңке балғалар",
+        "name_kk": "Молотки и киянки"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "massa_boyka_g",
+          "name_ru": "масса бойка",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "г",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса бойка, г",
+          "issues": []
+        },
+        {
+          "code": "material_boyka",
+          "name_ru": "материал бойка",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал бойка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material_rukoyatki",
+          "name_ru": "материал рукоятки",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал рукоятки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "diametr_boyka_mm",
+          "name_ru": "диаметр бойка",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр бойка, мм",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 21,
+      "name_ru": "Зубила и стамески",
+      "group_ru": "Инструменты Ручные инструменты",
+      "category": {
+        "id": 84,
+        "slug": "chisels",
+        "path_ru": "Инструменты > Ручные инструменты > Зубила и стамески",
+        "name_kk": "Қашаулар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "shirina_lezviya_mm",
+          "name_ru": "ширина лезвия",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "ширина лезвия, мм",
+          "issues": []
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_rukoyatki",
+          "name_ru": "тип рукоятки",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип рукоятки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "zashchitnyy_upor",
+          "name_ru": "защитный упор",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "защитный упор",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 22,
+      "name_ru": "Ручные пилы",
+      "group_ru": "Инструменты Ручные инструменты",
+      "category": {
+        "id": 85,
+        "slug": "hand-saws",
+        "path_ru": "Инструменты > Ручные инструменты > Ручные пилы",
+        "name_kk": "Қол аралары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_polotna_mm",
+          "name_ru": "длина полотна",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина полотна, мм",
+          "issues": []
+        },
+        {
+          "code": "tip_zub_ev",
+          "name_ru": "тип зубьев",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип зубьев",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "shag_zub_ev",
+          "name_ru": "шаг зубьев",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "шаг зубьев",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "material_polotna",
+          "name_ru": "материал полотна",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал полотна",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "smennoe_polotno",
+          "name_ru": "сменное полотно",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "сменное полотно",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 23,
+      "name_ru": "Штукатурно-малярные инструменты",
+      "group_ru": "Инструменты Ручные инструменты",
+      "category": {
+        "id": 86,
+        "slug": "plastering-painting-tools",
+        "path_ru": "Инструменты > Ручные инструменты > Штукатурно-малярные инструменты",
+        "name_kk": "Сылақ және сырлау құралдары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "шпатель",
+            "кельма",
+            "кисть",
+            "валик"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (шпатель/кельма/кисть/валик)",
+          "issues": []
+        },
+        {
+          "code": "rabochaya_shirina_mm",
+          "name_ru": "рабочая ширина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочая ширина, мм",
+          "issues": []
+        },
+        {
+          "code": "material_rabochey_chasti",
+          "name_ru": "материал рабочей части",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал рабочей части",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_rukoyatki",
+          "name_ru": "тип рукоятки",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип рукоятки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_vorsa",
+          "name_ru": "длина ворса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина ворса",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "forma",
+          "name_ru": "форма",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 24,
+      "name_ru": "Инструменты для плитки",
+      "group_ru": "Инструменты Ручные инструменты",
+      "category": {
+        "id": 87,
+        "slug": "tiling-tools",
+        "path_ru": "Инструменты > Ручные инструменты > Инструменты для плитки",
+        "name_kk": "Тақташа төсеу құралдары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "плиткорез",
+            "кусачки",
+            "шпатель"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (плиткорез/кусачки/шпатель)",
+          "issues": []
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rabochiy_razmer_mm",
+          "name_ru": "рабочий размер",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочий размер, мм",
+          "issues": []
+        },
+        {
+          "code": "dlina_reza_mm",
+          "name_ru": "длина реза",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина реза, мм",
+          "issues": []
+        },
+        {
+          "code": "razmer_zuba_mm",
+          "name_ru": "размер зуба",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер зуба, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 25,
+      "name_ru": "Столярные инструменты",
+      "group_ru": "Инструменты Ручные инструменты",
+      "category": {
+        "id": 88,
+        "slug": "woodworking-tools",
+        "path_ru": "Инструменты > Ручные инструменты > Столярные инструменты",
+        "name_kk": "Ағаш өңдеу құралдары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rabochiy_razmer_mm",
+          "name_ru": "рабочий размер",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочий размер, мм",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "regulirovka",
+          "name_ru": "регулировка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "регулировка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "komplektnost",
+          "name_ru": "комплектность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектность",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 26,
+      "name_ru": "Сантехнические инструменты",
+      "group_ru": "Инструменты Ручные инструменты",
+      "category": {
+        "id": 89,
+        "slug": "plumbing-tools",
+        "path_ru": "Инструменты > Ручные инструменты > Сантехнические инструменты",
+        "name_kk": "Сантехникалық құралдар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_obsluzhivaemoy_truby_mm_ili_dyuymy",
+          "name_ru": "диаметр обслуживаемой трубы, мм или дюймы",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр обслуживаемой трубы, мм или дюймы",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tip_privoda",
+          "name_ru": "тип привода",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип привода",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "komplektnost",
+          "name_ru": "комплектность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектность",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 27,
+      "name_ru": "Резьбонарезные инструменты",
+      "group_ru": "Инструменты Ручные инструменты",
+      "category": {
+        "id": 90,
+        "slug": "threading-tools",
+        "path_ru": "Инструменты > Ручные инструменты > Резьбонарезные инструменты",
+        "name_kk": "Бұранда ойғыш құралдар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "метчик",
+            "плашка",
+            "клупп"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (метчик/плашка/клупп)",
+          "issues": []
+        },
+        {
+          "code": "standart_rez_by",
+          "name_ru": "стандарт резьбы",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "стандарт резьбы",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_rez_by",
+          "name_ru": "размер резьбы",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": true,
+          "source": "размер резьбы",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "shag",
+          "name_ru": "шаг",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "шаг",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_prokhodov",
+          "name_ru": "число проходов",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число проходов",
+          "issues": []
+        },
+        {
+          "code": "derzhatel",
+          "name_ru": "держатель",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "держатель",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 28,
+      "name_ru": "Наборы инструментов",
+      "group_ru": "Инструменты Ручные инструменты",
+      "category": {
+        "id": 79,
+        "slug": "tool-sets",
+        "path_ru": "Инструменты > Ручные инструменты > Наборы инструментов",
+        "name_kk": "Құрал-сайман жиынтықтары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "набор"
+      ],
+      "units": [],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_predmetov",
+          "name_ru": "число предметов",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число предметов",
+          "issues": []
+        },
+        {
+          "code": "perechen_instrumentov",
+          "name_ru": "перечень инструментов",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "перечень инструментов",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "keys",
+          "name_ru": "кейс",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "кейс",
+          "issues": []
+        },
+        {
+          "code": "tip_privoda",
+          "name_ru": "тип привода",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип привода",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 29,
+      "name_ru": "Сварочные аппараты",
+      "group_ru": "Сварочное оборудование",
+      "category": {
+        "id": 92,
+        "slug": "welding-machines",
+        "path_ru": "Инструменты > Сварочное оборудование > Сварочные аппараты",
+        "name_kk": "Дәнекерлеу аппараттары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "metod_svarki",
+          "name_ru": "метод сварки",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "метод сварки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pitanie_v",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "В",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание, В",
+          "issues": []
+        },
+        {
+          "code": "diapazon_svarochnogo_toka_a",
+          "name_ru": "диапазон сварочного тока",
+          "name_kk": null,
+          "required": true,
+          "type": "range",
+          "unit": "А",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон сварочного тока, А",
+          "issues": []
+        },
+        {
+          "code": "moshchnost_kvt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "кВт",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, кВт",
+          "issues": []
+        },
+        {
+          "code": "prodolzhitel_nost_vklyucheniya",
+          "name_ru": "продолжительность включения",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "%",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "продолжительность включения, %",
+          "issues": []
+        },
+        {
+          "code": "sovmestimost_raskhodnikov",
+          "name_ru": "совместимость расходников",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость расходников",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 30,
+      "name_ru": "Аппараты плазменной резки",
+      "group_ru": "Инструменты Сварочное оборудование",
+      "category": {
+        "id": 93,
+        "slug": "plasma-cutters",
+        "path_ru": "Инструменты > Сварочное оборудование > Аппараты плазменной резки",
+        "name_kk": "Плазмалық кесу аппараттары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "pitanie_v",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "В",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание, В",
+          "issues": []
+        },
+        {
+          "code": "diapazon_toka_a",
+          "name_ru": "диапазон тока",
+          "name_kk": null,
+          "required": true,
+          "type": "range",
+          "unit": "А",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон тока, А",
+          "issues": []
+        },
+        {
+          "code": "zayavlennaya_tolshchina_reza_mm",
+          "name_ru": "заявленная толщина реза",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "заявленная толщина реза, мм",
+          "issues": []
+        },
+        {
+          "code": "tip_gaza",
+          "name_ru": "тип газа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип газа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod_vozdukha",
+          "name_ru": "расход воздуха",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход воздуха",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_kvt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "кВт",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, кВт",
+          "issues": []
+        },
+        {
+          "code": "komplektatsiya",
+          "name_ru": "комплектация",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектация",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 31,
+      "name_ru": "Сварочные маски и защита",
+      "group_ru": "Инструменты Сварочное оборудование",
+      "category": {
+        "id": 94,
+        "slug": "welding-protection",
+        "path_ru": "Инструменты > Сварочное оборудование > Сварочные маски и защита",
+        "name_kk": "Дәнекерлеу маскалары және қорғаныс құралдары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_zashchity",
+          "name_ru": "тип защиты",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип защиты",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer",
+          "name_ru": "размер",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tip_svetofil_tra",
+          "name_ru": "тип светофильтра",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "condition_ru": "для масок",
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип светофильтра (для масок)",
+          "issues": [
+            "options_missing",
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "stepen_zatemneniya",
+          "name_ru": "степень затемнения",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "степень затемнения",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ploshchad_obzora",
+          "name_ru": "площадь обзора",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "площадь обзора",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "standart_zashchity_po_dokumentu",
+          "name_ru": "стандарт защиты по документу",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "стандарт защиты по документу",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 32,
+      "name_ru": "Сварочные горелки и кабели",
+      "group_ru": "Инструменты Сварочное оборудование",
+      "category": {
+        "id": 95,
+        "slug": "welding-torches-cables",
+        "path_ru": "Инструменты > Сварочное оборудование > Сварочные горелки и кабели",
+        "name_kk": "Дәнекерлеу жанарғылары және кабельдер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект",
+        "м"
+      ],
+      "units": [
+        "piece",
+        "m"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimyy_metod_svarki",
+          "name_ru": "совместимый метод сварки",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимый метод сварки",
+          "issues": []
+        },
+        {
+          "code": "dlina_m",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, м",
+          "issues": []
+        },
+        {
+          "code": "dopustimyy_tok_a",
+          "name_ru": "допустимый ток",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "А",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "допустимый ток, А",
+          "issues": []
+        },
+        {
+          "code": "raz_em",
+          "name_ru": "разъём",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "разъём",
+          "issues": []
+        },
+        {
+          "code": "sechenie_kabelya_mm2",
+          "name_ru": "сечение кабеля",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": "мм²",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "сечение кабеля, мм²",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "okhlazhdenie",
+          "name_ru": "охлаждение",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "охлаждение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_raskhodnikov",
+          "name_ru": "тип расходников",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип расходников",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 33,
+      "name_ru": "Пневмогайковёрты",
+      "group_ru": "Пневмоинструменты и монтажные пистолеты",
+      "category": {
+        "id": 97,
+        "slug": "air-impact-wrenches",
+        "path_ru": "Инструменты > Пневмоинструменты и монтажные пистолеты > Пневмогайковёрты",
+        "name_kk": "Пневматикалық сомын бұрағыштар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "posadochnyy_kvadrat",
+          "name_ru": "посадочный квадрат",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "посадочный квадрат",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "krutyashchiy_moment_n_m",
+          "name_ru": "крутящий момент",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Н·м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крутящий момент, Н·м",
+          "issues": []
+        },
+        {
+          "code": "rabochee_davlenie_bar",
+          "name_ru": "рабочее давление",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "бар",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочее давление, бар",
+          "issues": []
+        },
+        {
+          "code": "raskhod_vozdukha_l_min",
+          "name_ru": "расход воздуха",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "л/мин",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход воздуха, л/мин",
+          "issues": []
+        },
+        {
+          "code": "oboroty",
+          "name_ru": "обороты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обороты",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "massa_kg",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "кг",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса, кг",
+          "issues": []
+        },
+        {
+          "code": "vkhodnoy_shtutser",
+          "name_ru": "входной штуцер",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "входной штуцер",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 34,
+      "name_ru": "Пневмошлифмашины",
+      "group_ru": "Пневмоинструменты и монтажные пистолеты",
+      "category": {
+        "id": 98,
+        "slug": "air-grinders",
+        "path_ru": "Инструменты > Пневмоинструменты и монтажные пистолеты > Пневмошлифмашины",
+        "name_kk": "Пневматикалық тегістеуіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_mashiny",
+          "name_ru": "тип машины",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип машины",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rabochee_davlenie_bar",
+          "name_ru": "рабочее давление",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "бар",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочее давление, бар",
+          "issues": []
+        },
+        {
+          "code": "razmer_podoshvy_diska_mm",
+          "name_ru": "размер подошвы/диска",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер подошвы/диска, мм",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "raskhod_vozdukha_l_min",
+          "name_ru": "расход воздуха",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "л/мин",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход воздуха, л/мин",
+          "issues": []
+        },
+        {
+          "code": "oboroty",
+          "name_ru": "обороты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обороты",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tip_krepleniya_abraziva",
+          "name_ru": "тип крепления абразива",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип крепления абразива",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 35,
+      "name_ru": "Степлеры и нейлеры",
+      "group_ru": "Пневмоинструменты и монтажные пистолеты",
+      "category": {
+        "id": 99,
+        "slug": "staplers-nailers",
+        "path_ru": "Инструменты > Пневмоинструменты и монтажные пистолеты > Степлеры и нейлеры",
+        "name_kk": "Степлерлер және шеге қағу құралдары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_privoda",
+          "name_ru": "тип привода",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип привода",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "vid_krepezha",
+          "name_ru": "вид крепежа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "вид крепежа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dopustimyy_razmer_krepezha_mm",
+          "name_ru": "допустимый размер крепежа",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "допустимый размер крепежа, мм",
+          "issues": []
+        },
+        {
+          "code": "davlenie_bar",
+          "name_ru": "давление",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "бар",
+          "condition_ru": "для пневмо",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление, бар (для пневмо)",
+          "issues": [
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "vmestimost_magazina",
+          "name_ru": "вместимость магазина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "вместимость магазина",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "regulirovka",
+          "name_ru": "регулировка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "регулировка",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 36,
+      "name_ru": "Компрессоры и пневмофитинги",
+      "group_ru": "Инструменты Пневмоинструменты и монтажные пистолеты",
+      "category": {
+        "id": 100,
+        "slug": "compressors-air-fittings",
+        "path_ru": "Инструменты > Пневмоинструменты и монтажные пистолеты > Компрессоры и пневмофитинги",
+        "name_kk": "Компрессорлар және пневматикалық фитингтер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_izdeliya",
+          "name_ru": "тип изделия",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип изделия",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rabochee_davlenie_bar",
+          "name_ru": "рабочее давление",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "бар",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочее давление, бар",
+          "issues": []
+        },
+        {
+          "code": "proizvoditel_nost_l_min_ili_razmer_soedineniya",
+          "name_ru": "производительность, л/мин или размер соединения",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "condition_ru": "компрессор; фитинг",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "производительность, л/мин (компрессор) или размер соединения (фитинг)",
+          "issues": [
+            "split_or_choose",
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "ob_em_resivera_l",
+          "name_ru": "объём ресивера",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "л",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём ресивера, л",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rez_ba",
+          "name_ru": "резьба",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "резьба",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "soedinenie",
+          "name_ru": "соединение",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "соединение",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 37,
+      "name_ru": "Перфораторы",
+      "group_ru": "Электроинструменты",
+      "category": {
+        "id": 37,
+        "slug": "rotary-hammers",
+        "path_ru": "Инструменты > Электроинструменты > Перфораторы",
+        "name_kk": "Перфораторлар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_patrona",
+          "name_ru": "тип патрона",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип патрона",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "energiya_udara_dzh",
+          "name_ru": "энергия удара",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Дж",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "энергия удара, Дж",
+          "issues": []
+        },
+        {
+          "code": "moshchnost_vt_ili_napryazhenie_v",
+          "name_ru": "мощность, Вт или напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "В",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, Вт или напряжение, В",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "rezhimy",
+          "name_ru": "режимы",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "режимы",
+          "issues": []
+        },
+        {
+          "code": "diametr_sverleniya_mm",
+          "name_ru": "диаметр сверления",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр сверления, мм",
+          "issues": []
+        },
+        {
+          "code": "chastota_udarov",
+          "name_ru": "частота ударов",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "частота ударов",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "komplekt",
+          "name_ru": "комплект",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплект",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 38,
+      "name_ru": "Отбойные молотки",
+      "group_ru": "Электроинструменты",
+      "category": {
+        "id": 38,
+        "slug": "demolition-hammers",
+        "path_ru": "Инструменты > Электроинструменты > Отбойные молотки",
+        "name_kk": "Бұзу балғалары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "energiya_udara_dzh",
+          "name_ru": "энергия удара",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Дж",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "энергия удара, Дж",
+          "issues": []
+        },
+        {
+          "code": "tip_khvostovika",
+          "name_ru": "тип хвостовика",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип хвостовика",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "chastota_udarov",
+          "name_ru": "частота ударов",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "частота ударов",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "massa_kg",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "кг",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса, кг",
+          "issues": []
+        },
+        {
+          "code": "antivibratsiya",
+          "name_ru": "антивибрация",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "антивибрация",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 39,
+      "name_ru": "Угловые шлифмашины",
+      "group_ru": "Электроинструменты",
+      "category": {
+        "id": 39,
+        "slug": "angle-grinders",
+        "path_ru": "Инструменты > Электроинструменты > Угловые шлифмашины",
+        "name_kk": "Бұрыштық тегістеуіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_diska_mm",
+          "name_ru": "диаметр диска",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр диска, мм",
+          "issues": []
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "oboroty_ob_min",
+          "name_ru": "обороты",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "об/мин",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обороты, об/мин",
+          "issues": []
+        },
+        {
+          "code": "rez_ba_shpindelya",
+          "name_ru": "резьба шпинделя",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "резьба шпинделя",
+          "issues": []
+        },
+        {
+          "code": "plavnyy_pusk",
+          "name_ru": "плавный пуск",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "плавный пуск",
+          "issues": []
+        },
+        {
+          "code": "regulirovka_oborotov",
+          "name_ru": "регулировка оборотов",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "регулировка оборотов",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 40,
+      "name_ru": "Полировальные машины",
+      "group_ru": "Электроинструменты",
+      "category": {
+        "id": 40,
+        "slug": "polishing-machines",
+        "path_ru": "Инструменты > Электроинструменты > Полировальные машины",
+        "name_kk": "Жылтырату машиналары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_dvizheniya",
+          "name_ru": "тип движения",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип движения",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_podoshvy_mm",
+          "name_ru": "диаметр подошвы",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр подошвы, мм",
+          "issues": []
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "oboroty",
+          "name_ru": "обороты",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обороты",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "regulirovka",
+          "name_ru": "регулировка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "регулировка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "khod_ekstsentrika_mm",
+          "name_ru": "ход эксцентрика",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "ход эксцентрика, мм",
+          "issues": []
+        },
+        {
+          "code": "kreplenie",
+          "name_ru": "крепление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 41,
+      "name_ru": "Ленточные шлифмашины",
+      "group_ru": "Электроинструменты",
+      "category": {
+        "id": 41,
+        "slug": "belt-sanders",
+        "path_ru": "Инструменты > Электроинструменты > Ленточные шлифмашины",
+        "name_kk": "Таспалы тегістеуіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "razmer_lenty_mm",
+          "name_ru": "размер ленты",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер ленты, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "skorost_lenty_m_min",
+          "name_ru": "скорость ленты",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м/мин",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "скорость ленты, м/мин",
+          "issues": []
+        },
+        {
+          "code": "regulirovka",
+          "name_ru": "регулировка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "регулировка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pyleotvod",
+          "name_ru": "пылеотвод",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "пылеотвод",
+          "issues": []
+        },
+        {
+          "code": "massa_kg",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "кг",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса, кг",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 42,
+      "name_ru": "Эксцентриковые шлифмашины",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 42,
+        "slug": "orbital-sanders",
+        "path_ru": "Инструменты > Электроинструменты > Эксцентриковые шлифмашины",
+        "name_kk": "Эксцентрлік тегістеуіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "diametr_podoshvy_mm",
+          "name_ru": "диаметр подошвы",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр подошвы, мм",
+          "issues": []
+        },
+        {
+          "code": "khod_ekstsentrika_mm",
+          "name_ru": "ход эксцентрика",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "ход эксцентрика, мм",
+          "issues": []
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "chastota_kolebaniy",
+          "name_ru": "частота колебаний",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "частота колебаний",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "kreplenie_diska",
+          "name_ru": "крепление диска",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление диска",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pyleotvod",
+          "name_ru": "пылеотвод",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "пылеотвод",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 43,
+      "name_ru": "Плоскошлифовальные машины",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 43,
+        "slug": "sheet-sanders",
+        "path_ru": "Инструменты > Электроинструменты > Плоскошлифовальные машины",
+        "name_kk": "Жазық бетті тегістеуіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "razmer_podoshvy_mm",
+          "name_ru": "размер подошвы",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер подошвы, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "chastota_kolebaniy",
+          "name_ru": "частота колебаний",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "частота колебаний",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "khod_platformy_mm",
+          "name_ru": "ход платформы",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "ход платформы, мм",
+          "issues": []
+        },
+        {
+          "code": "kreplenie_lista",
+          "name_ru": "крепление листа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление листа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pyleotvod",
+          "name_ru": "пылеотвод",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "пылеотвод",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 44,
+      "name_ru": "Электролобзики",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 44,
+        "slug": "jigsaws",
+        "path_ru": "Инструменты > Электроинструменты > Электролобзики",
+        "name_kk": "Электр қыл аралары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "glubina_reza_po_derevu_mm",
+          "name_ru": "глубина реза по дереву",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "глубина реза по дереву, мм",
+          "issues": []
+        },
+        {
+          "code": "tip_polotna",
+          "name_ru": "тип полотна",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип полотна",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "glubina_reza_po_metallu",
+          "name_ru": "глубина реза по металлу",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "глубина реза по металлу",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "chastota_khodov",
+          "name_ru": "частота ходов",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "частота ходов",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "mayatnikovyy_khod",
+          "name_ru": "маятниковый ход",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "маятниковый ход",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 45,
+      "name_ru": "Дисковые пилы",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 45,
+        "slug": "circular-saws",
+        "path_ru": "Инструменты > Электроинструменты > Дисковые пилы",
+        "name_kk": "Дискілі аралар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "diametr_diska_mm",
+          "name_ru": "диаметр диска",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр диска, мм",
+          "issues": []
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "glubina_reza_mm",
+          "name_ru": "глубина реза",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "глубина реза, мм",
+          "issues": []
+        },
+        {
+          "code": "posadka_diska_mm",
+          "name_ru": "посадка диска",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "посадка диска, мм",
+          "issues": []
+        },
+        {
+          "code": "oboroty",
+          "name_ru": "обороты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обороты",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "ugol_naklona",
+          "name_ru": "угол наклона",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "угол наклона",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "napravlyayushchaya",
+          "name_ru": "направляющая",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "направляющая",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 46,
+      "name_ru": "Торцовочные пилы",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 46,
+        "slug": "miter-saws",
+        "path_ru": "Инструменты > Электроинструменты > Торцовочные пилы",
+        "name_kk": "Бұрыштап кесетін аралар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "diametr_diska_mm",
+          "name_ru": "диаметр диска",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр диска, мм",
+          "issues": []
+        },
+        {
+          "code": "moshchnost",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "maksimal_naya_shirina_i_glubina_reza_mm",
+          "name_ru": "максимальная ширина и глубина реза",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "максимальная ширина и глубина реза, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "ugly_povorota_naklona",
+          "name_ru": "углы поворота/наклона",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "углы поворота/наклона",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "protyazhka",
+          "name_ru": "протяжка",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "протяжка",
+          "issues": []
+        },
+        {
+          "code": "oboroty",
+          "name_ru": "обороты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обороты",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 47,
+      "name_ru": "Сабельные пилы",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 47,
+        "slug": "reciprocating-saws",
+        "path_ru": "Инструменты > Электроинструменты > Сабельные пилы",
+        "name_kk": "Қылыш тәрізді аралар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "dlina_khoda_mm",
+          "name_ru": "длина хода",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина хода, мм",
+          "issues": []
+        },
+        {
+          "code": "tip_polotna",
+          "name_ru": "тип полотна",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип полотна",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chastota_khodov",
+          "name_ru": "частота ходов",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "частота ходов",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "glubina_reza",
+          "name_ru": "глубина реза",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "глубина реза",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "bystros_em",
+          "name_ru": "быстросъём",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "быстросъём",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 48,
+      "name_ru": "Бензопилы и электропилы",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 48,
+        "slug": "chainsaws",
+        "path_ru": "Инструменты > Электроинструменты > Бензопилы и электропилы",
+        "name_kk": "Бензинді және электрлі аралар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_pitaniya",
+          "name_ru": "тип питания",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип питания",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_ob_em_dvigatelya",
+          "name_ru": "мощность/объём двигателя",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/объём двигателя",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "dlina_shiny_sm",
+          "name_ru": "длина шины",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "см",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина шины, см",
+          "issues": []
+        },
+        {
+          "code": "shag_tsepi",
+          "name_ru": "шаг цепи",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "шаг цепи",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "paz_shiny_mm",
+          "name_ru": "паз шины",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "паз шины, мм",
+          "issues": []
+        },
+        {
+          "code": "massa_kg",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "кг",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса, кг",
+          "issues": []
+        },
+        {
+          "code": "natyazhenie_tsepi",
+          "name_ru": "натяжение цепи",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "натяжение цепи",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 49,
+      "name_ru": "Фрезеры",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 49,
+        "slug": "routers",
+        "path_ru": "Инструменты > Электроинструменты > Фрезеры",
+        "name_kk": "Фрезерлер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_frezera",
+          "name_ru": "тип фрезера",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип фрезера",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "razmer_tsangi_mm",
+          "name_ru": "размер цанги",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер цанги, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "glubina_pogruzheniya_mm",
+          "name_ru": "глубина погружения",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "глубина погружения, мм",
+          "issues": []
+        },
+        {
+          "code": "oboroty",
+          "name_ru": "обороты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обороты",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "regulirovka_skorosti",
+          "name_ru": "регулировка скорости",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "регулировка скорости",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 50,
+      "name_ru": "Электрорубанки",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 50,
+        "slug": "electric-planers",
+        "path_ru": "Инструменты > Электроинструменты > Электрорубанки",
+        "name_kk": "Электр сүргілер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "shirina_stroganiya_mm",
+          "name_ru": "ширина строгания",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "ширина строгания, мм",
+          "issues": []
+        },
+        {
+          "code": "glubina_stroganiya_mm",
+          "name_ru": "глубина строгания",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "глубина строгания, мм",
+          "issues": []
+        },
+        {
+          "code": "oboroty",
+          "name_ru": "обороты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обороты",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "vyborka_chetverti",
+          "name_ru": "выборка четверти",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "выборка четверти",
+          "issues": []
+        },
+        {
+          "code": "tip_nozhey",
+          "name_ru": "тип ножей",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип ножей",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 51,
+      "name_ru": "Строительные миксеры",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 51,
+        "slug": "construction-mixers",
+        "path_ru": "Инструменты > Электроинструменты > Строительные миксеры",
+        "name_kk": "Құрылыс араластырғыштары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tip_krepleniya_nasadki",
+          "name_ru": "тип крепления насадки",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип крепления насадки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "oboroty",
+          "name_ru": "обороты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обороты",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "chislo_skorostey",
+          "name_ru": "число скоростей",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число скоростей",
+          "issues": []
+        },
+        {
+          "code": "rekomendovannyy_ob_em_zamesa",
+          "name_ru": "рекомендованный объём замеса",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "рекомендованный объём замеса",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 52,
+      "name_ru": "Строительные фены",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 52,
+        "slug": "heat-guns",
+        "path_ru": "Инструменты > Электроинструменты > Строительные фены",
+        "name_kk": "Құрылыс фендері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "moshchnost_vt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Вт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, Вт",
+          "issues": []
+        },
+        {
+          "code": "diapazon_temperatury_c",
+          "name_ru": "диапазон температуры",
+          "name_kk": null,
+          "required": true,
+          "type": "range",
+          "unit": "°C",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон температуры, °C",
+          "issues": []
+        },
+        {
+          "code": "potok_vozdukha_l_min",
+          "name_ru": "поток воздуха",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "л/мин",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "поток воздуха, л/мин",
+          "issues": []
+        },
+        {
+          "code": "rezhimy",
+          "name_ru": "режимы",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "режимы",
+          "issues": []
+        },
+        {
+          "code": "regulirovka",
+          "name_ru": "регулировка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "регулировка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "nasadki",
+          "name_ru": "насадки",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "насадки",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 53,
+      "name_ru": "Штроборезы",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 53,
+        "slug": "wall-chasers",
+        "path_ru": "Инструменты > Электроинструменты > Штроборезы",
+        "name_kk": "Ойық кескіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "moshchnost",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "diametr_diska_mm",
+          "name_ru": "диаметр диска",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр диска, мм",
+          "issues": []
+        },
+        {
+          "code": "glubina_shtroby_mm",
+          "name_ru": "глубина штробы",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "глубина штробы, мм",
+          "issues": []
+        },
+        {
+          "code": "shirina_shtroby_mm",
+          "name_ru": "ширина штробы",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "ширина штробы, мм",
+          "issues": []
+        },
+        {
+          "code": "chislo_diskov",
+          "name_ru": "число дисков",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число дисков",
+          "issues": []
+        },
+        {
+          "code": "oboroty",
+          "name_ru": "обороты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обороты",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "podklyuchenie_pylesosa",
+          "name_ru": "подключение пылесоса",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "подключение пылесоса",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 54,
+      "name_ru": "Отрезные машины",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 54,
+        "slug": "cut-off-machines",
+        "path_ru": "Инструменты > Электроинструменты > Отрезные машины",
+        "name_kk": "Кесу машиналары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_privoda",
+          "name_ru": "тип привода",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип привода",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_diska_mm",
+          "name_ru": "диаметр диска",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр диска, мм",
+          "issues": []
+        },
+        {
+          "code": "glubina_reza_mm",
+          "name_ru": "глубина реза",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "глубина реза, мм",
+          "issues": []
+        },
+        {
+          "code": "moshchnost",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "posadochnyy_razmer",
+          "name_ru": "посадочный размер",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "посадочный размер",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "ugol_reza",
+          "name_ru": "угол реза",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "угол реза",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 55,
+      "name_ru": "Мотобуры и электробуры",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 55,
+        "slug": "earth-augers",
+        "path_ru": "Инструменты > Электроинструменты > Мотобуры и электробуры",
+        "name_kk": "Жер бұрғылары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_pitaniya",
+          "name_ru": "тип питания",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип питания",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_ob_em_dvigatelya",
+          "name_ru": "мощность/объём двигателя",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/объём двигателя",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "diametr_shneka_mm",
+          "name_ru": "диаметр шнека",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр шнека, мм",
+          "issues": []
+        },
+        {
+          "code": "glubina_bureniya",
+          "name_ru": "глубина бурения",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "глубина бурения",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tip_krepleniya",
+          "name_ru": "тип крепления",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип крепления",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "shneki_v_komplekte",
+          "name_ru": "шнеки в комплекте",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "шнеки в комплекте",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 56,
+      "name_ru": "Реноваторы",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 56,
+        "slug": "multi-tools",
+        "path_ru": "Инструменты > Электроинструменты > Реноваторы",
+        "name_kk": "Реноваторлар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tip_krepleniya_nasadok",
+          "name_ru": "тип крепления насадок",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип крепления насадок",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chastota_kolebaniy",
+          "name_ru": "частота колебаний",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "частота колебаний",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "ugol_kolebaniya",
+          "name_ru": "угол колебания",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "угол колебания",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "komplekt",
+          "name_ru": "комплект",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплект",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 57,
+      "name_ru": "Электроножницы",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 57,
+        "slug": "electric-shears",
+        "path_ru": "Инструменты > Электроинструменты > Электроножницы",
+        "name_kk": "Электр қайшылар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dopustimaya_tolshchina_reza_po_materialam_mm",
+          "name_ru": "допустимая толщина реза по материалам",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "допустимая толщина реза по материалам, мм",
+          "issues": []
+        },
+        {
+          "code": "moshchnost",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "chislo_khodov",
+          "name_ru": "число ходов",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число ходов",
+          "issues": []
+        },
+        {
+          "code": "radius_reza",
+          "name_ru": "радиус реза",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "радиус реза",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 58,
+      "name_ru": "Инструменты для резки и вязки арматуры",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 58,
+        "slug": "rebar-tools",
+        "path_ru": "Инструменты > Электроинструменты > Инструменты для резки и вязки арматуры",
+        "name_kk": "Арматура кесу және байлау құралдары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "резка",
+            "вязка"
+          ],
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение (резка/вязка)",
+          "issues": []
+        },
+        {
+          "code": "tip_privoda",
+          "name_ru": "тип привода",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип привода",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diapazon_diametra_armatury_mm",
+          "name_ru": "диапазон диаметра арматуры",
+          "name_kk": null,
+          "required": true,
+          "type": "range",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон диаметра арматуры, мм",
+          "issues": []
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "sovmestimaya_provoloka",
+          "name_ru": "совместимая проволока",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимая проволока",
+          "issues": []
+        },
+        {
+          "code": "komplekt",
+          "name_ru": "комплект",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплект",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 59,
+      "name_ru": "Аккумуляторы и зарядные устройства",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 68,
+        "slug": "batteries-chargers",
+        "path_ru": "Инструменты > Электроинструменты > Аккумуляторы и зарядные устройства",
+        "name_kk": "Аккумуляторлар және қуаттау құрылғылары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_ustroystva",
+          "name_ru": "тип устройства",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип устройства",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "napryazhenie_v",
+          "name_ru": "напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "В",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "напряжение, В",
+          "issues": []
+        },
+        {
+          "code": "sovmestimaya_platforma",
+          "name_ru": "совместимая платформа",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимая платформа",
+          "issues": []
+        },
+        {
+          "code": "emkost_a_ch_ili_tok_zaryada_a",
+          "name_ru": "ёмкость, А·ч или ток заряда",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "А",
+          "condition_ru": "АКБ; ЗУ",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "ёмкость, А·ч (АКБ) или ток заряда, А (ЗУ)",
+          "issues": [
+            "split_or_choose",
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "tip_khimii",
+          "name_ru": "тип химии",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип химии",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_portov",
+          "name_ru": "число портов",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число портов",
+          "issues": []
+        },
+        {
+          "code": "indikatsiya",
+          "name_ru": "индикация",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "индикация",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 60,
+      "name_ru": "Шуруповёрты",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 36,
+        "slug": "screwdrivers",
+        "path_ru": "Инструменты > Электроинструменты > Шуруповёрты",
+        "name_kk": "Сомын бұрағыштар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "krutyashchiy_moment_n_m",
+          "name_ru": "крутящий момент",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Н·м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крутящий момент, Н·м",
+          "issues": []
+        },
+        {
+          "code": "tip_patrona",
+          "name_ru": "тип патрона",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип патрона",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "emkost_akb_a_ch",
+          "name_ru": "ёмкость АКБ",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "А·ч",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "ёмкость АКБ, А·ч",
+          "issues": []
+        },
+        {
+          "code": "oboroty",
+          "name_ru": "обороты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обороты",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "diametr_patrona",
+          "name_ru": "диаметр патрона",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр патрона",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "dvigatel",
+          "name_ru": "двигатель",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "двигатель",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 61,
+      "name_ru": "Дрели",
+      "group_ru": "Инструменты Электроинструменты",
+      "category": {
+        "id": 35,
+        "slug": "drills",
+        "path_ru": "Инструменты > Электроинструменты > Дрели",
+        "name_kk": "Бұрғылар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_napryazhenie",
+          "name_ru": "мощность/напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность/напряжение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tip_patrona",
+          "name_ru": "тип патрона",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип патрона",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diapazon_diametra_patrona_mm",
+          "name_ru": "диапазон диаметра патрона",
+          "name_kk": null,
+          "required": true,
+          "type": "range",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон диаметра патрона, мм",
+          "issues": []
+        },
+        {
+          "code": "udarnyy_rezhim",
+          "name_ru": "ударный режим",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "ударный режим",
+          "issues": []
+        },
+        {
+          "code": "oboroty",
+          "name_ru": "обороты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обороты",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "diametry_sverleniya_po_materialam",
+          "name_ru": "диаметры сверления по материалам",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметры сверления по материалам",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    }
+  ]
+}

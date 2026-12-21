@@ -1,0 +1,860 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 20,
+  "name_ru": "Опалубка и строительные леса",
+  "templates": [
+    {
+      "no": 305,
+      "name_ru": "Щитовая и модульная опалубка",
+      "group_ru": "Предлагаемые подкатегории (в исходном списке не раскрыты)",
+      "category": null,
+      "category_status": "proposed_not_approved",
+      "parent_category_id": 381,
+      "units_pdf": [
+        "шт.",
+        "м²",
+        "комплект"
+      ],
+      "units": [
+        "piece",
+        "m2"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_sistemy",
+          "name_ru": "тип системы",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип системы",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_shchita_mm",
+          "name_ru": "размеры щита",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры щита, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dopustimoe_davlenie_po_pasportu",
+          "name_ru": "допустимое давление по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "допустимое давление по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 306,
+      "name_ru": "Опалубка перекрытий",
+      "group_ru": "Предлагаемые подкатегории (в исходном списке не раскрыты)",
+      "category": null,
+      "category_status": "proposed_not_approved",
+      "parent_category_id": 381,
+      "units_pdf": [
+        "м²",
+        "комплект"
+      ],
+      "units": [
+        "m2"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_sistemy",
+          "name_ru": "тип системы",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип системы",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "vysota_diapazon_m",
+          "name_ru": "высота/диапазон",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "м",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "высота/диапазон, м",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tip_nastila",
+          "name_ru": "тип настила",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип настила",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "komplektnost",
+          "name_ru": "комплектность",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектность",
+          "issues": []
+        },
+        {
+          "code": "nagruzka_po_pasportu",
+          "name_ru": "нагрузка по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "нагрузка по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_elementov",
+          "name_ru": "размеры элементов",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры элементов",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 307,
+      "name_ru": "Стойки, балки и треноги",
+      "group_ru": "Предлагаемые подкатегории (в исходном списке не раскрыты)",
+      "category": null,
+      "category_status": "proposed_not_approved",
+      "parent_category_id": 381,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_diapazon_regulirovki",
+          "name_ru": "размер/диапазон регулировки",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер/диапазон регулировки",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimaya_sistema",
+          "name_ru": "совместимая система",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимая система",
+          "issues": []
+        },
+        {
+          "code": "dopustimaya_nagruzka_po_pasportu",
+          "name_ru": "допустимая нагрузка по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "допустимая нагрузка по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "krepleniya",
+          "name_ru": "крепления",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепления",
+          "issues": []
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 308,
+      "name_ru": "Замки, стяжки и крепления опалубки",
+      "group_ru": "Предлагаемые подкатегории (в исходном списке не раскрыты)",
+      "category": null,
+      "category_status": "proposed_not_approved",
+      "parent_category_id": 381,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_detali",
+          "name_ru": "тип детали",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип детали",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        },
+        {
+          "code": "nagruzka_po_pasportu",
+          "name_ru": "нагрузка по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "нагрузка по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "komplektnost",
+          "name_ru": "комплектность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектность",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 309,
+      "name_ru": "Строительные леса",
+      "group_ru": "Предлагаемые подкатегории (в исходном списке не раскрыты)",
+      "category": null,
+      "category_status": "proposed_not_approved",
+      "parent_category_id": 381,
+      "units_pdf": [
+        "секция",
+        "м²",
+        "комплект"
+      ],
+      "units": [
+        "m2"
+      ],
+      "units_not_supported": [
+        "секция",
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "рамные",
+            "клиновые",
+            "хомутовые"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (рамные/клиновые/хомутовые)",
+          "issues": []
+        },
+        {
+          "code": "razmery_sektsii",
+          "name_ru": "размеры секции",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры секции",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "vysota_sistemy_po_pasportu",
+          "name_ru": "высота системы по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": true,
+          "source": "высота системы по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "nagruzka_po_dokumentu",
+          "name_ru": "нагрузка по документу",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "нагрузка по документу",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "nastil",
+          "name_ru": "настил",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "настил",
+          "issues": []
+        },
+        {
+          "code": "ograzhdeniya",
+          "name_ru": "ограждения",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "ограждения",
+          "issues": []
+        },
+        {
+          "code": "komplekt",
+          "name_ru": "комплект",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплект",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 310,
+      "name_ru": "Вышки-туры",
+      "group_ru": "Опалубка и строительные леса Предлагаемые подкатегории (в исходном списке не раскрыты)",
+      "category": null,
+      "category_status": "proposed_not_approved",
+      "parent_category_id": 381,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "vysota_platformy_m",
+          "name_ru": "высота платформы",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "высота платформы, м",
+          "issues": []
+        },
+        {
+          "code": "razmery_rabochey_ploshchadki_mm",
+          "name_ru": "размеры рабочей площадки",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры рабочей площадки, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dopustimaya_nagruzka_po_pasportu",
+          "name_ru": "допустимая нагрузка по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "допустимая нагрузка по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "kolesa",
+          "name_ru": "колёса",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "колёса",
+          "issues": []
+        },
+        {
+          "code": "stabilizatory",
+          "name_ru": "стабилизаторы",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "стабилизаторы",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 311,
+      "name_ru": "Настилы и элементы строительных лесов",
+      "group_ru": "Опалубка и строительные леса Предлагаемые подкатегории (в исходном списке не раскрыты)",
+      "category": null,
+      "category_status": "proposed_not_approved",
+      "parent_category_id": 381,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_elementa",
+          "name_ru": "тип элемента",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип элемента",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_i_shirina_mm",
+          "name_ru": "длина и ширина",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина и ширина, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        },
+        {
+          "code": "nagruzka_po_pasportu",
+          "name_ru": "нагрузка по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "нагрузка по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sposob_krepleniya",
+          "name_ru": "способ крепления",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ крепления",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    }
+  ]
+}

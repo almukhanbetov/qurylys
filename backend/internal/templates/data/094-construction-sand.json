@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "construction-sand",
+  "pdf_no": 94,
+  "status": "draft",
+  "name_kk": "Құрылыс құмы",
+  "name_ru": "Строительный песок",
+  "categories": ["construction-sand"],
+  "units": ["tonne", "m3", "bag"],
+  "attributes": [
+    {"attribute": "sand_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "grain_size_basis", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "фракция или модуль крупности", "proposal": "поле выбора: в PDF «фракция или модуль крупности»"},
+    {"attribute": "fraction_min_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "show_if": {"attribute": "grain_size_basis", "in": ["fraction"]}, "source": "фракция или модуль крупности", "proposal": "составное поле PDF разделено"},
+    {"attribute": "fraction_max_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "show_if": {"attribute": "grain_size_basis", "in": ["fraction"]}, "source": "фракция или модуль крупности", "proposal": "составное поле PDF разделено"},
+    {"attribute": "fineness_modulus", "required": true, "filter": "primary", "searchable": false, "variant": true, "show_if": {"attribute": "grain_size_basis", "in": ["modulus"]}, "source": "фракция или модуль крупности", "proposal": "составное поле PDF разделено"},
+    {"attribute": "sand_purpose", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moisture_percent", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "влажность", "proposal": "единица % предложена"},
+    {"attribute": "impurities", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "содержание примесей по паспорту"},
+    {"attribute": "bulk_supply_form", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма поставки", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

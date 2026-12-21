@@ -1,0 +1,1123 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 12,
+  "name_ru": "Строительный крепёж",
+  "templates": [
+    {
+      "no": 245,
+      "name_ru": "Шурупы и саморезы",
+      "group_ru": "Метизы и расходные элементы",
+      "category": {
+        "id": 300,
+        "slug": "screws-self-tapping-screws",
+        "path_ru": "Строительный крепёж > Шурупы и саморезы",
+        "name_kk": "Бұрандалар және өздігінен бұрап кіретін бұрандалар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "кг",
+        "упаковка"
+      ],
+      "units": [
+        "piece",
+        "kg",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_mm",
+          "name_ru": "диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_golovki",
+          "name_ru": "тип головки",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип головки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "shlits",
+          "name_ru": "шлиц",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "шлиц",
+          "issues": []
+        },
+        {
+          "code": "shag_rez_by",
+          "name_ru": "шаг резьбы",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "шаг резьбы",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "nakonechnik",
+          "name_ru": "наконечник",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "наконечник",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 246,
+      "name_ru": "Дюбели и дюбель-гвозди",
+      "group_ru": "Метизы и расходные элементы",
+      "category": {
+        "id": 301,
+        "slug": "dowels-dowel-nails",
+        "path_ru": "Строительный крепёж > Дюбели и дюбель-гвозди",
+        "name_kk": "Дюбельдер және дюбель-шегелер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "упаковка"
+      ],
+      "units": [
+        "piece",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_mm",
+          "name_ru": "диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "material_osnovaniya",
+          "name_ru": "материал основания",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал основания",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material_dyubelya",
+          "name_ru": "материал дюбеля",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал дюбеля",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_vinta",
+          "name_ru": "размер винта",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер винта",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "nagruzka_po_pasportu",
+          "name_ru": "нагрузка по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "нагрузка по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 247,
+      "name_ru": "Винты и болты",
+      "group_ru": "Метизы и расходные элементы",
+      "category": {
+        "id": 302,
+        "slug": "screws-bolts",
+        "path_ru": "Строительный крепёж > Винты и болты",
+        "name_kk": "Винттер және болттар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "кг",
+        "упаковка"
+      ],
+      "units": [
+        "piece",
+        "kg",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_rez_by",
+          "name_ru": "размер резьбы",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": true,
+          "source": "размер резьбы",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "klass_prochnosti",
+          "name_ru": "класс прочности",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "condition_ru": "если маркирован",
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс прочности (если маркирован)",
+          "issues": [
+            "options_missing",
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "tip_golovki",
+          "name_ru": "тип головки",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип головки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "shag_rez_by",
+          "name_ru": "шаг резьбы",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "шаг резьбы",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "standart",
+          "name_ru": "стандарт",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "стандарт",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 248,
+      "name_ru": "Гайки и шайбы",
+      "group_ru": "Метизы и расходные элементы",
+      "category": {
+        "id": 303,
+        "slug": "nuts-washer",
+        "path_ru": "Строительный крепёж > Гайки и шайбы",
+        "name_kk": "Сомындар және шайбалар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "кг",
+        "упаковка"
+      ],
+      "units": [
+        "piece",
+        "kg",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_rez_by_vnutrenniy_diametr",
+          "name_ru": "размер резьбы/внутренний диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": true,
+          "source": "размер резьбы/внутренний диаметр",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_tolshchina",
+          "name_ru": "размер/толщина",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер/толщина",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "klass_prochnosti",
+          "name_ru": "класс прочности",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс прочности",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "standart",
+          "name_ru": "стандарт",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "стандарт",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "forma",
+          "name_ru": "форма",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 249,
+      "name_ru": "Гвозди и строительные шпильки",
+      "group_ru": "Метизы и расходные элементы",
+      "category": {
+        "id": 304,
+        "slug": "nails-threaded-rods",
+        "path_ru": "Строительный крепёж > Гвозди и строительные шпильки",
+        "name_kk": "Шегелер және құрылыс шпилькалары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "кг",
+        "упаковка"
+      ],
+      "units": [
+        "piece",
+        "kg",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "diametr_rez_ba",
+          "name_ru": "диаметр/резьба",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр/резьба",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "forma_golovki",
+          "name_ru": "форма головки",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма головки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "shag_rez_by",
+          "name_ru": "шаг резьбы",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "шаг резьбы",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "standart",
+          "name_ru": "стандарт",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "стандарт",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 250,
+      "name_ru": "Заклёпки и анкеры",
+      "group_ru": "Метизы и расходные элементы",
+      "category": {
+        "id": 305,
+        "slug": "rivets-anchors",
+        "path_ru": "Строительный крепёж > Заклёпки и анкеры",
+        "name_kk": "Тойтармалар және анкерлер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "упаковка"
+      ],
+      "units": [
+        "piece",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_mm",
+          "name_ru": "диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "material_osnovaniya_soedineniya",
+          "name_ru": "материал основания/соединения",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал основания/соединения",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diapazon_tolshchin",
+          "name_ru": "диапазон толщин",
+          "name_kk": null,
+          "required": false,
+          "type": "range",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон толщин",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "nagruzka_po_pasportu",
+          "name_ru": "нагрузка по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "нагрузка по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 251,
+      "name_ru": "Скобы и расходники для степлеров",
+      "group_ru": "Строительный крепёж Метизы и расходные элементы",
+      "category": {
+        "id": 306,
+        "slug": "staples-stapler-consumables",
+        "path_ru": "Строительный крепёж > Скобы и расходники для степлеров",
+        "name_kk": "Қапсырмалар және степлерге арналған шығын материалдары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "упаковка"
+      ],
+      "units": [
+        "piece",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_seriya",
+          "name_ru": "тип/серия",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип/серия",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "dlina_nozhki_mm",
+          "name_ru": "длина ножки",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина ножки, мм",
+          "issues": []
+        },
+        {
+          "code": "shirina_mm",
+          "name_ru": "ширина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "ширина, мм",
+          "issues": []
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tolshchina_provoloki",
+          "name_ru": "толщина проволоки",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина проволоки",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kolichestvo",
+          "name_ru": "количество",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "количество",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 252,
+      "name_ru": "Наборы крепежа",
+      "group_ru": "Строительный крепёж Метизы и расходные элементы",
+      "category": {
+        "id": 307,
+        "slug": "fastener-sets",
+        "path_ru": "Строительный крепёж > Наборы крепежа",
+        "name_kk": "Бекіткіштер жиынтықтары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "набор"
+      ],
+      "units": [],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_predmetov",
+          "name_ru": "число предметов",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число предметов",
+          "issues": []
+        },
+        {
+          "code": "perechen_tipov_i_razmerov",
+          "name_ru": "перечень типов и размеров",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "перечень типов и размеров",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "keys_organayzer",
+          "name_ru": "кейс/органайзер",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "кейс/органайзер",
+          "issues": [
+            "split_or_choose"
+          ]
+        }
+      ]
+    }
+  ]
+}

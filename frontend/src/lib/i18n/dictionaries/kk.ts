@@ -1485,6 +1485,7 @@ export const kk = {
         "company.deleted": "Компания жойылды",
         "company.restored": "Компания қалпына келтірілді",
         "references.loaded": "Анықтамалықтарды жүктеу",
+        "catalog.templates_imported": "Сипаттама үлгілерін импорттау",
         "verification.request_created": "Тексеру өтінімі құрылды",
         "verification.request_submitted": "Өтінім тексеруге жіберілді",
         "verification.request_approved": "Компания расталды",

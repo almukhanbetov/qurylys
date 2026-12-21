@@ -1,0 +1,1555 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 9,
+  "name_ru": "Системы вентиляции",
+  "templates": [
+    {
+      "no": 216,
+      "name_ru": "Вентиляторы",
+      "group_ru": "Вентиляционное оборудование и материалы",
+      "category": {
+        "id": 271,
+        "slug": "ventilators",
+        "path_ru": "Системы вентиляции > Вентиляторы",
+        "name_kk": "Желдеткіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "proizvoditel_nost_m3_ch",
+          "name_ru": "производительность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м³/ч",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "производительность, м³/ч",
+          "issues": []
+        },
+        {
+          "code": "moshchnost_vt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Вт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, Вт",
+          "issues": []
+        },
+        {
+          "code": "diametr_razmer_podklyucheniya",
+          "name_ru": "диаметр/размер подключения",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр/размер подключения",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "napryazhenie",
+          "name_ru": "напряжение",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "напряжение",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "shum_db",
+          "name_ru": "шум, дБ",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "шум, дБ",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "ip",
+          "name_ru": "IP",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "IP",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sposob_montazha",
+          "name_ru": "способ монтажа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 217,
+      "name_ru": "Канальные вентиляторы",
+      "group_ru": "Вентиляционное оборудование и материалы",
+      "category": {
+        "id": 272,
+        "slug": "duct-fans",
+        "path_ru": "Системы вентиляции > Канальные вентиляторы",
+        "name_kk": "Арналық желдеткіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "forma_kanala",
+          "name_ru": "форма канала",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма канала",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_podklyucheniya_mm",
+          "name_ru": "размер подключения",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер подключения, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "proizvoditel_nost_m3_ch",
+          "name_ru": "производительность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м³/ч",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "производительность, м³/ч",
+          "issues": []
+        },
+        {
+          "code": "davlenie_pa",
+          "name_ru": "давление",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Па",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление, Па",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "shum",
+          "name_ru": "шум",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "шум",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "regulirovka",
+          "name_ru": "регулировка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "регулировка",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 218,
+      "name_ru": "Промышленные вентиляторы",
+      "group_ru": "Вентиляционное оборудование и материалы",
+      "category": {
+        "id": 273,
+        "slug": "industrial-fans",
+        "path_ru": "Системы вентиляции > Промышленные вентиляторы",
+        "name_kk": "Өнеркәсіптік желдеткіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "proizvoditel_nost_m3_ch",
+          "name_ru": "производительность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м³/ч",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "производительность, м³/ч",
+          "issues": []
+        },
+        {
+          "code": "davlenie_pa",
+          "name_ru": "давление",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Па",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление, Па",
+          "issues": []
+        },
+        {
+          "code": "moshchnost_kvt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кВт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, кВт",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "usloviya_ekspluatatsii",
+          "name_ru": "условия эксплуатации",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "условия эксплуатации",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 219,
+      "name_ru": "Воздуховоды",
+      "group_ru": "Вентиляционное оборудование и материалы",
+      "category": {
+        "id": 274,
+        "slug": "air-ducts",
+        "path_ru": "Системы вентиляции > Воздуховоды",
+        "name_kk": "Ауа өткізгіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "шт."
+      ],
+      "units": [
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "forma",
+          "name_ru": "форма",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sechenie_diametr_mm",
+          "name_ru": "сечение/диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "сечение/диаметр, мм",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_m",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, м",
+          "issues": []
+        },
+        {
+          "code": "tolshchina_stenki",
+          "name_ru": "толщина стенки",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина стенки",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_soedineniya",
+          "name_ru": "тип соединения",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип соединения",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 220,
+      "name_ru": "Гибкие воздуховоды",
+      "group_ru": "Вентиляционное оборудование и материалы",
+      "category": {
+        "id": 275,
+        "slug": "flexible-air-ducts",
+        "path_ru": "Системы вентиляции > Гибкие воздуховоды",
+        "name_kk": "Икемді ауа өткізгіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "рулон"
+      ],
+      "units": [
+        "m",
+        "roll"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "diametr_mm",
+          "name_ru": "диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "dlina_m",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, м",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "teploizolyatsiya",
+          "name_ru": "теплоизоляция",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "теплоизоляция",
+          "issues": []
+        },
+        {
+          "code": "temperaturnyy_diapazon",
+          "name_ru": "температурный диапазон",
+          "name_kk": null,
+          "required": false,
+          "type": "range",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "температурный диапазон",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "davlenie_po_pasportu",
+          "name_ru": "давление по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 221,
+      "name_ru": "Вентиляционные решётки и диффузоры",
+      "group_ru": "Вентиляционное оборудование и материалы",
+      "category": {
+        "id": 276,
+        "slug": "ventilation-grilles-diffusers",
+        "path_ru": "Системы вентиляции > Вентиляционные решётки и диффузоры",
+        "name_kk": "Желдету торлары мен диффузорлар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ustanovochnye_razmery_mm",
+          "name_ru": "установочные размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "установочные размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sposob_montazha",
+          "name_ru": "способ монтажа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "regulirovka",
+          "name_ru": "регулировка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "регулировка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "napravlenie_potoka",
+          "name_ru": "направление потока",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "направление потока",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 222,
+      "name_ru": "Воздушные фильтры",
+      "group_ru": "Системы вентиляции Вентиляционное оборудование и материалы",
+      "category": {
+        "id": 277,
+        "slug": "air-filters",
+        "path_ru": "Системы вентиляции > Воздушные фильтры",
+        "name_kk": "Ауа сүзгілері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "klass_fil_tratsii_po_pasportu",
+          "name_ru": "класс фильтрации по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс фильтрации по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "gabarity_mm",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "nominal_nyy_raskhod_vozdukha",
+          "name_ru": "номинальный расход воздуха",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "номинальный расход воздуха",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "fil_truyushchiy_material",
+          "name_ru": "фильтрующий материал",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "фильтрующий материал",
+          "issues": []
+        },
+        {
+          "code": "soprotivlenie_pa",
+          "name_ru": "сопротивление",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "Па",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "сопротивление, Па",
+          "issues": []
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 223,
+      "name_ru": "Рекуператоры",
+      "group_ru": "Системы вентиляции Вентиляционное оборудование и материалы",
+      "category": {
+        "id": 278,
+        "slug": "heat-recovery-units",
+        "path_ru": "Системы вентиляции > Рекуператоры",
+        "name_kk": "Рекуператорлар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "proizvoditel_nost_m3_ch",
+          "name_ru": "производительность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м³/ч",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "производительность, м³/ч",
+          "issues": []
+        },
+        {
+          "code": "effektivnost_po_pasportu",
+          "name_ru": "эффективность по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "%",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "эффективность по паспорту, %",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tip_teploobmennika",
+          "name_ru": "тип теплообменника",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип теплообменника",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "fil_try",
+          "name_ru": "фильтры",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "фильтры",
+          "issues": []
+        },
+        {
+          "code": "upravlenie",
+          "name_ru": "управление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "управление",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 224,
+      "name_ru": "Воздушные завесы",
+      "group_ru": "Системы вентиляции Вентиляционное оборудование и материалы",
+      "category": {
+        "id": 279,
+        "slug": "air-curtains",
+        "path_ru": "Системы вентиляции > Воздушные завесы",
+        "name_kk": "Ауа перделері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_nagreva",
+          "name_ru": "тип нагрева",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип нагрева",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "teplovaya_moshchnost_kvt",
+          "name_ru": "тепловая мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кВт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "тепловая мощность, кВт",
+          "issues": []
+        },
+        {
+          "code": "potok_vozdukha",
+          "name_ru": "поток воздуха",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "поток воздуха",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rekomenduemaya_vysota_montazha",
+          "name_ru": "рекомендуемая высота монтажа",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "рекомендуемая высота монтажа",
+          "issues": []
+        },
+        {
+          "code": "upravlenie",
+          "name_ru": "управление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "управление",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 225,
+      "name_ru": "Системы дымоудаления",
+      "group_ru": "Системы вентиляции Вентиляционное оборудование и материалы",
+      "category": {
+        "id": 280,
+        "slug": "smoke-extraction-systems",
+        "path_ru": "Системы вентиляции > Системы дымоудаления",
+        "name_kk": "Түтін шығару жүйелері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_izdeliya",
+          "name_ru": "тип изделия",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип изделия",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "proizvoditel_nost_ili_razmer",
+          "name_ru": "производительность или размер",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "производительность или размер",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "parametry_po_pasportu",
+          "name_ru": "параметры по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "параметры по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "klass_predel_ognestoykosti_po_dokumentu",
+          "name_ru": "класс/предел огнестойкости по документу",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс/предел огнестойкости по документу",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "montazh",
+          "name_ru": "монтаж",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "монтаж",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 226,
+      "name_ru": "Комплектующие для вентиляции",
+      "group_ru": "Системы вентиляции Вентиляционное оборудование и материалы",
+      "category": {
+        "id": 281,
+        "slug": "ventilation-accessories",
+        "path_ru": "Системы вентиляции > Комплектующие для вентиляции",
+        "name_kk": "Желдету жүйелерінің бөлшектері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м"
+      ],
+      "units": [
+        "piece",
+        "m"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_detali",
+          "name_ru": "тип детали",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип детали",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_diametr_mm",
+          "name_ru": "размеры/диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры/диаметр, мм",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "sovmestimaya_sistema",
+          "name_ru": "совместимая система",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимая система",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "soedinenie",
+          "name_ru": "соединение",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "соединение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 227,
+      "name_ru": "Вентиляционные установки",
+      "group_ru": "Системы вентиляции Вентиляционное оборудование и материалы",
+      "category": {
+        "id": 282,
+        "slug": "ventilation-units",
+        "path_ru": "Системы вентиляции > Вентиляционные установки",
+        "name_kk": "Желдету қондырғылары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "приточная",
+            "вытяжная",
+            "комбинированная"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (приточная/вытяжная/комбинированная)",
+          "issues": []
+        },
+        {
+          "code": "proizvoditel_nost_m3_ch",
+          "name_ru": "производительность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м³/ч",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "производительность, м³/ч",
+          "issues": []
+        },
+        {
+          "code": "davlenie_pa",
+          "name_ru": "давление",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Па",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление, Па",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "fil_try",
+          "name_ru": "фильтры",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "фильтры",
+          "issues": []
+        },
+        {
+          "code": "rekuperatsiya",
+          "name_ru": "рекуперация",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "рекуперация",
+          "issues": []
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1098 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 19,
+  "name_ru": "Ландшафт и благоустройство",
+  "templates": [
+    {
+      "no": 297,
+      "name_ru": "Брусчатка и тротуарная плитка",
+      "group_ru": "Материалы и элементы",
+      "category": {
+        "id": 359,
+        "slug": "paving-stones-slabs",
+        "path_ru": "Ландшафт и благоустройство > Брусчатка и тротуарная плитка",
+        "name_kk": "Брусчатка және төсем тақталары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "шт.",
+        "паллета"
+      ],
+      "units": [
+        "m2",
+        "piece",
+        "pallet"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "forma",
+          "name_ru": "форма",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tolshchina_mm",
+          "name_ru": "толщина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина, мм",
+          "issues": []
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "prochnost_morozostoykost_po_pasportu",
+          "name_ru": "прочность/морозостойкость по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "прочность/морозостойкость по паспорту",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "sht_m2",
+          "name_ru": "шт./м²",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "шт./м²",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "ploshchad_pallety",
+          "name_ru": "площадь паллеты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "площадь паллеты",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 298,
+      "name_ru": "Декоративный камень",
+      "group_ru": "Материалы и элементы",
+      "category": {
+        "id": 360,
+        "slug": "decorative-stone",
+        "path_ru": "Ландшафт и благоустройство > Декоративный камень",
+        "name_kk": "Сәндік тас"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "кг",
+        "т",
+        "м²"
+      ],
+      "units": [
+        "kg",
+        "tonne",
+        "m2"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "vid_kamnya",
+          "name_ru": "вид камня",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "вид камня",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "fraktsiya_razmer_mm",
+          "name_ru": "фракция/размер",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "фракция/размер, мм",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "plotnost",
+          "name_ru": "плотность",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "плотность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "obrabotka",
+          "name_ru": "обработка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обработка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "forma_postavki",
+          "name_ru": "форма поставки",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма поставки",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 299,
+      "name_ru": "Материалы для озеленения",
+      "group_ru": "Материалы и элементы",
+      "category": {
+        "id": 361,
+        "slug": "landscaping-materials",
+        "path_ru": "Ландшафт и благоустройство > Материалы для озеленения",
+        "name_kk": "Көгалдандыру материалдары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "кг",
+        "л",
+        "м²"
+      ],
+      "units": [
+        "kg",
+        "litre",
+        "m2"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_materiala",
+          "name_ru": "тип материала",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип материала",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sostav",
+          "name_ru": "состав",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "состав",
+          "issues": []
+        },
+        {
+          "code": "massa_ob_em_razmer",
+          "name_ru": "масса/объём/размер",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса/объём/размер",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "fraktsiya",
+          "name_ru": "фракция",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": true,
+          "source": "фракция",
+          "issues": []
+        },
+        {
+          "code": "usloviya_khraneniya",
+          "name_ru": "условия хранения",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "условия хранения",
+          "issues": []
+        },
+        {
+          "code": "forma_postavki",
+          "name_ru": "форма поставки",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма поставки",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 300,
+      "name_ru": "Системы полива",
+      "group_ru": "Материалы и элементы",
+      "category": {
+        "id": 362,
+        "slug": "irrigation-systems",
+        "path_ru": "Ландшафт и благоустройство > Системы полива",
+        "name_kk": "Суару жүйелері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м",
+        "комплект"
+      ],
+      "units": [
+        "piece",
+        "m"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_elementa",
+          "name_ru": "тип элемента",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип элемента",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_podklyucheniya_mm",
+          "name_ru": "диаметр подключения",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр подключения, мм",
+          "issues": []
+        },
+        {
+          "code": "rabochee_davlenie",
+          "name_ru": "рабочее давление",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочее давление",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod_vody",
+          "name_ru": "расход воды",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход воды",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "radius_poliva",
+          "name_ru": "радиус полива",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "радиус полива",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "dlina",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "upravlenie",
+          "name_ru": "управление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "управление",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 301,
+      "name_ru": "Наружное освещение",
+      "group_ru": "Материалы и элементы",
+      "category": {
+        "id": 363,
+        "slug": "outdoor-lighting",
+        "path_ru": "Ландшафт и благоустройство > Наружное освещение",
+        "name_kk": "Сыртқы жарықтандыру"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_vt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Вт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, Вт",
+          "issues": []
+        },
+        {
+          "code": "svetovoy_potok_lm",
+          "name_ru": "световой поток",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "лм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "световой поток, лм",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvetovaya_temperatura_k",
+          "name_ru": "цветовая температура",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "К",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цветовая температура, К",
+          "issues": []
+        },
+        {
+          "code": "stepen_ip",
+          "name_ru": "степень IP",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "степень IP",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "montazh",
+          "name_ru": "монтаж",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "монтаж",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material_korpusa",
+          "name_ru": "материал корпуса",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал корпуса",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 302,
+      "name_ru": "Садовые ограждения",
+      "group_ru": "Материалы и элементы",
+      "category": {
+        "id": 364,
+        "slug": "garden-fencing",
+        "path_ru": "Ландшафт и благоустройство > Садовые ограждения",
+        "name_kk": "Бақша қоршаулары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "секция",
+        "шт."
+      ],
+      "units": [
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [
+        "секция"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "vysota_i_shirina_mm",
+          "name_ru": "высота и ширина",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "высота и ширина, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "montazh",
+          "name_ru": "монтаж",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "монтаж",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "komplektnost",
+          "name_ru": "комплектность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектность",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 303,
+      "name_ru": "Декоративные фонтаны",
+      "group_ru": "Ландшафт и благоустройство Материалы и элементы",
+      "category": {
+        "id": 365,
+        "slug": "decorative-fountains",
+        "path_ru": "Ландшафт и благоустройство > Декоративные фонтаны",
+        "name_kk": "Сәндік субұрқақтар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sposob_pitaniya_podachi_vody",
+          "name_ru": "способ питания/подачи воды",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ питания/подачи воды",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "moshchnost_nasosa",
+          "name_ru": "мощность насоса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность насоса",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "ob_em_rezervuara",
+          "name_ru": "объём резервуара",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём резервуара",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "podsvetka",
+          "name_ru": "подсветка",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "подсветка",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 304,
+      "name_ru": "Элементы благоустройства",
+      "group_ru": "Ландшафт и благоустройство Материалы и элементы",
+      "category": {
+        "id": 366,
+        "slug": "outdoor-improvement-elements",
+        "path_ru": "Ландшафт и благоустройство > Элементы благоустройства",
+        "name_kk": "Сыртқы абаттандыру элементтері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "скамья",
+            "урна",
+            "стойка"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (скамья/урна/стойка и др.)",
+          "issues": [
+            "options_open"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kreplenie",
+          "name_ru": "крепление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    }
+  ]
+}

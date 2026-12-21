@@ -1,0 +1,2080 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 11,
+  "name_ru": "Лакокрасочные материалы",
+  "templates": [
+    {
+      "no": 230,
+      "name_ru": "Краски для внутренних работ",
+      "group_ru": "Краски, покрытия и принадлежности",
+      "category": {
+        "id": 284,
+        "slug": "interior-paints",
+        "path_ru": "Лакокрасочные материалы > Краски для внутренних работ",
+        "name_kk": "Ішкі жұмыстарға арналған бояулар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг",
+        "ведро"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [
+        "ведро"
+      ],
+      "attributes": [
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "osnovanie",
+          "name_ru": "основание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tsvet_baza",
+          "name_ru": "цвет/база",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет/база",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "blesk",
+          "name_ru": "блеск",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "блеск",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "vremya_vysykhaniya",
+          "name_ru": "время высыхания",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "время высыхания",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "stoykost_k_myt_yu",
+          "name_ru": "стойкость к мытью",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "стойкость к мытью",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 231,
+      "name_ru": "Краски для наружных работ",
+      "group_ru": "Краски, покрытия и принадлежности",
+      "category": {
+        "id": 285,
+        "slug": "exterior-paints",
+        "path_ru": "Лакокрасочные материалы > Краски для наружных работ",
+        "name_kk": "Сыртқы жұмыстарға арналған бояулар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг",
+        "ведро"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [
+        "ведро"
+      ],
+      "attributes": [
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "osnovanie",
+          "name_ru": "основание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tsvet_baza",
+          "name_ru": "цвет/база",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет/база",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "atmosferostoykost",
+          "name_ru": "атмосферостойкость",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "атмосферостойкость",
+          "issues": []
+        },
+        {
+          "code": "temperatura_naneseniya",
+          "name_ru": "температура нанесения",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "температура нанесения",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "blesk",
+          "name_ru": "блеск",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "блеск",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 232,
+      "name_ru": "Универсальные краски",
+      "group_ru": "Краски, покрытия и принадлежности",
+      "category": {
+        "id": 286,
+        "slug": "universal-paints",
+        "path_ru": "Лакокрасочные материалы > Универсальные краски",
+        "name_kk": "Әмбебап бояулар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "perechen_osnovaniy",
+          "name_ru": "перечень оснований",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "перечень оснований",
+          "issues": []
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "blesk",
+          "name_ru": "блеск",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "блеск",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "primenenie_vnutri_snaruzhi",
+          "name_ru": "применение внутри/снаружи",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "применение внутри/снаружи",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "sushka",
+          "name_ru": "сушка",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "сушка",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 233,
+      "name_ru": "Эмали",
+      "group_ru": "Краски, покрытия и принадлежности",
+      "category": {
+        "id": 287,
+        "slug": "enamels",
+        "path_ru": "Лакокрасочные материалы > Эмали",
+        "name_kk": "Эмальдар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг",
+        "банка"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [
+        "банка"
+      ],
+      "attributes": [
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "blesk",
+          "name_ru": "блеск",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "блеск",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "vremya_vysykhaniya",
+          "name_ru": "время высыхания",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "время высыхания",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "rastvoritel",
+          "name_ru": "растворитель",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "растворитель",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 234,
+      "name_ru": "Лаки",
+      "group_ru": "Краски, покрытия и принадлежности",
+      "category": {
+        "id": 288,
+        "slug": "varnishes",
+        "path_ru": "Лакокрасочные материалы > Лаки",
+        "name_kk": "Лактар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "osnovanie",
+          "name_ru": "основание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "stepen_bleska",
+          "name_ru": "степень блеска",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "степень блеска",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "usloviya_ekspluatatsii",
+          "name_ru": "условия эксплуатации",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "условия эксплуатации",
+          "issues": []
+        },
+        {
+          "code": "vremya_vysykhaniya",
+          "name_ru": "время высыхания",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "время высыхания",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 235,
+      "name_ru": "Краски и пропитки для дерева",
+      "group_ru": "Краски, покрытия и принадлежности",
+      "category": {
+        "id": 289,
+        "slug": "wood-paints-impregnations",
+        "path_ru": "Лакокрасочные материалы > Краски и пропитки для дерева",
+        "name_kk": "Ағашқа арналған бояулар мен сіңдіргіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "naruzhnye_vnutrennie_raboty",
+          "name_ru": "наружные/внутренние работы",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "наружные/внутренние работы",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "zashchitnye_svoystva_po_pasportu",
+          "name_ru": "защитные свойства по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "защитные свойства по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 236,
+      "name_ru": "Краски по металлу",
+      "group_ru": "Лакокрасочные материалы Краски, покрытия и принадлежности",
+      "category": {
+        "id": 290,
+        "slug": "metal-paints",
+        "path_ru": "Лакокрасочные материалы > Краски по металлу",
+        "name_kk": "Металлға арналған бояулар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_metalla",
+          "name_ru": "тип металла",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип металла",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "antikorrozionnye_svoystva",
+          "name_ru": "антикоррозионные свойства",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "антикоррозионные свойства",
+          "issues": []
+        },
+        {
+          "code": "temperatura",
+          "name_ru": "температура",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "температура",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "podgotovka_poverkhnosti",
+          "name_ru": "подготовка поверхности",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "подготовка поверхности",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 237,
+      "name_ru": "Краски по бетону",
+      "group_ru": "Лакокрасочные материалы Краски, покрытия и принадлежности",
+      "category": {
+        "id": 291,
+        "slug": "concrete-paints",
+        "path_ru": "Лакокрасочные материалы > Краски по бетону",
+        "name_kk": "Бетонға арналған бояулар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "пол",
+            "стены",
+            "фасад"
+          ],
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение (пол/стены/фасад)",
+          "issues": []
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "iznosostoykost_po_pasportu",
+          "name_ru": "износостойкость по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "износостойкость по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "blesk",
+          "name_ru": "блеск",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "блеск",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "vremya_vysykhaniya",
+          "name_ru": "время высыхания",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "время высыхания",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 238,
+      "name_ru": "Антикоррозионные покрытия",
+      "group_ru": "Лакокрасочные материалы Краски, покрытия и принадлежности",
+      "category": {
+        "id": 292,
+        "slug": "anti-corrosion-coatings",
+        "path_ru": "Лакокрасочные материалы > Антикоррозионные покрытия",
+        "name_kk": "Антикоррозиялық жабындар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_pokrytiya",
+          "name_ru": "тип покрытия",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип покрытия",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "oblast_primeneniya",
+          "name_ru": "область применения",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "область применения",
+          "issues": []
+        },
+        {
+          "code": "tolshchina_sloya_po_pasportu",
+          "name_ru": "толщина слоя по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина слоя по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimost_grunta",
+          "name_ru": "совместимость грунта",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость грунта",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 239,
+      "name_ru": "Грунт-эмали",
+      "group_ru": "Лакокрасочные материалы Краски, покрытия и принадлежности",
+      "category": {
+        "id": 293,
+        "slug": "primer-enamels",
+        "path_ru": "Лакокрасочные материалы > Грунт-эмали",
+        "name_kk": "Грунт-эмальдар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_metalla",
+          "name_ru": "тип металла",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип металла",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "chislo_sloev_po_pasportu",
+          "name_ru": "число слоёв по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "число слоёв по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "podgotovka",
+          "name_ru": "подготовка",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "подготовка",
+          "issues": []
+        },
+        {
+          "code": "vremya_vysykhaniya",
+          "name_ru": "время высыхания",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "время высыхания",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 240,
+      "name_ru": "Растворители и разбавители",
+      "group_ru": "Лакокрасочные материалы Краски, покрытия и принадлежности",
+      "category": {
+        "id": 294,
+        "slug": "solvents-thinners",
+        "path_ru": "Лакокрасочные материалы > Растворители и разбавители",
+        "name_kk": "Еріткіштер мен сұйылтқыштар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "канистра"
+      ],
+      "units": [
+        "litre"
+      ],
+      "units_not_supported": [
+        "канистра"
+      ],
+      "attributes": [
+        {
+          "code": "tip_marka",
+          "name_ru": "тип/марка",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип/марка",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "ob_em_l",
+          "name_ru": "объём",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "л",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём, л",
+          "issues": []
+        },
+        {
+          "code": "sovmestimye_lkm",
+          "name_ru": "совместимые ЛКМ",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимые ЛКМ",
+          "issues": []
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sostav_po_pasportu",
+          "name_ru": "состав по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "состав по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "usloviya_khraneniya",
+          "name_ru": "условия хранения",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "условия хранения",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 241,
+      "name_ru": "Смывки для краски",
+      "group_ru": "Лакокрасочные материалы Краски, покрытия и принадлежности",
+      "category": {
+        "id": 295,
+        "slug": "paint-removers",
+        "path_ru": "Лакокрасочные материалы > Смывки для краски",
+        "name_kk": "Бояу кетіргіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "udalyaemoe_pokrytie",
+          "name_ru": "удаляемое покрытие",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "удаляемое покрытие",
+          "issues": []
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "sovmestimoe_osnovanie",
+          "name_ru": "совместимое основание",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимое основание",
+          "issues": []
+        },
+        {
+          "code": "forma",
+          "name_ru": "форма",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "vremya_deystviya_po_instruktsii",
+          "name_ru": "время действия по инструкции",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "время действия по инструкции",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "usloviya_khraneniya",
+          "name_ru": "условия хранения",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "условия хранения",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 242,
+      "name_ru": "Пигменты и колеры для краски",
+      "group_ru": "Лакокрасочные материалы Краски, покрытия и принадлежности",
+      "category": {
+        "id": 296,
+        "slug": "paint-pigments-colorants",
+        "path_ru": "Лакокрасочные материалы > Пигменты и колеры для краски",
+        "name_kk": "Бояуға арналған пигменттер мен колерлер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "л",
+        "кг"
+      ],
+      "units": [
+        "piece",
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet_kod",
+          "name_ru": "цвет/код",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет/код",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "sovmestimaya_osnova",
+          "name_ru": "совместимая основа",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимая основа",
+          "issues": []
+        },
+        {
+          "code": "raskhod_dozirovka_po_pasportu",
+          "name_ru": "расход/дозировка по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход/дозировка по паспорту",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "svetostoykost",
+          "name_ru": "светостойкость",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "светостойкость",
+          "issues": []
+        },
+        {
+          "code": "forma",
+          "name_ru": "форма",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 243,
+      "name_ru": "Огнезащитные краски",
+      "group_ru": "Лакокрасочные материалы Краски, покрытия и принадлежности",
+      "category": {
+        "id": 297,
+        "slug": "fire-retardant-paints",
+        "path_ru": "Лакокрасочные материалы > Огнезащитные краски",
+        "name_kk": "Отқа төзімді бояулар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "osnovanie",
+          "name_ru": "основание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ognezashchitnaya_effektivnost_po_dokumentu",
+          "name_ru": "огнезащитная эффективность по документу",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "огнезащитная эффективность по документу",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "reglament_raskhoda",
+          "name_ru": "регламент расхода",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "регламент расхода",
+          "issues": []
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimaya_sistema",
+          "name_ru": "совместимая система",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимая система",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 244,
+      "name_ru": "Инструменты и аксессуары для покраски",
+      "group_ru": "Лакокрасочные материалы Краски, покрытия и принадлежности",
+      "category": {
+        "id": 298,
+        "slug": "painting-tools-accessories",
+        "path_ru": "Лакокрасочные материалы > Инструменты и аксессуары для покраски",
+        "name_kk": "Бояу құралдары мен керек-жарақтары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "набор"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "набор"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_rabochey_chasti_mm",
+          "name_ru": "размер рабочей части",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер рабочей части, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_vorsa",
+          "name_ru": "длина ворса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина ворса",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tip_krepleniya",
+          "name_ru": "тип крепления",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип крепления",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "komplektnost",
+          "name_ru": "комплектность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектность",
+          "issues": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "attributes": [
+    {"code": "length_mm", "type": "number", "name_kk": "Ұзындығы", "name_ru": "Длина", "unit_kk": "мм", "unit_ru": "мм", "min": "0.001"},
+    {"code": "width_mm", "type": "number", "name_kk": "Ені", "name_ru": "Ширина", "unit_kk": "мм", "unit_ru": "мм", "min": "0.001"},
+    {"code": "height_mm", "type": "number", "name_kk": "Биіктігі", "name_ru": "Высота", "unit_kk": "мм", "unit_ru": "мм", "min": "0.001"},
+    {"code": "thickness_mm", "type": "number", "name_kk": "Қалыңдығы", "name_ru": "Толщина", "unit_kk": "мм", "unit_ru": "мм", "min": "0.001"},
+    {"code": "color", "type": "enum", "name_kk": "Түсі", "name_ru": "Цвет", "options": [
+      {"code": "white", "name_kk": "ақ", "name_ru": "белый"},
+      {"code": "grey", "name_kk": "сұр", "name_ru": "серый"},
+      {"code": "black", "name_kk": "қара", "name_ru": "чёрный"},
+      {"code": "beige", "name_kk": "сарғыш (беж)", "name_ru": "бежевый"},
+      {"code": "brown", "name_kk": "қоңыр", "name_ru": "коричневый"},
+      {"code": "red", "name_kk": "қызыл", "name_ru": "красный"},
+      {"code": "yellow", "name_kk": "сары", "name_ru": "жёлтый"},
+      {"code": "green", "name_kk": "жасыл", "name_ru": "зелёный"},
+      {"code": "blue", "name_kk": "көк", "name_ru": "синий"},
+      {"code": "multicolour", "name_kk": "түрлі түсті", "name_ru": "разноцветный"}
+    ]},
+    {"code": "power_source", "type": "enum", "name_kk": "Қуат көзі", "name_ru": "Питание", "options": [
+      {"code": "battery", "name_kk": "аккумулятор", "name_ru": "аккумулятор"},
+      {"code": "mains", "name_kk": "электр желісі", "name_ru": "сеть"}
+    ]},
+    {"code": "battery_voltage_v", "type": "number", "name_kk": "Аккумулятор кернеуі", "name_ru": "Напряжение аккумулятора", "unit_kk": "В", "unit_ru": "В", "min": "0.001"},
+    {"code": "power_w", "type": "number", "name_kk": "Қуаты", "name_ru": "Мощность", "unit_kk": "Вт", "unit_ru": "Вт", "min": "0.001"},
+    {"code": "torque_nm", "type": "number", "name_kk": "Айналдыру моменті", "name_ru": "Крутящий момент", "unit_kk": "Н·м", "unit_ru": "Н·м", "min": "0.001"},
+    {"code": "chuck_type", "type": "enum", "name_kk": "Патрон түрі", "name_ru": "Тип патрона", "options": [
+      {"code": "keyless", "name_kk": "жылдам қысатын", "name_ru": "быстрозажимной"},
+      {"code": "keyed", "name_kk": "кілтпен қысатын", "name_ru": "ключевой"},
+      {"code": "hex", "name_kk": "алты қырлы (бит үшін)", "name_ru": "шестигранный (под биту)"}
+    ]},
+    {"code": "battery_capacity_ah", "type": "number", "name_kk": "Аккумулятор сыйымдылығы", "name_ru": "Ёмкость аккумулятора", "unit_kk": "А·сағ", "unit_ru": "А·ч", "min": "0.001"},
+    {"code": "no_load_speed_rpm", "type": "integer", "name_kk": "Айналым жиілігі", "name_ru": "Обороты", "unit_kk": "айн/мин", "unit_ru": "об/мин", "min": "1"},
+    {"code": "chuck_diameter_mm", "type": "number", "name_kk": "Патрон диаметрі", "name_ru": "Диаметр патрона", "unit_kk": "мм", "unit_ru": "мм", "min": "0.001"},
+    {"code": "motor_type", "type": "enum", "name_kk": "Қозғалтқыш", "name_ru": "Двигатель", "options": [
+      {"code": "brushed", "name_kk": "щёткалы", "name_ru": "щёточный"},
+      {"code": "brushless", "name_kk": "щёткасыз", "name_ru": "бесщёточный"}
+    ]},
+    {"code": "foam_type", "type": "enum", "name_kk": "Монтаж көбігінің түрі", "name_ru": "Тип монтажной пены", "options": [
+      {"code": "professional", "name_kk": "кәсіби", "name_ru": "профессиональная"},
+      {"code": "household", "name_kk": "тұрмыстық", "name_ru": "бытовая"}
+    ]},
+    {"code": "volume_ml", "type": "number", "name_kk": "Көлемі", "name_ru": "Объём", "unit_kk": "мл", "unit_ru": "мл", "min": "0.001"},
+    {"code": "foam_yield_l", "type": "number", "name_kk": "Көбік шығымы", "name_ru": "Выход пены", "unit_kk": "л", "unit_ru": "л", "min": "0.001"},
+    {"code": "season", "type": "enum", "name_kk": "Маусымдылығы", "name_ru": "Сезонность", "options": [
+      {"code": "summer", "name_kk": "жазғы", "name_ru": "летняя"},
+      {"code": "winter", "name_kk": "қысқы", "name_ru": "зимняя"},
+      {"code": "all_season", "name_kk": "барлық маусымға", "name_ru": "всесезонная"}
+    ]},
+    {"code": "application_temp_min_c", "type": "number", "name_kk": "Қолдану температурасы, төменгі шегі", "name_ru": "Температура применения, от", "unit_kk": "°C", "unit_ru": "°C", "min": "-60", "max": "100"},
+    {"code": "application_temp_max_c", "type": "number", "name_kk": "Қолдану температурасы, жоғарғы шегі", "name_ru": "Температура применения, до", "unit_kk": "°C", "unit_ru": "°C", "min": "-60", "max": "100"},
+    {"code": "curing_time_h", "type": "number", "name_kk": "Қатаю уақыты", "name_ru": "Время отверждения", "unit_kk": "сағ", "unit_ru": "ч", "min": "0.001"},
+    {"code": "foam_purpose", "type": "enum", "name_kk": "Монтаж көбігінің мақсаты", "name_ru": "Назначение монтажной пены", "options": [
+      {"code": "universal", "name_kk": "әмбебап", "name_ru": "универсальная"},
+      {"code": "windows_doors", "name_kk": "терезе мен есікке", "name_ru": "для окон и дверей"},
+      {"code": "fire_resistant", "name_kk": "отқа төзімді", "name_ru": "огнестойкая"},
+      {"code": "adhesive", "name_kk": "желім-көбік", "name_ru": "клей-пена"}
+    ]},
+    {"code": "combustibility_class", "type": "text", "name_kk": "Жанғыштық класы (паспорт бойынша)", "name_ru": "Класс горючести по паспорту"},
+    {"code": "sand_type", "type": "enum", "name_kk": "Құм түрі", "name_ru": "Вид песка", "options": [
+      {"code": "quarry", "name_kk": "карьерлік", "name_ru": "карьерный"},
+      {"code": "river", "name_kk": "өзен құмы", "name_ru": "речной"},
+      {"code": "washed", "name_kk": "жуылған", "name_ru": "мытый"},
+      {"code": "sifted", "name_kk": "еленген", "name_ru": "сеяный"},
+      {"code": "quartz", "name_kk": "кварцты", "name_ru": "кварцевый"}
+    ]},
+    {"code": "grain_size_basis", "type": "enum", "name_kk": "Ірілігі немен көрсетілген", "name_ru": "Чем указана крупность", "options": [
+      {"code": "fraction", "name_kk": "фракциямен", "name_ru": "фракцией"},
+      {"code": "modulus", "name_kk": "ірілік модулімен", "name_ru": "модулем крупности"}
+    ]},
+    {"code": "fraction_min_mm", "type": "number", "name_kk": "Фракция, бастап", "name_ru": "Фракция, от", "unit_kk": "мм", "unit_ru": "мм", "min": "0"},
+    {"code": "fraction_max_mm", "type": "number", "name_kk": "Фракция, дейін", "name_ru": "Фракция, до", "unit_kk": "мм", "unit_ru": "мм", "min": "0.001"},
+    {"code": "fineness_modulus", "type": "number", "name_kk": "Ірілік модулі", "name_ru": "Модуль крупности", "min": "0", "max": "10"},
+    {"code": "sand_purpose", "type": "enum", "name_kk": "Құмның мақсаты", "name_ru": "Назначение песка", "options": [
+      {"code": "concrete", "name_kk": "бетонға", "name_ru": "для бетона"},
+      {"code": "masonry", "name_kk": "қалау ерітіндісіне", "name_ru": "для кладочных растворов"},
+      {"code": "plaster", "name_kk": "сылаққа", "name_ru": "для штукатурки"},
+      {"code": "base", "name_kk": "төсемге және толтыруға", "name_ru": "для подсыпки и оснований"},
+      {"code": "landscaping", "name_kk": "абаттандыруға", "name_ru": "для благоустройства"}
+    ]},
+    {"code": "moisture_percent", "type": "number", "name_kk": "Ылғалдылығы", "name_ru": "Влажность", "unit_kk": "%", "unit_ru": "%", "min": "0", "max": "100"},
+    {"code": "impurities", "type": "text", "name_kk": "Қоспалардың мөлшері (паспорт бойынша)", "name_ru": "Содержание примесей по паспорту"},
+    {"code": "bulk_supply_form", "type": "enum", "name_kk": "Жеткізу түрі", "name_ru": "Форма поставки", "options": [
+      {"code": "loose", "name_kk": "үйінді түрінде", "name_ru": "навалом"},
+      {"code": "bagged", "name_kk": "қапта", "name_ru": "в мешках"},
+      {"code": "big_bag", "name_kk": "биг-бэгте", "name_ru": "в биг-бэгах"}
+    ]},
+    {"code": "cement_type", "type": "enum", "name_kk": "Цемент түрі", "name_ru": "Тип цемента", "options": [
+      {"code": "cem_i", "name_kk": "ЦЕМ I", "name_ru": "ЦЕМ I"},
+      {"code": "cem_ii", "name_kk": "ЦЕМ II", "name_ru": "ЦЕМ II"},
+      {"code": "cem_iii", "name_kk": "ЦЕМ III", "name_ru": "ЦЕМ III"},
+      {"code": "cem_iv", "name_kk": "ЦЕМ IV", "name_ru": "ЦЕМ IV"},
+      {"code": "cem_v", "name_kk": "ЦЕМ V", "name_ru": "ЦЕМ V"}
+    ]},
+    {"code": "cement_strength", "type": "enum", "name_kk": "Беріктік класы немесе маркасы (паспорт бойынша)", "name_ru": "Класс прочности или марка по паспорту", "options": [
+      {"code": "class_22_5", "name_kk": "22,5 класы", "name_ru": "класс 22,5"},
+      {"code": "class_32_5", "name_kk": "32,5 класы", "name_ru": "класс 32,5"},
+      {"code": "class_42_5", "name_kk": "42,5 класы", "name_ru": "класс 42,5"},
+      {"code": "class_52_5", "name_kk": "52,5 класы", "name_ru": "класс 52,5"},
+      {"code": "m300", "name_kk": "М300", "name_ru": "М300"},
+      {"code": "m400", "name_kk": "М400", "name_ru": "М400"},
+      {"code": "m500", "name_kk": "М500", "name_ru": "М500"},
+      {"code": "m550", "name_kk": "М550", "name_ru": "М550"},
+      {"code": "m600", "name_kk": "М600", "name_ru": "М600"}
+    ]},
+    {"code": "bag_weight_kg", "type": "number", "name_kk": "Қап салмағы", "name_ru": "Масса мешка", "unit_kk": "кг", "unit_ru": "кг", "min": "0.001"},
+    {"code": "additives", "type": "text", "name_kk": "Қоспалар", "name_ru": "Добавки"},
+    {"code": "early_strength", "type": "enum", "name_kk": "Беріктікке жету жылдамдығы", "name_ru": "Скорость набора прочности", "options": [
+      {"code": "normal", "name_kk": "қалыпты", "name_ru": "нормальная"},
+      {"code": "rapid", "name_kk": "жылдам", "name_ru": "быстрая"}
+    ]},
+    {"code": "shelf_life_months", "type": "integer", "name_kk": "Сақтау мерзімі", "name_ru": "Срок хранения", "unit_kk": "ай", "unit_ru": "мес.", "min": "1"},
+    {"code": "brick_material", "type": "enum", "name_kk": "Кірпіш материалы", "name_ru": "Материал кирпича", "options": [
+      {"code": "ceramic", "name_kk": "керамикалық", "name_ru": "керамический"},
+      {"code": "silicate", "name_kk": "силикатты", "name_ru": "силикатный"},
+      {"code": "clinker", "name_kk": "клинкерлі", "name_ru": "клинкерный"},
+      {"code": "pressed", "name_kk": "гиперпресстелген", "name_ru": "гиперпрессованный"},
+      {"code": "fireclay", "name_kk": "шамотты", "name_ru": "шамотный"}
+    ]},
+    {"code": "brick_purpose", "type": "enum", "name_kk": "Кірпіштің мақсаты", "name_ru": "Назначение кирпича", "options": [
+      {"code": "ordinary", "name_kk": "қатарлық", "name_ru": "рядовой"},
+      {"code": "facing", "name_kk": "қаптамалық", "name_ru": "облицовочный"},
+      {"code": "refractory", "name_kk": "отқа төзімді", "name_ru": "огнеупорный"},
+      {"code": "paving", "name_kk": "жол төсейтін", "name_ru": "тротуарный"}
+    ]},
+    {"code": "strength_passport", "type": "text", "name_kk": "Беріктігі (паспорт бойынша)", "name_ru": "Прочность по паспорту"},
+    {"code": "void_percent", "type": "number", "name_kk": "Қуыстылығы", "name_ru": "Пустотность", "unit_kk": "%", "unit_ru": "%", "min": "0", "max": "100"},
+    {"code": "frost_resistance", "type": "enum", "name_kk": "Аязға төзімділігі", "name_ru": "Морозостойкость", "options": [
+      {"code": "f15", "name_kk": "F15", "name_ru": "F15"},
+      {"code": "f25", "name_kk": "F25", "name_ru": "F25"},
+      {"code": "f35", "name_kk": "F35", "name_ru": "F35"},
+      {"code": "f50", "name_kk": "F50", "name_ru": "F50"},
+      {"code": "f75", "name_kk": "F75", "name_ru": "F75"},
+      {"code": "f100", "name_kk": "F100", "name_ru": "F100"},
+      {"code": "f150", "name_kk": "F150", "name_ru": "F150"},
+      {"code": "f200", "name_kk": "F200", "name_ru": "F200"},
+      {"code": "f300", "name_kk": "F300", "name_ru": "F300"}
+    ]},
+    {"code": "pieces_per_pallet", "type": "integer", "name_kk": "Бір паллеттегі дана саны", "name_ru": "Штук на паллете", "unit_kk": "дана", "unit_ru": "шт.", "min": "1"},
+    {"code": "tile_type", "type": "enum", "name_kk": "Тақташа түрі", "name_ru": "Тип плитки", "options": [
+      {"code": "ceramic", "name_kk": "керамикалық (кафель)", "name_ru": "керамическая (кафель)"},
+      {"code": "porcelain", "name_kk": "керамогранит", "name_ru": "керамогранит"},
+      {"code": "mosaic", "name_kk": "мозаика", "name_ru": "мозаика"},
+      {"code": "clinker", "name_kk": "клинкерлі", "name_ru": "клинкерная"}
+    ]},
+    {"code": "tile_purpose", "type": "enum", "name_kk": "Тақташаның мақсаты", "name_ru": "Назначение плитки", "options": [
+      {"code": "wall", "name_kk": "қабырғаға", "name_ru": "для стен"},
+      {"code": "floor", "name_kk": "еденге", "name_ru": "для пола"},
+      {"code": "wall_floor", "name_kk": "қабырға мен еденге", "name_ru": "для стен и пола"},
+      {"code": "facade", "name_kk": "қасбетке", "name_ru": "для фасада"},
+      {"code": "steps", "name_kk": "баспалдаққа", "name_ru": "для ступеней"}
+    ]},
+    {"code": "tile_surface", "type": "enum", "name_kk": "Беті", "name_ru": "Поверхность", "options": [
+      {"code": "glossy", "name_kk": "жылтыр", "name_ru": "глянцевая"},
+      {"code": "matt", "name_kk": "күңгірт", "name_ru": "матовая"},
+      {"code": "polished", "name_kk": "жылтыратылған", "name_ru": "полированная"},
+      {"code": "lapped", "name_kk": "лаппатталған", "name_ru": "лаппатированная"},
+      {"code": "textured", "name_kk": "бедерлі", "name_ru": "рельефная"}
+    ]},
+    {"code": "rectified", "type": "boolean", "name_kk": "Ректификацияланған", "name_ru": "Ректификация"},
+    {"code": "pack_area_m2", "type": "number", "name_kk": "Қаптамадағы ауданы", "name_ru": "Площадь в упаковке", "unit_kk": "м²", "unit_ru": "м²", "min": "0.001"},
+    {"code": "slip_resistance", "type": "text", "name_kk": "Сырғуға төзімділігі (паспорт бойынша)", "name_ru": "Скольжение по паспорту"},
+    {"code": "cable_mark", "type": "text", "name_kk": "Кабель маркасы", "name_ru": "Марка кабеля"},
+    {"code": "cable_marking", "type": "text", "name_kk": "Толық таңбалануы", "name_ru": "Полная маркировка"},
+    {"code": "core_groups", "type": "groups", "name_kk": "Өзектер: саны × қимасы", "name_ru": "Жилы: число × сечение", "unit_kk": "мм²", "unit_ru": "мм²", "min": "0.01", "max": "5000"},
+    {"code": "conductor_material", "type": "enum", "name_kk": "Өзек материалы", "name_ru": "Материал жил", "options": [
+      {"code": "copper", "name_kk": "мыс", "name_ru": "медь"},
+      {"code": "aluminium", "name_kk": "алюминий", "name_ru": "алюминий"},
+      {"code": "aluminium_alloy", "name_kk": "алюминий қорытпасы", "name_ru": "алюминиевый сплав"}
+    ]},
+    {"code": "rated_voltage_v", "type": "number", "name_kk": "Номиналды кернеуі", "name_ru": "Номинальное напряжение", "unit_kk": "В", "unit_ru": "В", "min": "0.001"},
+    {"code": "insulation_material", "type": "enum", "name_kk": "Оқшаулама материалы", "name_ru": "Материал изоляции", "options": [
+      {"code": "pvc", "name_kk": "ПВХ", "name_ru": "ПВХ"},
+      {"code": "xlpe", "name_kk": "тігілген полиэтилен", "name_ru": "сшитый полиэтилен"},
+      {"code": "rubber", "name_kk": "резеңке", "name_ru": "резина"},
+      {"code": "halogen_free", "name_kk": "галогенсіз полимер", "name_ru": "безгалогенный полимер"}
+    ]},
+    {"code": "coil_length_m", "type": "number", "name_kk": "Бухта ұзындығы", "name_ru": "Длина бухты", "unit_kk": "м", "unit_ru": "м", "min": "0.001"},
+    {"code": "fire_class", "type": "text", "name_kk": "Өрт сипаттамаларының класы (паспорт бойынша)", "name_ru": "Класс пожарных характеристик по паспорту"}
+  ]
+}

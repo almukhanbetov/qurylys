@@ -1,0 +1,1055 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 18,
+  "name_ru": "Дорожное строительство и инфраструктура",
+  "templates": [
+    {
+      "no": 289,
+      "name_ru": "Дорожные знаки",
+      "group_ru": "Материалы и оборудование",
+      "category": {
+        "id": 350,
+        "slug": "road-signs",
+        "path_ru": "Дорожное строительство и инфраструктура > Дорожные знаки",
+        "name_kk": "Жол белгілері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_oboznachenie",
+          "name_ru": "тип/обозначение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип/обозначение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tiporazmer",
+          "name_ru": "типоразмер",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "типоразмер",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material_osnovy",
+          "name_ru": "материал основы",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал основы",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "klass_svetovozvrashchayushchey_plenki_po_pasportu",
+          "name_ru": "класс световозвращающей плёнки по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс световозвращающей плёнки по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "forma",
+          "name_ru": "форма",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kreplenie",
+          "name_ru": "крепление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "standart_po_dokumentu",
+          "name_ru": "стандарт по документу",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "стандарт по документу",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 290,
+      "name_ru": "Дорожные ограждения",
+      "group_ru": "Материалы и оборудование",
+      "category": {
+        "id": 351,
+        "slug": "road-barriers",
+        "path_ru": "Дорожное строительство и инфраструктура > Дорожные ограждения",
+        "name_kk": "Жол қоршаулары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "секция",
+        "шт."
+      ],
+      "units": [
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [
+        "секция"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "komplektatsiya",
+          "name_ru": "комплектация",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектация",
+          "issues": []
+        },
+        {
+          "code": "kharakteristiki_uderzhaniya_po_dokumentu",
+          "name_ru": "характеристики удержания по документу",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "характеристики удержания по документу",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 291,
+      "name_ru": "Материалы для дорожной разметки",
+      "group_ru": "Материалы и оборудование",
+      "category": {
+        "id": 352,
+        "slug": "road-marking-materials",
+        "path_ru": "Дорожное строительство и инфраструктура > Материалы для дорожной разметки",
+        "name_kk": "Жол таңбалау материалдары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "кг",
+        "л"
+      ],
+      "units": [
+        "kg",
+        "litre"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "краска",
+            "пластик",
+            "лента"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (краска/пластик/лента)",
+          "issues": []
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "massa_ob_em",
+          "name_ru": "масса/объём",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса/объём",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "vremya_vysykhaniya",
+          "name_ru": "время высыхания",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "время высыхания",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "svetovozvrashchenie",
+          "name_ru": "световозвращение",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "световозвращение",
+          "issues": []
+        },
+        {
+          "code": "usloviya_naneseniya",
+          "name_ru": "условия нанесения",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "условия нанесения",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 292,
+      "name_ru": "Асфальт и асфальтобетонные смеси",
+      "group_ru": "Материалы и оборудование",
+      "category": {
+        "id": 353,
+        "slug": "asphalt-mixes",
+        "path_ru": "Дорожное строительство и инфраструктура > Асфальт и асфальтобетонные смеси",
+        "name_kk": "Асфальт және асфальт қоспалары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "т",
+        "кг"
+      ],
+      "units": [
+        "tonne",
+        "kg"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_smesi",
+          "name_ru": "тип смеси",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип смеси",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "fraktsiya_mm",
+          "name_ru": "фракция",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "фракция, мм",
+          "issues": []
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "marka_po_pasportu",
+          "name_ru": "марка по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "марка по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "temperaturnyy_rezhim_postavki_po_pasportu",
+          "name_ru": "температурный режим поставки по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "температурный режим поставки по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "svyazuyushchee",
+          "name_ru": "связующее",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "связующее",
+          "issues": []
+        },
+        {
+          "code": "forma_postavki",
+          "name_ru": "форма поставки",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма поставки",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 293,
+      "name_ru": "Дорожные бордюры",
+      "group_ru": "Материалы и оборудование",
+      "category": {
+        "id": 354,
+        "slug": "road-curbs",
+        "path_ru": "Дорожное строительство и инфраструктура > Дорожные бордюры",
+        "name_kk": "Жол жиектастары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м"
+      ],
+      "units": [
+        "piece",
+        "m"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "marka_po_pasportu",
+          "name_ru": "марка по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "марка по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "morozostoykost",
+          "name_ru": "морозостойкость",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "морозостойкость",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 294,
+      "name_ru": "Водоотводные лотки",
+      "group_ru": "Дорожное строительство и инфраструктура Материалы и оборудование",
+      "category": {
+        "id": 355,
+        "slug": "drainage-channels",
+        "path_ru": "Дорожное строительство и инфраструктура > Водоотводные лотки",
+        "name_kk": "Су ағызу науалары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м"
+      ],
+      "units": [
+        "piece",
+        "m"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "klass_nagruzki_po_pasportu",
+          "name_ru": "класс нагрузки по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс нагрузки по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "reshetka",
+          "name_ru": "решётка",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "решётка",
+          "issues": []
+        },
+        {
+          "code": "gidravlicheskoe_sechenie",
+          "name_ru": "гидравлическое сечение",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "гидравлическое сечение",
+          "issues": []
+        },
+        {
+          "code": "sposob_soedineniya",
+          "name_ru": "способ соединения",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ соединения",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 295,
+      "name_ru": "Геосетки и геоматериалы",
+      "group_ru": "Дорожное строительство и инфраструктура Материалы и оборудование",
+      "category": {
+        "id": 356,
+        "slug": "geogrids-geomaterials",
+        "path_ru": "Дорожное строительство и инфраструктура > Геосетки и геоматериалы",
+        "name_kk": "Геоторлар және геоматериалдар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "рулон"
+      ],
+      "units": [
+        "m2",
+        "roll"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_yacheyki_ili_plotnost",
+          "name_ru": "размер ячейки или плотность",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер ячейки или плотность",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "shirina_i_dlina_rulona",
+          "name_ru": "ширина и длина рулона",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "ширина и длина рулона",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "prochnost_po_pasportu",
+          "name_ru": "прочность по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "прочность по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 296,
+      "name_ru": "Оборудование для дорожного строительства",
+      "group_ru": "Дорожное строительство и инфраструктура Материалы и оборудование",
+      "category": {
+        "id": 357,
+        "slug": "road-construction-equipment",
+        "path_ru": "Дорожное строительство и инфраструктура > Оборудование для дорожного строительства",
+        "name_kk": "Жол құрылысына арналған жабдықтар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_mashiny",
+          "name_ru": "тип машины",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип машины",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "proizvoditel_nost",
+          "name_ru": "производительность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "производительность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "privod_moshchnost",
+          "name_ru": "привод/мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "привод/мощность",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "rabochaya_shirina",
+          "name_ru": "рабочая ширина",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочая ширина",
+          "issues": []
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "komplektatsiya",
+          "name_ru": "комплектация",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектация",
+          "issues": []
+        }
+      ]
+    }
+  ]
+}

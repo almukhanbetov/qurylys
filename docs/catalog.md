@@ -134,6 +134,34 @@ CI прогоняет интеграционные тесты на обеих р
 | GET `/admin/brands/unlinked`; POST; PUT (ответ `{version}`), DELETE `/:id` (с `version`); POST `/:id/logo?version=` (multipart `file`), DELETE `/:id/logo` (с `version`); POST `/:id/link` | `catalog.brands` |
 | GET, POST `/admin/products`; GET, PUT `/:id`; POST `/:id/gtin`, `/:id/block`, `/:id/unblock` (с `version`) | `catalog.moderate` |
 
+## Шаблоны характеристик (этап 1 каталога, локально)
+
+Решения — [catalog-templates.md](decisions/catalog-templates.md). Код — `internal/templates`, миграция [00023](../backend/migrations/00023_attribute_templates.sql) только добавляет таблицы.
+
+| Таблица | Содержание |
+|---|---|
+| `attributes`, `attribute_options` | общий справочник: код, названия KK/RU, тип (`text`, `integer`, `number`, `boolean`, `enum`, `groups` — группы «число × значение», например жилы 3×25+1×16), единица, пределы, значения списков. Один код — один смысл |
+| `attribute_templates`, `attribute_template_versions` | шаблон и его версии: `draft` → `active` → `archived`; одна действующая и один черновик |
+| `template_attributes` | порядок, обязательность, фильтр, поиск, отличие варианта, условие «показать, если в списке выбрано одно из значений» |
+| `category_templates` | конечная категория → шаблон |
+
+**Версии.** Опубликованная версия не меняется и не удаляется (триггеры): правка создаёт новую версию. У опубликованной характеристики нельзя сменить код, тип и единицу, значение списка можно только отключить. Старую версию читает `templates.Load`.
+
+**Проверка** — `templates.Check`: значения текстом, числа без `float`, ошибка с кодом поля. Скрытое условием поле не обязательно и не принимается заполненным.
+
+**API.** GET `/categories/:id/template` — любой вошедший пользователь; `data: null`, если у категории нет шаблона. Публичные ответы не изменились.
+
+**Файлы** — `backend/internal/templates/data/`: `attributes.json` и файл на шаблон. `status: draft` — ждёт утверждения заказчика, на production не загружается.
+
+```bash
+make check-templates            # формат, условия, соответствие PDF и категориям
+make templates-review           # обновить список на утверждение
+make templates-import           # пробный прогон в локальную базу; APPLY=1 — запись
+admin import-templates [-apply] # в образе backend; только утверждённые шаблоны
+```
+
+Импорт — одна транзакция. Пробный прогон выполняет всё то же и откатывает. Категории только ищутся по `slug`; любая проблема останавливает импорт целиком. Повтор ничего не пишет. Правка из интерфейса (`managed = 'manual'`) не перезаписывается, исчезнувшее из файлов не удаляется: оба случая видны в отчёте.
+
 ## Публичные бренды и поставщики (28.11.2026, локально)
 
 Решение — [A8](decisions/supplier-stage-3.md). Ассортимент и цены поставщика — шаг 3.4 (ниже).

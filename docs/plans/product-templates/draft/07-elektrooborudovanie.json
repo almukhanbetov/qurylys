@@ -1,0 +1,1609 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 7,
+  "name_ru": "Электрооборудование",
+  "templates": [
+    {
+      "no": 188,
+      "name_ru": "Розетки и выключатели",
+      "group_ru": "Электромонтажные изделия",
+      "category": {
+        "id": 236,
+        "slug": "sockets-switches",
+        "path_ru": "Электрооборудование > Электромонтажные изделия > Розетки и выключатели",
+        "name_kk": "Розеткалар және ажыратқыштар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "nominal_nye_tok_a_i_napryazhenie_v",
+          "name_ru": "номинальные ток, А, и напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "В",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "номинальные ток, А, и напряжение, В",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tip_montazha",
+          "name_ru": "тип монтажа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_postov_klavish",
+          "name_ru": "число постов/клавиш",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "число постов/клавиш",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "zazemlenie",
+          "name_ru": "заземление",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "заземление",
+          "issues": []
+        },
+        {
+          "code": "ip_po_pasportu",
+          "name_ru": "IP по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "IP по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 189,
+      "name_ru": "Удлинители и разветвители",
+      "group_ru": "Электромонтажные изделия",
+      "category": {
+        "id": 237,
+        "slug": "extension-cords-splitters",
+        "path_ru": "Электрооборудование > Электромонтажные изделия > Удлинители и разветвители",
+        "name_kk": "Ұзартқыштар және жалғастырғыштар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_rozetok",
+          "name_ru": "число розеток",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число розеток",
+          "issues": []
+        },
+        {
+          "code": "dlina_kabelya_m",
+          "name_ru": "длина кабеля",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "condition_ru": "если есть",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина кабеля, м (если есть)",
+          "issues": [
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "nominal_nyy_tok_a",
+          "name_ru": "номинальный ток",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "А",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "номинальный ток, А",
+          "issues": []
+        },
+        {
+          "code": "moshchnost_po_pasportu",
+          "name_ru": "мощность по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "zazemlenie",
+          "name_ru": "заземление",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "заземление",
+          "issues": []
+        },
+        {
+          "code": "vyklyuchatel",
+          "name_ru": "выключатель",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "выключатель",
+          "issues": []
+        },
+        {
+          "code": "ip",
+          "name_ru": "IP",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "IP",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 190,
+      "name_ru": "Подрозетники и монтажные коробки",
+      "group_ru": "Электромонтажные изделия",
+      "category": {
+        "id": 238,
+        "slug": "socket-boxes",
+        "path_ru": "Электрооборудование > Электромонтажные изделия > Подрозетники и монтажные коробки",
+        "name_kk": "Розетка қораптары және монтаж қораптары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tip_montazha",
+          "name_ru": "тип монтажа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_vvodov",
+          "name_ru": "число вводов",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число вводов",
+          "issues": []
+        },
+        {
+          "code": "ip",
+          "name_ru": "IP",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "IP",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_steny",
+          "name_ru": "тип стены",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип стены",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 191,
+      "name_ru": "Кабели и провода",
+      "group_ru": "Электромонтажные изделия",
+      "category": {
+        "id": 239,
+        "slug": "cables-wires",
+        "path_ru": "Электрооборудование > Электромонтажные изделия > Кабели и провода",
+        "name_kk": "Кабельдер және сымдар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "бухта"
+      ],
+      "units": [
+        "m"
+      ],
+      "units_not_supported": [
+        "бухта"
+      ],
+      "attributes": [
+        {
+          "code": "marka",
+          "name_ru": "марка",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "марка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_zhil",
+          "name_ru": "число жил",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число жил",
+          "issues": []
+        },
+        {
+          "code": "sechenie_zhil_mm2",
+          "name_ru": "сечение жил",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм²",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "сечение жил, мм²",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material_zhil",
+          "name_ru": "материал жил",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал жил",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "napryazhenie",
+          "name_ru": "напряжение",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "напряжение",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "material_izolyatsii",
+          "name_ru": "материал изоляции",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал изоляции",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_bukhty",
+          "name_ru": "длина бухты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина бухты",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "klass_pozharnykh_kharakteristik_po_pasportu",
+          "name_ru": "класс пожарных характеристик по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс пожарных характеристик по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 192,
+      "name_ru": "Кабель-каналы и трубы",
+      "group_ru": "Электромонтажные изделия",
+      "category": {
+        "id": 240,
+        "slug": "cable-trays-conduits",
+        "path_ru": "Электрооборудование > Электромонтажные изделия > Кабель-каналы и трубы",
+        "name_kk": "Кабель арналары және құбырлары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "шт."
+      ],
+      "units": [
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sechenie_diametr_mm",
+          "name_ru": "сечение/диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "сечение/диаметр, мм",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "dlina_m",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, м",
+          "issues": []
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "gibkost",
+          "name_ru": "гибкость",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "гибкость",
+          "issues": []
+        },
+        {
+          "code": "ip",
+          "name_ru": "IP",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "IP",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kreplenie",
+          "name_ru": "крепление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 193,
+      "name_ru": "Клеммы, наконечники и соединители",
+      "group_ru": "Электромонтажные изделия",
+      "category": {
+        "id": 241,
+        "slug": "terminals-connectors",
+        "path_ru": "Электрооборудование > Электромонтажные изделия > Клеммы, наконечники и соединители",
+        "name_kk": "Клеммалар, ұштықтар және жалғағыштар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "упаковка"
+      ],
+      "units": [
+        "piece",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dopustimoe_sechenie_provodnika_mm2",
+          "name_ru": "допустимое сечение проводника",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм²",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "допустимое сечение проводника, мм²",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sposob_soedineniya",
+          "name_ru": "способ соединения",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ соединения",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_kontaktov",
+          "name_ru": "число контактов",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число контактов",
+          "issues": []
+        },
+        {
+          "code": "tok_i_napryazhenie",
+          "name_ru": "ток и напряжение",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "ток и напряжение",
+          "issues": []
+        },
+        {
+          "code": "izolyatsiya",
+          "name_ru": "изоляция",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "изоляция",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 194,
+      "name_ru": "Автоматические выключатели и УЗО",
+      "group_ru": "Электрооборудование Защита, щиты и источники питания",
+      "category": {
+        "id": 243,
+        "slug": "circuit-breakers-rcd",
+        "path_ru": "Электрооборудование > Защита, щиты и источники питания > Автоматические выключатели и УЗО",
+        "name_kk": "Автоматты ажыратқыштар және қорғаныстық ажырату құрылғылары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "nominal_nyy_tok_a",
+          "name_ru": "номинальный ток",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "А",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "номинальный ток, А",
+          "issues": []
+        },
+        {
+          "code": "chislo_polyusov",
+          "name_ru": "число полюсов",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число полюсов",
+          "issues": []
+        },
+        {
+          "code": "napryazhenie_v",
+          "name_ru": "напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "В",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "напряжение, В",
+          "issues": []
+        },
+        {
+          "code": "kharakteristika_srabatyvaniya",
+          "name_ru": "характеристика срабатывания",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "condition_ru": "автомат",
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "характеристика срабатывания (автомат)",
+          "issues": [
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "tok_utechki_ma",
+          "name_ru": "ток утечки",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мА",
+          "condition_ru": "УЗО",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "ток утечки, мА (УЗО)",
+          "issues": [
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "otklyuchayushchaya_sposobnost",
+          "name_ru": "отключающая способность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "отключающая способность",
+          "issues": []
+        },
+        {
+          "code": "tip_uzo",
+          "name_ru": "тип УЗО",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип УЗО",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 195,
+      "name_ru": "Электрощиты и комплектующие",
+      "group_ru": "Электрооборудование Защита, щиты и источники питания",
+      "category": {
+        "id": 244,
+        "slug": "electrical-panels-accessories",
+        "path_ru": "Электрооборудование > Защита, щиты и источники питания > Электрощиты и комплектующие",
+        "name_kk": "Электр қалқандары және жиынтықтаушылары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_izdeliya",
+          "name_ru": "тип изделия",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип изделия",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_chislo_moduley",
+          "name_ru": "размер/число модулей",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер/число модулей",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sposob_montazha",
+          "name_ru": "способ монтажа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ip",
+          "name_ru": "IP",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "IP",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_din_reek",
+          "name_ru": "число DIN-реек",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число DIN-реек",
+          "issues": []
+        },
+        {
+          "code": "komplektnost",
+          "name_ru": "комплектность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектность",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 196,
+      "name_ru": "Электросчётчики",
+      "group_ru": "Электрооборудование Защита, щиты и источники питания",
+      "category": {
+        "id": 245,
+        "slug": "electricity-meters",
+        "path_ru": "Электрооборудование > Защита, щиты и источники питания > Электросчётчики",
+        "name_kk": "Электр есептегіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "chislo_faz",
+          "name_ru": "число фаз",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число фаз",
+          "issues": []
+        },
+        {
+          "code": "nominal_noe_napryazhenie_v",
+          "name_ru": "номинальное напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "В",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "номинальное напряжение, В",
+          "issues": []
+        },
+        {
+          "code": "diapazon_toka_a",
+          "name_ru": "диапазон тока",
+          "name_kk": null,
+          "required": true,
+          "type": "range",
+          "unit": "А",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон тока, А",
+          "issues": []
+        },
+        {
+          "code": "klass_tochnosti",
+          "name_ru": "класс точности",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс точности",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tarifnost",
+          "name_ru": "тарифность",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "тарифность",
+          "issues": []
+        },
+        {
+          "code": "interfeys_svyazi",
+          "name_ru": "интерфейс связи",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "интерфейс связи",
+          "issues": []
+        },
+        {
+          "code": "montazh",
+          "name_ru": "монтаж",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "монтаж",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "poverka_po_dokumentu",
+          "name_ru": "поверка по документу",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "поверка по документу",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 197,
+      "name_ru": "Блоки питания и трансформаторы",
+      "group_ru": "Электрооборудование Защита, щиты и источники питания",
+      "category": {
+        "id": 246,
+        "slug": "power-supplies-transformers",
+        "path_ru": "Электрооборудование > Защита, щиты и источники питания > Блоки питания и трансформаторы",
+        "name_kk": "Қуат блоктары және трансформаторлар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "vkhodnoe_i_vykhodnoe_napryazhenie_v",
+          "name_ru": "входное и выходное напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "В",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "входное и выходное напряжение, В",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "moshchnost_vt_va",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Вт/ВА",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, Вт/ВА",
+          "issues": []
+        },
+        {
+          "code": "vykhodnoy_tok_a",
+          "name_ru": "выходной ток",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "А",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "выходной ток, А",
+          "issues": []
+        },
+        {
+          "code": "korpus",
+          "name_ru": "корпус",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "корпус",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "stepen_zashchity",
+          "name_ru": "степень защиты",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "степень защиты",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kreplenie",
+          "name_ru": "крепление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 198,
+      "name_ru": "Электростанции и генераторы",
+      "group_ru": "Электрооборудование Защита, щиты и источники питания",
+      "category": {
+        "id": 247,
+        "slug": "power-stations-generators",
+        "path_ru": "Электрооборудование > Защита, щиты и источники питания > Электростанции и генераторы",
+        "name_kk": "Электр станциялары және генераторлар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_topliva_privoda",
+          "name_ru": "тип топлива/привода",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип топлива/привода",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "nominal_naya_moshchnost_kvt",
+          "name_ru": "номинальная мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кВт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "номинальная мощность, кВт",
+          "issues": []
+        },
+        {
+          "code": "napryazhenie_v",
+          "name_ru": "напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "В",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "напряжение, В",
+          "issues": []
+        },
+        {
+          "code": "chislo_faz",
+          "name_ru": "число фаз",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число фаз",
+          "issues": []
+        },
+        {
+          "code": "rezervnaya_moshchnost",
+          "name_ru": "резервная мощность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "резервная мощность",
+          "issues": []
+        },
+        {
+          "code": "bak",
+          "name_ru": "бак",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "бак",
+          "issues": []
+        },
+        {
+          "code": "zapusk",
+          "name_ru": "запуск",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "запуск",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "shum",
+          "name_ru": "шум",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "шум",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 199,
+      "name_ru": "Контакторы и реле",
+      "group_ru": "Электрооборудование Защита, щиты и источники питания",
+      "category": {
+        "id": 248,
+        "slug": "contactors-relays",
+        "path_ru": "Электрооборудование > Защита, щиты и источники питания > Контакторы и реле",
+        "name_kk": "Контакторлар және релелер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "nominal_nyy_tok_a",
+          "name_ru": "номинальный ток",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "А",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "номинальный ток, А",
+          "issues": []
+        },
+        {
+          "code": "napryazhenie_katushki_pitaniya_v",
+          "name_ru": "напряжение катушки/питания",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "В",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "напряжение катушки/питания, В",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "chislo_kontaktov",
+          "name_ru": "число контактов",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число контактов",
+          "issues": []
+        },
+        {
+          "code": "kategoriya_primeneniya",
+          "name_ru": "категория применения",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "категория применения",
+          "issues": []
+        },
+        {
+          "code": "montazh",
+          "name_ru": "монтаж",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "монтаж",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diapazon_regulirovaniya",
+          "name_ru": "диапазон регулирования",
+          "name_kk": null,
+          "required": false,
+          "type": "range",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон регулирования",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "zaderzhka",
+          "name_ru": "задержка",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "задержка",
+          "issues": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2168 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 8,
+  "name_ru": "Системы отопления",
+  "templates": [
+    {
+      "no": 200,
+      "name_ru": "Тепловые пушки",
+      "group_ru": "Обогреватели, печи и аксессуары",
+      "category": {
+        "id": 266,
+        "slug": "heat-blowers",
+        "path_ru": "Системы отопления > Обогреватели, печи и аксессуары > Тепловые пушки",
+        "name_kk": "Жылу зеңбіректері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_pitaniya_topliva",
+          "name_ru": "тип питания/топлива",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип питания/топлива",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "teplovaya_moshchnost_kvt",
+          "name_ru": "тепловая мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кВт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "тепловая мощность, кВт",
+          "issues": []
+        },
+        {
+          "code": "proizvoditel_nost_vozdukha_m3_ch",
+          "name_ru": "производительность воздуха",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м³/ч",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "производительность воздуха, м³/ч",
+          "issues": []
+        },
+        {
+          "code": "napryazhenie",
+          "name_ru": "напряжение",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "напряжение",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "raskhod_topliva",
+          "name_ru": "расход топлива",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход топлива",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "termostat",
+          "name_ru": "термостат",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "термостат",
+          "issues": []
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 201,
+      "name_ru": "Газовые обогреватели и баллоны",
+      "group_ru": "Обогреватели, печи и аксессуары",
+      "category": {
+        "id": 267,
+        "slug": "gas-heaters-cylinders",
+        "path_ru": "Системы отопления > Обогреватели, печи и аксессуары > Газовые обогреватели и баллоны",
+        "name_kk": "Газ жылытқыштары және баллондары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_izdeliya",
+          "name_ru": "тип изделия",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип изделия",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "vid_gaza",
+          "name_ru": "вид газа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "вид газа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_kvt_ili_ob_em_l",
+          "name_ru": "мощность, кВт или объём",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "л",
+          "condition_ru": "обогреватель; баллон",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, кВт (обогреватель) или объём, л (баллон)",
+          "issues": [
+            "split_or_choose",
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "tip_podklyucheniya",
+          "name_ru": "тип подключения",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип подключения",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "davlenie_po_pasportu",
+          "name_ru": "давление по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "raskhod_gaza",
+          "name_ru": "расход газа",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход газа",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "dokumenty",
+          "name_ru": "документы",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "документы",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 202,
+      "name_ru": "Камины и печи",
+      "group_ru": "Обогреватели, печи и аксессуары",
+      "category": {
+        "id": 268,
+        "slug": "fireplaces-stoves",
+        "path_ru": "Системы отопления > Обогреватели, печи и аксессуары > Камины и печи",
+        "name_kk": "Каминдер және пештер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "vid_topliva",
+          "name_ru": "вид топлива",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "вид топлива",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_kvt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кВт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, кВт",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "diametr_dymokhoda",
+          "name_ru": "диаметр дымохода",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр дымохода",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "oblitsovka",
+          "name_ru": "облицовка",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "облицовка",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 203,
+      "name_ru": "Теплоносители и химические средства",
+      "group_ru": "Обогреватели, печи и аксессуары",
+      "category": {
+        "id": 269,
+        "slug": "heat-transfer-fluids",
+        "path_ru": "Системы отопления > Обогреватели, печи и аксессуары > Теплоносители и химические средства",
+        "name_kk": "Жылу тасымалдағыштар және химиялық құралдар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "temperatura_zamerzaniya",
+          "name_ru": "температура замерзания",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "температура замерзания",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "kontsentratsiya",
+          "name_ru": "концентрация",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "концентрация",
+          "issues": []
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        },
+        {
+          "code": "srok_khraneniya",
+          "name_ru": "срок хранения",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "срок хранения",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 204,
+      "name_ru": "Радиаторы отопления",
+      "group_ru": "Радиаторы и конвекторы",
+      "category": {
+        "id": 256,
+        "slug": "heating-radiators",
+        "path_ru": "Системы отопления > Радиаторы и конвекторы > Радиаторы отопления",
+        "name_kk": "Жылыту радиаторлары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "секция"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "секция"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_sektsiy_razmer",
+          "name_ru": "число секций/размер",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "число секций/размер",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "teplovaya_moshchnost_po_pasportu",
+          "name_ru": "тепловая мощность по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "тепловая мощность по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "mezhosevoe_rasstoyanie",
+          "name_ru": "межосевое расстояние",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "межосевое расстояние",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "podklyuchenie",
+          "name_ru": "подключение",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "подключение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rabochee_davlenie",
+          "name_ru": "рабочее давление",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочее давление",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 205,
+      "name_ru": "Конвекторы",
+      "group_ru": "Системы отопления Радиаторы и конвекторы",
+      "category": {
+        "id": 257,
+        "slug": "convectors",
+        "path_ru": "Системы отопления > Радиаторы и конвекторы > Конвекторы",
+        "name_kk": "Конвекторлар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "водяной",
+            "электрический"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (водяной/электрический)",
+          "issues": []
+        },
+        {
+          "code": "sposob_montazha",
+          "name_ru": "способ монтажа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_vt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Вт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, Вт",
+          "issues": []
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "pitanie_podklyuchenie",
+          "name_ru": "питание/подключение",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание/подключение",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "upravlenie",
+          "name_ru": "управление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "управление",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ip",
+          "name_ru": "IP",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "IP",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 206,
+      "name_ru": "Комплектующие для радиаторов",
+      "group_ru": "Системы отопления Радиаторы и конвекторы",
+      "category": {
+        "id": 258,
+        "slug": "radiator-accessories",
+        "path_ru": "Системы отопления > Радиаторы и конвекторы > Комплектующие для радиаторов",
+        "name_kk": "Радиатор бөлшектері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_rez_by",
+          "name_ru": "размер резьбы",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": true,
+          "source": "размер резьбы",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "davlenie",
+          "name_ru": "давление",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "komplekt",
+          "name_ru": "комплект",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплект",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 207,
+      "name_ru": "Полотенцесушители",
+      "group_ru": "Системы отопления Радиаторы и конвекторы",
+      "category": {
+        "id": 259,
+        "slug": "towel-warmers",
+        "path_ru": "Системы отопления > Радиаторы и конвекторы > Полотенцесушители",
+        "name_kk": "Сүлгі кептіргіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "водяной",
+            "электрический"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (водяной/электрический)",
+          "issues": []
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "mezhosevoe_rasstoyanie",
+          "name_ru": "межосевое расстояние",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "межосевое расстояние",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "podklyuchenie",
+          "name_ru": "подключение",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "подключение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 208,
+      "name_ru": "Газовые котлы",
+      "group_ru": "Котлы и котельное оборудование",
+      "category": {
+        "id": 251,
+        "slug": "gas-boilers",
+        "path_ru": "Системы отопления > Котлы и котельное оборудование > Газовые котлы",
+        "name_kk": "Газ қазандықтары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "moshchnost_kvt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кВт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, кВт",
+          "issues": []
+        },
+        {
+          "code": "chislo_konturov",
+          "name_ru": "число контуров",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число контуров",
+          "issues": []
+        },
+        {
+          "code": "tip_kamery_sgoraniya",
+          "name_ru": "тип камеры сгорания",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип камеры сгорания",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sposob_montazha",
+          "name_ru": "способ монтажа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_gaza",
+          "name_ru": "тип газа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип газа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_dymokhoda",
+          "name_ru": "диаметр дымохода",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр дымохода",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "upravlenie",
+          "name_ru": "управление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "управление",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 209,
+      "name_ru": "Электрические котлы",
+      "group_ru": "Котлы и котельное оборудование",
+      "category": {
+        "id": 252,
+        "slug": "electric-boilers",
+        "path_ru": "Системы отопления > Котлы и котельное оборудование > Электрические котлы",
+        "name_kk": "Электр қазандықтары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "moshchnost_kvt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кВт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, кВт",
+          "issues": []
+        },
+        {
+          "code": "napryazhenie_v",
+          "name_ru": "напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "В",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "напряжение, В",
+          "issues": []
+        },
+        {
+          "code": "chislo_faz",
+          "name_ru": "число фаз",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число фаз",
+          "issues": []
+        },
+        {
+          "code": "sposob_montazha",
+          "name_ru": "способ монтажа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "stupeni_moshchnosti",
+          "name_ru": "ступени мощности",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "ступени мощности",
+          "issues": []
+        },
+        {
+          "code": "chislo_konturov",
+          "name_ru": "число контуров",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число контуров",
+          "issues": []
+        },
+        {
+          "code": "upravlenie",
+          "name_ru": "управление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "управление",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 210,
+      "name_ru": "Твердотопливные котлы",
+      "group_ru": "Котлы и котельное оборудование",
+      "category": {
+        "id": 253,
+        "slug": "solid-fuel-boilers",
+        "path_ru": "Системы отопления > Котлы и котельное оборудование > Твердотопливные котлы",
+        "name_kk": "Қатты отын қазандықтары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "vid_topliva",
+          "name_ru": "вид топлива",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "вид топлива",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_kvt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кВт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, кВт",
+          "issues": []
+        },
+        {
+          "code": "material_teploobmennika",
+          "name_ru": "материал теплообменника",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал теплообменника",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_kamery",
+          "name_ru": "объём камеры",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём камеры",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "diametr_dymokhoda",
+          "name_ru": "диаметр дымохода",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр дымохода",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "davlenie_po_pasportu",
+          "name_ru": "давление по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 211,
+      "name_ru": "Комплектующие для котлов",
+      "group_ru": "Системы отопления Котлы и котельное оборудование",
+      "category": {
+        "id": 254,
+        "slug": "boiler-accessories",
+        "path_ru": "Системы отопления > Котлы и котельное оборудование > Комплектующие для котлов",
+        "name_kk": "Қазандық бөлшектері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_detali",
+          "name_ru": "тип детали",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип детали",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimye_modeli",
+          "name_ru": "совместимые модели",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимые модели",
+          "issues": []
+        },
+        {
+          "code": "funktsional_noe_naznachenie",
+          "name_ru": "функциональное назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "функциональное назначение",
+          "issues": []
+        },
+        {
+          "code": "razmery",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "elektricheskie_parametry",
+          "name_ru": "электрические параметры",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "электрические параметры",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "artikul_originala",
+          "name_ru": "артикул оригинала",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "артикул оригинала",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 212,
+      "name_ru": "Электрический тёплый пол",
+      "group_ru": "Тёплый пол",
+      "category": {
+        "id": 261,
+        "slug": "electric-underfloor-heating",
+        "path_ru": "Системы отопления > Тёплый пол > Электрический тёплый пол",
+        "name_kk": "Электрлі жылы еден"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "комплект",
+        "м"
+      ],
+      "units": [
+        "m2",
+        "m"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "мат",
+            "кабель",
+            "плёнка"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (мат/кабель/плёнка)",
+          "issues": []
+        },
+        {
+          "code": "ploshchad_dlina",
+          "name_ru": "площадь/длина",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "площадь/длина",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "moshchnost_vt_ili_vt_m2",
+          "name_ru": "мощность, Вт или Вт/м²",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, Вт или Вт/м²",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "napryazhenie",
+          "name_ru": "напряжение",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "напряжение",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tolshchina",
+          "name_ru": "толщина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "shag_ukladki_po_pasportu",
+          "name_ru": "шаг укладки по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "шаг укладки по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "tip_pokrytiya",
+          "name_ru": "тип покрытия",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип покрытия",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "termoregulyator",
+          "name_ru": "терморегулятор",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "терморегулятор",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 213,
+      "name_ru": "Водяной тёплый пол",
+      "group_ru": "Тёплый пол",
+      "category": {
+        "id": 262,
+        "slug": "water-underfloor-heating",
+        "path_ru": "Системы отопления > Тёплый пол > Водяной тёплый пол",
+        "name_kk": "Сулы жылы еден"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "м²",
+        "комплект"
+      ],
+      "units": [
+        "m",
+        "m2"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_sistemy_truby",
+          "name_ru": "тип системы/трубы",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип системы/трубы",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "diametr_mm",
+          "name_ru": "диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_bukhty_ili_ploshchad_komplekta",
+          "name_ru": "длина бухты или площадь комплекта",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина бухты или площадь комплекта",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tolshchina_stenki",
+          "name_ru": "толщина стенки",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина стенки",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "rabochaya_temperatura",
+          "name_ru": "рабочая температура",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочая температура",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "davlenie",
+          "name_ru": "давление",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "kislorodnyy_bar_er",
+          "name_ru": "кислородный барьер",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "кислородный барьер",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 214,
+      "name_ru": "Терморегуляторы и датчики",
+      "group_ru": "Тёплый пол",
+      "category": {
+        "id": 263,
+        "slug": "thermostats-sensors",
+        "path_ru": "Системы отопления > Тёплый пол > Терморегуляторы и датчики",
+        "name_kk": "Термореттегіштер және датчиктер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diapazon_temperatur_c",
+          "name_ru": "диапазон температур",
+          "name_kk": null,
+          "required": true,
+          "type": "range",
+          "unit": "°C",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон температур, °C",
+          "issues": []
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        },
+        {
+          "code": "maksimal_naya_nagruzka",
+          "name_ru": "максимальная нагрузка",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "максимальная нагрузка",
+          "issues": []
+        },
+        {
+          "code": "tip_datchika",
+          "name_ru": "тип датчика",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип датчика",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "upravlenie",
+          "name_ru": "управление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "управление",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "montazh",
+          "name_ru": "монтаж",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "монтаж",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 215,
+      "name_ru": "Комплектующие для тёплого пола",
+      "group_ru": "Тёплый пол",
+      "category": {
+        "id": 264,
+        "slug": "underfloor-heating-accessories",
+        "path_ru": "Системы отопления > Тёплый пол > Комплектующие для тёплого пола",
+        "name_kk": "Жылы еден бөлшектері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м",
+        "комплект"
+      ],
+      "units": [
+        "piece",
+        "m"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_elementa",
+          "name_ru": "тип элемента",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип элемента",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer",
+          "name_ru": "размер",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "sovmestimaya_sistema",
+          "name_ru": "совместимая система",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимая система",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "temperatura",
+          "name_ru": "температура",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "температура",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "davlenie",
+          "name_ru": "давление",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "sposob_krepleniya",
+          "name_ru": "способ крепления",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ крепления",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    }
+  ]
+}

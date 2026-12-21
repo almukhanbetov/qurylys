@@ -1,0 +1,1635 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 15,
+  "name_ru": "Кровля, фасад, ворота",
+  "templates": [
+    {
+      "no": 268,
+      "name_ru": "Гибкая черепица",
+      "group_ru": "Кровельные материалы",
+      "category": {
+        "id": 326,
+        "slug": "flexible-roof-tiles",
+        "path_ru": "Кровля, фасад, ворота > Гибкая черепица",
+        "name_kk": "Икемді жабынқыш"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "упаковка"
+      ],
+      "units": [
+        "m2",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "forma_narezki",
+          "name_ru": "форма нарезки",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма нарезки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_gonta_mm",
+          "name_ru": "размеры гонта",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры гонта, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_sloev",
+          "name_ru": "число слоёв",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число слоёв",
+          "issues": []
+        },
+        {
+          "code": "ploshchad_upakovki",
+          "name_ru": "площадь упаковки",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "площадь упаковки",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kreplenie",
+          "name_ru": "крепление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 269,
+      "name_ru": "Рулонная кровля",
+      "group_ru": "Кровельные материалы",
+      "category": {
+        "id": 327,
+        "slug": "roll-roofing-materials",
+        "path_ru": "Кровля, фасад, ворота > Рулонная кровля",
+        "name_kk": "Орамалы шатыр материалдары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "рулон",
+        "м²"
+      ],
+      "units": [
+        "roll",
+        "m2"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "shirina_i_dlina_rulona_m",
+          "name_ru": "ширина и длина рулона",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "м",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "ширина и длина рулона, м",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tolshchina_massa",
+          "name_ru": "толщина/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "verkhnee_pokrytie",
+          "name_ru": "верхнее покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "верхнее покрытие",
+          "issues": []
+        },
+        {
+          "code": "sposob_montazha",
+          "name_ru": "способ монтажа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie_sloya",
+          "name_ru": "назначение слоя",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение слоя",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 270,
+      "name_ru": "Поликарбонат и комплектующие",
+      "group_ru": "Кровельные материалы",
+      "category": {
+        "id": 328,
+        "slug": "polycarbonate-accessories",
+        "path_ru": "Кровля, фасад, ворота > Поликарбонат и комплектующие",
+        "name_kk": "Поликарбонат және жиынтықтаушылар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "лист",
+        "м²",
+        "м",
+        "шт."
+      ],
+      "units": [
+        "sheet",
+        "m2",
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "лист",
+            "профиль"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (лист/профиль)",
+          "issues": []
+        },
+        {
+          "code": "tolshchina_mm",
+          "name_ru": "толщина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина, мм",
+          "issues": []
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "struktura",
+          "name_ru": "структура",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "структура",
+          "issues": []
+        },
+        {
+          "code": "uf_zashchita",
+          "name_ru": "УФ-защита",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "УФ-защита",
+          "issues": []
+        },
+        {
+          "code": "svetopropuskanie",
+          "name_ru": "светопропускание",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "светопропускание",
+          "issues": []
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 271,
+      "name_ru": "Кровельная вентиляция и комплектующие",
+      "group_ru": "Кровельные материалы",
+      "category": {
+        "id": 329,
+        "slug": "roof-ventilation-accessories",
+        "path_ru": "Кровля, фасад, ворота > Кровельная вентиляция и комплектующие",
+        "name_kk": "Шатыр желдеткіші және жиынтықтаушылар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м"
+      ],
+      "units": [
+        "piece",
+        "m"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "sovmestimyy_tip_krovli",
+          "name_ru": "совместимый тип кровли",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимый тип кровли",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_krepleniya",
+          "name_ru": "тип крепления",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип крепления",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "prokhodnoy_diametr",
+          "name_ru": "проходной диаметр",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "проходной диаметр",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 272,
+      "name_ru": "Фасадные панели и декор",
+      "group_ru": "Фасад, плитка и ограждения",
+      "category": {
+        "id": 331,
+        "slug": "facade-panels-decor",
+        "path_ru": "Кровля, фасад, ворота > Фасад, плитка и ограждения > Фасадные панели и декор",
+        "name_kk": "Қасбеттік панельдер және сәндік элементтер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м²"
+      ],
+      "units": [
+        "piece",
+        "m2"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tsvet_faktura",
+          "name_ru": "цвет/фактура",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет/фактура",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "poleznaya_ploshchad",
+          "name_ru": "полезная площадь",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "полезная площадь",
+          "issues": []
+        },
+        {
+          "code": "kreplenie",
+          "name_ru": "крепление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sistema_montazha",
+          "name_ru": "система монтажа",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "система монтажа",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 273,
+      "name_ru": "Тротуарная плитка и брусчатка",
+      "group_ru": "Фасад, плитка и ограждения",
+      "category": {
+        "id": 332,
+        "slug": "paving-slabs-cobblestones",
+        "path_ru": "Кровля, фасад, ворота > Фасад, плитка и ограждения > Тротуарная плитка и брусчатка",
+        "name_kk": "Жаяужол тақташалары және брусчатка"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "шт.",
+        "паллета"
+      ],
+      "units": [
+        "m2",
+        "piece",
+        "pallet"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "forma",
+          "name_ru": "форма",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tolshchina_mm",
+          "name_ru": "толщина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина, мм",
+          "issues": []
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "prochnost_morozostoykost_po_pasportu",
+          "name_ru": "прочность/морозостойкость по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "прочность/морозостойкость по паспорту",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "sht_m2",
+          "name_ru": "шт./м²",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "шт./м²",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "ploshchad_pallety",
+          "name_ru": "площадь паллеты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "площадь паллеты",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 274,
+      "name_ru": "Геотекстиль",
+      "group_ru": "Кровля, фасад, ворота Фасад, плитка и ограждения",
+      "category": {
+        "id": 333,
+        "slug": "geotextile",
+        "path_ru": "Кровля, фасад, ворота > Фасад, плитка и ограждения > Геотекстиль",
+        "name_kk": "Геотекстиль"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "рулон"
+      ],
+      "units": [
+        "m2",
+        "roll"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_proizvodstva",
+          "name_ru": "тип производства",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип производства",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "plotnost_g_m2",
+          "name_ru": "плотность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "г/м²",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "плотность, г/м²",
+          "issues": []
+        },
+        {
+          "code": "razmery_rulona",
+          "name_ru": "размеры рулона",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры рулона",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "prochnost_i_fil_tratsiya_po_pasportu",
+          "name_ru": "прочность и фильтрация по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "прочность и фильтрация по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 275,
+      "name_ru": "Ворота и калитки",
+      "group_ru": "Кровля, фасад, ворота Фасад, плитка и ограждения",
+      "category": {
+        "id": 334,
+        "slug": "gates-wickets",
+        "path_ru": "Кровля, фасад, ворота > Фасад, плитка и ограждения > Ворота и калитки",
+        "name_kk": "Қақпалар және шағын қақпалар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_proema_mm",
+          "name_ru": "размеры проёма",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры проёма, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_otkryvaniya",
+          "name_ru": "тип открывания",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип открывания",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "avtomatika",
+          "name_ru": "автоматика",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "автоматика",
+          "issues": []
+        },
+        {
+          "code": "komplekt",
+          "name_ru": "комплект",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплект",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 276,
+      "name_ru": "Ограждения и заборы",
+      "group_ru": "Кровля, фасад, ворота Фасад, плитка и ограждения",
+      "category": {
+        "id": 335,
+        "slug": "fences-railings",
+        "path_ru": "Кровля, фасад, ворота > Фасад, плитка и ограждения > Ограждения и заборы",
+        "name_kk": "Қоршаулар және шарбақтар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "секция",
+        "шт."
+      ],
+      "units": [
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [
+        "секция"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "vysota_i_shirina_mm",
+          "name_ru": "высота и ширина",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "высота и ширина, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "shag_stoek",
+          "name_ru": "шаг стоек",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "шаг стоек",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "komplekt_krepezha",
+          "name_ru": "комплект крепежа",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплект крепежа",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 277,
+      "name_ru": "Автоматика, замки и комплектующие ворот",
+      "group_ru": "Кровля, фасад, ворота Фасад, плитка и ограждения",
+      "category": {
+        "id": 336,
+        "slug": "gate-automation-locks-accessories",
+        "path_ru": "Кровля, фасад, ворота > Фасад, плитка и ограждения > Автоматика, замки и комплектующие ворот",
+        "name_kk": "Қақпа автоматикасы, құлыптар және жиынтықтаушылар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_detali",
+          "name_ru": "тип детали",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип детали",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        },
+        {
+          "code": "parametry_vorot_dveri",
+          "name_ru": "параметры ворот/двери",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "параметры ворот/двери",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tip_pitaniya",
+          "name_ru": "тип питания",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "condition_ru": "если нужен",
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип питания (если нужен)",
+          "issues": [
+            "options_missing",
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "usilie_nagruzka_po_pasportu",
+          "name_ru": "усилие/нагрузка по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "усилие/нагрузка по паспорту",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "upravlenie",
+          "name_ru": "управление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "управление",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "montazh",
+          "name_ru": "монтаж",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "монтаж",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 278,
+      "name_ru": "Металлочерепица",
+      "group_ru": "Металлическая кровля",
+      "category": {
+        "id": 14,
+        "slug": "metal-tile",
+        "path_ru": "Кровля, фасад, ворота > Металлочерепица",
+        "name_kk": "Металл жабынқыш"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "лист"
+      ],
+      "units": [
+        "m2",
+        "sheet"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "profil",
+          "name_ru": "профиль",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "профиль",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tolshchina_metalla_mm",
+          "name_ru": "толщина металла",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина металла, мм",
+          "issues": []
+        },
+        {
+          "code": "polnaya_i_poleznaya_shirina_mm",
+          "name_ru": "полная и полезная ширина",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "полная и полезная ширина, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "tsvet_ral",
+          "name_ru": "цвет RAL",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет RAL",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_pokrytiya",
+          "name_ru": "тип покрытия",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип покрытия",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "vysota_volny",
+          "name_ru": "высота волны",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "высота волны",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 279,
+      "name_ru": "Профнастил",
+      "group_ru": "Кровля, фасад, ворота Металлическая кровля",
+      "category": {
+        "id": 15,
+        "slug": "profiled-sheet",
+        "path_ru": "Кровля, фасад, ворота > Профнастил",
+        "name_kk": "Профнастил"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "лист"
+      ],
+      "units": [
+        "m2",
+        "sheet"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "marka_profilya",
+          "name_ru": "марка профиля",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "марка профиля",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tolshchina_metalla_mm",
+          "name_ru": "толщина металла",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина металла, мм",
+          "issues": []
+        },
+        {
+          "code": "polnaya_i_poleznaya_shirina_mm",
+          "name_ru": "полная и полезная ширина",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "полная и полезная ширина, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "dlina_mm",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, мм",
+          "issues": []
+        },
+        {
+          "code": "vysota_profilya",
+          "name_ru": "высота профиля",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "высота профиля",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet_ral",
+          "name_ru": "цвет RAL",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет RAL",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    }
+  ]
+}

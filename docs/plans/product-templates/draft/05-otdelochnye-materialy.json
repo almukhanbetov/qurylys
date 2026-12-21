@@ -1,0 +1,2061 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 5,
+  "name_ru": "Отделочные материалы",
+  "templates": [
+    {
+      "no": 160,
+      "name_ru": "Обои",
+      "group_ru": "Отделка стен",
+      "category": {
+        "id": 200,
+        "slug": "wallpapers",
+        "path_ru": "Отделочные материалы > Отделка стен > Обои",
+        "name_kk": "Тұсқағаздар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "рулон",
+        "м²"
+      ],
+      "units": [
+        "roll",
+        "m2"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_osnovy",
+          "name_ru": "тип основы",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип основы",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "shirina_i_dlina_rulona_m",
+          "name_ru": "ширина и длина рулона",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "м",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "ширина и длина рулона, м",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tsvet_risunok",
+          "name_ru": "цвет/рисунок",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет/рисунок",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "rapport_sm",
+          "name_ru": "раппорт",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "см",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "раппорт, см",
+          "issues": []
+        },
+        {
+          "code": "sposob_nakleivaniya",
+          "name_ru": "способ наклеивания",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ наклеивания",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "faktura",
+          "name_ru": "фактура",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "фактура",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moyushchiesya",
+          "name_ru": "моющиеся",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "моющиеся",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 161,
+      "name_ru": "Стеновые панели",
+      "group_ru": "Отделка стен",
+      "category": {
+        "id": 201,
+        "slug": "wall-panels",
+        "path_ru": "Отделочные материалы > Отделка стен > Стеновые панели",
+        "name_kk": "Қабырға панельдері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м²"
+      ],
+      "units": [
+        "piece",
+        "m2"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_shirina_i_tolshchina_mm",
+          "name_ru": "длина, ширина и толщина",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, ширина и толщина, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tsvet_dekor",
+          "name_ru": "цвет/декор",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет/декор",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tip_styka",
+          "name_ru": "тип стыка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип стыка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sposob_montazha",
+          "name_ru": "способ монтажа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 162,
+      "name_ru": "Декоративные штукатурки",
+      "group_ru": "Отделка стен",
+      "category": {
+        "id": 202,
+        "slug": "decorative-plasters",
+        "path_ru": "Отделочные материалы > Отделка стен > Декоративные штукатурки",
+        "name_kk": "Сәндік сылақтар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "кг",
+        "ведро"
+      ],
+      "units": [
+        "kg"
+      ],
+      "units_not_supported": [
+        "ведро"
+      ],
+      "attributes": [
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "faktura",
+          "name_ru": "фактура",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "фактура",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_zerna_mm",
+          "name_ru": "размер зерна",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер зерна, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "massa_kg",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кг",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса, кг",
+          "issues": []
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "primenenie",
+          "name_ru": "применение",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "применение",
+          "issues": []
+        },
+        {
+          "code": "sposob_naneseniya",
+          "name_ru": "способ нанесения",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ нанесения",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 163,
+      "name_ru": "Краски для стен",
+      "group_ru": "Отделка стен",
+      "category": {
+        "id": 203,
+        "slug": "wall-paints",
+        "path_ru": "Отделочные материалы > Отделка стен > Краски для стен",
+        "name_kk": "Қабырға бояулары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "л",
+        "кг",
+        "ведро"
+      ],
+      "units": [
+        "litre",
+        "kg"
+      ],
+      "units_not_supported": [
+        "ведро"
+      ],
+      "attributes": [
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_massa",
+          "name_ru": "объём/масса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём/масса",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tsvet_baza_kolerovki",
+          "name_ru": "цвет/база колеровки",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет/база колеровки",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "stepen_bleska",
+          "name_ru": "степень блеска",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "степень блеска",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "vremya_vysykhaniya",
+          "name_ru": "время высыхания",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "время высыхания",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "stoykost_k_myt_yu",
+          "name_ru": "стойкость к мытью",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "стойкость к мытью",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 164,
+      "name_ru": "Кухонные фартуки и стеновые плиты",
+      "group_ru": "Отделка стен",
+      "category": {
+        "id": 204,
+        "slug": "kitchen-backsplashes-wall-boards",
+        "path_ru": "Отделочные материалы > Отделка стен > Кухонные фартуки и стеновые плиты",
+        "name_kk": "Ас үй жапқыштары және қабырға тақталары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м²"
+      ],
+      "units": [
+        "piece",
+        "m2"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "dekor_tsvet",
+          "name_ru": "декор/цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "декор/цвет",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tolshchina",
+          "name_ru": "толщина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sposob_montazha",
+          "name_ru": "способ монтажа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "termostoykost_po_pasportu",
+          "name_ru": "термостойкость по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "термостойкость по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 165,
+      "name_ru": "Ламинат",
+      "group_ru": "Напольные покрытия",
+      "category": {
+        "id": 206,
+        "slug": "laminate",
+        "path_ru": "Отделочные материалы > Напольные покрытия > Ламинат",
+        "name_kk": "Ламинат"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "упаковка"
+      ],
+      "units": [
+        "m2",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "klass_ekspluatatsii_po_pasportu",
+          "name_ru": "класс эксплуатации по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс эксплуатации по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "tolshchina_mm",
+          "name_ru": "толщина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина, мм",
+          "issues": []
+        },
+        {
+          "code": "razmery_doski_mm",
+          "name_ru": "размеры доски",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры доски, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "dekor",
+          "name_ru": "декор",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "декор",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_zamka",
+          "name_ru": "тип замка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип замка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ploshchad_upakovki",
+          "name_ru": "площадь упаковки",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "площадь упаковки",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "vlagostoykost",
+          "name_ru": "влагостойкость",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "влагостойкость",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "faska",
+          "name_ru": "фаска",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "фаска",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 166,
+      "name_ru": "Паркет и инженерная доска",
+      "group_ru": "Отделочные материалы Напольные покрытия",
+      "category": {
+        "id": 207,
+        "slug": "parquet-engineered-boards",
+        "path_ru": "Отделочные материалы > Напольные покрытия > Паркет и инженерная доска",
+        "name_kk": "Паркет және инженерлік тақтайлар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "упаковка"
+      ],
+      "units": [
+        "m2",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "poroda",
+          "name_ru": "порода",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "порода",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "vid_pokrytiya",
+          "name_ru": "вид покрытия",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "вид покрытия",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tolshchina_verkhnego_sloya",
+          "name_ru": "толщина верхнего слоя",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина верхнего слоя",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "sortirovka",
+          "name_ru": "сортировка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "сортировка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_soedineniya",
+          "name_ru": "тип соединения",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип соединения",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ploshchad_upakovki",
+          "name_ru": "площадь упаковки",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "площадь упаковки",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 167,
+      "name_ru": "Линолеум",
+      "group_ru": "Отделочные материалы Напольные покрытия",
+      "category": {
+        "id": 208,
+        "slug": "linoleum",
+        "path_ru": "Отделочные материалы > Напольные покрытия > Линолеум",
+        "name_kk": "Линолеум"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "рулон"
+      ],
+      "units": [
+        "m2",
+        "roll"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "shirina_rulona_m",
+          "name_ru": "ширина рулона",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "ширина рулона, м",
+          "issues": []
+        },
+        {
+          "code": "obshchaya_tolshchina_mm",
+          "name_ru": "общая толщина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "общая толщина, мм",
+          "issues": []
+        },
+        {
+          "code": "klass_primeneniya",
+          "name_ru": "класс применения",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс применения",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tolshchina_zashchitnogo_sloya",
+          "name_ru": "толщина защитного слоя",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина защитного слоя",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_rulona",
+          "name_ru": "длина рулона",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина рулона",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 168,
+      "name_ru": "Ковровые покрытия",
+      "group_ru": "Отделочные материалы Напольные покрытия",
+      "category": {
+        "id": 209,
+        "slug": "carpet-flooring",
+        "path_ru": "Отделочные материалы > Напольные покрытия > Ковровые покрытия",
+        "name_kk": "Кілем жабындары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "рулон"
+      ],
+      "units": [
+        "m2",
+        "roll"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "shirina_m",
+          "name_ru": "ширина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "ширина, м",
+          "issues": []
+        },
+        {
+          "code": "vysota_vorsa_mm",
+          "name_ru": "высота ворса",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "высота ворса, мм",
+          "issues": []
+        },
+        {
+          "code": "tip_pokrytiya",
+          "name_ru": "тип покрытия",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип покрытия",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "plotnost_vorsa",
+          "name_ru": "плотность ворса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "плотность ворса",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "klass_ekspluatatsii",
+          "name_ru": "класс эксплуатации",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс эксплуатации",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 169,
+      "name_ru": "Подложки и напольные плинтусы",
+      "group_ru": "Отделочные материалы Напольные покрытия",
+      "category": {
+        "id": 210,
+        "slug": "floor-underlays-skirting",
+        "path_ru": "Отделочные материалы > Напольные покрытия > Подложки и напольные плинтусы",
+        "name_kk": "Еден төсемдері және ернеуліктері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "м",
+        "шт."
+      ],
+      "units": [
+        "m2",
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tolshchina_podlozhki_ili_sechenie_plintusa_mm",
+          "name_ru": "толщина подложки или сечение плинтуса",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина подложки или сечение плинтуса, мм",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "razmery",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ploshchad_dlina_upakovki",
+          "name_ru": "площадь/длина упаковки",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "площадь/длина упаковки",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "kabel_kanal",
+          "name_ru": "кабель-канал",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "кабель-канал",
+          "issues": []
+        },
+        {
+          "code": "montazh",
+          "name_ru": "монтаж",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "монтаж",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 170,
+      "name_ru": "Керамическая плитка",
+      "group_ru": "Плитка и отделка потолков",
+      "category": {
+        "id": 212,
+        "slug": "ceramic-tiles",
+        "path_ru": "Отделочные материалы > Плитка и отделка потолков > Керамическая плитка",
+        "name_kk": "Керамикалық тақташалар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "упаковка",
+        "шт."
+      ],
+      "units": [
+        "m2",
+        "pack",
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_plitki",
+          "name_ru": "тип плитки",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип плитки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tolshchina_mm",
+          "name_ru": "толщина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина, мм",
+          "issues": []
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "poverkhnost",
+          "name_ru": "поверхность",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "поверхность",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rektifikatsiya",
+          "name_ru": "ректификация",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "ректификация",
+          "issues": []
+        },
+        {
+          "code": "ploshchad_upakovki",
+          "name_ru": "площадь упаковки",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "площадь упаковки",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "skol_zhenie_po_pasportu",
+          "name_ru": "скольжение по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "скольжение по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 171,
+      "name_ru": "Комплектующие для плитки",
+      "group_ru": "Плитка и отделка потолков",
+      "category": {
+        "id": 213,
+        "slug": "tile-accessories",
+        "path_ru": "Отделочные материалы > Плитка и отделка потолков > Комплектующие для плитки",
+        "name_kk": "Тақташаға арналған жиынтықтаушылар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "шт.",
+        "упаковка"
+      ],
+      "units": [
+        "m",
+        "piece",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_detali",
+          "name_ru": "тип детали",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип детали",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sposob_montazha",
+          "name_ru": "способ монтажа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 172,
+      "name_ru": "Натяжные потолки и комплектующие",
+      "group_ru": "Отделочные материалы Плитка и отделка потолков",
+      "category": {
+        "id": 214,
+        "slug": "stretch-ceilings-accessories",
+        "path_ru": "Отделочные материалы > Плитка и отделка потолков > Натяжные потолки и комплектующие",
+        "name_kk": "Керме төбелер және жиынтықтаушылар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "м",
+        "шт."
+      ],
+      "units": [
+        "m2",
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "полотно",
+            "профиль",
+            "деталь"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (полотно/профиль/деталь)",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "shirina_razmer_mm",
+          "name_ru": "ширина/размер",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "ширина/размер, мм",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "faktura",
+          "name_ru": "фактура",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "фактура",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kreplenie",
+          "name_ru": "крепление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimaya_sistema",
+          "name_ru": "совместимая система",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимая система",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 173,
+      "name_ru": "Реечные потолки",
+      "group_ru": "Отделочные материалы Плитка и отделка потолков",
+      "category": {
+        "id": 215,
+        "slug": "slatted-ceilings",
+        "path_ru": "Отделочные материалы > Плитка и отделка потолков > Реечные потолки",
+        "name_kk": "Рейкалы төбелер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м²",
+        "комплект",
+        "шт."
+      ],
+      "units": [
+        "m2",
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_i_shirina_reyki_mm",
+          "name_ru": "длина и ширина рейки",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина и ширина рейки, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tip_sistemy",
+          "name_ru": "тип системы",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип системы",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "komplekt_podvesov",
+          "name_ru": "комплект подвесов",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплект подвесов",
+          "issues": []
+        },
+        {
+          "code": "ploshchad",
+          "name_ru": "площадь",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "площадь",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 174,
+      "name_ru": "Потолочные плинтусы",
+      "group_ru": "Отделочные материалы Плитка и отделка потолков",
+      "category": {
+        "id": 216,
+        "slug": "ceiling-moldings",
+        "path_ru": "Отделочные материалы > Плитка и отделка потолков > Потолочные плинтусы",
+        "name_kk": "Төбе ернеуліктері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "шт."
+      ],
+      "units": [
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_m",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина, м",
+          "issues": []
+        },
+        {
+          "code": "sechenie_mm",
+          "name_ru": "сечение",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "сечение, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "profil",
+          "name_ru": "профиль",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "профиль",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "gibkost",
+          "name_ru": "гибкость",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "гибкость",
+          "issues": []
+        },
+        {
+          "code": "tip_montazha",
+          "name_ru": "тип монтажа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    }
+  ]
+}

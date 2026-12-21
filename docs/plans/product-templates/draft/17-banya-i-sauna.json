@@ -1,0 +1,507 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 17,
+  "name_ru": "Баня и сауна",
+  "templates": [
+    {
+      "no": 285,
+      "name_ru": "Банные печи",
+      "group_ru": "Оборудование и принадлежности",
+      "category": {
+        "id": 345,
+        "slug": "sauna-stoves",
+        "path_ru": "Баня и сауна > Банные печи",
+        "name_kk": "Монша пештері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "vid_topliva",
+          "name_ru": "вид топлива",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "вид топлива",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_kvt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кВт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, кВт",
+          "issues": []
+        },
+        {
+          "code": "rekomenduemyy_ob_em_parnoy_po_pasportu",
+          "name_ru": "рекомендуемый объём парной по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "рекомендуемый объём парной по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "massa_kamney",
+          "name_ru": "масса камней",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса камней",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "diametr_dymokhoda",
+          "name_ru": "диаметр дымохода",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр дымохода",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 286,
+      "name_ru": "Двери для бани и сауны",
+      "group_ru": "Оборудование и принадлежности",
+      "category": {
+        "id": 346,
+        "slug": "sauna-bath-doors",
+        "path_ru": "Баня и сауна > Двери для бани и сауны",
+        "name_kk": "Монша және сауна есіктері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tip_otkryvaniya",
+          "name_ru": "тип открывания",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип открывания",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tolshchina_stekla",
+          "name_ru": "толщина стекла",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина стекла",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "korobka",
+          "name_ru": "коробка",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "коробка",
+          "issues": []
+        },
+        {
+          "code": "furnitura",
+          "name_ru": "фурнитура",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "фурнитура",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 287,
+      "name_ru": "Купели и фитобочки",
+      "group_ru": "Оборудование и принадлежности",
+      "category": {
+        "id": 347,
+        "slug": "bathing-tubs-phyto-barrels",
+        "path_ru": "Баня и сауна > Купели и фитобочки",
+        "name_kk": "Шомылу күбілері және фитобөшкелер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "ob_em_l",
+          "name_ru": "объём",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "л",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём, л",
+          "issues": []
+        },
+        {
+          "code": "chislo_mest",
+          "name_ru": "число мест",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число мест",
+          "issues": []
+        },
+        {
+          "code": "sliv",
+          "name_ru": "слив",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "слив",
+          "issues": []
+        },
+        {
+          "code": "nagrev",
+          "name_ru": "нагрев",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "нагрев",
+          "issues": []
+        },
+        {
+          "code": "komplekt",
+          "name_ru": "комплект",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплект",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 288,
+      "name_ru": "Каменки и комплектующие для печей",
+      "group_ru": "Оборудование и принадлежности",
+      "category": {
+        "id": 348,
+        "slug": "sauna-heaters-stove-accessories",
+        "path_ru": "Баня и сауна > Каменки и комплектующие для печей",
+        "name_kk": "Каменка және пештерге арналған жиынтықтаушылар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект",
+        "кг"
+      ],
+      "units": [
+        "piece",
+        "kg"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_izdeliya",
+          "name_ru": "тип изделия",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип изделия",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimaya_pech_ili_razmer",
+          "name_ru": "совместимая печь или размер",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимая печь или размер",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "massa_kamney",
+          "name_ru": "масса камней",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса камней",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "fraktsiya",
+          "name_ru": "фракция",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": true,
+          "source": "фракция",
+          "issues": []
+        },
+        {
+          "code": "sposob_montazha",
+          "name_ru": "способ монтажа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    }
+  ]
+}

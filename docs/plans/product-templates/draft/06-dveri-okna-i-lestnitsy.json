@@ -1,0 +1,1726 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 6,
+  "name_ru": "Двери, окна и лестницы",
+  "templates": [
+    {
+      "no": 175,
+      "name_ru": "Входные двери",
+      "group_ru": "Двери",
+      "category": {
+        "id": 219,
+        "slug": "entrance-doors",
+        "path_ru": "Двери, окна и лестницы > Двери > Входные двери",
+        "name_kk": "Кіреберіс есіктер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_proema_bloka_mm",
+          "name_ru": "размеры проёма/блока",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры проёма/блока, мм",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "storona_otkryvaniya",
+          "name_ru": "сторона открывания",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "сторона открывания",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_ustanovki",
+          "name_ru": "тип установки",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип установки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tolshchina_polotna",
+          "name_ru": "толщина полотна",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина полотна",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "uteplenie",
+          "name_ru": "утепление",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "утепление",
+          "issues": []
+        },
+        {
+          "code": "zamki",
+          "name_ru": "замки",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "замки",
+          "issues": []
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "komplektatsiya",
+          "name_ru": "комплектация",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектация",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 176,
+      "name_ru": "Межкомнатные двери",
+      "group_ru": "Двери",
+      "category": {
+        "id": 220,
+        "slug": "interior-doors",
+        "path_ru": "Двери, окна и лестницы > Двери > Межкомнатные двери",
+        "name_kk": "Бөлме аралық есіктер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "razmery_polotna_mm",
+          "name_ru": "размеры полотна",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры полотна, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_otkryvaniya",
+          "name_ru": "тип открывания",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип открывания",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "osteklenie",
+          "name_ru": "остекление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "остекление",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "korobka",
+          "name_ru": "коробка",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "коробка",
+          "issues": []
+        },
+        {
+          "code": "storona_otkryvaniya",
+          "name_ru": "сторона открывания",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "сторона открывания",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 177,
+      "name_ru": "Дверные коробки, наличники и доборы",
+      "group_ru": "Двери",
+      "category": {
+        "id": 221,
+        "slug": "door-frames-trims-extensions",
+        "path_ru": "Двери, окна и лестницы > Двери > Дверные коробки, наличники и доборы",
+        "name_kk": "Есік жақтаулары, көмкермелері және кеңейткіштері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м",
+        "комплект"
+      ],
+      "units": [
+        "piece",
+        "m"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_elementa",
+          "name_ru": "тип элемента",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип элемента",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tsvet_dekor",
+          "name_ru": "цвет/декор",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет/декор",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "teleskopicheskiy_obychnyy",
+          "name_ru": "телескопический/обычный",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "телескопический",
+            "обычный"
+          ],
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "телескопический/обычный",
+          "issues": []
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 178,
+      "name_ru": "Дверные ручки, замки и петли",
+      "group_ru": "Двери",
+      "category": {
+        "id": 222,
+        "slug": "door-handles-locks-hinges",
+        "path_ru": "Двери, окна и лестницы > Двери > Дверные ручки, замки и петли",
+        "name_kk": "Есік тұтқалары, құлыптары және топсалары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_furnitury",
+          "name_ru": "тип фурнитуры",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип фурнитуры",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ustanovochnye_razmery_mm",
+          "name_ru": "установочные размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "установочные размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "storona",
+          "name_ru": "сторона",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "сторона",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "mezhosevoe_rasstoyanie",
+          "name_ru": "межосевое расстояние",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "межосевое расстояние",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "nagruzka_po_pasportu",
+          "name_ru": "нагрузка по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "нагрузка по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 179,
+      "name_ru": "Дверные звонки и доводчики",
+      "group_ru": "Двери",
+      "category": {
+        "id": 223,
+        "slug": "doorbells-closers",
+        "path_ru": "Двери, окна и лестницы > Двери > Дверные звонки и доводчики",
+        "name_kk": "Есік қоңыраулары және жапқыштары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_ustroystva",
+          "name_ru": "тип устройства",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип устройства",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pitanie_ili_dopustimaya_massa_dveri",
+          "name_ru": "питание или допустимая масса двери",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "condition_ru": "звонок; доводчик",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание (звонок) или допустимая масса двери (доводчик)",
+          "issues": [
+            "split_or_choose",
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "montazh",
+          "name_ru": "монтаж",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "монтаж",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diapazon_temperatury",
+          "name_ru": "диапазон температуры",
+          "name_kk": null,
+          "required": false,
+          "type": "range",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон температуры",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "regulirovka",
+          "name_ru": "регулировка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "регулировка",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 180,
+      "name_ru": "Пластиковые окна",
+      "group_ru": "Двери, окна и лестницы Окна и аксессуары",
+      "category": {
+        "id": 225,
+        "slug": "pvc-windows",
+        "path_ru": "Двери, окна и лестницы > Окна и аксессуары > Пластиковые окна",
+        "name_kk": "Пластик терезелер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м²"
+      ],
+      "units": [
+        "piece",
+        "m2"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "gabarity_mm",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "profil",
+          "name_ru": "профиль",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "профиль",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "konfiguratsiya_stvorok",
+          "name_ru": "конфигурация створок",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "конфигурация створок",
+          "issues": []
+        },
+        {
+          "code": "steklopaket",
+          "name_ru": "стеклопакет",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "стеклопакет",
+          "issues": []
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "montazhnaya_glubina",
+          "name_ru": "монтажная глубина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "монтажная глубина",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "furnitura",
+          "name_ru": "фурнитура",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "фурнитура",
+          "issues": []
+        },
+        {
+          "code": "teplotekhnicheskie_kharakteristiki",
+          "name_ru": "теплотехнические характеристики",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "теплотехнические характеристики",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 181,
+      "name_ru": "Мансардные окна",
+      "group_ru": "Двери, окна и лестницы Окна и аксессуары",
+      "category": {
+        "id": 226,
+        "slug": "roof-windows",
+        "path_ru": "Двери, окна и лестницы > Окна и аксессуары > Мансардные окна",
+        "name_kk": "Мансардалық терезелер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material_ramy",
+          "name_ru": "материал рамы",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал рамы",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_otkryvaniya",
+          "name_ru": "тип открывания",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип открывания",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "steklopaket",
+          "name_ru": "стеклопакет",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "стеклопакет",
+          "issues": []
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dopustimyy_uklon_kryshi_po_pasportu",
+          "name_ru": "допустимый уклон крыши по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "допустимый уклон крыши по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "oklad",
+          "name_ru": "оклад",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "оклад",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 182,
+      "name_ru": "Подоконники, отливы и откосы",
+      "group_ru": "Двери, окна и лестницы Окна и аксессуары",
+      "category": {
+        "id": 227,
+        "slug": "window-sills-drips-reveals",
+        "path_ru": "Двери, окна и лестницы > Окна и аксессуары > Подоконники, отливы и откосы",
+        "name_kk": "Терезе алды тақтайлары, су ағызғыштары және жақтаулары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "шт."
+      ],
+      "units": [
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_i_shirina_mm",
+          "name_ru": "длина и ширина",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина и ширина, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tolshchina",
+          "name_ru": "толщина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "komplekt_zaglushek",
+          "name_ru": "комплект заглушек",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплект заглушек",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 183,
+      "name_ru": "Оконная фурнитура и уплотнители",
+      "group_ru": "Двери, окна и лестницы Окна и аксессуары",
+      "category": {
+        "id": 228,
+        "slug": "window-hardware-seals",
+        "path_ru": "Двери, окна и лестницы > Окна и аксессуары > Оконная фурнитура и уплотнители",
+        "name_kk": "Терезе фурнитурасы және тығыздағыштары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м",
+        "комплект"
+      ],
+      "units": [
+        "piece",
+        "m"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "sovmestimyy_profil_sistema",
+          "name_ru": "совместимый профиль/система",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимый профиль/система",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "storona_otkryvaniya",
+          "name_ru": "сторона открывания",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "сторона открывания",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kreplenie",
+          "name_ru": "крепление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 184,
+      "name_ru": "Москитные сетки",
+      "group_ru": "Двери, окна и лестницы Окна и аксессуары",
+      "category": {
+        "id": 229,
+        "slug": "mosquito-screens",
+        "path_ru": "Двери, окна и лестницы > Окна и аксессуары > Москитные сетки",
+        "name_kk": "Маса торлары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м²"
+      ],
+      "units": [
+        "piece",
+        "m2"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "shirina_i_vysota_mm",
+          "name_ru": "ширина и высота",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "ширина и высота, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material_polotna",
+          "name_ru": "материал полотна",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал полотна",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet_ramki",
+          "name_ru": "цвет рамки",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет рамки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_krepleniya",
+          "name_ru": "тип крепления",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип крепления",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_yacheyki",
+          "name_ru": "размер ячейки",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер ячейки",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 185,
+      "name_ru": "Строительные лестницы и стремянки",
+      "group_ru": "Лестницы и комплектующие",
+      "category": {
+        "id": 231,
+        "slug": "construction-ladders-stepladders",
+        "path_ru": "Двери, окна и лестницы > Лестницы и комплектующие > Строительные лестницы и стремянки",
+        "name_kk": "Құрылыс сатылары және жиналмалы сатылар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_stupeney",
+          "name_ru": "число ступеней",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число ступеней",
+          "issues": []
+        },
+        {
+          "code": "rabochaya_vysota_m",
+          "name_ru": "рабочая высота",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочая высота, м",
+          "issues": []
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "dopustimaya_nagruzka_po_pasportu",
+          "name_ru": "допустимая нагрузка по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "допустимая нагрузка по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 186,
+      "name_ru": "Элементы лестниц",
+      "group_ru": "Двери, окна и лестницы Лестницы и комплектующие",
+      "category": {
+        "id": 233,
+        "slug": "stair-components",
+        "path_ru": "Двери, окна и лестницы > Лестницы и комплектующие > Элементы лестниц",
+        "name_kk": "Баспалдақ элементтері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "м"
+      ],
+      "units": [
+        "piece",
+        "m"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "ступень",
+            "перила",
+            "балясина"
+          ],
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип (ступень/перила/балясина)",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_mm",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sposob_krepleniya",
+          "name_ru": "способ крепления",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ крепления",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 187,
+      "name_ru": "Межэтажные лестницы",
+      "group_ru": "Двери, окна и лестницы Лестницы и комплектующие",
+      "category": {
+        "id": 232,
+        "slug": "interfloor-stairs",
+        "path_ru": "Двери, окна и лестницы > Лестницы и комплектующие > Межэтажные лестницы",
+        "name_kk": "Қабатаралық баспалдақтар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "комплект",
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_konstruktsii",
+          "name_ru": "тип конструкции",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип конструкции",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "vysota_pod_ema_mm",
+          "name_ru": "высота подъёма",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "высота подъёма, мм",
+          "issues": []
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "shirina_marsha",
+          "name_ru": "ширина марша",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "ширина марша",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "chislo_stupeney",
+          "name_ru": "число ступеней",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число ступеней",
+          "issues": []
+        },
+        {
+          "code": "otdelka",
+          "name_ru": "отделка",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "отделка",
+          "issues": []
+        },
+        {
+          "code": "montazh",
+          "name_ru": "монтаж",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "монтаж",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    }
+  ]
+}
