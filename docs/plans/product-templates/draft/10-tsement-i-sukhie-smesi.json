@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 10,
+  "name_ru": "Цемент и сухие смеси",
+  "templates": [
+    {
+      "no": 228,
+      "name_ru": "Штукатурные смеси",
+      "group_ru": "Категории действующего каталога",
+      "category": {
+        "id": 8,
+        "slug": "plaster",
+        "path_ru": "Цемент и сухие смеси > Штукатурные смеси",
+        "name_kk": "Сылақ қоспалары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "кг",
+        "мешок"
+      ],
+      "units": [
+        "kg",
+        "bag"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "massa_upakovki_kg",
+          "name_ru": "масса упаковки",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кг",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса упаковки, кг",
+          "issues": []
+        },
+        {
+          "code": "tolshchina_sloya_mm",
+          "name_ru": "толщина слоя",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина слоя, мм",
+          "issues": []
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "zhiznesposobnost",
+          "name_ru": "жизнеспособность",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "жизнеспособность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "sposob_naneseniya",
+          "name_ru": "способ нанесения",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ нанесения",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_zerna",
+          "name_ru": "размер зерна",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер зерна",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 229,
+      "name_ru": "Плиточный клей",
+      "group_ru": "Категории действующего каталога",
+      "category": {
+        "id": 9,
+        "slug": "tile-adhesive",
+        "path_ru": "Цемент и сухие смеси > Плиточный клей",
+        "name_kk": "Плитка желімі"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "кг",
+        "мешок",
+        "ведро"
+      ],
+      "units": [
+        "kg",
+        "bag"
+      ],
+      "units_not_supported": [
+        "ведро"
+      ],
+      "attributes": [
+        {
+          "code": "osnova",
+          "name_ru": "основа",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основа",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "massa_kg",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кг",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса, кг",
+          "issues": []
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "klass_kleya_po_pasportu",
+          "name_ru": "класс клея по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "condition_ru": "если указан",
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс клея по паспорту (если указан)",
+          "issues": [
+            "document_value",
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "tip_i_razmer_plitki",
+          "name_ru": "тип и размер плитки",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип и размер плитки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "raskhod",
+          "name_ru": "расход",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "otkrytoe_vremya",
+          "name_ru": "открытое время",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "открытое время",
+          "issues": []
+        },
+        {
+          "code": "osnovanie",
+          "name_ru": "основание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "основание",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    }
+  ]
+}

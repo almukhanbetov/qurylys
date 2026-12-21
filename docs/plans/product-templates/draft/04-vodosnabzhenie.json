@@ -1,0 +1,2042 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 4,
+  "name_ru": "Водоснабжение",
+  "templates": [
+    {
+      "no": 145,
+      "name_ru": "Полипропиленовые трубы и фитинги",
+      "group_ru": "Трубы и фитинги",
+      "category": {
+        "id": 181,
+        "slug": "ppr-pipes-fittings",
+        "path_ru": "Водоснабжение > Трубы и фитинги > Полипропиленовые трубы и фитинги",
+        "name_kk": "Полипропилен құбырлары және фитингтері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "шт."
+      ],
+      "units": [
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_detali",
+          "name_ru": "тип детали",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип детали",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naruzhnyy_diametr_mm",
+          "name_ru": "наружный диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "наружный диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "klass_davleniya_po_markirovke",
+          "name_ru": "класс давления по маркировке",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс давления по маркировке",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "armirovanie",
+          "name_ru": "армирование",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "армирование",
+          "issues": []
+        },
+        {
+          "code": "dlina",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tip_soedineniya",
+          "name_ru": "тип соединения",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип соединения",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rabochaya_temperatura",
+          "name_ru": "рабочая температура",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочая температура",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 146,
+      "name_ru": "Металлопластиковые трубы и фитинги",
+      "group_ru": "Трубы и фитинги",
+      "category": {
+        "id": 182,
+        "slug": "metal-plastic-pipes-fittings",
+        "path_ru": "Водоснабжение > Трубы и фитинги > Металлопластиковые трубы и фитинги",
+        "name_kk": "Металл-пластик құбырлар және фитингтер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "шт."
+      ],
+      "units": [
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_mm",
+          "name_ru": "диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "tolshchina_stenki_mm",
+          "name_ru": "толщина стенки",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "condition_ru": "труба",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина стенки, мм (труба)",
+          "issues": [
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "tip_soedineniya",
+          "name_ru": "тип соединения",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "condition_ru": "фитинг",
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип соединения (фитинг)",
+          "issues": [
+            "options_missing",
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "material_sloev",
+          "name_ru": "материал слоёв",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал слоёв",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "davlenie",
+          "name_ru": "давление",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "temperatura",
+          "name_ru": "температура",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "температура",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 147,
+      "name_ru": "ПНД трубы и фитинги",
+      "group_ru": "Трубы и фитинги",
+      "category": {
+        "id": 183,
+        "slug": "hdpe-pipes-fittings",
+        "path_ru": "Водоснабжение > Трубы и фитинги > ПНД трубы и фитинги",
+        "name_kk": "Төмен қысымды полиэтилен құбырлары және фитингтері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "шт."
+      ],
+      "units": [
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_detali",
+          "name_ru": "тип детали",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип детали",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_mm",
+          "name_ru": "диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "marka_polietilena",
+          "name_ru": "марка полиэтилена",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "марка полиэтилена",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sdr_davlenie_po_pasportu",
+          "name_ru": "SDR/давление по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "SDR/давление по паспорту",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tolshchina_stenki",
+          "name_ru": "толщина стенки",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина стенки",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "dlina_bukhty",
+          "name_ru": "длина бухты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина бухты",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_soedineniya",
+          "name_ru": "тип соединения",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип соединения",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 148,
+      "name_ru": "Стальные трубы и фитинги",
+      "group_ru": "Трубы и фитинги",
+      "category": {
+        "id": 184,
+        "slug": "steel-pipes-fittings",
+        "path_ru": "Водоснабжение > Трубы и фитинги > Стальные трубы и фитинги",
+        "name_kk": "Болат құбырлар және фитингтер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "шт."
+      ],
+      "units": [
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_ili_dn",
+          "name_ru": "диаметр или DN",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр или DN",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "tolshchina_stenki_mm",
+          "name_ru": "толщина стенки",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "толщина стенки, мм",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "rez_ba_svarka",
+          "name_ru": "резьба/сварка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "резьба",
+            "сварка"
+          ],
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "резьба/сварка",
+          "issues": []
+        },
+        {
+          "code": "davlenie",
+          "name_ru": "давление",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 149,
+      "name_ru": "Канализационные трубы и фитинги",
+      "group_ru": "Трубы и фитинги",
+      "category": {
+        "id": 185,
+        "slug": "sewer-pipes-fittings",
+        "path_ru": "Водоснабжение > Трубы и фитинги > Канализационные трубы и фитинги",
+        "name_kk": "Кәріз құбырлары және фитингтері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "м",
+        "шт."
+      ],
+      "units": [
+        "m",
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_detali",
+          "name_ru": "тип детали",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип детали",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "diametr_mm",
+          "name_ru": "диаметр",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "мм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр, мм",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "внутренняя",
+            "наружная"
+          ],
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение (внутренняя/наружная)",
+          "issues": []
+        },
+        {
+          "code": "dlina",
+          "name_ru": "длина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "ugol_otvoda",
+          "name_ru": "угол отвода",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "угол отвода",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "klass_kol_tsevoy_zhestkosti",
+          "name_ru": "класс кольцевой жёсткости",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс кольцевой жёсткости",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "uplotnenie",
+          "name_ru": "уплотнение",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "уплотнение",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 150,
+      "name_ru": "Фланцы и соединители",
+      "group_ru": "Трубы и фитинги",
+      "category": {
+        "id": 186,
+        "slug": "flanges-connectors",
+        "path_ru": "Водоснабжение > Трубы и фитинги > Фланцы и соединители",
+        "name_kk": "Фланецтер және жалғағыштар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "uslovnyy_prokhod_dn",
+          "name_ru": "условный проход DN",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "условный проход DN",
+          "issues": []
+        },
+        {
+          "code": "nominal_noe_davlenie_pn",
+          "name_ru": "номинальное давление PN",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "номинальное давление PN",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "standart",
+          "name_ru": "стандарт",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "стандарт",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "otverstiya",
+          "name_ru": "отверстия",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "отверстия",
+          "issues": []
+        },
+        {
+          "code": "tip_uplotneniya",
+          "name_ru": "тип уплотнения",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип уплотнения",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_rez_by",
+          "name_ru": "размер резьбы",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": true,
+          "source": "размер резьбы",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 151,
+      "name_ru": "Водяные насосы",
+      "group_ru": "Водоснабжение Насосы и водоподготовка",
+      "category": {
+        "id": 188,
+        "slug": "water-pumps",
+        "path_ru": "Водоснабжение > Насосы и водоподготовка > Водяные насосы",
+        "name_kk": "Су сорғылары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_nasosa",
+          "name_ru": "тип насоса",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип насоса",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "proizvoditel_nost_m3_ch",
+          "name_ru": "производительность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м³/ч",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "производительность, м³/ч",
+          "issues": []
+        },
+        {
+          "code": "napor_m",
+          "name_ru": "напор",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "напор, м",
+          "issues": []
+        },
+        {
+          "code": "pitanie_moshchnost",
+          "name_ru": "питание/мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание/мощность",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "glubina_pogruzheniya",
+          "name_ru": "глубина погружения",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "глубина погружения",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "razmer_podklyucheniya",
+          "name_ru": "размер подключения",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер подключения",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "temperatura_zhidkosti",
+          "name_ru": "температура жидкости",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "температура жидкости",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "avtomatika",
+          "name_ru": "автоматика",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "автоматика",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 152,
+      "name_ru": "Фильтры для воды",
+      "group_ru": "Водоснабжение Насосы и водоподготовка",
+      "category": {
+        "id": 189,
+        "slug": "water-filters",
+        "path_ru": "Водоснабжение > Насосы и водоподготовка > Фильтры для воды",
+        "name_kk": "Су сүзгілері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_fil_tra",
+          "name_ru": "тип фильтра",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип фильтра",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "proizvoditel_nost",
+          "name_ru": "производительность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "производительность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "razmer_podklyucheniya",
+          "name_ru": "размер подключения",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер подключения",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "stupeni_ochistki",
+          "name_ru": "ступени очистки",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "ступени очистки",
+          "issues": []
+        },
+        {
+          "code": "rabochee_davlenie",
+          "name_ru": "рабочее давление",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочее давление",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "komplekt_kartridzhey",
+          "name_ru": "комплект картриджей",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплект картриджей",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 153,
+      "name_ru": "Картриджи и комплектующие для фильтров",
+      "group_ru": "Водоснабжение Насосы и водоподготовка",
+      "category": {
+        "id": 190,
+        "slug": "filter-cartridges-parts",
+        "path_ru": "Водоснабжение > Насосы и водоподготовка > Картриджи и комплектующие для фильтров",
+        "name_kk": "Сүзгі картридждері және бөлшектері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_detali",
+          "name_ru": "тип детали",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип детали",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "standart_razmer",
+          "name_ru": "стандарт/размер",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": true,
+          "variant_axis": false,
+          "source": "стандарт/размер",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        },
+        {
+          "code": "fil_truyushchiy_material",
+          "name_ru": "фильтрующий материал",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "condition_ru": "картридж",
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "фильтрующий материал (картридж)",
+          "issues": [
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "tonkost_fil_tratsii_mkm",
+          "name_ru": "тонкость фильтрации",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "мкм",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "тонкость фильтрации, мкм",
+          "issues": []
+        },
+        {
+          "code": "resurs_po_pasportu",
+          "name_ru": "ресурс по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "ресурс по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "temperatura",
+          "name_ru": "температура",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "температура",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 154,
+      "name_ru": "Баки и гидроаккумуляторы",
+      "group_ru": "Водоснабжение Насосы и водоподготовка",
+      "category": {
+        "id": 191,
+        "slug": "water-tanks-accumulators",
+        "path_ru": "Водоснабжение > Насосы и водоподготовка > Баки и гидроаккумуляторы",
+        "name_kk": "Бактар және гидроаккумуляторлар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_l",
+          "name_ru": "объём",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "л",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём, л",
+          "issues": []
+        },
+        {
+          "code": "rabochee_davlenie_bar",
+          "name_ru": "рабочее давление",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "бар",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочее давление, бар",
+          "issues": []
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "orientatsiya",
+          "name_ru": "ориентация",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "ориентация",
+          "issues": []
+        },
+        {
+          "code": "razmer_podklyucheniya",
+          "name_ru": "размер подключения",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер подключения",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tip_membrany",
+          "name_ru": "тип мембраны",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип мембраны",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 155,
+      "name_ru": "Краны и запорные клапаны",
+      "group_ru": "Запорная арматура и управление",
+      "category": {
+        "id": 193,
+        "slug": "taps-shutoff-valves",
+        "path_ru": "Водоснабжение > Запорная арматура и управление > Краны и запорные клапаны",
+        "name_kk": "Крандар және жапқыш клапандар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dn_razmer_rez_by",
+          "name_ru": "DN/размер резьбы",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "DN/размер резьбы",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rabochee_davlenie",
+          "name_ru": "рабочее давление",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочее давление",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "tip_soedineniya",
+          "name_ru": "тип соединения",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип соединения",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "temperatura",
+          "name_ru": "температура",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "температура",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "upravlenie",
+          "name_ru": "управление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "управление",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sreda",
+          "name_ru": "среда",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "среда",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 156,
+      "name_ru": "Коллекторы и коллекторные группы",
+      "group_ru": "Запорная арматура и управление",
+      "category": {
+        "id": 194,
+        "slug": "water-manifolds",
+        "path_ru": "Водоснабжение > Запорная арматура и управление > Коллекторы и коллекторные группы",
+        "name_kk": "Коллекторлар және коллекторлық топтар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "chislo_vykhodov",
+          "name_ru": "число выходов",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число выходов",
+          "issues": []
+        },
+        {
+          "code": "razmer_vkhoda_vykhodov",
+          "name_ru": "размер входа/выходов",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер входа/выходов",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "nalichie_raskhodomerov",
+          "name_ru": "наличие расходомеров",
+          "name_kk": null,
+          "required": false,
+          "type": "bool",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "наличие расходомеров",
+          "issues": []
+        },
+        {
+          "code": "regulirovka",
+          "name_ru": "регулировка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "регулировка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "davlenie",
+          "name_ru": "давление",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "komplektnost",
+          "name_ru": "комплектность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектность",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 157,
+      "name_ru": "Счётчики воды и расходомеры",
+      "group_ru": "Водоснабжение Запорная арматура и управление",
+      "category": {
+        "id": 195,
+        "slug": "water-flow-meters",
+        "path_ru": "Водоснабжение > Запорная арматура и управление > Счётчики воды и расходомеры",
+        "name_kk": "Су есептегіштер және шығын өлшегіштер"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dn",
+          "name_ru": "DN",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "DN",
+          "issues": []
+        },
+        {
+          "code": "diapazon_raskhodov",
+          "name_ru": "диапазон расходов",
+          "name_kk": null,
+          "required": true,
+          "type": "range",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "диапазон расходов",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "options": [
+            "холодная",
+            "горячая вода"
+          ],
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение (холодная/горячая вода)",
+          "issues": []
+        },
+        {
+          "code": "klass_tochnosti",
+          "name_ru": "класс точности",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс точности",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "montazhnaya_dlina",
+          "name_ru": "монтажная длина",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "монтажная длина",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "peredacha_pokazaniy",
+          "name_ru": "передача показаний",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "передача показаний",
+          "issues": []
+        },
+        {
+          "code": "poverka_po_dokumentu",
+          "name_ru": "поверка по документу",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "поверка по документу",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 158,
+      "name_ru": "Системы защиты от протечек",
+      "group_ru": "Водоснабжение Запорная арматура и управление",
+      "category": {
+        "id": 196,
+        "slug": "water-leak-protection",
+        "path_ru": "Водоснабжение > Запорная арматура и управление > Системы защиты от протечек",
+        "name_kk": "Су ағуынан қорғау жүйелері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "комплект",
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_ustroystva",
+          "name_ru": "тип устройства",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип устройства",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sostav_komplekta",
+          "name_ru": "состав комплекта",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "состав комплекта",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "chislo_datchikov",
+          "name_ru": "число датчиков",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число датчиков",
+          "issues": []
+        },
+        {
+          "code": "razmer_kranov",
+          "name_ru": "размер кранов",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер кранов",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "svyaz",
+          "name_ru": "связь",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "связь",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 159,
+      "name_ru": "Ревизионные люки и сантехнические хомуты",
+      "group_ru": "Водоснабжение Запорная арматура и управление",
+      "category": {
+        "id": 197,
+        "slug": "access-panels-pipe-clamps",
+        "path_ru": "Водоснабжение > Запорная арматура и управление > Ревизионные люки и сантехнические хомуты",
+        "name_kk": "Тексеру люктері және сантехникалық қамыттар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_proema_ili_diametr_truby",
+          "name_ru": "размер проёма или диаметр трубы",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "condition_ru": "люк; хомут",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер проёма (люк) или диаметр трубы (хомут)",
+          "issues": [
+            "split_or_choose",
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_krepleniya",
+          "name_ru": "тип крепления",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип крепления",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "nagruzka",
+          "name_ru": "нагрузка",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "нагрузка",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "regulirovka",
+          "name_ru": "регулировка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "регулировка",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    }
+  ]
+}

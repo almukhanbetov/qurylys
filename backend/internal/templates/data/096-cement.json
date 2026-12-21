@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "cement",
+  "pdf_no": 96,
+  "status": "draft",
+  "name_kk": "Цемент",
+  "name_ru": "Цемент",
+  "categories": ["cement"],
+  "units": ["bag", "kg", "tonne"],
+  "attributes": [
+    {"attribute": "cement_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (ЦЕМ I/II и др.)", "proposal": "в PDF «ЦЕМ I/II и др.»; ЦЕМ III–V добавлены"},
+    {"attribute": "cement_strength", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "класс прочности или марка по паспорту", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "bulk_supply_form", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "масса мешка, кг", "decision": "решение заказчика 21.12.2026: масса мешка нужна только при поставке в мешках"},
+    {"attribute": "bag_weight_kg", "required": true, "filter": "primary", "searchable": false, "variant": true, "show_if": {"attribute": "bulk_supply_form", "in": ["bagged"]}, "source": "масса мешка, кг"},
+    {"attribute": "additives", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "добавки"},
+    {"attribute": "early_strength", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "нормальная/быстрая прочность"},
+    {"attribute": "shelf_life_months", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "срок хранения", "proposal": "единица «месяц» предложена"}
+  ],
+  "omitted": [
+    {"source": "дата производства", "reason": "решение заказчика 21.12.2026: хранится на уровне партии, а не общей карточки"}
+  ]
+}

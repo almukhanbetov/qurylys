@@ -78,4 +78,15 @@ check-backend: ## gofmt, vet, build
 check-frontend: ## Lint, typecheck and production build of the frontend
 	cd frontend && npm run lint && npm run typecheck && npm run build
 
+.PHONY: check-templates templates-review templates-import
+check-templates: ## Characteristics templates: format, conditions, match with the PDF drafts and categories
+	cd backend && $(GO) test ./internal/templates
+	python3 docs/plans/product-templates/tools/check-templates.py
+
+templates-review: ## Rewrite the list of templates for the customer's approval
+	python3 docs/plans/product-templates/tools/check-templates.py --write
+
+templates-import: ## Load templates into the local DATABASE_URL: dry run, APPLY=1 writes
+	$(LOAD_ENV) && cd backend && $(GO) run ./cmd/admin import-templates -allow-draft $(if $(APPLY),-apply)
+
 check: check-backend check-frontend test ## Everything above

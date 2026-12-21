@@ -4,6 +4,12 @@
 
 ---
 
+# SA — управление пользователями и компаниями: слияние и деплой (20.12.2026)
+
+PR #43 слит в `main` (2d12af8). Релиз `2d12af8` развёрнут на production 20.12.2026 в 19:49 UTC, схема 22 (миграции 00021 и 00022 применены), `api` и `web` работают. План и решения — [plans/sa-user-company-management.md](plans/sa-user-company-management.md), деплой — [plans/sa-stage2-deploy.md](plans/sa-stage2-deploy.md).
+
+---
+
 # SA — управление пользователями и компаниями: приёмка этапа 2 (20.12.2026)
 
 Состояние на 20.12.2026. Ветка `feature/sa-user-company-management` от `main` (5bc703b). План и решения заказчика — [plans/sa-user-company-management.md](plans/sa-user-company-management.md).

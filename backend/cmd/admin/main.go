@@ -12,6 +12,7 @@
 //	admin import-report -batch <id>                           # counts and every row that was not added
 //	admin load-references -list oked|tax-regimes|kato -file <list.csv> [-apply] [-deactivate-missing] [-allow-test]
 //	                                                          # official ОКЭД, tax regime and КАТО lists, dry run by default
+//	admin import-templates [-apply] [-allow-draft]            # characteristics templates built into this binary, dry run by default
 //
 // Applying or rolling back an import needs LEGACY_IMPORT_ENABLED=true
 // (docs/migration/didar.md).
@@ -37,6 +38,7 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/delivery"
 	"github.com/qurylys/qurylys/backend/internal/legacyimport"
 	"github.com/qurylys/qurylys/backend/internal/references"
+	"github.com/qurylys/qurylys/backend/internal/templates"
 	"github.com/qurylys/qurylys/backend/internal/validate"
 )
 
@@ -53,6 +55,9 @@ func run(args []string) error {
 	}
 	if args[0] == "catalog-report" {
 		return catalogReport()
+	}
+	if args[0] == "import-templates" {
+		return importTemplates(args[1:])
 	}
 	if strings.HasPrefix(args[0], "import-") {
 		return legacyImport(args)
@@ -258,6 +263,36 @@ func loadReferences(args []string) error {
 	}
 	if err == nil && len(rep.Problems) > 0 {
 		err = errors.New("the file has problems")
+	}
+	return err
+}
+
+// importTemplates loads the characteristics templates embedded in the binary
+// (docs/catalog.md, "Шаблоны характеристик").
+func importTemplates(args []string) error {
+	fs := flag.NewFlagSet("import-templates", flag.ContinueOnError)
+	apply := fs.Bool("apply", false, "write the changes (default: dry run, everything is rolled back)")
+	allowDraft := fs.Bool("allow-draft", false, "also load templates not approved by the customer (local stands only)")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if *allowDraft && os.Getenv("APP_ENV") == "production" {
+		return errors.New("-allow-draft is refused when APP_ENV=production")
+	}
+	dsn := os.Getenv("DATABASE_URL")
+	if dsn == "" {
+		return errors.New("DATABASE_URL is required")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+	defer cancel()
+	db, err := database.Open(ctx, dsn, database.PoolConfig{MaxOpenConns: 2})
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	rep, err := templates.Import(ctx, db, templates.Files(), templates.Options{Apply: *apply, AllowDraft: *allowDraft})
+	if rep != nil {
+		rep.Write(os.Stdout)
 	}
 	return err
 }

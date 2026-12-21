@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "mounting-foams",
+  "pdf_no": 62,
+  "status": "draft",
+  "name_kk": "Монтаж көбіктері",
+  "name_ru": "Монтажные пены",
+  "categories": ["mounting-foams"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "foam_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (профессиональная/бытовая)"},
+    {"attribute": "volume_ml", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "объём, мл"},
+    {"attribute": "foam_yield_l", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "выход пены, л"},
+    {"attribute": "season", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "сезонность", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "application_temp_min_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура применения, °C", "proposal": "диапазон: от и до"},
+    {"attribute": "application_temp_max_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура применения, °C", "proposal": "диапазон: от и до"},
+    {"attribute": "curing_time_h", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "время отверждения", "proposal": "единица «час» предложена"},
+    {"attribute": "foam_purpose", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "combustibility_class", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "класс горючести по паспорту"}
+  ]
+}

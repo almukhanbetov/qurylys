@@ -1,0 +1,706 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 16,
+  "name_ru": "Системы безопасности",
+  "templates": [
+    {
+      "no": 280,
+      "name_ru": "Системы видеонаблюдения",
+      "group_ru": "Контроль и охрана",
+      "category": {
+        "id": 339,
+        "slug": "video-surveillance-systems",
+        "path_ru": "Системы безопасности > Контроль и охрана > Системы видеонаблюдения",
+        "name_kk": "Бейнебақылау жүйелері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_komponenta",
+          "name_ru": "тип компонента",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип компонента",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razreshenie",
+          "name_ru": "разрешение",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "condition_ru": "камера",
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "разрешение (камера)",
+          "issues": [
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "chislo_kanalov",
+          "name_ru": "число каналов",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "condition_ru": "регистратор",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число каналов (регистратор)",
+          "issues": [
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "tip_podklyucheniya",
+          "name_ru": "тип подключения",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип подключения",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_ektiv",
+          "name_ru": "объектив",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "объектив",
+          "issues": []
+        },
+        {
+          "code": "ip",
+          "name_ru": "IP",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "IP",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "khranenie",
+          "name_ru": "хранение",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "хранение",
+          "issues": []
+        },
+        {
+          "code": "komplektnost",
+          "name_ru": "комплектность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектность",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 281,
+      "name_ru": "Домофоны и аксессуары",
+      "group_ru": "Контроль и охрана",
+      "category": {
+        "id": 340,
+        "slug": "intercoms-accessories",
+        "path_ru": "Системы безопасности > Контроль и охрана > Домофоны и аксессуары",
+        "name_kk": "Домофондар және керек-жарақтар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_ustroystva",
+          "name_ru": "тип устройства",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип устройства",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sposob_svyazi",
+          "name_ru": "способ связи",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ связи",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        },
+        {
+          "code": "ekran",
+          "name_ru": "экран",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "экран",
+          "issues": []
+        },
+        {
+          "code": "chislo_abonentov",
+          "name_ru": "число абонентов",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число абонентов",
+          "issues": []
+        },
+        {
+          "code": "montazh",
+          "name_ru": "монтаж",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "монтаж",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ip",
+          "name_ru": "IP",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "IP",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 282,
+      "name_ru": "Системы контроля и управления доступом",
+      "group_ru": "Контроль и охрана",
+      "category": {
+        "id": 341,
+        "slug": "access-control-systems",
+        "path_ru": "Системы безопасности > Контроль и охрана > Системы контроля и управления доступом",
+        "name_kk": "Қолжетімділікті бақылау және басқару жүйелері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_ustroystva",
+          "name_ru": "тип устройства",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип устройства",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sposob_identifikatsii",
+          "name_ru": "способ идентификации",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ идентификации",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        },
+        {
+          "code": "chislo_tochek_dostupa",
+          "name_ru": "число точек доступа",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число точек доступа",
+          "issues": []
+        },
+        {
+          "code": "interfeysy",
+          "name_ru": "интерфейсы",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "интерфейсы",
+          "issues": []
+        },
+        {
+          "code": "sposob_montazha",
+          "name_ru": "способ монтажа",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "способ монтажа",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 283,
+      "name_ru": "Охранно-пожарная сигнализация",
+      "group_ru": "Контроль и охрана",
+      "category": {
+        "id": 342,
+        "slug": "security-fire-alarm-systems",
+        "path_ru": "Системы безопасности > Контроль и охрана > Охранно-пожарная сигнализация",
+        "name_kk": "Күзет және өрт дабылы жүйелері"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_ustroystva",
+          "name_ru": "тип устройства",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип устройства",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimaya_sistema",
+          "name_ru": "совместимая система",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимая система",
+          "issues": []
+        },
+        {
+          "code": "adresnost",
+          "name_ru": "адресность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "адресность",
+          "issues": []
+        },
+        {
+          "code": "interfeys",
+          "name_ru": "интерфейс",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "интерфейс",
+          "issues": []
+        },
+        {
+          "code": "usloviya_ekspluatatsii",
+          "name_ru": "условия эксплуатации",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "условия эксплуатации",
+          "issues": []
+        },
+        {
+          "code": "dokumenty",
+          "name_ru": "документы",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "документы",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 284,
+      "name_ru": "Сейфы и средства опломбирования",
+      "group_ru": "Контроль и охрана",
+      "category": {
+        "id": 343,
+        "slug": "safes-sealing-equipment",
+        "path_ru": "Системы безопасности > Контроль и охрана > Сейфы и средства опломбирования",
+        "name_kk": "Сейфтер және пломбалау құралдары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "упаковка"
+      ],
+      "units": [
+        "piece",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_izdeliya",
+          "name_ru": "тип изделия",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип изделия",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "gabarity_razmer_plomby",
+          "name_ru": "габариты/размер пломбы",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты/размер пломбы",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tip_zamka",
+          "name_ru": "тип замка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип замка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "klass_zashchity_po_dokumentu",
+          "name_ru": "класс защиты по документу",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс защиты по документу",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "nomer_markirovka",
+          "name_ru": "номер/маркировка",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "номер/маркировка",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    }
+  ]
+}

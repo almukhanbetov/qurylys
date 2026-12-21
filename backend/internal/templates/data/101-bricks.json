@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "bricks",
+  "pdf_no": 101,
+  "status": "draft",
+  "name_kk": "Кірпіш",
+  "name_ru": "Кирпич",
+  "categories": ["bricks"],
+  "units": ["piece", "pallet"],
+  "attributes": [
+    {"attribute": "brick_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "brick_purpose", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "размеры разделены на три числа"},
+    {"attribute": "width_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "размеры разделены на три числа"},
+    {"attribute": "height_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "размеры разделены на три числа"},
+    {"attribute": "strength_passport", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "прочность по паспорту"},
+    {"attribute": "void_percent", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "пустотность", "proposal": "единица % предложена"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "frost_resistance", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "морозостойкость", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "pieces_per_pallet", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "шт. на паллете"}
+  ]
+}

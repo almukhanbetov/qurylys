@@ -1,0 +1,1067 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 14,
+  "name_ru": "Строительное оборудование",
+  "templates": [
+    {
+      "no": 260,
+      "name_ru": "Штукатурные станции",
+      "group_ru": "Машины и механизмы",
+      "category": {
+        "id": 318,
+        "slug": "plastering-stations",
+        "path_ru": "Строительное оборудование > Штукатурные станции",
+        "name_kk": "Сылақ станциялары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_podachi",
+          "name_ru": "тип подачи",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип подачи",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "proizvoditel_nost",
+          "name_ru": "производительность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "производительность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "pitanie_moshchnost",
+          "name_ru": "питание/мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание/мощность",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "sovmestimye_smesi",
+          "name_ru": "совместимые смеси",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимые смеси",
+          "issues": []
+        },
+        {
+          "code": "davlenie",
+          "name_ru": "давление",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "давление",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "dal_nost_podachi_po_pasportu",
+          "name_ru": "дальность подачи по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "дальность подачи по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "razmery",
+          "name_ru": "размеры",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "komplektatsiya",
+          "name_ru": "комплектация",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "комплектация",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 261,
+      "name_ru": "Подъёмники и лебёдки",
+      "group_ru": "Машины и механизмы",
+      "category": {
+        "id": 319,
+        "slug": "hoists-winch",
+        "path_ru": "Строительное оборудование > Подъёмники и лебёдки",
+        "name_kk": "Көтергіштер және шығырлар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "gruzopod_emnost_kg",
+          "name_ru": "грузоподъёмность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кг",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "грузоподъёмность, кг",
+          "issues": []
+        },
+        {
+          "code": "vysota_pod_ema_m",
+          "name_ru": "высота подъёма",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "м",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "высота подъёма, м",
+          "issues": []
+        },
+        {
+          "code": "privod",
+          "name_ru": "привод",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "привод",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "skorost",
+          "name_ru": "скорость",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "скорость",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "dokumenty_i_ogranicheniya_po_pasportu",
+          "name_ru": "документы и ограничения по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "документы и ограничения по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 262,
+      "name_ru": "Бетономешалки и растворосмесители",
+      "group_ru": "Машины и механизмы",
+      "category": {
+        "id": 320,
+        "slug": "concrete-mortar-mixers",
+        "path_ru": "Строительное оборудование > Бетономешалки и растворосмесители",
+        "name_kk": "Бетон араластырғыштар және ерітінді араластырғыштар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "ob_em_barabana_chashi_l",
+          "name_ru": "объём барабана/чаши",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": "л",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём барабана/чаши, л",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "poleznyy_ob_em_l",
+          "name_ru": "полезный объём",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "л",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "полезный объём, л",
+          "issues": []
+        },
+        {
+          "code": "moshchnost",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "privod",
+          "name_ru": "привод",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "привод",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 263,
+      "name_ru": "Вибраторы и виброплиты",
+      "group_ru": "Машины и механизмы",
+      "category": {
+        "id": 321,
+        "slug": "vibrators-vibrating-plates",
+        "path_ru": "Строительное оборудование > Вибраторы и виброплиты",
+        "name_kk": "Дірілдеткіштер және діріл плиталары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "privod",
+          "name_ru": "привод",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "привод",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "chastota_tsentrobezhnaya_sila_po_pasportu",
+          "name_ru": "частота/центробежная сила по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "частота/центробежная сила по паспорту",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "razmer_plity_bulavy",
+          "name_ru": "размер плиты/булавы",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер плиты/булавы",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "glubina_uplotneniya_po_pasportu",
+          "name_ru": "глубина уплотнения по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "глубина уплотнения по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 264,
+      "name_ru": "Станки для металла",
+      "group_ru": "Машины и механизмы",
+      "category": {
+        "id": 322,
+        "slug": "metalworking-machines",
+        "path_ru": "Строительное оборудование > Станки для металла",
+        "name_kk": "Металл өңдеу станоктары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_stanka",
+          "name_ru": "тип станка",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип станка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "maksimal_nyy_razmer_zagotovki",
+          "name_ru": "максимальный размер заготовки",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "максимальный размер заготовки",
+          "issues": []
+        },
+        {
+          "code": "moshchnost",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tochnost",
+          "name_ru": "точность",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "точность",
+          "issues": []
+        },
+        {
+          "code": "skorost",
+          "name_ru": "скорость",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "скорость",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 265,
+      "name_ru": "Станки для дерева",
+      "group_ru": "Машины и механизмы",
+      "category": {
+        "id": 323,
+        "slug": "woodworking-machines",
+        "path_ru": "Строительное оборудование > Станки для дерева",
+        "name_kk": "Ағаш өңдеу станоктары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rabochie_razmery_zagotovki",
+          "name_ru": "рабочие размеры заготовки",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочие размеры заготовки",
+          "issues": []
+        },
+        {
+          "code": "moshchnost",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "oboroty",
+          "name_ru": "обороты",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "обороты",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "rabochiy_stol",
+          "name_ru": "рабочий стол",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочий стол",
+          "issues": []
+        },
+        {
+          "code": "pyleotvod",
+          "name_ru": "пылеотвод",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "пылеотвод",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 266,
+      "name_ru": "Пескоструйные аппараты",
+      "group_ru": "Строительное оборудование Машины и механизмы",
+      "category": {
+        "id": 324,
+        "slug": "sandblasting-machines",
+        "path_ru": "Строительное оборудование > Пескоструйные аппараты",
+        "name_kk": "Құммен тазалау аппараттары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rabochee_davlenie_bar",
+          "name_ru": "рабочее давление",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "бар",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "рабочее давление, бар",
+          "issues": []
+        },
+        {
+          "code": "ob_em_baka_kamery",
+          "name_ru": "объём бака/камеры",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём бака/камеры",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "proizvoditel_nost",
+          "name_ru": "производительность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "производительность",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "raskhod_vozdukha",
+          "name_ru": "расход воздуха",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход воздуха",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "diametr_sopla",
+          "name_ru": "диаметр сопла",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "диаметр сопла",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "sovmestimyy_abraziv",
+          "name_ru": "совместимый абразив",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимый абразив",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 267,
+      "name_ru": "Строительные весы и дробилки",
+      "group_ru": "Строительное оборудование Машины и механизмы",
+      "category": {
+        "id": 325,
+        "slug": "construction-scales-crushers",
+        "path_ru": "Строительное оборудование > Строительные весы и дробилки",
+        "name_kk": "Құрылыс таразылары және ұсатқыштар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "predel_vzveshivaniya_i_diskretnost_ili_proizvoditel_nost_i_razmer_podachi",
+          "name_ru": "предел взвешивания и дискретность или производительность и размер подачи",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "condition_ru": "весы; дробилка",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "предел взвешивания и дискретность (весы) или производительность и размер подачи (дробилка)",
+          "issues": [
+            "split_or_choose",
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tochnost_fraktsiya_vykhoda",
+          "name_ru": "точность/фракция выхода",
+          "name_kk": null,
+          "required": false,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "точность/фракция выхода",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    }
+  ]
+}

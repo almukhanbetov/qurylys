@@ -1,0 +1,960 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "section": 13,
+  "name_ru": "Строительный инвентарь",
+  "templates": [
+    {
+      "no": 253,
+      "name_ru": "Очки, щитки и маски",
+      "group_ru": "Средства защиты и инвентарь",
+      "category": {
+        "id": 309,
+        "slug": "safety-glasses-face-shields-masks",
+        "path_ru": "Строительный инвентарь > Очки, щитки и маски",
+        "name_kk": "safety-glasses-face-shields-masks"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт.",
+        "упаковка"
+      ],
+      "units": [
+        "piece",
+        "pack"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_zashchity",
+          "name_ru": "тип защиты",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип защиты",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_regulirovka",
+          "name_ru": "размер/регулировка",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер/регулировка",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "klass_zashchity_po_dokumentu",
+          "name_ru": "класс защиты по документу",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс защиты по документу",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "tip_fil_tra",
+          "name_ru": "тип фильтра",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип фильтра",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "sovmestimost",
+          "name_ru": "совместимость",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "совместимость",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 254,
+      "name_ru": "Каски и шлемы",
+      "group_ru": "Средства защиты и инвентарь",
+      "category": {
+        "id": 311,
+        "slug": "safety-helmets",
+        "path_ru": "Строительный инвентарь > Каски и шлемы",
+        "name_kk": "Қорғаныс каскалары және дулығалар"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer_diapazon",
+          "name_ru": "размер/диапазон",
+          "name_kk": null,
+          "required": true,
+          "type": "composite",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер/диапазон",
+          "issues": [
+            "split_or_choose"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "regulirovka",
+          "name_ru": "регулировка",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "регулировка",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "krepleniya",
+          "name_ru": "крепления",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепления",
+          "issues": []
+        },
+        {
+          "code": "standart_zashchity_po_dokumentu",
+          "name_ru": "стандарт защиты по документу",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": true,
+          "variant_axis": false,
+          "source": "стандарт защиты по документу",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 255,
+      "name_ru": "Перчатки и спецодежда",
+      "group_ru": "Средства защиты и инвентарь",
+      "category": {
+        "id": 312,
+        "slug": "gloves-workwear",
+        "path_ru": "Строительный инвентарь > Перчатки и спецодежда",
+        "name_kk": "Қолғаптар және арнайы жұмыс киімі"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "пара",
+        "шт.",
+        "комплект"
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [
+        "пара",
+        "комплект"
+      ],
+      "attributes": [
+        {
+          "code": "tip_izdeliya",
+          "name_ru": "тип изделия",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип изделия",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmer",
+          "name_ru": "размер",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размер",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "tsvet",
+          "name_ru": "цвет",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цвет",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "zashchitnye_svoystva_po_dokumentu",
+          "name_ru": "защитные свойства по документу",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "защитные свойства по документу",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "sezonnost",
+          "name_ru": "сезонность",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "сезонность",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "pokrytie",
+          "name_ru": "покрытие",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "покрытие",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 256,
+      "name_ru": "Лопаты и ручной инвентарь",
+      "group_ru": "Средства защиты и инвентарь",
+      "category": {
+        "id": 313,
+        "slug": "shovels-hand-inventory",
+        "path_ru": "Строительный инвентарь > Лопаты и ручной инвентарь",
+        "name_kk": "Күректер және қол құралдары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "naznachenie",
+          "name_ru": "назначение",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "назначение",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "razmery_rabochey_chasti_mm",
+          "name_ru": "размеры рабочей части",
+          "name_kk": null,
+          "required": true,
+          "type": "dimensions",
+          "unit": "мм",
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": true,
+          "source": "размеры рабочей части, мм",
+          "issues": [
+            "split_dimensions"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "dlina_rukoyatki",
+          "name_ru": "длина рукоятки",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "длина рукоятки",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "forma",
+          "name_ru": "форма",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "форма",
+          "issues": [
+            "options_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 257,
+      "name_ru": "Строительные тачки и тележки",
+      "group_ru": "Средства защиты и инвентарь",
+      "category": {
+        "id": 314,
+        "slug": "construction-wheelbarrows-trolleys",
+        "path_ru": "Строительный инвентарь > Строительные тачки и тележки",
+        "name_kk": "Құрылыс арбалары және тасымалдау арбалары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "gruzopod_emnost_kg",
+          "name_ru": "грузоподъёмность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "кг",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "грузоподъёмность, кг",
+          "issues": []
+        },
+        {
+          "code": "ob_em_kuzova_l",
+          "name_ru": "объём кузова",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "л",
+          "condition_ru": "если есть",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём кузова, л (если есть)",
+          "issues": [
+            "condition_to_formalize"
+          ]
+        },
+        {
+          "code": "chislo_koles",
+          "name_ru": "число колёс",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "число колёс",
+          "issues": []
+        },
+        {
+          "code": "tip_koles",
+          "name_ru": "тип колёс",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип колёс",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "gabarity",
+          "name_ru": "габариты",
+          "name_kk": null,
+          "required": false,
+          "type": "dimensions",
+          "unit": null,
+          "filter": "after_split",
+          "search": false,
+          "variant_axis": false,
+          "source": "габариты",
+          "issues": [
+            "split_dimensions",
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "material",
+          "name_ru": "материал",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "материал",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "massa",
+          "name_ru": "масса",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "масса",
+          "issues": [
+            "unit_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 258,
+      "name_ru": "Строительные пылесосы",
+      "group_ru": "Средства защиты и инвентарь",
+      "category": {
+        "id": 315,
+        "slug": "construction-vacuum-cleaners",
+        "path_ru": "Строительный инвентарь > Строительные пылесосы",
+        "name_kk": "Құрылыс шаңсорғыштары"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip_uborki",
+          "name_ru": "тип уборки",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип уборки",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_vt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Вт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, Вт",
+          "issues": []
+        },
+        {
+          "code": "ob_em_baka_l",
+          "name_ru": "объём бака",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "л",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "объём бака, л",
+          "issues": []
+        },
+        {
+          "code": "razrezhenie_po_pasportu",
+          "name_ru": "разрежение по паспорту",
+          "name_kk": null,
+          "required": true,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "разрежение по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        },
+        {
+          "code": "raskhod_vozdukha",
+          "name_ru": "расход воздуха",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "расход воздуха",
+          "issues": [
+            "unit_missing"
+          ]
+        },
+        {
+          "code": "klass_fil_tratsii",
+          "name_ru": "класс фильтрации",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": true,
+          "variant_axis": false,
+          "source": "класс фильтрации",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "rozetka_instrumenta",
+          "name_ru": "розетка инструмента",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "розетка инструмента",
+          "issues": []
+        },
+        {
+          "code": "shlang",
+          "name_ru": "шланг",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "шланг",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "no": 259,
+      "name_ru": "Фонари и освещение для стройки",
+      "group_ru": "Строительный инвентарь Средства защиты и инвентарь",
+      "category": {
+        "id": 316,
+        "slug": "construction-lights-lighting",
+        "path_ru": "Строительный инвентарь > Фонари и освещение для стройки",
+        "name_kk": "Құрылысқа арналған шамдар және жарықтандыру"
+      },
+      "category_status": "existing",
+      "parent_category_id": null,
+      "units_pdf": [
+        "шт."
+      ],
+      "units": [
+        "piece"
+      ],
+      "units_not_supported": [],
+      "attributes": [
+        {
+          "code": "tip",
+          "name_ru": "тип",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": true,
+          "variant_axis": false,
+          "source": "тип",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "svetovoy_potok_lm",
+          "name_ru": "световой поток",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "лм",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "световой поток, лм",
+          "issues": []
+        },
+        {
+          "code": "pitanie",
+          "name_ru": "питание",
+          "name_kk": null,
+          "required": true,
+          "type": "enum",
+          "unit": null,
+          "filter": "primary",
+          "search": false,
+          "variant_axis": false,
+          "source": "питание",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "moshchnost_vt",
+          "name_ru": "мощность",
+          "name_kk": null,
+          "required": true,
+          "type": "number",
+          "unit": "Вт",
+          "filter": "primary",
+          "search": false,
+          "variant_axis": true,
+          "source": "мощность, Вт",
+          "issues": []
+        },
+        {
+          "code": "tsvetovaya_temperatura_k",
+          "name_ru": "цветовая температура",
+          "name_kk": null,
+          "required": false,
+          "type": "number",
+          "unit": "К",
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": true,
+          "source": "цветовая температура, К",
+          "issues": []
+        },
+        {
+          "code": "ip",
+          "name_ru": "IP",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "IP",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "kreplenie",
+          "name_ru": "крепление",
+          "name_kk": null,
+          "required": false,
+          "type": "enum",
+          "unit": null,
+          "filter": "secondary",
+          "search": false,
+          "variant_axis": false,
+          "source": "крепление",
+          "issues": [
+            "options_missing"
+          ]
+        },
+        {
+          "code": "vremya_raboty_po_pasportu",
+          "name_ru": "время работы по паспорту",
+          "name_kk": null,
+          "required": false,
+          "type": "text",
+          "unit": null,
+          "filter": "no",
+          "search": false,
+          "variant_axis": false,
+          "source": "время работы по паспорту",
+          "issues": [
+            "document_value"
+          ]
+        }
+      ]
+    }
+  ]
+}

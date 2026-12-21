@@ -1483,6 +1483,7 @@ export const ru: Dictionary = {
         "company.deleted": "Компания удалена",
         "company.restored": "Компания восстановлена",
         "references.loaded": "Загрузка справочников",
+        "catalog.templates_imported": "Импорт шаблонов характеристик",
         "verification.request_created": "Заявка на проверку создана",
         "verification.request_submitted": "Заявка отправлена на проверку",
         "verification.request_approved": "Компания подтверждена",

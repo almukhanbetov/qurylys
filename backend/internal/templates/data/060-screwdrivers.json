@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "screwdrivers",
+  "pdf_no": 60,
+  "status": "draft",
+  "name_kk": "Сомын бұрағыштар",
+  "name_ru": "Шуруповёрты",
+  "categories": ["screwdrivers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "power_source", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "primary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "составное поле PDF разделено: напряжение — у аккумуляторных"},
+    {"attribute": "power_w", "required": true, "filter": "primary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "составное поле PDF разделено: мощность — у сетевых"},
+    {"attribute": "torque_nm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "крутящий момент, Н·м"},
+    {"attribute": "chuck_type", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "тип патрона", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "battery_capacity_ah", "required": false, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "ёмкость АКБ, А·ч", "proposal": "показывать только у аккумуляторных"},
+    {"attribute": "no_load_speed_rpm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "обороты", "proposal": "единица об/мин предложена"},
+    {"attribute": "chuck_diameter_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "диаметр патрона", "proposal": "единица мм предложена"},
+    {"attribute": "motor_type", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "двигатель", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

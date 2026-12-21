@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "ceramic-tiles",
+  "pdf_no": 170,
+  "status": "draft",
+  "name_kk": "Керамикалық тақташалар",
+  "name_ru": "Керамическая плитка",
+  "categories": ["ceramic-tiles"],
+  "units": ["m2", "pack", "piece"],
+  "attributes": [
+    {"attribute": "tile_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип плитки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "размеры разделены на два числа"},
+    {"attribute": "width_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "размеры разделены на два числа"},
+    {"attribute": "thickness_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
+    {"attribute": "tile_purpose", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tile_surface", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "поверхность", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rectified", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "ректификация"},
+    {"attribute": "pack_area_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "площадь упаковки", "proposal": "единица м² предложена"},
+    {"attribute": "slip_resistance", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "скольжение по паспорту"}
+  ]
+}
