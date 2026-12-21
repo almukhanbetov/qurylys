@@ -17,12 +17,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/pressly/goose/v3"
-
 	"github.com/qurylys/qurylys/backend/internal/config"
 	"github.com/qurylys/qurylys/backend/internal/delivery"
 	"github.com/qurylys/qurylys/backend/internal/validate"
-	"github.com/qurylys/qurylys/backend/migrations"
 )
 
 const pass = "correct horse battery"
@@ -639,19 +636,7 @@ func TestProductionModeWithoutProvider(t *testing.T) {
 // Upgrading an existing database keeps its companies, products and offers.
 func TestMigrationKeepsData(t *testing.T) {
 	requireDB(t)
-	ctx := context.Background()
-	count := func() (s string) {
-		must(testDB.QueryRow(`SELECT (SELECT md5(string_agg(concat(id, slug, name, city, status), '|' ORDER BY id)) FROM companies WHERE is_demo)
-			|| (SELECT md5(string_agg(o::text, '|' ORDER BY id)) FROM offers o) || (SELECT md5(string_agg((to_jsonb(p) - '{version,brand_id,blocked_at,block_reason,blocked_by}'::text[])::text, '|' ORDER BY id)) FROM products p)`).Scan(&s))
-		return s
-	}
-	before := count()
-	goose.SetBaseFS(migrations.FS)
-	must(goose.DownToContext(ctx, testDB, ".", 5))
-	must(goose.UpContext(ctx, testDB, "."))
-	if count() != before {
-		t.Fatal("catalogue data changed")
-	}
+	migrationKeepsData(t, 5, map[string]string{"companies": "id", "categories": "id", "products": "id", "offers": "id"})
 }
 
 // emailOnly behaves like the SMTP sender: email works, phone does not.

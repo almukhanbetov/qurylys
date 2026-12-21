@@ -5,12 +5,14 @@ package router
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"image"
 	"image/png"
 	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"strings"
 	"sync"
 	"testing"
@@ -525,24 +527,88 @@ func TestVerificationDatabaseGuards(t *testing.T) {
 	}
 }
 
+// tableRows reads every row of the tables as column → value, by table and key.
+func tableRows(t *testing.T, tables map[string]string) map[string]map[string]any {
+	t.Helper()
+	out := map[string]map[string]any{}
+	for table, key := range tables {
+		rows, err := testDB.Query(fmt.Sprintf(`SELECT concat_ws('/', %s), to_jsonb(x)::text FROM %s x`, key, table))
+		must(err)
+		for rows.Next() {
+			var id, raw string
+			must(rows.Scan(&id, &raw))
+			row := map[string]any{}
+			dec := json.NewDecoder(strings.NewReader(raw))
+			dec.UseNumber() // amounts and identifiers are compared exactly
+			must(dec.Decode(&row))
+			out[table+" "+id] = row
+		}
+		must(rows.Err())
+		must(rows.Close())
+	}
+	return out
+}
+
+// sameRows compares every row in all columns of `old`, the state at the lower
+// version, and names each difference without the values.
+func sameRows(t *testing.T, step string, old, got map[string]map[string]any) {
+	t.Helper()
+	for key, row := range old {
+		other, ok := got[key]
+		if !ok {
+			t.Errorf("%s: %s is missing", step, key)
+			continue
+		}
+		for column, v := range row {
+			if w, ok := other[column]; !ok || !reflect.DeepEqual(v, w) {
+				t.Errorf("%s: %s: data changed in %s", step, key, column)
+			}
+		}
+	}
+	for key := range got {
+		if _, ok := old[key]; !ok {
+			t.Errorf("%s: %s appeared", step, key)
+		}
+	}
+}
+
+// migrationKeepsData goes down to the version and up again. Every column that
+// exists there is compared before going down, there and after going up.
+// products.catalog_seq and catalog_no are not among them below 00009, which
+// creates them: going down drops the numbers, going up gives new ones in the
+// physical order of the rows, and any UPDATE changes that order. Above 00009
+// TestOffersMigration compares them.
+func migrationKeepsData(t *testing.T, version int64, tables map[string]string) {
+	t.Helper()
+	// The first card moves behind the others, as after any edit: the check must
+	// not depend on the physical order.
+	_, err := testDB.Exec(`UPDATE products SET name_ru = name_ru WHERE id = (SELECT min(id) FROM products)`)
+	must(err)
+	before := tableRows(t, tables)
+	goose.SetBaseFS(migrations.FS)
+	must(goose.DownToContext(context.Background(), testDB, ".", version))
+	old := tableRows(t, tables)
+	must(goose.UpContext(context.Background(), testDB, "."))
+	if len(old) == 0 {
+		t.Fatal("nothing to compare")
+	}
+	sameRows(t, "down", old, before)
+	sameRows(t, "up", old, tableRows(t, tables))
+	// The new numbers: every card has its own, in the catalogue format.
+	var cards, numbers int
+	must(testDB.QueryRow(`SELECT count(*), count(DISTINCT catalog_no) FILTER (WHERE catalog_no ~ '^QB[0-9]{7,}$') FROM products`).Scan(&cards, &numbers))
+	if cards == 0 || numbers != cards {
+		t.Errorf("catalogue numbers: %d for %d cards", numbers, cards)
+	}
+}
+
 // Upgrading from stage 1 keeps users, memberships and catalogue data.
 func TestVerificationMigrationKeepsData(t *testing.T) {
 	requireDB(t)
 	owner, _ := registered(t)
 	owner.createCompany()
-	sum := func() (s string) {
-		must(testDB.QueryRow(`SELECT (SELECT md5(string_agg(concat_ws('|', id, slug, name, bin, city, legal_address, status), ',' ORDER BY id)) FROM companies)
-			|| (SELECT md5(string_agg(u::text, ',' ORDER BY id)) FROM users u) || (SELECT md5(string_agg(m::text, ',' ORDER BY company_id, user_id)) FROM company_members m)
-			|| (SELECT md5(string_agg(o::text, ',' ORDER BY id)) FROM offers o) || (SELECT md5(string_agg((to_jsonb(p) - '{version,brand_id,blocked_at,block_reason,blocked_by}'::text[])::text, ',' ORDER BY id)) FROM products p)`).Scan(&s))
-		return s
-	}
-	before := sum()
-	goose.SetBaseFS(migrations.FS)
-	must(goose.DownToContext(context.Background(), testDB, ".", 7))
-	must(goose.UpContext(context.Background(), testDB, "."))
-	if sum() != before {
-		t.Fatal("data changed")
-	}
+	migrationKeepsData(t, 7, map[string]string{"users": "id", "companies": "id", "company_members": "company_id, user_id",
+		"categories": "id", "products": "id", "offers": "id"})
 	var v verDTO
 	owner.do("GET", ver(*owner.me().ActiveCompanyID), nil, 200, "", &v)
 	if v.Status != "none" {
