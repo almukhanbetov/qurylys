@@ -4,9 +4,9 @@
 #      16 and on 17 (gofmt, vet, build first), frontend lint/typecheck/unit,
 #      Flutter (if flutter/ changed against origin/main, or FLUTTER=1);
 #   2. a fresh stand (its Next.js production build is the frontend build check),
-#      the visual suite twice in a row, the SA functional flow;
-#   3. the migration rehearsal if backend/migrations changed;
-#   4. the report (scripts/report.sh).
+#      the migration rehearsal on its copy if backend/migrations changed, the
+#      visual suite twice in a row, the functional flows;
+#   3. the report (scripts/report.sh).
 # Nothing is skipped silently: a skipped part is in the report with the reason.
 source "$(dirname "$0")/lib.sh"
 
@@ -28,16 +28,17 @@ wait $fe || code=1
 [[ -n $fl ]] && { wait $fl || code=1; }
 
 if "$SCRIPTS_DIR/stand.sh" up --fresh; then
+  # The rehearsal copies the stand as built: after the flow its data uses the
+  # newest migration and a rollback is refused by design.
+  if changed '^backend/migrations/'; then
+    "$SCRIPTS_DIR/migrations.sh" || code=1
+  else
+    skip migrations "backend/migrations not changed"
+  fi
   "$SCRIPTS_DIR/visual.sh" run --times 2 || code=1
   "$SCRIPTS_DIR/flow.sh" || code=1
 else
   code=1
-fi
-
-if changed '^backend/migrations/'; then
-  "$SCRIPTS_DIR/migrations.sh" || code=1
-else
-  skip migrations "backend/migrations not changed"
 fi
 
 "$SCRIPTS_DIR/report.sh" >/dev/null

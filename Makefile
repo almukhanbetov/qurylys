@@ -85,7 +85,8 @@ check: check-backend check-frontend test ## Everything above
 # check-all once on the final commit. Results, logs, screenshots and reports go
 # to .work/ (not in git); `make report` summarises them.
 .PHONY: check-fast check-all test-backend test-frontend test-flutter test-sa test-visual visual-compare \
-	test-flow test-migrations stand-up stand-down stand-status pg-up pg-down shots report clean-work
+	test-flow test-migrations stand-up stand-down stand-status pg-up pg-down shots report clean-work \
+	acceptance-up acceptance-templates stand-apk
 PG ?= 17
 check-fast: ## Fast level: only what changed against origin/main (Go, frontend, Flutter)
 	scripts/check-fast.sh
@@ -117,6 +118,15 @@ test-flow: ## SA functional flow on the stand (changes the stand data)
 
 test-migrations: ## New migrations on copies of the stand DB: up, down to origin/main, up; data compared
 	scripts/migrations.sh
+
+acceptance-up: ## Acceptance stand: visual stand from scratch plus accounts, references and templates (marks it dirty)
+	scripts/acceptance.sh up
+
+acceptance-templates: ## Acceptance stand: load the current template JSON (draft included) and the new categories again
+	scripts/acceptance.sh refresh-templates
+
+stand-apk: ## Android test app "QURYLYS Стенд" for the stand (PORT=8193) into flutter/release/stand/
+	scripts/stand-apk.sh $(or $(PORT),8193)
 
 stand-up: ## Start the visual stand (FRESH=1: rebuild its database)
 	scripts/stand.sh up $(if $(FRESH),--fresh)

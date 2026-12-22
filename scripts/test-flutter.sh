@@ -5,11 +5,11 @@
 #
 #   scripts/test-flutter.sh [--analyze-only]
 #
-# FLUTTER: the flutter command (the snap one sometimes exits 255 without
+# FLUTTER_BIN: the flutter command (the snap one sometimes exits 255 without
 # output; then use ~/snap/flutter/common/flutter/bin/flutter).
 source "$(dirname "$0")/lib.sh"
 
-FLUTTER=${FLUTTER:-flutter}
+FLUTTER=${FLUTTER_BIN:-flutter} # not FLUTTER: check-all uses FLUTTER=1 as a switch
 if [[ $FLUTTER == flutter && -x $HOME/snap/flutter/common/flutter/bin/flutter ]]; then
   FLUTTER=$HOME/snap/flutter/common/flutter/bin/flutter
 fi
@@ -23,7 +23,9 @@ fi
 code=0
 step flutter-deps none bash -c "cd flutter && '$FLUTTER' pub get --enforce-lockfile" || exit 1
 step flutter-format none bash -c "cd flutter && '$DART' format --output=none --set-exit-if-changed lib test" || code=1
-step flutter-l10n none bash -c "cd flutter && '$FLUTTER' gen-l10n && git diff --exit-code -- lib/l10n" || code=1
+# Generated files must match the ARB files: compared before and after, so an
+# uncommitted change of a branch is checked as well as a committed one.
+step flutter-l10n none bash -c "cd flutter && before=\$(md5sum lib/l10n/*) && '$FLUTTER' gen-l10n && diff <(echo \"\$before\") <(md5sum lib/l10n/*)" || code=1
 step flutter-analyze none bash -c "cd flutter && '$FLUTTER' analyze" || code=1
 step flutter-test flutter bash -c "cd flutter && '$FLUTTER' test --exclude-tags integration" || code=1
 exit $code
