@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "formwork-ties-accessories",
+  "pdf_no": 308,
+  "status": "draft",
+  "name_kk": "Қалып құлыптары, тартқыштары және бекіткіштері",
+  "name_ru": "Замки, стяжки и крепления опалубки",
+  "categories": ["formwork-ties-accessories"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "formwork_ties_accessories_tip_detali", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип детали", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "diametr_ili_shirina_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "formwork_ties_accessories_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"},
+    {"attribute": "nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "нагрузка по паспорту"},
+    {"attribute": "formwork_ties_accessories_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplektnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектность"}
+  ]
+}

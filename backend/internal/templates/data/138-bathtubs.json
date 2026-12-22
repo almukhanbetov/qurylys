@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "bathtubs",
+  "pdf_no": 138,
+  "status": "draft",
+  "name_kk": "Ванналар",
+  "name_ru": "Ванны",
+  "categories": ["bathtubs"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "bathtubs_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина, ширина, высота, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина, ширина, высота, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина, ширина, высота, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "bathtubs_forma", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "форма", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_l", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "объём, л"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raspolozhenie_sliva", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "расположение слива"},
+    {"attribute": "karkas", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "каркас"}
+  ]
+}

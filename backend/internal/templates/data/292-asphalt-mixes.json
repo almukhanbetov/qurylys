@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "asphalt-mixes",
+  "pdf_no": 292,
+  "status": "draft",
+  "name_kk": "Асфальт және асфальт қоспалары",
+  "name_ru": "Асфальт и асфальтобетонные смеси",
+  "categories": ["asphalt-mixes"],
+  "units": ["tonne", "kg"],
+  "gtin_optional": true,
+  "attributes": [
+    {"attribute": "asphalt_mixes_tip_smesi", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип смеси", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "fraction_min_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "фракция, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "fraction_max_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "фракция, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "asphalt_mixes_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "marka_po_pasportu", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "марка по паспорту"},
+    {"attribute": "temperaturnyy_rezhim_postavki_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "температурный режим поставки по паспорту"},
+    {"attribute": "svyazuyuschee", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "связующее"},
+    {"attribute": "asphalt_mixes_forma_postavki", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма поставки", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

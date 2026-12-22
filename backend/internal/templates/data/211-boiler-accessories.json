@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "boiler-accessories",
+  "pdf_no": 211,
+  "status": "draft",
+  "name_kk": "Қазандық бөлшектері",
+  "name_ru": "Комплектующие для котлов",
+  "categories": ["boiler-accessories"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "boiler_accessories_tip_detali", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип детали", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimye_modeli", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимые модели"},
+    {"attribute": "funktsionalnoe_naznachenie", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "функциональное назначение"},
+    {"attribute": "razmery", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "размеры", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "elektricheskie_parametry", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "электрические параметры"},
+    {"attribute": "boiler_accessories_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "artikul_originala", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "артикул оригинала"}
+  ]
+}

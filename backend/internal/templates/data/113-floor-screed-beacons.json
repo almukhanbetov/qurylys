@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "floor-screed-beacons",
+  "pdf_no": 113,
+  "status": "draft",
+  "name_kk": "Еденге арналған маяктар",
+  "name_ru": "Маяки для пола",
+  "categories": ["floor-screed-beacons"],
+  "units": ["piece", "m"],
+  "attributes": [
+    {"attribute": "vysota_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "высота, мм"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "floor_screed_beacons_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "floor_screed_beacons_regulirovka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dopustimaya_tolschina_styazhki", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "допустимая толщина стяжки"},
+    {"attribute": "floor_screed_beacons_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

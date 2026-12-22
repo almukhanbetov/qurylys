@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "sanding-discs-belts",
+  "pdf_no": 5,
+  "status": "draft",
+  "name_kk": "Тегістеу дискілері мен таспалары",
+  "name_ru": "Шлифовальные диски и ленты",
+  "categories": ["sanding-discs-belts"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "sanding_discs_belts_tip_izdeliya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип изделия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "zernistost", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "зернистость", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "sanding_discs_belts_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sanding_discs_belts_tip_krepleniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип крепления", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sanding_discs_belts_material_abraziva", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал абразива", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "otverstiya_pyleotvoda", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "отверстия пылеотвода"}
+  ]
+}

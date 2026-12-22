@@ -46,7 +46,10 @@ type Input struct {
 	PackSize  string `json:"pack_size"`
 	// PackKind names the pack (coil, bucket…) out of Card.Packages; "" for none,
 	// absent in an update (older clients): unchanged.
-	PackKind       *string `json:"pack_kind"`
+	PackKind *string `json:"pack_kind"`
+	// PackGTIN is the barcode of the supplier's pack, not of the product; "" for
+	// none, absent in an update (older clients): unchanged.
+	PackGTIN       *string `json:"pack_gtin"`
 	Stock          string  `json:"stock_quantity"`
 	City           string  `json:"city"`
 	Retail         Level   `json:"retail"`
@@ -83,6 +86,7 @@ type Offer struct {
 	VAT            string     `json:"vat_status"`
 	PackSize       string     `json:"pack_size"`
 	PackKind       string     `json:"pack_kind"`
+	PackGTIN       string     `json:"pack_gtin"`
 	Stock          string     `json:"stock_quantity"`
 	City           string     `json:"city"`
 	Retail         LevelView  `json:"retail"`

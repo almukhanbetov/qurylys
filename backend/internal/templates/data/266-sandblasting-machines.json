@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "sandblasting-machines",
+  "pdf_no": 266,
+  "status": "draft",
+  "name_kk": "Құммен тазалау аппараттары",
+  "name_ru": "Пескоструйные аппараты",
+  "categories": ["sandblasting-machines"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "sandblasting_machines_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rabochee_davlenie_bar", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочее давление, бар"},
+    {"attribute": "obem_baka_ili_kamery_l", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "объём бака/камеры"},
+    {"attribute": "proizvoditelnost_m2_ch", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "производительность", "proposal": "единица предложена"},
+    {"attribute": "raskhod_vozdukha_l_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход воздуха", "proposal": "единица предложена"},
+    {"attribute": "diametr_sopla_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "диаметр сопла", "proposal": "единица предложена"},
+    {"attribute": "sovmestimyy_abraziv", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимый абразив"}
+  ]
+}

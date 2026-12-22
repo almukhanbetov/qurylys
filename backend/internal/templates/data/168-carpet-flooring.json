@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "carpet-flooring",
+  "pdf_no": 168,
+  "status": "draft",
+  "name_kk": "Кілем жабындары",
+  "name_ru": "Ковровые покрытия",
+  "categories": ["carpet-flooring"],
+  "units": ["m2", "roll"],
+  "attributes": [
+    {"attribute": "carpet_flooring_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина, м"},
+    {"attribute": "vysota_vorsa_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "высота ворса, мм"},
+    {"attribute": "carpet_flooring_tip_pokrytiya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип покрытия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "carpet_flooring_osnova", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "plotnost_vorsa_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "плотность ворса", "proposal": "единица предложена"},
+    {"attribute": "klass_primeneniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "класс эксплуатации", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

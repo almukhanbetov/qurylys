@@ -3,40 +3,52 @@
 import { useState } from "react";
 import { api, ApiError, catalogRequestApi } from "@/lib/api";
 import { problems } from "@/lib/characteristics";
+import { detailsText, parseDetails, type DetailsText } from "@/lib/details";
 import { useI18n } from "@/lib/i18n/client";
 import { format } from "@/lib/i18n";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import { useSubmit } from "@/hooks/useSubmit";
-import { GTIN_SOURCE_KINDS, type AllowedBrand, type CatalogRequestFields, type GtinSourceKind } from "@/types/api";
+import { GTIN_SOURCE_KINDS, type AllowedBrand, type CatalogRequestFields, type CatalogRequestInput, type GtinSourceKind, type SellerOfferInput } from "@/types/api";
 import { Button } from "@/components/ui/Button";
 import { Alert, Field } from "@/components/ui/Field";
 import { QueryState } from "@/features/account/QueryState";
-import { AttributeFields, CategorySelect, GtinChoice, UnitSelect } from "@/features/product-form/ProductFields";
+import { GtinChoice } from "@/features/product-form/ProductFields";
+import { ProductSections } from "@/features/product-form/ProductSections";
 import { useProductForm } from "@/features/product-form/useProductForm";
+import { emptyOffer, OfferFields, offerInput, offerText } from "@/features/seller-offers/OfferForm";
 import { controlClass } from "./parts";
 
 export const emptyFields: CatalogRequestFields = {
   category_id: null, name_kk: "", name_ru: "", brand: "", brand_id: null, unit: "", description_kk: "", description_ru: "",
   gtin: null, gtin_source_kind: null, gtin_source: "", no_gtin_reason: "", characteristics: {},
+  details: parseDetails(detailsText()).value, image_ids: [],
 };
+
+type FormFields = Omit<CatalogRequestFields, "details"> & { details: DetailsText };
 
 /** Saves a draft; "submit" saves and then sends it to a moderator. */
 export function RequestForm({
   companyId,
   initial,
+  initialOffer,
   onSave,
   onSubmit,
 }: {
   companyId: number;
   initial: CatalogRequestFields;
-  onSave: (f: CatalogRequestFields) => Promise<void>;
-  onSubmit: (f: CatalogRequestFields) => Promise<void>;
+  /** The offer drafted with the request before. */
+  initialOffer: SellerOfferInput | null;
+  onSave: (f: CatalogRequestInput) => Promise<void>;
+  onSubmit: (f: CatalogRequestInput) => Promise<void>;
 }) {
   const { t } = useI18n();
   const c = t.catalogRequests;
   const tree = useApiQuery("category-tree", (signal) => api.categoryTree(signal));
   const { pending, error, fields, run } = useSubmit();
-  const [f, setF] = useState(initial);
+  const [f, setF] = useState<FormFields>(() => ({ ...initial, details: detailsText(initial.details) }));
+  const [withOffer, setWithOffer] = useState(initialOffer !== null);
+  const [offer, setOffer] = useState(() => offerText(initialOffer ?? emptyOffer));
+  const [uploading, setUploading] = useState(false);
   const [saved, setSaved] = useState(false);
   const [noGtin, setNoGtin] = useState(initial.no_gtin_reason !== "");
   const [checked, setChecked] = useState(false);
@@ -44,13 +56,20 @@ export function RequestForm({
   const wrong = problems(form.template, f.characteristics);
   const withoutGtin = noGtin && !!form.template?.gtin_optional;
   // What the category allows; the state keeps the rest in case it is chosen again.
-  const input = (): CatalogRequestFields => ({
-    ...f,
-    unit: form.unit,
-    characteristics: form.values,
-    ...(withoutGtin ? { gtin: null, gtin_source_kind: null, gtin_source: "" } : { no_gtin_reason: "" }),
-  });
-  const set = (patch: Partial<CatalogRequestFields>) => {
+  const packages = form.template?.packages ?? [];
+  const input = (): CatalogRequestInput => {
+    const details = parseDetails(f.details);
+    if (details.wrong) throw new ApiError(400, `invalid_${details.wrong}`, "");
+    return {
+      ...f,
+      details: details.value,
+      offer: withOffer ? offerInput({ ...offer, packKind: offer.packKind && packages.includes(offer.packKind) ? offer.packKind : "" }) : null,
+      unit: form.unit,
+      characteristics: form.values,
+      ...(withoutGtin ? { gtin: null, gtin_source_kind: null, gtin_source: "" } : { no_gtin_reason: "" }),
+    };
+  };
+  const set = (patch: Partial<FormFields>) => {
     setSaved(false);
     setF((prev) => ({ ...prev, ...patch }));
   };
@@ -62,82 +81,76 @@ export function RequestForm({
           className="space-y-4"
           onSubmit={(e) => {
             e.preventDefault();
-            void run(() => onSave(input())).then(setSaved);
+            void run(async () => onSave(input())).then(setSaved);
           }}
         >
-          <fieldset disabled={pending} className="grid gap-4 sm:grid-cols-2">
-            <Field label={c.nameKk} name="name_kk" value={f.name_kk} maxLength={200} onChange={(e) => set({ name_kk: e.target.value })} />
-            <Field label={c.nameRu} name="name_ru" value={f.name_ru} maxLength={200} onChange={(e) => set({ name_ru: e.target.value })} />
-            <CategorySelect nodes={nodes} value={f.category_id} onChange={(category_id) => set({ category_id })} />
-            <UnitSelect form={form} onChange={(unit) => set({ unit })} />
-            <BrandSelect companyId={companyId} initial={initial} value={f} onChange={(brand_id, brand) => set({ brand_id, brand })} />
-            <section className="sm:col-span-2 border-t border-ink-100 pt-4">
-              <h2 className="mb-3 font-bold">{t.product.attributes}</h2>
-              <AttributeFields
-                form={form}
-                chosen={f.category_id !== null}
-                values={f.characteristics}
-                problems={{ ...fields, ...(checked ? wrong : {}) }}
-                onChange={(characteristics) => set({ characteristics })}
-              />
-            </section>
-            <section className="sm:col-span-2 border-t border-ink-100 pt-4">
-              <h2 className="mb-3 font-bold">GTIN</h2>
-              <GtinChoice
-                allowed={!!form.template?.gtin_optional}
-                none={noGtin}
-                reason={f.no_gtin_reason}
-                onNone={(v) => { setSaved(false); setNoGtin(v); }}
-                onReason={(no_gtin_reason) => set({ no_gtin_reason })}
-              >
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field
-                    label={c.gtin}
-                    hint={c.gtinHint}
-                    name="gtin"
-                    inputMode="numeric"
-                    value={f.gtin ?? ""}
-                    maxLength={20}
-                    onChange={(e) => set({ gtin: e.target.value || null })}
-                  />
-                  <label className="min-w-0 text-sm font-medium">
-                    {c.sourceKind}
-                    <select
-                      name="gtin_source_kind"
-                      value={f.gtin_source_kind ?? ""}
-                      onChange={(e) => set({ gtin_source_kind: (e.target.value || null) as GtinSourceKind | null })}
-                      className={controlClass}
-                    >
-                      <option value="">{c.choose}</option>
-                      {GTIN_SOURCE_KINDS.map((k) => (
-                        <option key={k} value={k}>{c.sources[k]}</option>
-                      ))}
-                    </select>
+          <fieldset disabled={pending}>
+            <ProductSections
+              value={f}
+              nodes={nodes}
+              form={form}
+              brandName={f.brand}
+              brand={<BrandSelect companyId={companyId} initial={initial} value={f} onChange={(brand_id, brand) => set({ brand_id, brand })} />}
+              gtin={(
+                  <GtinChoice
+                    allowed={!!form.template?.gtin_optional}
+                    none={noGtin}
+                    reason={f.no_gtin_reason}
+                    onNone={(v) => { setSaved(false); setNoGtin(v); }}
+                    onReason={(no_gtin_reason) => set({ no_gtin_reason })}
+                  >
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <Field
+                        label={c.gtin}
+                        hint={c.gtinHint}
+                        name="gtin"
+                        inputMode="numeric"
+                        value={f.gtin ?? ""}
+                        maxLength={20}
+                        onChange={(e) => set({ gtin: e.target.value || null })}
+                      />
+                      <label className="min-w-0 text-sm font-medium">
+                        {c.sourceKind}
+                        <select
+                          name="gtin_source_kind"
+                          value={f.gtin_source_kind ?? ""}
+                          onChange={(e) => set({ gtin_source_kind: (e.target.value || null) as GtinSourceKind | null })}
+                          className={controlClass}
+                        >
+                          <option value="">{c.choose}</option>
+                          {GTIN_SOURCE_KINDS.map((k) => (
+                            <option key={k} value={k}>{c.sources[k]}</option>
+                          ))}
+                        </select>
+                      </label>
+                      <Field label={c.source} name="gtin_source" value={f.gtin_source} maxLength={500} onChange={(e) => set({ gtin_source: e.target.value })} />
+                    </div>
+                  </GtinChoice>
+              )}
+              gtinText={withoutGtin ? f.no_gtin_reason : f.gtin ?? ""}
+              problems={{ ...fields, ...(checked ? wrong : {}) }}
+              offer={(
+                <div className="space-y-4">
+                  <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
+                    <input type="checkbox" name="with_offer" checked={withOffer} onChange={(e) => { setSaved(false); setWithOffer(e.target.checked); }} className="h-5 w-5 accent-brand-700" />
+                    {t.productForm.offerNow}
                   </label>
-                  <Field label={c.source} name="gtin_source" value={f.gtin_source} maxLength={500} onChange={(e) => set({ gtin_source: e.target.value })} />
+                  <p className="text-sm text-ink-500">{withOffer ? t.productForm.offerNowText : t.productForm.offerLater}</p>
+                  {!withOffer ? null : form.unit ? (
+                    <OfferFields value={offer} unit={form.unit} kinds={packages} onChange={(v) => { setSaved(false); setOffer(v); }} />
+                  ) : <p className="text-sm text-ink-600">{t.productForm.offerUnit}</p>}
                 </div>
-              </GtinChoice>
-            </section>
-            {(["description_kk", "description_ru"] as const).map((k) => (
-              <label key={k} className="min-w-0 text-sm font-medium">
-                {k === "description_kk" ? c.descriptionKk : c.descriptionRu}
-                <textarea
-                  name={k}
-                  rows={4}
-                  maxLength={2000}
-                  value={f[k]}
-                  onChange={(e) => set({ [k]: e.target.value })}
-                  className={`${controlClass} py-2`}
-                />
-              </label>
-            ))}
+              )}
+              onChange={set}
+              onBusy={setUploading}
+            />
           </fieldset>
           {error ? <Alert>{error}</Alert> : checked && Object.keys(wrong).length > 0 ? <Alert>{t.errors.invalid_characteristics}</Alert> : null}
           {saved ? <Alert tone="success">{t.account.saved}</Alert> : null}
           <div className="flex flex-wrap gap-3">
             <Button
               type="button"
-              disabled={pending || !form.ready}
+              disabled={pending || uploading || !form.ready}
               onClick={() => {
                 setChecked(true);
                 if (Object.keys(wrong).length > 0) return;
@@ -150,7 +163,7 @@ export function RequestForm({
             >
               {c.submit}
             </Button>
-            <Button type="submit" variant="secondary" disabled={pending || !form.ready}>{c.saveDraft}</Button>
+            <Button type="submit" variant="secondary" disabled={pending || uploading || !form.ready}>{c.saveDraft}</Button>
           </div>
         </form>
       )}
@@ -171,7 +184,7 @@ function BrandSelect({
 }: {
   companyId: number;
   initial: CatalogRequestFields;
-  value: CatalogRequestFields;
+  value: Pick<CatalogRequestFields, "brand" | "brand_id">;
   onChange: (brandId: number | null, brand: string) => void;
 }) {
   const { t } = useI18n();

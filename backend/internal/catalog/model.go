@@ -3,10 +3,13 @@
 package catalog
 
 import (
+	"encoding/json"
 	"net/http"
 	"time"
 
+	"github.com/qurylys/qurylys/backend/internal/details"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/images"
 	"github.com/qurylys/qurylys/backend/internal/templates"
 )
 
@@ -52,9 +55,21 @@ type Fields struct {
 	SourceKind    *string `json:"gtin_source_kind"`
 	Source        string  `json:"gtin_source"`
 	// NoGTINReason instead of the GTIN, where the category allows it (T1).
-	NoGTINReason string `json:"no_gtin_reason"`
+	// Absent in an update without a GTIN (older clients): unchanged.
+	NoGTINReason *string `json:"no_gtin_reason"`
 	// Characteristics by the template of the category; absent in an update: unchanged.
 	Characteristics templates.Values `json:"characteristics"`
+	// Details and ImageIDs: absent in an update (older clients): unchanged.
+	Details  *details.Details `json:"details"`
+	ImageIDs images.IDs       `json:"image_ids"`
+}
+
+// Input is a request with the offer the supplier drafts together with it.
+type Input struct {
+	Fields
+	// Offer: absent — unchanged, null — removed, otherwise the body of
+	// POST /companies/:id/offers without product_id.
+	Offer json.RawMessage `json:"offer"`
 }
 
 type Request struct {
@@ -93,7 +108,11 @@ type Event struct {
 
 type CompanyRequest struct {
 	Request
-	Events []Event `json:"events"`
+	// Offer is seen by the company only: moderators must not see prices (S3).
+	Offer json.RawMessage `json:"offer"`
+	// OfferID: the company's offer of the approved card.
+	OfferID *int64  `json:"offer_id"`
+	Events  []Event `json:"events"`
 }
 
 type ListItem struct {

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "router-bits",
+  "pdf_no": 6,
+  "status": "draft",
+  "name_kk": "Фрезалар",
+  "name_ru": "Фрезы",
+  "categories": ["router-bits"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "router_bits_tip_frezy", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип фрезы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_rezhuschey_chasti_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр режущей части, мм"},
+    {"attribute": "khvostovik_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "хвостовик, мм"},
+    {"attribute": "router_bits_material_obrabotki", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал обработки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rabochaya_dlina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "рабочая длина, мм"},
+    {"attribute": "chislo_rezhuschikh_kromok", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число режущих кромок"},
+    {"attribute": "router_bits_profil", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "профиль", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

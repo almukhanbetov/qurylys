@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "concrete-repair-mixes",
+  "pdf_no": 78,
+  "status": "draft",
+  "name_kk": "Бетонды жөндеу қоспалары",
+  "name_ru": "Ремонтные смеси для бетона",
+  "categories": ["concrete-repair-mixes"],
+  "units": ["kg", "bag"],
+  "attributes": [
+    {"attribute": "concrete_repair_mixes_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_kg", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "масса, кг"},
+    {"attribute": "tolschina_sloya_ot_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина слоя, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tolschina_sloya_do_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина слоя, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "concrete_repair_mixes_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "prochnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "прочность", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "adgeziya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "адгезия"},
+    {"attribute": "concrete_repair_mixes_sposob_naneseniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "метод нанесения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vremya_skhvatyvaniya_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "время схватывания", "proposal": "единица предложена"}
+  ]
+}

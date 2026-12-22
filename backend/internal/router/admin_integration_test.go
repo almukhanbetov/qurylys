@@ -425,6 +425,12 @@ func TestApprovalLinksAnExistingBrand(t *testing.T) {
 	id := owner.newRequest(company, cardFields(t))
 	_, err := testDB.Exec(`UPDATE catalog_requests SET brand = ' одобрение   бренд ' WHERE id = $1`, id)
 	must(err)
+	// A branded product needs its manufacturer.
+	_, err = testDB.Exec(`UPDATE catalog_requests SET manufacturer = '' WHERE id = $1`, id)
+	must(err)
+	owner.do("POST", fmt.Sprintf("%s/%d/submit", cr(company), id), nil, 400, "invalid_manufacturer", nil)
+	_, err = testDB.Exec(`UPDATE catalog_requests SET manufacturer = 'ТЕСТ зауыты' WHERE id = $1`, id)
+	must(err)
 	owner.do("POST", fmt.Sprintf("%s/%d/submit", cr(company), id), nil, 204, "", nil)
 	moder := newModerator(t)
 	moder.confirm(id, 1, 204, "")
@@ -477,7 +483,7 @@ func TestCardAdministration(t *testing.T) {
 	mod := withPermission(t, auth.PermCatalogModerate)
 	cat := leafCategory()
 	gtin := newGTIN()
-	fields := m{"category_id": cat, "name_kk": "Шуруп 4,2×75", "name_ru": "Саморез 4,2×75", "description_kk": "", "description_ru": "",
+	fields := m{"category_id": cat, "name_kk": "Шуруп 4,2×75", "name_ru": "Саморез 4,2×75", "description_kk": "Сипаттама", "description_ru": "Описание", "image_ids": anyPhoto,
 		"brand_id": nil, "unit": "piece"}
 	mod.do("POST", "/admin/products", with(fields, "gtin", m{"gtin": gtin, "source_kind": "manufacturer", "source": ""}), 400, "invalid_gtin_source", nil)
 	mod.do("POST", "/admin/products", with(fields, "gtin", m{"gtin": "2000000000755", "source_kind": "manufacturer", "source": "ТЕСТ"}), 400, "invalid_gtin", nil)

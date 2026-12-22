@@ -10,6 +10,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../core/widgets/ui.dart';
+import '../../product_form/ui/detail_fields.dart';
 import '../data/catalog_models.dart';
 import '../data/catalog_repository.dart';
 
@@ -107,17 +108,7 @@ class _Body extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AspectRatio(
-                  aspectRatio: 16 / 10,
-                  child: Stack(
-                    children: [
-                      Positioned.fill(
-                        child: ProductImage(categorySlug: p.category.slug, iconSize: 72, radius: Radii.lg),
-                      ),
-                      if (p.isDemo) const Positioned(left: Space.sm, top: Space.sm, child: DemoBadge()),
-                    ],
-                  ),
-                ),
+                _Photos(product: p),
                 if (p.categoryPath.isNotEmpty) ...[
                   const SizedBox(height: Space.sm),
                   _Breadcrumbs(path: p.categoryPath),
@@ -210,7 +201,14 @@ class _Body extends ConsumerWidget {
                 SpecRow(label: l.unit, value: unit),
                 SpecRow(label: l.catalogNo, value: p.catalogNo),
                 SpecRow(label: l.gtin, value: p.gtin ?? l.gtinNotConfirmed),
-                for (final a in p.attributes) SpecRow(label: pick(loc, a.nameKk, a.nameRu), value: a.value),
+                for (final (label, value) in detailRows(
+                  l,
+                  p.details,
+                  p.country == null ? '' : pick(loc, p.country!.nameKk, p.country!.nameRu),
+                ))
+                  SpecRow(label: label, value: value),
+                for (final a in p.attributes)
+                  SpecRow(label: pick(loc, a.nameKk, a.nameRu), value: pick(loc, a.valueKk, a.valueRu)),
               ]),
             ),
           ),
@@ -232,6 +230,81 @@ class _Body extends ConsumerWidget {
 List<Widget> _divided(List<Widget> rows) => [
   for (var i = 0; i < rows.length; i++) ...[if (i > 0) const Divider(), rows[i]],
 ];
+
+/// The main photo and the others below it; a neutral area without photos.
+class _Photos extends StatefulWidget {
+  const _Photos({required this.product});
+
+  final ProductDetail product;
+
+  @override
+  State<_Photos> createState() => _PhotosState();
+}
+
+class _PhotosState extends State<_Photos> {
+  int _chosen = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = widget.product;
+    final ids = p.imageIds;
+    final i = _chosen < ids.length ? _chosen : 0;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AspectRatio(
+          aspectRatio: ids.isEmpty ? 16 / 10 : 4 / 3,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: Semantics(
+                  label: ids.isEmpty ? null : context.l.pfPhotoAlt(i + 1),
+                  image: ids.isNotEmpty,
+                  child: ProductImage(
+                    categorySlug: p.category.slug,
+                    iconSize: 72,
+                    radius: Radii.lg,
+                    imageId: ids.isEmpty ? null : ids[i],
+                    thumb: false,
+                  ),
+                ),
+              ),
+              if (p.isDemo) const Positioned(left: Space.sm, top: Space.sm, child: DemoBadge()),
+            ],
+          ),
+        ),
+        if (ids.length > 1)
+          Padding(
+            padding: const EdgeInsets.only(top: Space.sm),
+            child: Wrap(
+              spacing: Space.sm,
+              children: [
+                for (final (n, id) in ids.indexed)
+                  Semantics(
+                    button: true,
+                    selected: n == i,
+                    label: context.l.pfPhotoAlt(n + 1),
+                    child: InkWell(
+                      onTap: () => setState(() => _chosen = n),
+                      child: Container(
+                        width: 56,
+                        height: 56,
+                        padding: const EdgeInsets.all(2),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: n == i ? Brand.c700 : Surfaces.line, width: n == i ? 2 : 1),
+                          borderRadius: BorderRadius.circular(Radii.sm),
+                        ),
+                        child: ProductImage(imageId: id, iconSize: 22, radius: Radii.xs),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
 
 class _Breadcrumbs extends StatelessWidget {
   const _Breadcrumbs({required this.path});

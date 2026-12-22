@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "roll-roofing-materials",
+  "pdf_no": 269,
+  "status": "draft",
+  "name_kk": "Орамалы шатыр материалдары",
+  "name_ru": "Рулонная кровля",
+  "categories": ["roll-roofing-materials"],
+  "units": ["roll", "m2"],
+  "attributes": [
+    {"attribute": "roll_roofing_materials_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "roll_roofing_materials_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_rulona_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "ширина и длина рулона, м", "proposal": "поле PDF разделено"},
+    {"attribute": "dlina_rulona_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "ширина и длина рулона, м", "proposal": "поле PDF разделено"},
+    {"attribute": "tolschina_ili_massa", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "толщина/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "verkhnee_pokrytie", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "верхнее покрытие"},
+    {"attribute": "roll_roofing_materials_sposob_montazha", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "roll_roofing_materials_naznachenie_sloya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "назначение слоя", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

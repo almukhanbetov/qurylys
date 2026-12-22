@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "orbital-sanders",
+  "pdf_no": 42,
+  "status": "draft",
+  "name_kk": "Эксцентрлік тегістеуіштер",
+  "name_ru": "Эксцентриковые шлифмашины",
+  "categories": ["orbital-sanders"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "diametr_podoshvy_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр подошвы, мм"},
+    {"attribute": "khod_ekstsentrika_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "ход эксцентрика, мм"},
+    {"attribute": "power_source", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность/напряжение", "proposal": "поле PDF разделено; список значений предложен, в PDF его нет"},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "chastota_kolebaniy_kol_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "частота колебаний", "proposal": "единица предложена"},
+    {"attribute": "orbital_sanders_kreplenie_diska", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление диска", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "pyleotvod", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "пылеотвод"}
+  ]
+}

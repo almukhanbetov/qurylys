@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "screw-piles",
+  "pdf_no": 123,
+  "status": "draft",
+  "name_kk": "Бұрандалы қадалар",
+  "name_ru": "Винтовые сваи",
+  "categories": ["screw-piles"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "diametr_stvola_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр ствола, мм"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "tolschina_stenki_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина стенки, мм"},
+    {"attribute": "diametr_lopasti_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр лопасти, мм"},
+    {"attribute": "marka_stali", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "марка стали", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "screw_piles_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "screw_piles_tip_nakonechnika", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип наконечника", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "kharakteristiki_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "характеристики по паспорту"}
+  ]
+}

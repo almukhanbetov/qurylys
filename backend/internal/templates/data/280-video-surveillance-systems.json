@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "video-surveillance-systems",
+  "pdf_no": 280,
+  "status": "draft",
+  "name_kk": "Бейнебақылау жүйелері",
+  "name_ru": "Системы видеонаблюдения",
+  "categories": ["video-surveillance-systems"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "video_surveillance_systems_tip_komponenta", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип компонента", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razreshenie", "required": true, "filter": "none", "searchable": false, "variant": false, "show_if": {"attribute": "video_surveillance_systems_tip_komponenta", "in": ["kamera", "komplekt"]}, "source": "разрешение (камера)", "proposal": "условие показа предложено"},
+    {"attribute": "chislo_kanalov", "required": true, "filter": "primary", "searchable": false, "variant": false, "show_if": {"attribute": "video_surveillance_systems_tip_komponenta", "in": ["registrator", "komplekt"]}, "source": "число каналов (регистратор)", "proposal": "условие показа предложено"},
+    {"attribute": "video_surveillance_systems_tip_podklyucheniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип подключения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "video_surveillance_systems_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obektiv", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "объектив"},
+    {"attribute": "ip", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "IP", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "khranenie", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "хранение"},
+    {"attribute": "komplektnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектность"}
+  ]
+}

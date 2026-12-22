@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "tile-adhesives-grouts",
+  "pdf_no": 76,
+  "status": "draft",
+  "name_kk": "Тақташа желімдері және жіктік толтырғыштар",
+  "name_ru": "Плиточные клеи и затирки",
+  "categories": ["tile-adhesives-grouts"],
+  "units": ["kg", "bag"],
+  "packages": ["bucket"],
+  "attributes": [
+    {"attribute": "tile_adhesives_grouts_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (клей/затирка)"},
+    {"attribute": "tile_adhesives_grouts_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_kg", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "масса, кг"},
+    {"attribute": "tile_adhesives_grouts_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "klass_po_pasportu", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "класс по паспорту"},
+    {"attribute": "razmer_plitki_ili_shirina_shva", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "размер плитки или ширина шва", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raskhod_kg_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"}
+  ]
+}

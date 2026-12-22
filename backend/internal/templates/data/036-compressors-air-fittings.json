@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "compressors-air-fittings",
+  "pdf_no": 36,
+  "status": "draft",
+  "name_kk": "Компрессорлар және пневматикалық фитингтер",
+  "name_ru": "Компрессоры и пневмофитинги",
+  "categories": ["compressors-air-fittings"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "compressors_air_fittings_tip_izdeliya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип изделия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rabochee_davlenie_bar", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочее давление, бар"},
+    {"attribute": "proizvoditelnost_l_min", "required": true, "filter": "secondary", "searchable": false, "variant": false, "show_if": {"attribute": "compressors_air_fittings_tip_izdeliya", "in": ["kompressor"]}, "source": "производительность, л/мин (компрессор) или размер соединения (фитинг)", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "razmer_soedineniya", "required": true, "filter": "none", "searchable": false, "variant": false, "show_if": {"attribute": "compressors_air_fittings_tip_izdeliya", "in": ["fiting", "bystrosemnaya_mufta", "shlang", "resiver", "drugoe"]}, "source": "производительность, л/мин (компрессор) или размер соединения (фитинг)", "proposal": "фильтр по PDF снят: свободный текст; условие показа предложено; поле PDF разделено"},
+    {"attribute": "obem_resivera_l", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "объём ресивера, л"},
+    {"attribute": "compressors_air_fittings_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rezba", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "резьба"},
+    {"attribute": "compressors_air_fittings_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "compressors_air_fittings_soedinenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "соединение", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

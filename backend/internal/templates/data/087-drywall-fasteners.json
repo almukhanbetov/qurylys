@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "drywall-fasteners",
+  "pdf_no": 87,
+  "status": "draft",
+  "name_kk": "Аспалар және бекіткіштер",
+  "name_ru": "Подвесы и крепления для гипсокартона",
+  "categories": ["drywall-fasteners"],
+  "units": ["piece", "pack"],
+  "attributes": [
+    {"attribute": "drywall_fasteners_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "drywall_fasteners_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина", "proposal": "единица предложена"},
+    {"attribute": "drywall_fasteners_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimyy_profil", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимый профиль"},
+    {"attribute": "nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "нагрузка по паспорту"}
+  ]
+}

@@ -9,8 +9,8 @@ import '../../../core/widgets/common.dart';
 import '../../../core/widgets/ui.dart';
 import '../data/catalog_models.dart';
 
-/// Product tile of the two-column grid: image area (a neutral placeholder,
-/// the API has no photos), name, catalogue article, the lowest real retail
+/// Product tile of the two-column grid: the main photo (or a neutral
+/// placeholder), name, catalogue article, the lowest real retail
 /// price per unit and the number of offers; a demo price only apart. Nothing is shown that the API does not
 /// return: no ratings, discounts or "buy" buttons.
 class ProductCard extends StatelessWidget {
@@ -94,7 +94,9 @@ class ProductCard extends StatelessWidget {
                 final fixed = box.hasBoundedHeight;
                 final image = Stack(
                   children: [
-                    Positioned.fill(child: ProductImage(categorySlug: product.category.slug)),
+                    Positioned.fill(
+                      child: ProductImage(categorySlug: product.category.slug, imageId: product.imageId),
+                    ),
                     if (product.isDemo) const Positioned(left: 6, top: 6, child: DemoBadge()),
                   ],
                 );

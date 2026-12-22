@@ -11,9 +11,16 @@ import '../../../core/labels.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/state_views.dart';
+import '../../../core/widgets/ui.dart';
 import '../../account/data/session_controller.dart';
 import '../../account/ui/guards.dart';
 import '../../catalog/data/catalog_repository.dart';
+import '../../product_form/data/characteristics.dart';
+import '../../product_form/data/product_form_repository.dart';
+import '../../product_form/ui/characteristic_fields.dart';
+import '../../product_form/ui/detail_fields.dart';
+import '../../product_form/ui/photo_field.dart';
+import '../../seller_offers/ui/offer_fields.dart';
 import '../data/catalog_request_models.dart';
 import '../data/catalog_request_repository.dart';
 
@@ -80,6 +87,14 @@ class RequestDetailScreen extends ConsumerStatefulWidget {
 class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
   bool _busy = false;
 
+  String _countryName(BuildContext context, String? code) {
+    if (code == null) return '';
+    for (final c in ref.watch(countriesProvider).value ?? const []) {
+      if (c.code == code) return pick(context.locale, c.nameKk, c.nameRu);
+    }
+    return code;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -133,6 +148,35 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                     ),
                   ),
                 ],
+                if (r.offerId != null) ...[
+                  const SizedBox(height: Space.sm),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.sell_outlined, color: Brand.c700),
+                      title: Text(l.pfOpenOffer),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push('/account/offers/${r.offerId}'),
+                    ),
+                  ),
+                ] else if (r.offer != null) ...[
+                  const SizedBox(height: Space.lg),
+                  SoonNote(text: l.pfOfferKept),
+                ],
+                if (r.imageIds.isNotEmpty) ...[
+                  const SizedBox(height: Space.lg),
+                  Wrap(
+                    spacing: Space.sm,
+                    runSpacing: Space.sm,
+                    children: [
+                      for (final (i, id) in r.imageIds.indexed)
+                        Semantics(
+                          label: l.pfPhotoAlt(i + 1),
+                          image: true,
+                          child: SizedBox(width: 96, height: 96, child: ProductImage(imageId: id)),
+                        ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: Space.lg),
                 Panel(
                   child: Column(
@@ -143,6 +187,18 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                       InfoRow(label: l.nameRu, value: r.nameRu),
                       InfoRow(label: l.brand, value: r.brand),
                       InfoRow(label: l.unit, value: r.unit.isEmpty ? '' : unitLabel(l, r.unit)),
+                      for (final (label, value) in detailRows(
+                        l,
+                        r.details,
+                        _countryName(context, r.details.countryCode),
+                      ))
+                        InfoRow(label: label, value: value),
+                      for (final a in r.attributes)
+                        InfoRow(
+                          label: pick(context.locale, a.nameKk, a.nameRu),
+                          value: pick(context.locale, a.valueKk, a.valueRu),
+                        ),
+                      if (r.noGtinReason.isNotEmpty) InfoRow(label: l.pfNoGtinReason, value: r.noGtinReason),
                       InfoRow(
                         label: l.gtin,
                         value: '${r.gtin ?? '—'}${r.gtinConfirmed ? ' · ${l.gtinConfirmed}' : ''}',
@@ -246,14 +302,24 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
   int? _categoryId;
   String _unit = '';
   String? _sourceKind;
+  final _noGtinReason = TextEditingController();
+  bool _noGtin = false;
+  Map<String, String> _values = {};
+  final _details = DetailsEditor();
+  List<int> _images = [];
+  bool _uploading = false;
+  final _offer = OfferEditor();
+  bool _withOffer = false;
   bool _filled = false;
   bool _busy = false;
 
   @override
   void dispose() {
-    for (final c in [_nameKk, _nameRu, _descKk, _descRu, _gtin, _source]) {
+    for (final c in [_nameKk, _nameRu, _descKk, _descRu, _gtin, _source, _noGtinReason]) {
       c.dispose();
     }
+    _details.dispose();
+    _offer.dispose();
     super.dispose();
   }
 
@@ -272,23 +338,43 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
     _gtin.text = r.gtin ?? '';
     _sourceKind = r.gtinSourceKind;
     _source.text = r.gtinSource;
+    _noGtinReason.text = r.noGtinReason;
+    _noGtin = r.noGtinReason.isNotEmpty;
+    _values = {...r.characteristics};
+    _details.fill(r.details);
+    _images = r.imageIds;
+    if (r.offer != null) {
+      _withOffer = true;
+      _offer.fill(r.offer!);
+    }
   }
 
-  Future<void> _save() async {
+  /// The template of the chosen category; saving waits for it, otherwise the
+  /// characteristics would be lost.
+  AsyncValue<CategoryTemplate?> get _template =>
+      _categoryId == null ? const AsyncData(null) : ref.watch(categoryTemplateProvider(_categoryId!));
+
+  Future<void> _save(CategoryTemplate? template) async {
     final l = context.l;
     if (!_form.currentState!.validate()) return;
+    final noGtin = _noGtin && (template?.gtinOptional ?? false);
     final fields = CatalogRequestFields(
       categoryId: _categoryId,
       nameKk: _nameKk.text.trim(),
       nameRu: _nameRu.text.trim(),
       brand: _brand,
       brandId: _brandId,
-      unit: _unit,
+      unit: allowedUnit(template, _unit),
       descriptionKk: _descKk.text.trim(),
       descriptionRu: _descRu.text.trim(),
-      gtin: _gtin.text.trim().isEmpty ? null : _gtin.text.trim(),
-      gtinSourceKind: _sourceKind,
-      gtinSource: _source.text.trim(),
+      gtin: noGtin || _gtin.text.trim().isEmpty ? null : _gtin.text.trim(),
+      gtinSourceKind: noGtin ? null : _sourceKind,
+      gtinSource: noGtin ? '' : _source.text.trim(),
+      noGtinReason: noGtin ? _noGtinReason.text.trim() : '',
+      characteristics: applicable(template, _values),
+      details: _details.value(),
+      imageIds: _images,
+      offer: _withOffer ? _offer.input(packages: template?.packages ?? const []) : null,
     );
     setState(() => _busy = true);
     final repo = ref.read(catalogRequestRepositoryProvider);
@@ -408,6 +494,14 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
   Widget _body(BuildContext context) {
     final l = context.l;
     final tree = ref.watch(categoryTreeProvider);
+    final loaded = _template;
+    final template = loaded.value;
+    final unit = allowedUnit(template, _unit);
+    final choices = template?.units ?? units;
+    Widget heading(String text) => Padding(
+      padding: const EdgeInsets.only(top: Space.lg, bottom: Space.md),
+      child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+    );
     Widget text(TextEditingController c, String label, {int lines = 1, int max = 200, bool required = false}) =>
         Padding(
           padding: const EdgeInsets.only(bottom: Space.md),
@@ -438,9 +532,12 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
                   for (final n in root.walk())
                     DropdownMenuItem(
                       value: n.id,
+                      // Products belong to the last level only.
+                      enabled: n.children.isEmpty,
                       child: Text(
                         '${'  ' * n.depth}${pick(context.locale, n.nameKk, n.nameRu)}',
                         overflow: TextOverflow.ellipsis,
+                        style: n.children.isEmpty ? null : const TextStyle(color: Neutral.c500),
                       ),
                     ),
               ],
@@ -454,46 +551,110 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
             _ => const LinearProgressIndicator(),
           },
           const SizedBox(height: Space.md),
-          text(_nameKk, l.nameKk, required: true),
-          text(_nameRu, l.nameRu, required: true),
-          _brandField(context),
           DropdownButtonFormField<String>(
-            initialValue: _unit.isEmpty ? null : _unit,
+            // The list and the only possible unit depend on the category.
+            key: ValueKey('unit-${choices.join('-')}'),
+            initialValue: choices.contains(unit) ? unit : null,
             isExpanded: true,
             decoration: InputDecoration(labelText: l.unit),
-            items: [for (final u in units) DropdownMenuItem(value: u, child: Text(unitLabel(l, u)))],
+            items: [for (final u in choices) DropdownMenuItem(value: u, child: Text(unitLabel(l, u)))],
             onChanged: (v) => setState(() => _unit = v ?? ''),
           ),
-          const SizedBox(height: Space.md),
-          text(_descKk, l.descriptionKk, lines: 3, max: 4000),
-          text(_descRu, l.descriptionRu, lines: 3, max: 4000),
-          Padding(
-            padding: const EdgeInsets.only(bottom: Space.md),
-            child: TextFormField(
-              controller: _gtin,
-              keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(14)],
-              decoration: InputDecoration(labelText: l.gtin, helperText: l.gtinHelp),
-              validator: (v) {
-                final s = (v ?? '').trim();
-                return s.isEmpty || const {8, 12, 13, 14}.contains(s.length) ? null : l.gtinRule;
-              },
+          heading(l.pfSectionName),
+          text(_nameKk, l.nameKk, required: true),
+          text(_nameRu, l.nameRu, required: true),
+          heading(l.pfSectionBrand),
+          _brandField(context),
+          OriginFields(editor: _details, onCountry: (v) => setState(() => _details.countryCode = v)),
+          heading(l.pfSectionCharacteristics),
+          switch (loaded) {
+            AsyncData(value: final t?) => CharacteristicFields(
+              key: ValueKey('characteristics-$_categoryId'),
+              template: t,
+              values: _values,
+              showRequired: widget.id != null,
+              onChanged: (code, v) => setState(() => _values = {..._values, code: v}),
             ),
+            AsyncData() => Text(_categoryId == null ? l.pfChooseCategory : l.pfNoTemplate),
+            AsyncError(:final error) => ErrorView(
+              error: error,
+              compact: true,
+              onRetry: () => ref.invalidate(categoryTemplateProvider(_categoryId!)),
+            ),
+            _ => const LinearProgressIndicator(),
+          },
+          heading(l.pfSectionPhotos),
+          PhotoField(
+            initial: _images,
+            onChanged: (v) => setState(() => _images = v),
+            onBusy: (v) => setState(() => _uploading = v),
           ),
-          DropdownButtonFormField<String>(
-            initialValue: _sourceKind,
-            isExpanded: true,
-            decoration: InputDecoration(labelText: l.gtinSourceKind),
-            items: [
-              for (final k in const ['manufacturer', 'packaging', 'official_catalog'])
-                DropdownMenuItem(value: k, child: Text(gtinSourceLabel(l, k))),
-            ],
-            onChanged: (v) => setState(() => _sourceKind = v),
+          heading(l.pfSectionDescription),
+          text(_descKk, l.descriptionKk, lines: 3, max: 2000),
+          text(_descRu, l.descriptionRu, lines: 3, max: 2000),
+          heading(l.gtin),
+          if (template?.gtinOptional ?? false)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.pfWithoutGtin),
+              value: _noGtin,
+              onChanged: (v) => setState(() => _noGtin = v),
+            ),
+          if (_noGtin && (template?.gtinOptional ?? false)) ...[
+            text(_noGtinReason, l.pfNoGtinReason, lines: 2, max: 500, required: true),
+            Text(l.pfNoGtinHint, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Neutral.c600)),
+          ] else ...[
+            Padding(
+              padding: const EdgeInsets.only(bottom: Space.md),
+              child: TextFormField(
+                controller: _gtin,
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(14)],
+                decoration: InputDecoration(labelText: l.gtin, helperText: l.gtinHelp),
+                validator: (v) {
+                  final s = (v ?? '').trim();
+                  return s.isEmpty || const {8, 12, 13, 14}.contains(s.length) ? null : l.gtinRule;
+                },
+              ),
+            ),
+            DropdownButtonFormField<String>(
+              initialValue: _sourceKind,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: l.gtinSourceKind),
+              items: [
+                for (final k in const ['manufacturer', 'packaging', 'official_catalog'])
+                  DropdownMenuItem(value: k, child: Text(gtinSourceLabel(l, k))),
+              ],
+              onChanged: (v) => setState(() => _sourceKind = v),
+            ),
+            const SizedBox(height: Space.md),
+            text(_source, l.gtinSource, max: 500),
+          ],
+          heading(l.pfSectionSize),
+          SizeFields(editor: _details),
+          heading(l.pfSectionOffer),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.pfOfferNow),
+            subtitle: Text(_withOffer ? l.pfOfferNowText : l.pfOfferLater),
+            value: _withOffer,
+            onChanged: (v) => setState(() => _withOffer = v),
           ),
-          const SizedBox(height: Space.md),
-          text(_source, l.gtinSource, max: 500),
-          const SizedBox(height: Space.sm),
-          BusyButton(label: l.saveDraft, busy: _busy, onPressed: _save),
+          if (_withOffer && unit.isEmpty)
+            Text(l.pfOfferUnit)
+          else if (_withOffer)
+            OfferFields(
+              editor: _offer,
+              unit: unitLabel(l, unit),
+              packages: template?.packages ?? const [],
+              onChanged: () => setState(() {}),
+            ),
+          const SizedBox(height: Space.lg),
+          BusyButton(
+            label: l.saveDraft,
+            busy: _busy,
+            onPressed: _uploading || !loaded.hasValue ? null : () => _save(template),
+          ),
         ],
       ),
     );

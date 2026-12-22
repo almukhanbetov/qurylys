@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "tape-measures",
+  "pdf_no": 10,
+  "status": "draft",
+  "name_kk": "Өлшеу таспалары",
+  "name_ru": "Рулетки",
+  "categories": ["tape-measures"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "shirina_lenty_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина ленты, мм"},
+    {"attribute": "tape_measures_tip_korpusa", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип корпуса", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "klass_tochnosti", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "класс точности", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "magnitnyy_zatsep", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "магнитный зацеп"},
+    {"attribute": "fiksator", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "фиксатор"}
+  ]
+}

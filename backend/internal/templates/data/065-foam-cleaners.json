@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "foam-cleaners",
+  "pdf_no": 65,
+  "status": "draft",
+  "name_kk": "Көбік тазартқыштар",
+  "name_ru": "Очистители монтажной пены",
+  "categories": ["foam-cleaners"],
+  "units": ["piece"],
+  "packages": ["balloon"],
+  "attributes": [
+    {"attribute": "obem_ml", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "объём, мл"},
+    {"attribute": "foam_cleaners_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "foam_cleaners_tip_primeneniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип применения (пистолет/поверхность)"},
+    {"attribute": "sovmestimost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"},
+    {"attribute": "ogranicheniya_po_materialam", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "ограничения по материалам"},
+    {"attribute": "usloviya_khraneniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "условия хранения"}
+  ]
+}

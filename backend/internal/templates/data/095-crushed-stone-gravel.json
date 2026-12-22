@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "crushed-stone-gravel",
+  "pdf_no": 95,
+  "status": "draft",
+  "name_kk": "Қиыршық тас және малтатас",
+  "name_ru": "Щебень, гравий и отсев",
+  "categories": ["crushed-stone-gravel"],
+  "units": ["tonne", "m3", "bag"],
+  "gtin_optional": true,
+  "attributes": [
+    {"attribute": "crushed_stone_gravel_vid_materiala", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид материала", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "fraction_min_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "фракция, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "fraction_max_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "фракция, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "crushed_stone_gravel_poroda", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "порода", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "prochnost_po_drobimosti", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "прочность", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "frost_resistance", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "морозостойкость", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "leschadnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "лещадность"},
+    {"attribute": "nasypnaya_plotnost_kg_m3", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "насыпная плотность", "proposal": "единица предложена"}
+  ]
+}

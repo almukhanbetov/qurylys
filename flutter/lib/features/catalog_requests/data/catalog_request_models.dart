@@ -1,4 +1,7 @@
 import '../../../core/json.dart';
+import '../../catalog/data/catalog_models.dart';
+import '../../product_form/data/product_details.dart';
+import '../../seller_offers/data/seller_offer_models.dart' show SellerOfferInput;
 
 /// draft → in_review → needs_changes / approved / rejected.
 const editableRequestStatuses = {'draft', 'needs_changes'};
@@ -16,6 +19,11 @@ class CatalogRequestFields {
     required this.gtin,
     required this.gtinSourceKind,
     required this.gtinSource,
+    required this.noGtinReason,
+    required this.characteristics,
+    required this.details,
+    required this.imageIds,
+    required this.offer,
   });
 
   final int? categoryId;
@@ -37,6 +45,17 @@ class CatalogRequestFields {
   final String? gtinSourceKind;
   final String gtinSource;
 
+  /// Why the product has no GTIN, in categories that allow it.
+  final String noGtinReason;
+
+  /// Values of the category template by code.
+  final Map<String, String> characteristics;
+  final ProductDetails details;
+  final List<int> imageIds;
+
+  /// The offer drafted with the request; the moderator does not see it.
+  final SellerOfferInput? offer;
+
   Json toJson() => {
     'category_id': categoryId,
     'name_kk': nameKk,
@@ -49,6 +68,11 @@ class CatalogRequestFields {
     'gtin': gtin,
     'gtin_source_kind': gtinSourceKind,
     'gtin_source': gtinSource,
+    'no_gtin_reason': noGtinReason,
+    'characteristics': characteristics,
+    'details': details.toJson(),
+    'image_ids': imageIds,
+    'offer': offer?.toJson(),
   };
 }
 
@@ -77,6 +101,8 @@ class CatalogRequest extends CatalogRequestFields {
       gtinConfirmed = flag(j, 'gtin_confirmed'),
       comment = str(j, 'comment'),
       productId = intOrNull(j, 'product_id'),
+      offerId = intOrNull(j, 'offer_id'),
+      attributes = asJsonList(j['attributes']).map(ProductAttribute.fromJson).toList(),
       catalogNo = strOrNull(j, 'catalog_no'),
       updatedAt = date(j, 'updated_at')!,
       events = asJsonList(j['events']).map(CatalogEvent.fromJson).toList(),
@@ -92,6 +118,11 @@ class CatalogRequest extends CatalogRequestFields {
         gtin: strOrNull(j, 'gtin'),
         gtinSourceKind: strOrNull(j, 'gtin_source_kind'),
         gtinSource: str(j, 'gtin_source'),
+        noGtinReason: str(j, 'no_gtin_reason'),
+        characteristics: (j['characteristics'] as Map? ?? const {}).cast<String, String>(),
+        details: j['details'] == null ? const ProductDetails() : ProductDetails.fromJson(asJson(j['details'])),
+        imageIds: (j['image_ids'] as List? ?? const []).cast<int>(),
+        offer: j['offer'] == null ? null : SellerOfferInput.fromJson(asJson(j['offer'])),
       );
 
   final int id;
@@ -107,6 +138,12 @@ class CatalogRequest extends CatalogRequestFields {
   /// Set once approved: the card created from the request.
   final int? productId;
   final String? catalogNo;
+
+  /// The company's offer for the approved card.
+  final int? offerId;
+
+  /// The characteristics as people read them; only in the single-request response.
+  final List<ProductAttribute> attributes;
   final DateTime updatedAt;
 
   /// Only in the single-request response.

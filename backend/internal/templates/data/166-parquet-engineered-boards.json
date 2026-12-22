@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "parquet-engineered-boards",
+  "pdf_no": 166,
+  "status": "draft",
+  "name_kk": "Паркет және инженерлік тақтайлар",
+  "name_ru": "Паркет и инженерная доска",
+  "categories": ["parquet-engineered-boards"],
+  "units": ["m2", "pack"],
+  "attributes": [
+    {"attribute": "parquet_engineered_boards_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "parquet_engineered_boards_poroda", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "порода", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "thickness_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "parquet_engineered_boards_vid_pokrytiya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид покрытия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_verkhnego_sloya_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина верхнего слоя", "proposal": "единица предложена"},
+    {"attribute": "parquet_engineered_boards_sortirovka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "сортировка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "parquet_engineered_boards_tip_soedineniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип соединения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "pack_area_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "площадь упаковки", "proposal": "единица предложена"}
+  ]
+}

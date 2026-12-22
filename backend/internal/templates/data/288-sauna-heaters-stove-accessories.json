@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "sauna-heaters-stove-accessories",
+  "pdf_no": 288,
+  "status": "draft",
+  "name_kk": "Каменка және пештерге арналған жиынтықтаушылар",
+  "name_ru": "Каменки и комплектующие для печей",
+  "categories": ["sauna-heaters-stove-accessories"],
+  "units": ["piece", "kg", "set"],
+  "attributes": [
+    {"attribute": "sauna_heaters_stove_accessories_tip_izdeliya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип изделия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sauna_heaters_stove_accessories_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimaya_pech_ili_razmer", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимая печь или размер", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "massa_kamney_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса камней", "proposal": "единица предложена"},
+    {"attribute": "fraction_min_mm", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "фракция", "proposal": "поле PDF разделено"},
+    {"attribute": "fraction_max_mm", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "фракция", "proposal": "поле PDF разделено"},
+    {"attribute": "sauna_heaters_stove_accessories_sposob_montazha", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ монтажа", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

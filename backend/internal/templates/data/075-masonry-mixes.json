@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "masonry-mixes",
+  "pdf_no": 75,
+  "status": "draft",
+  "name_kk": "Қалау қоспалары және желімдер",
+  "name_ru": "Кладочные смеси и клеи",
+  "categories": ["masonry-mixes"],
+  "units": ["kg", "bag"],
+  "attributes": [
+    {"attribute": "masonry_mixes_tip_smesi", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип смеси", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "masonry_mixes_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_kg", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "масса, кг"},
+    {"attribute": "tolschina_shva_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина шва, мм"},
+    {"attribute": "prochnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "прочность", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "raskhod_kg_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "zhiznesposobnost_ch", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "жизнеспособность", "proposal": "единица предложена"},
+    {"attribute": "season", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "сезонность", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

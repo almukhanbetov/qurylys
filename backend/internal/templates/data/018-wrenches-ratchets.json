@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "wrenches-ratchets",
+  "pdf_no": 18,
+  "status": "draft",
+  "name_kk": "Кілттер және сартылдақ кілттер",
+  "name_ru": "Ключи и трещотки",
+  "categories": ["wrenches-ratchets"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "wrenches_ratchets_tip_klyucha", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип ключа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rabochiy_razmer_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочий размер, мм"},
+    {"attribute": "razmer_privoda", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "wrenches_ratchets_tip_klyucha", "in": ["tortsevoy", "treschotka", "dinamometricheskiy"]}, "source": "размер привода (если есть)", "proposal": "условие показа предложено; список значений предложен, в PDF его нет"},
+    {"attribute": "wrenches_ratchets_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_zubev_treschotki", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число зубьев трещотки"},
+    {"attribute": "dlina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина, мм"},
+    {"attribute": "komplektnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектность"}
+  ]
+}

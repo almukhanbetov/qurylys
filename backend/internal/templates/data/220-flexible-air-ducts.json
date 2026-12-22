@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "flexible-air-ducts",
+  "pdf_no": 220,
+  "status": "draft",
+  "name_kk": "Икемді ауа өткізгіштер",
+  "name_ru": "Гибкие воздуховоды",
+  "categories": ["flexible-air-ducts"],
+  "units": ["m", "roll"],
+  "attributes": [
+    {"attribute": "diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр, мм"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "flexible_air_ducts_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "teploizolyatsiya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "теплоизоляция"},
+    {"attribute": "temperatura_ot_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температурный диапазон", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "temperatura_do_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температурный диапазон", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "davlenie_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "давление по паспорту"}
+  ]
+}

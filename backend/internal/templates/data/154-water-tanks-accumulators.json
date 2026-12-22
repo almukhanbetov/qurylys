@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "water-tanks-accumulators",
+  "pdf_no": 154,
+  "status": "draft",
+  "name_kk": "Бактар және гидроаккумуляторлар",
+  "name_ru": "Баки и гидроаккумуляторы",
+  "categories": ["water-tanks-accumulators"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "water_tanks_accumulators_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_l", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "объём, л"},
+    {"attribute": "rabochee_davlenie_bar", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочее давление, бар"},
+    {"attribute": "water_tanks_accumulators_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "orientatsiya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "ориентация"},
+    {"attribute": "razmer_podklyucheniya", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "размер подключения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "water_tanks_accumulators_tip_membrany", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип мембраны", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

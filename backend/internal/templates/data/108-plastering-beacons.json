@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "plastering-beacons",
+  "pdf_no": 108,
+  "status": "draft",
+  "name_kk": "Сылақ маяктары",
+  "name_ru": "Штукатурные маяки",
+  "categories": ["plastering-beacons"],
+  "units": ["piece", "m"],
+  "attributes": [
+    {"attribute": "vysota_profilya_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "высота профиля, мм"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "plastering_beacons_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина", "proposal": "единица предложена"},
+    {"attribute": "plastering_beacons_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "plastering_beacons_naznachenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

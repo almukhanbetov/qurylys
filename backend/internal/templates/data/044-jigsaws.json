@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "jigsaws",
+  "pdf_no": 44,
+  "status": "draft",
+  "name_kk": "Электр қыл аралары",
+  "name_ru": "Электролобзики",
+  "categories": ["jigsaws"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "power_source", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет", "source_also": ["мощность/напряжение"]},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "glubina_reza_po_derevu_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "глубина реза по дереву, мм"},
+    {"attribute": "jigsaws_tip_polotna", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип полотна", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "glubina_reza_po_metallu_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "глубина реза по металлу", "proposal": "единица предложена"},
+    {"attribute": "chastota_khodov_khod_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "частота ходов", "proposal": "единица предложена"},
+    {"attribute": "mayatnikovyy_khod", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "маятниковый ход"}
+  ]
+}

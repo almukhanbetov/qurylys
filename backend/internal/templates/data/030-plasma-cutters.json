@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "plasma-cutters",
+  "pdf_no": 30,
+  "status": "draft",
+  "name_kk": "Плазмалық кесу аппараттары",
+  "name_ru": "Аппараты плазменной резки",
+  "categories": ["plasma-cutters"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "napryazhenie_pitaniya_v", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание, В"},
+    {"attribute": "tok_rezki_ot_a", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон тока, А", "proposal": "поле PDF разделено"},
+    {"attribute": "tok_rezki_do_a", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон тока, А", "proposal": "поле PDF разделено"},
+    {"attribute": "zayavlennaya_tolschina_reza_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "заявленная толщина реза, мм"},
+    {"attribute": "plasma_cutters_tip_gaza", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип газа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raskhod_vozdukha_l_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход воздуха", "proposal": "единица предложена"},
+    {"attribute": "moschnost_kvt", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность, кВт"},
+    {"attribute": "komplektatsiya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектация"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "construction-mixers",
+  "pdf_no": 51,
+  "status": "draft",
+  "name_kk": "Құрылыс араластырғыштары",
+  "name_ru": "Строительные миксеры",
+  "categories": ["construction-mixers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "power_source", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет", "source_also": ["мощность/напряжение"]},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "construction_mixers_tip_krepleniya_nasadki", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип крепления насадки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "no_load_speed_rpm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "обороты", "proposal": "единица предложена"},
+    {"attribute": "chislo_skorostey", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число скоростей"},
+    {"attribute": "rekomendovannyy_obem_zamesa", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "рекомендованный объём замеса"}
+  ]
+}

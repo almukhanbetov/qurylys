@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "irrigation-systems",
+  "pdf_no": 300,
+  "status": "draft",
+  "name_kk": "Суару жүйелері",
+  "name_ru": "Системы полива",
+  "categories": ["irrigation-systems"],
+  "units": ["piece", "m", "set"],
+  "attributes": [
+    {"attribute": "irrigation_systems_tip_elementa", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип элемента", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_podklyucheniya_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр подключения, мм"},
+    {"attribute": "rabochee_davlenie_bar", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочее давление", "proposal": "единица предложена"},
+    {"attribute": "irrigation_systems_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raskhod_vody_l_ch", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход воды", "proposal": "единица предложена"},
+    {"attribute": "radius_poliva_m", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "радиус полива", "proposal": "единица предложена"},
+    {"attribute": "dlina_m", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина", "proposal": "единица предложена"},
+    {"attribute": "irrigation_systems_upravlenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "управление", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

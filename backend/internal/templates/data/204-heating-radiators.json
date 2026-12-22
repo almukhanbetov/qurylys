@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "heating-radiators",
+  "pdf_no": 204,
+  "status": "draft",
+  "name_kk": "Жылыту радиаторлары",
+  "name_ru": "Радиаторы отопления",
+  "categories": ["heating-radiators"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "heating_radiators_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "heating_radiators_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_sektsiy_ili_razmer", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "число секций/размер", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "teplovaya_moschnost_po_pasportu", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "тепловая мощность по паспорту"},
+    {"attribute": "mezhosevoe_rasstoyanie_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "межосевое расстояние", "proposal": "единица предложена"},
+    {"attribute": "heating_radiators_podklyuchenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "подключение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rabochee_davlenie_bar", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "рабочее давление", "proposal": "единица предложена"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"}
+  ],
+  "questions": ["Единица PDF «секция» записана как «шт.». Подходит?"]
+}

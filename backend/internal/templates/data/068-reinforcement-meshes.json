@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "reinforcement-meshes",
+  "pdf_no": 68,
+  "status": "draft",
+  "name_kk": "Сырлау торлары және серпянкалар",
+  "name_ru": "Малярные сетки и серпянки",
+  "categories": ["reinforcement-meshes"],
+  "units": ["roll", "m2"],
+  "attributes": [
+    {"attribute": "reinforcement_meshes_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина, мм"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "razmer_yacheyki", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер ячейки, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "plotnost_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "плотность, г/м²"},
+    {"attribute": "samokleyaschiysya_sloy", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "самоклеящийся слой"},
+    {"attribute": "schelochestoykost", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "щёлочестойкость"}
+  ]
+}

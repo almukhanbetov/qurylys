@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "water-flow-meters",
+  "pdf_no": 157,
+  "status": "draft",
+  "name_kk": "Су есептегіштер және шығын өлшегіштер",
+  "name_ru": "Счётчики воды и расходомеры",
+  "categories": ["water-flow-meters"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "water_flow_meters_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dn", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "DN"},
+    {"attribute": "raskhod_ot_m3_ch", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон расходов", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "raskhod_do_m3_ch", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон расходов", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "water_flow_meters_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение (холодная/горячая вода)"},
+    {"attribute": "klass_tochnosti", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "класс точности", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "montazhnaya_dlina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтажная длина", "proposal": "единица предложена"},
+    {"attribute": "peredacha_pokazaniy", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "передача показаний"},
+    {"attribute": "poverka_po_dokumentu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "поверка по документу"}
+  ]
+}

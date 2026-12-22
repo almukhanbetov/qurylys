@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "mixing-paddles",
+  "pdf_no": 8,
+  "status": "draft",
+  "name_kk": "Араластырғыш қондырмалары",
+  "name_ru": "Насадки и венчики для миксеров",
+  "categories": ["mixing-paddles"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр, мм"},
+    {"attribute": "dlina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, мм"},
+    {"attribute": "mixing_paddles_tip_krepleniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип крепления", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "mixing_paddles_tip_smesi", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип смеси", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "mixing_paddles_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "podkhodyaschaya_vyazkost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "подходящая вязкость"},
+    {"attribute": "mixing_paddles_napravlenie_peremeshivaniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "направление перемешивания", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

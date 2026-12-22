@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "decorative-stone",
+  "pdf_no": 298,
+  "status": "draft",
+  "name_kk": "Сәндік тас",
+  "name_ru": "Декоративный камень",
+  "categories": ["decorative-stone"],
+  "units": ["kg", "tonne", "m2"],
+  "gtin_optional": true,
+  "attributes": [
+    {"attribute": "decorative_stone_vid_kamnya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид камня", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "fraktsiya_ili_razmer", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "фракция/размер, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "color", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "decorative_stone_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "plotnost_kg_m3", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "плотность", "proposal": "единица предложена"},
+    {"attribute": "decorative_stone_obrabotka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "обработка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "decorative_stone_forma_postavki", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма поставки", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

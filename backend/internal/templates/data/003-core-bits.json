@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "core-bits",
+  "pdf_no": 3,
+  "status": "draft",
+  "name_kk": "Коронкалар және алмазды коронкалар",
+  "name_ru": "Коронки и алмазные коронки",
+  "categories": ["core-bits"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "core_bits_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр, мм"},
+    {"attribute": "glubina_sverleniya_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "глубина сверления, мм"},
+    {"attribute": "core_bits_tip_krepleniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип крепления", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "core_bits_material_rezhuschey_chasti", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал режущей части", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "core_bits_sukhoe_mokroe_sverlenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "сухое/мокрое сверление"},
+    {"attribute": "tsentrovochnoe_sverlo", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "центровочное сверло"}
+  ]
+}

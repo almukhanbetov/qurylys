@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "chisels",
+  "pdf_no": 21,
+  "status": "draft",
+  "name_kk": "Қашаулар",
+  "name_ru": "Зубила и стамески",
+  "categories": ["chisels"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "chisels_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_lezviya_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина лезвия, мм"},
+    {"attribute": "dlina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, мм"},
+    {"attribute": "chisels_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chisels_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chisels_tip_rukoyatki", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип рукоятки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "zaschitnyy_upor", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "защитный упор"}
+  ]
+}

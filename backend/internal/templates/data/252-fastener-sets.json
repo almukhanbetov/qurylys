@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "fastener-sets",
+  "pdf_no": 252,
+  "status": "draft",
+  "name_kk": "Бекіткіштер жиынтықтары",
+  "name_ru": "Наборы крепежа",
+  "categories": ["fastener-sets"],
+  "units": ["set"],
+  "attributes": [
+    {"attribute": "fastener_sets_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_predmetov", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "число предметов"},
+    {"attribute": "perechen_tipov_i_razmerov", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "перечень типов и размеров"},
+    {"attribute": "fastener_sets_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "fastener_sets_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "fastener_sets_upakovka_nabora", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "кейс/органайзер", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

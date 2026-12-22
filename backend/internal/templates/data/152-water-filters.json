@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "water-filters",
+  "pdf_no": 152,
+  "status": "draft",
+  "name_kk": "Су сүзгілері",
+  "name_ru": "Фильтры для воды",
+  "categories": ["water-filters"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "water_filters_tip_filtra", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип фильтра", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "water_filters_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "proizvoditelnost_l_ch", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "производительность", "proposal": "единица предложена"},
+    {"attribute": "razmer_podklyucheniya", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размер подключения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "stupeni_ochistki", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "ступени очистки"},
+    {"attribute": "rabochee_davlenie_bar", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "рабочее давление", "proposal": "единица предложена"},
+    {"attribute": "komplekt_kartridzhey", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект картриджей"}
+  ]
+}

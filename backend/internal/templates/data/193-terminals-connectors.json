@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "terminals-connectors",
+  "pdf_no": 193,
+  "status": "draft",
+  "name_kk": "Клеммалар, ұштықтар және жалғағыштар",
+  "name_ru": "Клеммы, наконечники и соединители",
+  "categories": ["terminals-connectors"],
+  "units": ["piece", "pack"],
+  "attributes": [
+    {"attribute": "terminals_connectors_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dopustimoe_sechenie_provodnika_mm2", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "допустимое сечение проводника, мм²"},
+    {"attribute": "terminals_connectors_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "terminals_connectors_sposob_soedineniya", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "способ соединения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_kontaktov", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число контактов"},
+    {"attribute": "tok_i_napryazhenie", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "ток и напряжение"},
+    {"attribute": "terminals_connectors_izolyatsiya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "изоляция", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

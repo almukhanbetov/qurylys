@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "foam-sealant-guns",
+  "pdf_no": 66,
+  "status": "draft",
+  "name_kk": "Көбік пен герметикке арналған тапаншалар",
+  "name_ru": "Пистолеты для пены и герметика",
+  "categories": ["foam-sealant-guns"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "foam_sealant_guns_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "foam_sealant_guns_tip_privoda", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип привода", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "format_ballona_ili_kartridzha", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "формат баллона/картриджа", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "foam_sealant_guns_material_korpusa", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал корпуса", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_kartridzha_ml", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "объём картриджа", "proposal": "единица предложена"},
+    {"attribute": "foam_sealant_guns_regulirovka_podachi", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка подачи", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

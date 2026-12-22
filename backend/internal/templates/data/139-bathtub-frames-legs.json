@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "bathtub-frames-legs",
+  "pdf_no": 139,
+  "status": "draft",
+  "name_kk": "Ванна қаңқалары және аяқтары",
+  "name_ru": "Каркасы и ножки для ванн",
+  "categories": ["bathtub-frames-legs"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "bathtub_frames_legs_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimye_razmery_ili_modeli", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимые размеры/модели", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "bathtub_frames_legs_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vysota_regulirovki_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "высота регулировки", "proposal": "единица предложена"},
+    {"attribute": "nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "нагрузка по паспорту"},
+    {"attribute": "komplekt", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект"}
+  ]
+}

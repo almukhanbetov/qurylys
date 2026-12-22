@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "wall-materials",
+  "pdf_no": 103,
+  "status": "draft",
+  "name_kk": "Қабырға материалдары",
+  "name_ru": "Стеновые материалы",
+  "categories": ["wall-materials"],
+  "units": ["piece", "m2", "m3"],
+  "attributes": [
+    {"attribute": "wall_materials_vid_materiala", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид материала", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "wall_materials_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "plotnost_kg_m3", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "плотность", "proposal": "единица предложена"},
+    {"attribute": "prochnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "прочность", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "teploprovodnost_vt_m_k", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "теплопроводность", "proposal": "единица предложена"},
+    {"attribute": "wall_materials_forma_postavki", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма поставки", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

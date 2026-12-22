@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "toilets",
+  "pdf_no": 134,
+  "status": "draft",
+  "name_kk": "Унитаздар",
+  "name_ru": "Унитазы",
+  "categories": ["toilets"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "toilets_tip_montazha", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "toilets_napravlenie_vypuska", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "направление выпуска", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "toilets_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "toilets_tip_smyva", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип смыва", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "toilets_bachok_i_sidene_v_komplekte", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "наличие бачка/сиденья", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "bezobodkovyy", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "безободковый"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

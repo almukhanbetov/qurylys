@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "air-impact-wrenches",
+  "pdf_no": 33,
+  "status": "draft",
+  "name_kk": "Пневматикалық сомын бұрағыштар",
+  "name_ru": "Пневмогайковёрты",
+  "categories": ["air-impact-wrenches"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "posadochnyy_kvadrat", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "посадочный квадрат", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "torque_nm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "крутящий момент, Н·м"},
+    {"attribute": "rabochee_davlenie_bar", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочее давление, бар"},
+    {"attribute": "raskhod_vozdukha_l_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход воздуха, л/мин"},
+    {"attribute": "no_load_speed_rpm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "обороты", "proposal": "единица предложена"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса, кг"},
+    {"attribute": "vkhodnoy_shtutser", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "входной штуцер"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "levels-squares",
+  "pdf_no": 15,
+  "status": "draft",
+  "name_kk": "Деңгей өлшегіштер және бұрыштық сызғыштар",
+  "name_ru": "Уровни и угольники",
+  "categories": ["levels-squares"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "levels_squares_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина/размер, мм"},
+    {"attribute": "tochnost_ili_ugol", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "точность или угол, градусы", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "levels_squares_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_kolb", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число колб"},
+    {"attribute": "magnitnoe_osnovanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "магнитное основание"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "engineering-polymers",
+  "pdf_no": 100,
+  "status": "draft",
+  "name_kk": "Капролон, фторопласт және полиуретан",
+  "name_ru": "Капролон, фторопласт и полиуретан",
+  "categories": ["engineering-polymers"],
+  "units": ["piece", "kg", "sheet"],
+  "attributes": [
+    {"attribute": "engineering_polymers_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "engineering_polymers_forma", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "форма (лист/стержень/втулка)"},
+    {"attribute": "razmery", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "marka_materiala", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "марка материала", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "tverdost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "твёрдость"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "engineering_polymers_naznachenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

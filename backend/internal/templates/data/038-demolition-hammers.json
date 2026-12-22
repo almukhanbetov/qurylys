@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "demolition-hammers",
+  "pdf_no": 38,
+  "status": "draft",
+  "name_kk": "Бұзу балғалары",
+  "name_ru": "Отбойные молотки",
+  "categories": ["demolition-hammers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "power_source", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет", "source_also": ["мощность/напряжение"]},
+    {"attribute": "energiya_udara_dzh", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "энергия удара, Дж"},
+    {"attribute": "demolition_hammers_tip_khvostovika", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип хвостовика", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "chastota_udarov_ud_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "частота ударов", "proposal": "единица предложена"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса, кг"},
+    {"attribute": "antivibratsiya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "антивибрация"}
+  ]
+}

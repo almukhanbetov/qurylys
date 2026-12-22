@@ -71,7 +71,7 @@ func (h *Handler) companyGet(c *gin.Context) {
 
 func (h *Handler) create(c *gin.Context) {
 	id, ok := httpx.PathID(c, "id")
-	var f Fields
+	var f Input
 	if !ok || !httpx.BindJSON(c, &f) {
 		return
 	}
@@ -81,7 +81,7 @@ func (h *Handler) create(c *gin.Context) {
 
 func (h *Handler) update(c *gin.Context) {
 	company, id, ok := ids(c)
-	var f Fields
+	var f Input
 	if !ok || !httpx.BindJSON(c, &f) {
 		return
 	}

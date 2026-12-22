@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "concrete-mortar-mixers",
+  "pdf_no": 262,
+  "status": "draft",
+  "name_kk": "Бетон араластырғыштар және ерітінді араластырғыштар",
+  "name_ru": "Бетономешалки и растворосмесители",
+  "categories": ["concrete-mortar-mixers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "concrete_mortar_mixers_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_barabana_ili_chashi_l", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "объём барабана/чаши, л"},
+    {"attribute": "poleznyy_obem_l", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "полезный объём, л"},
+    {"attribute": "moschnost_kvt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность", "proposal": "единица предложена"},
+    {"attribute": "concrete_mortar_mixers_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "concrete_mortar_mixers_privod", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "привод", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gabarity", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "габариты", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "basin-faucets",
+  "pdf_no": 127,
+  "status": "draft",
+  "name_kk": "Қолжуғыш араластырғыштары",
+  "name_ru": "Смесители для раковин",
+  "categories": ["basin-faucets"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "basin_faucets_tip_montazha", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "basin_faucets_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vysota_izliva_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "высота/вылет излива, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "vylet_izliva_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "высота/вылет излива, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "basin_faucets_tip_upravleniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип управления", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "basin_faucets_podklyuchenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "подключение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "donnyy_klapan", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "донный клапан"}
+  ]
+}

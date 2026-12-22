@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "kitchen-faucets",
+  "pdf_no": 126,
+  "status": "draft",
+  "name_kk": "Ас үй араластырғыштары",
+  "name_ru": "Кухонные смесители",
+  "categories": ["kitchen-faucets"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "kitchen_faucets_tip_montazha", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "kitchen_faucets_material_korpusa", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал корпуса", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vysota_izliva_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "высота и вылет излива, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "vylet_izliva_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "высота и вылет излива, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "kitchen_faucets_tip_upravleniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип управления", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "kartridzh", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "картридж"},
+    {"attribute": "kitchen_faucets_podklyuchenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "подключение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vydvizhnoy_izliv", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "выдвижной излив"}
+  ]
+}

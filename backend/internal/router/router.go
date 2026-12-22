@@ -18,8 +18,10 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/companies"
 	"github.com/qurylys/qurylys/backend/internal/config"
 	"github.com/qurylys/qurylys/backend/internal/delivery"
+	productdetails "github.com/qurylys/qurylys/backend/internal/details"
 	"github.com/qurylys/qurylys/backend/internal/health"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/images"
 	"github.com/qurylys/qurylys/backend/internal/locations"
 	"github.com/qurylys/qurylys/backend/internal/middleware"
 	"github.com/qurylys/qurylys/backend/internal/offers"
@@ -69,6 +71,8 @@ func New(cfg config.Config, db *sql.DB, log *slog.Logger, sender delivery.Sender
 	// SA: the same requests, read-only; decisions stay with MRX.
 	verificationHandler.RegisterSA(v1, authHandler.RequireUser, authHandler.RequireRole(auth.RoleSA))
 
+	productdetails.Register(v1)
+	images.NewHandler(db, limiter, log).Register(v1, authHandler.RequireUser, authHandler.OptionalUser)
 	catalog.NewHandler(catalog.NewService(catalog.NewRepository(db), limiter), log).
 		Register(v1, authHandler.RequireUser, authHandler.RequirePermission(auth.PermCatalogModerate))
 

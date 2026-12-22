@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "tool-sets",
+  "pdf_no": 28,
+  "status": "draft",
+  "name_kk": "Құрал-сайман жиынтықтары",
+  "name_ru": "Наборы инструментов",
+  "categories": ["tool-sets"],
+  "units": ["set"],
+  "attributes": [
+    {"attribute": "tool_sets_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_predmetov", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "число предметов"},
+    {"attribute": "perechen_instrumentov", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "перечень инструментов"},
+    {"attribute": "tool_sets_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmery_instrumentov", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "размеры", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "keys", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "кейс"},
+    {"attribute": "tool_sets_tip_privoda", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип привода", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

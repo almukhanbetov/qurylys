@@ -6,7 +6,7 @@ import { useState } from "react";
 import { catalogRequestApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n/client";
 import { useApiQuery } from "@/hooks/useApiQuery";
-import type { CatalogRequestFields, CompanyCatalogRequest } from "@/types/api";
+import type { CatalogRequestInput, CompanyCatalogRequest } from "@/types/api";
 import { ButtonLink } from "@/components/ui/Button";
 import { Alert, Card } from "@/components/ui/Field";
 import { NoCompany } from "@/features/account/CompanyView";
@@ -34,7 +34,7 @@ export function NewRequestView() {
   if (active.role !== "owner" || !active.is_supplier) {
     return <Alert>{active.is_supplier ? t.errors.forbidden : t.errors.not_supplier}</Alert>;
   }
-  const save = async (f: CatalogRequestFields): Promise<number> => {
+  const save = async (f: CatalogRequestInput): Promise<number> => {
     if (id) {
       await catalogRequestApi.update(active.id, id, f);
       return id;
@@ -51,6 +51,7 @@ export function NewRequestView() {
         <RequestForm
           companyId={active.id}
           initial={emptyFields}
+          initialOffer={null}
           onSave={async (f) => router.replace(`/account/catalog-requests/${await save(f)}`)}
           onSubmit={async (f) => {
             const saved = await save(f);
@@ -98,7 +99,13 @@ function Loaded({ companyId, id, canEdit }: { companyId: number; id: number; can
             {r.product_id ? (
               <div className="mt-4 space-y-3">
                 <p className="text-sm">{c.catalogNo}: <span className="font-semibold">{r.catalog_no}</span></p>
-                <ButtonLink href={`/products/${r.product_id}`} variant="secondary">{c.openCard}</ButtonLink>
+                {r.offer && !r.offer_id ? <p className="text-sm text-ink-600">{t.productForm.offerNotMade}</p> : null}
+                <div className="flex flex-wrap gap-3">
+                  {r.offer_id ? <ButtonLink href={`/account/offers/${r.offer_id}`}>{t.productForm.openOffer}</ButtonLink> : canEdit ? (
+                    <ButtonLink href={`/account/offers/new?q=${encodeURIComponent(r.catalog_no ?? "")}${r.offer ? `&request=${r.id}` : ""}`}>{t.productForm.makeOffer}</ButtonLink>
+                  ) : null}
+                  <ButtonLink href={`/products/${r.product_id}`} variant="secondary">{c.openCard}</ButtonLink>
+                </div>
               </div>
             ) : null}
           </Card>
@@ -111,7 +118,9 @@ function Loaded({ companyId, id, canEdit }: { companyId: number; id: number; can
                   description_kk: r.description_kk, description_ru: r.description_ru, gtin: r.gtin,
                   gtin_source_kind: r.gtin_source_kind, gtin_source: r.gtin_source,
                   no_gtin_reason: r.no_gtin_reason, characteristics: r.characteristics,
+                  details: r.details, image_ids: r.image_ids,
                 }}
+                initialOffer={r.offer}
                 onSave={async (f) => {
                   await catalogRequestApi.update(companyId, id, f);
                   result.retry();
@@ -123,7 +132,10 @@ function Loaded({ companyId, id, canEdit }: { companyId: number; id: number; can
                 }}
               />
             ) : (
-              <RequestDetails value={r} />
+              <>
+                <RequestDetails value={r} />
+                {r.offer && !r.product_id ? <p className="mt-4 text-sm text-ink-600">{t.productForm.offerKept}</p> : null}
+              </>
             )}
           </Card>
           <Card title={t.verification.history}><RequestEvents events={r.events} /></Card>

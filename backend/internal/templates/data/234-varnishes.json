@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "varnishes",
+  "pdf_no": 234,
+  "status": "draft",
+  "name_kk": "Лактар",
+  "name_ru": "Лаки",
+  "categories": ["varnishes"],
+  "units": ["litre", "kg"],
+  "attributes": [
+    {"attribute": "varnishes_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "varnishes_osnovanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "varnishes_stepen_bleska", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "степень блеска", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raskhod_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "usloviya_ekspluatatsii", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "условия эксплуатации"},
+    {"attribute": "vremya_vysykhaniya_ch", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "время высыхания", "proposal": "единица предложена"}
+  ]
+}

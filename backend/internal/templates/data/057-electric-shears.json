@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "electric-shears",
+  "pdf_no": 57,
+  "status": "draft",
+  "name_kk": "Электр қайшылар",
+  "name_ru": "Электроножницы",
+  "categories": ["electric-shears"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "electric_shears_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "power_source", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dopustimaya_tolschina_reza_po_materialam_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "допустимая толщина реза по материалам, мм"},
+    {"attribute": "power_w", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность", "proposal": "единица предложена"},
+    {"attribute": "chislo_khodov_khod_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число ходов"},
+    {"attribute": "radius_reza_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "радиус реза", "proposal": "единица предложена"}
+  ]
+}

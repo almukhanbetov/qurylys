@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "heat-guns",
+  "pdf_no": 52,
+  "status": "draft",
+  "name_kk": "Құрылыс фендері",
+  "name_ru": "Строительные фены",
+  "categories": ["heat-guns"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "moschnost_vt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, Вт"},
+    {"attribute": "temperatura_ot_c", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон температуры, °C", "proposal": "поле PDF разделено"},
+    {"attribute": "temperatura_do_c", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон температуры, °C", "proposal": "поле PDF разделено"},
+    {"attribute": "potok_vozdukha_l_min", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "поток воздуха, л/мин"},
+    {"attribute": "rezhimy", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "режимы"},
+    {"attribute": "heat_guns_regulirovka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "nasadki", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "насадки"}
+  ]
+}

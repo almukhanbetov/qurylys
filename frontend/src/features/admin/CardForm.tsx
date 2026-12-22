@@ -1,66 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n/client";
-import { useApiQuery } from "@/hooks/useApiQuery";
-import { type CardFields, type GtinConfirmation, GTIN_SOURCE_KINDS, type GtinSourceKind, type Unit } from "@/types/api";
+import { type GtinConfirmation, GTIN_SOURCE_KINDS, type GtinSourceKind } from "@/types/api";
 import { Field } from "@/components/ui/Field";
 import { controlClass } from "@/features/catalog-requests/parts";
-import { CategorySelect, UnitSelect } from "@/features/product-form/ProductFields";
-import type { ProductFormState } from "@/features/product-form/useProductForm";
-import { BrandPicker } from "./BrandPicker";
 import { Select } from "./parts";
-
-/**
- * Fields of a shared card. `locked` disables what identifies the product when
- * suppliers already offer it (N3); the API enforces the same rules.
- */
-export function CardFieldsForm({
-  value: f,
-  form,
-  savedUnit,
-  brandName,
-  onChange,
-  locked = false,
-  disabled = false,
-}: {
-  value: CardFields;
-  form: ProductFormState;
-  /** The unit of a saved card in its own category. */
-  savedUnit?: Unit;
-  brandName: string | null;
-  onChange: (f: CardFields, brandName?: string | null) => void;
-  locked?: boolean;
-  disabled?: boolean;
-}) {
-  const { t } = useI18n();
-  const c = t.catalogRequests;
-  const tree = useApiQuery("category-tree", (signal) => api.categoryTree(signal));
-  const set = (patch: Partial<CardFields>) => onChange({ ...f, ...patch });
-
-  return (
-    <fieldset disabled={disabled} className="grid gap-3 sm:grid-cols-2">
-      <CategorySelect nodes={tree.data ?? []} value={f.category_id || null} disabled={locked} onChange={(id) => set({ category_id: id ?? 0 })} />
-      <UnitSelect form={form} saved={savedUnit} disabled={locked} onChange={(unit) => set({ unit })} />
-      <Field label={c.nameKk} value={f.name_kk} maxLength={200} required onChange={(e) => set({ name_kk: e.target.value })} />
-      <Field label={c.nameRu} value={f.name_ru} maxLength={200} required onChange={(e) => set({ name_ru: e.target.value })} />
-      <div className="sm:col-span-2">
-        <BrandPicker
-          label={c.brand}
-          value={f.brand_id}
-          current={brandName}
-          allowNone
-          disabled={locked && f.brand_id !== null}
-          onChange={(id, name) => onChange({ ...f, brand_id: id }, name)}
-        />
-      </div>
-      {(["description_kk", "description_ru"] as const).map((k) => (
-        <TextArea key={k} label={k === "description_kk" ? c.descriptionKk : c.descriptionRu} value={f[k]} onChange={(v) => set({ [k]: v })} />
-      ))}
-    </fieldset>
-  );
-}
 
 export function TextArea({ label, value, onChange, rows = 4, required, children }: {
   label: string;
@@ -84,14 +29,14 @@ export function GtinFields({ value: g, onChange, gtinLabel }: { value: GtinConfi
   const c = t.catalogRequests;
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      <Field label={gtinLabel ?? c.gtin} hint={c.gtinHint} value={g.gtin} inputMode="numeric" maxLength={20} required onChange={(e) => onChange({ ...g, gtin: e.target.value })} />
+      <Field label={gtinLabel ?? c.gtin} hint={c.gtinHint} name="gtin" value={g.gtin} inputMode="numeric" maxLength={20} required onChange={(e) => onChange({ ...g, gtin: e.target.value })} />
       <Select label={c.sourceKind} value={g.source_kind} onChange={(v) => onChange({ ...g, source_kind: v as GtinSourceKind })}>
         {GTIN_SOURCE_KINDS.map((k) => (
           <option key={k} value={k}>{c.sources[k]}</option>
         ))}
       </Select>
       <div className="sm:col-span-2">
-        <Field label={c.source} hint={c.confirmHint} value={g.source} maxLength={500} required onChange={(e) => onChange({ ...g, source: e.target.value })} />
+        <Field label={c.source} name="gtin_source" hint={c.confirmHint} value={g.source} maxLength={500} required onChange={(e) => onChange({ ...g, source: e.target.value })} />
       </div>
     </div>
   );

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "landscaping-materials",
+  "pdf_no": 299,
+  "status": "draft",
+  "name_kk": "Көгалдандыру материалдары",
+  "name_ru": "Материалы для озеленения",
+  "categories": ["landscaping-materials"],
+  "units": ["kg", "litre", "m2"],
+  "attributes": [
+    {"attribute": "landscaping_materials_tip_materiala", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип материала", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "landscaping_materials_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sostav", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "состав"},
+    {"attribute": "massa_obem_ili_razmer", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "масса/объём/размер", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "fraction_min_mm", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "фракция", "proposal": "поле PDF разделено"},
+    {"attribute": "fraction_max_mm", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "фракция", "proposal": "поле PDF разделено"},
+    {"attribute": "usloviya_khraneniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "условия хранения"},
+    {"attribute": "landscaping_materials_forma_postavki", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма поставки", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

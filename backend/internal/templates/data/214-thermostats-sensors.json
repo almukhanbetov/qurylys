@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "thermostats-sensors",
+  "pdf_no": 214,
+  "status": "draft",
+  "name_kk": "Термореттегіштер және датчиктер",
+  "name_ru": "Терморегуляторы и датчики",
+  "categories": ["thermostats-sensors"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "thermostats_sensors_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "thermostats_sensors_pitanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "temperatura_ot_c", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон температур, °C", "proposal": "поле PDF разделено"},
+    {"attribute": "temperatura_do_c", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон температур, °C", "proposal": "поле PDF разделено"},
+    {"attribute": "sovmestimost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"},
+    {"attribute": "maksimalnaya_nagruzka", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "максимальная нагрузка"},
+    {"attribute": "thermostats_sensors_tip_datchika", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип датчика", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "thermostats_sensors_upravlenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "управление", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "thermostats_sensors_montazh", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтаж", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

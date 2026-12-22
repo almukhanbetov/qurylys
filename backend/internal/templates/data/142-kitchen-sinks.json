@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "kitchen-sinks",
+  "pdf_no": 142,
+  "status": "draft",
+  "name_kk": "Ас үй жуғыштары",
+  "name_ru": "Кухонные мойки",
+  "categories": ["kitchen-sinks"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "kitchen_sinks_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "chislo_chash", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "число чаш"},
+    {"attribute": "kitchen_sinks_tip_montazha", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "glubina_chashi_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "глубина чаши", "proposal": "единица предложена"},
+    {"attribute": "razmer_vyreza", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "размер выреза", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "krylo", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "крыло"}
+  ]
+}

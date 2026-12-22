@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "chainsaws",
+  "pdf_no": 48,
+  "status": "draft",
+  "name_kk": "Бензинді және электрлі аралар",
+  "name_ru": "Бензопилы и электропилы",
+  "categories": ["chainsaws"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "chainsaws_tip_pitaniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип питания", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moschnost_kvt", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность/объём двигателя"},
+    {"attribute": "dlina_shiny_sm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина шины, см"},
+    {"attribute": "shag_tsepi", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "шаг цепи", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "paz_shiny_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "паз шины, мм"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса, кг"},
+    {"attribute": "natyazhenie_tsepi", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "натяжение цепи"}
+  ]
+}

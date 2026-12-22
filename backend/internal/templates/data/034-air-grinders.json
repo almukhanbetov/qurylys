@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "air-grinders",
+  "pdf_no": 34,
+  "status": "draft",
+  "name_kk": "Пневматикалық тегістеуіштер",
+  "name_ru": "Пневмошлифмашины",
+  "categories": ["air-grinders"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "air_grinders_tip_mashiny", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип машины", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rabochee_davlenie_bar", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочее давление, бар"},
+    {"attribute": "razmer_podoshvy_ili_diska", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер подошвы/диска, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "raskhod_vozdukha_l_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход воздуха, л/мин"},
+    {"attribute": "no_load_speed_rpm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "обороты", "proposal": "единица предложена"},
+    {"attribute": "air_grinders_tip_krepleniya_abraziva", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип крепления абразива", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

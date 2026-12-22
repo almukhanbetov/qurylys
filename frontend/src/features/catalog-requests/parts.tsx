@@ -1,11 +1,14 @@
 "use client";
 
 import { attributeText } from "@/lib/characteristics";
+import { imageApi } from "@/lib/api";
+import { detailRows } from "@/lib/details";
 import { useI18n } from "@/lib/i18n/client";
 import { format, pick } from "@/lib/i18n";
 import { formatDate } from "@/lib/format";
 import type { CatalogEvent, CatalogRequest, CatalogRequestStatus, CategoryNode } from "@/types/api";
 import { Badge } from "@/components/ui/Badge";
+import { countryName, useCountries } from "@/features/product-form/DetailFields";
 
 const tones = { draft: "muted", in_review: "attention", needs_changes: "attention", approved: "brand", rejected: "danger" } as const;
 
@@ -34,12 +37,14 @@ export function flattenCategories(nodes: CategoryNode[], locale: "kk" | "ru"): {
 export function RequestDetails({ value: r }: { value: CatalogRequest }) {
   const { t, locale } = useI18n();
   const c = t.catalogRequests;
+  const countries = useCountries();
   const rows: [string, string][] = [
     [c.category, pick(locale, r.category_kk, r.category_ru)],
     [c.unit, r.unit ? t.units[r.unit] : ""],
     [c.nameKk, r.name_kk],
     [c.nameRu, r.name_ru],
     [c.brand, r.brand],
+    ...detailRows(r.details, countryName(countries.data, r.details.country_code, locale), t.productForm),
     ...(r.no_gtin_reason
       ? ([[t.productForm.noGtinReason, r.no_gtin_reason]] as [string, string][])
       : ([
@@ -61,6 +66,7 @@ export function RequestDetails({ value: r }: { value: CatalogRequest }) {
   );
   return (
     <>
+      <Photos ids={r.image_ids} />
       {list(rows)}
       {r.attributes?.length ? (
         <>
@@ -69,6 +75,24 @@ export function RequestDetails({ value: r }: { value: CatalogRequest }) {
         </>
       ) : null}
     </>
+  );
+}
+
+export function Photos({ ids }: { ids: number[] }) {
+  const { t } = useI18n();
+  if (ids.length === 0) return null;
+  return (
+    <ul className="mb-4 flex flex-wrap gap-3">
+      {ids.map((id, i) => (
+        <li key={id}>
+          <a href={imageApi.url(id)} target="_blank" rel="noopener" className="block rounded-xl focus-visible:outline-2 focus-visible:outline-brand-700">
+            {/* Private until the card is public: next/image would fetch it without the cookie. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={imageApi.url(id, "thumb")} alt={format(t.productForm.photoAlt, { n: i + 1 })} className="h-32 w-32 rounded-xl bg-white object-contain ring-1 ring-ink-200" />
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 

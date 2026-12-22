@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "sockets-switches",
+  "pdf_no": 188,
+  "status": "draft",
+  "name_kk": "Розеткалар және ажыратқыштар",
+  "name_ru": "Розетки и выключатели",
+  "categories": ["sockets-switches"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "sockets_switches_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "nominalnyy_tok_a", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "номинальные ток, А, и напряжение, В", "proposal": "поле PDF разделено"},
+    {"attribute": "rated_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "номинальные ток, А, и напряжение, В", "proposal": "поле PDF разделено"},
+    {"attribute": "sockets_switches_tip_montazha", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_postov_ili_klavish", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число постов/клавиш"},
+    {"attribute": "zazemlenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "заземление"},
+    {"attribute": "ip_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "IP по паспорту"}
+  ]
+}

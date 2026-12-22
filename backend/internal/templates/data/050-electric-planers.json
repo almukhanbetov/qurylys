@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "electric-planers",
+  "pdf_no": 50,
+  "status": "draft",
+  "name_kk": "Электр сүргілер",
+  "name_ru": "Электрорубанки",
+  "categories": ["electric-planers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "power_source", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность/напряжение", "proposal": "поле PDF разделено; список значений предложен, в PDF его нет"},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "shirina_stroganiya_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина строгания, мм"},
+    {"attribute": "glubina_stroganiya_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "глубина строгания, мм"},
+    {"attribute": "no_load_speed_rpm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "обороты", "proposal": "единица предложена"},
+    {"attribute": "vyborka_chetverti", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "выборка четверти"},
+    {"attribute": "electric_planers_tip_nozhey", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип ножей", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

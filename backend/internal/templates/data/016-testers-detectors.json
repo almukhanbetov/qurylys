@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "testers-detectors",
+  "pdf_no": 16,
+  "status": "draft",
+  "name_kk": "Тестерлер және детекторлар",
+  "name_ru": "Тестеры и детекторы",
+  "categories": ["testers-detectors"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "testers_detectors_tip_pribora", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип прибора", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chto_izmeryaet_ili_obnaruzhivaet", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "измеряемая величина или обнаруживаемый материал", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "diapazon_izmereniya", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "диапазон", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "tochnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "точность"},
+    {"attribute": "glubina_obnaruzheniya_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "глубина обнаружения, мм"},
+    {"attribute": "testers_detectors_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "kategoriya_izmereniy", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "категория измерений"}
+  ]
+}

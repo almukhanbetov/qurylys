@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "sip-panels",
+  "pdf_no": 93,
+  "status": "draft",
+  "name_kk": "SIP-панельдер",
+  "name_ru": "СИП-панели",
+  "categories": ["sip-panels"],
+  "units": ["piece", "m2"],
+  "attributes": [
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tolschina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
+    {"attribute": "sip_panels_material_obshivki", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал обшивки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sip_panels_material_uteplitelya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал утеплителя", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_sloev", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "толщина слоёв", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "plotnost_kg_m3", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "плотность", "proposal": "единица предложена"},
+    {"attribute": "teplotekhnicheskie_pokazateli_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "теплотехнические показатели по паспорту"}
+  ]
+}

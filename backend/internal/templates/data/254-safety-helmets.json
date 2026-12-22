@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "safety-helmets",
+  "pdf_no": 254,
+  "status": "draft",
+  "name_kk": "Қорғаныс каскалары және дулығалар",
+  "name_ru": "Каски и шлемы",
+  "categories": ["safety-helmets"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "safety_helmets_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_ili_obkhvat_golovy", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер/диапазон", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "safety_helmets_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "safety_helmets_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "safety_helmets_regulirovka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "krepleniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "крепления"},
+    {"attribute": "standart_zaschity_po_dokumentu", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "стандарт защиты по документу"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "power-supplies-transformers",
+  "pdf_no": 197,
+  "status": "draft",
+  "name_kk": "Қуат блоктары және трансформаторлар",
+  "name_ru": "Блоки питания и трансформаторы",
+  "categories": ["power-supplies-transformers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "power_supplies_transformers_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vkhodnoe_napryazhenie", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "входное и выходное напряжение, В", "proposal": "фильтр по PDF снят: свободный текст; поле PDF разделено"},
+    {"attribute": "vykhodnoe_napryazhenie", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "входное и выходное напряжение, В", "proposal": "фильтр по PDF снят: свободный текст; поле PDF разделено"},
+    {"attribute": "moschnost_vt_va", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, Вт/ВА"},
+    {"attribute": "vykhodnoy_tok_a", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "выходной ток, А"},
+    {"attribute": "power_supplies_transformers_korpus", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "корпус", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "ip", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "степень защиты", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "power_supplies_transformers_kreplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

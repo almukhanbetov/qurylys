@@ -108,3 +108,19 @@ export function allowedUnit(t: CategoryTemplate | null, unit: Unit | ""): Unit |
 export function attributeText(locale: Locale, a: ProductAttribute): string {
   return (locale === "kk" ? a.value_kk : a.value_ru) || a.value;
 }
+
+/** A value of the form as people read it; the same text as templates.Show. */
+export function shownValue(locale: Locale, f: TemplateField, v: string, words: { yes: string; no: string }): string {
+  switch (f.type) {
+    case "boolean":
+      return v === "true" ? words.yes : words.no;
+    case "enum": {
+      const o = f.options?.find((x) => x.code === v);
+      return o ? (locale === "kk" ? o.name_kk : o.name_ru) : v;
+    }
+    case "text":
+      return v;
+    default:
+      return `${v.replaceAll(".", ",")} ${(locale === "kk" ? f.unit_kk : f.unit_ru) ?? ""}`.trim();
+  }
+}

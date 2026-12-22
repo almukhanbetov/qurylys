@@ -41,7 +41,13 @@ var formProducts = map[string]formProduct{
 func productForm(t *testing.T) {
 	t.Helper()
 	pilotCategories(t)
-	importTemplates(t, templates.Files(), templates.Options{Apply: true, AllowDraft: true})
+	importTemplates(t, pilotFiles(), templates.Options{Apply: true, AllowDraft: true})
+	keepCatalog(t)
+}
+
+// keepCatalog removes the cards, offers and requests a test makes.
+func keepCatalog(t *testing.T) {
+	t.Helper()
 	var products, requests int64
 	must(testDB.QueryRow(`SELECT (SELECT COALESCE(max(id), 0) FROM products), (SELECT COALESCE(max(id), 0) FROM catalog_requests)`).Scan(&products, &requests))
 	t.Cleanup(func() { // before the cleanup of pilotCategories
@@ -102,7 +108,7 @@ func (c *client) refused(method, path string, body any) (out map[string]string) 
 
 func formFields(slug string, kv ...any) m {
 	p := formProducts[slug]
-	return with(m{"category_id": categoryID(slug), "name_kk": "Тест тауар", "name_ru": "Тестовый товар", "description_kk": "", "description_ru": "",
+	return with(m{"category_id": categoryID(slug), "name_kk": "Тест тауар", "name_ru": "Тестовый товар", "description_kk": "Сипаттама", "description_ru": "Описание", "image_ids": anyPhoto,
 		"brand_id": nil, "unit": p.unit, "characteristics": p.ok,
 		"gtin": m{"gtin": newGTIN(), "source_kind": "packaging", "source": "ТЕСТ"}}, kv...)
 }
@@ -326,12 +332,12 @@ func TestRequestForm(t *testing.T) {
 		t.Error("characteristics changed under review")
 	}
 
-	// 00024 refuses to go down while its data exists, and loses nothing.
+	// 00025 (and 00024 below it) refuses to go down while its data exists, and loses nothing.
 	goose.SetBaseFS(migrations.FS)
-	if err := goose.DownToContext(context.Background(), testDB, ".", 23); err == nil || !strings.Contains(err.Error(), "00024 cannot be rolled back") {
+	if err := goose.DownToContext(context.Background(), testDB, ".", 23); err == nil || !strings.Contains(err.Error(), "00025 cannot be rolled back") {
 		t.Fatalf("down: %v", err)
 	}
-	if v, err := goose.GetDBVersionContext(context.Background(), testDB); err != nil || v < 24 {
+	if v, err := goose.GetDBVersionContext(context.Background(), testDB); err != nil || v < 25 {
 		t.Fatalf("version %d %v", v, err)
 	}
 }

@@ -9,7 +9,9 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/qurylys/qurylys/backend/internal/details"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/images"
 	"github.com/qurylys/qurylys/backend/internal/templates"
 )
 
@@ -80,6 +82,9 @@ type Fields struct {
 	Unit          string `json:"unit"`
 	// Characteristics by the template of the category; absent in an update: unchanged.
 	Characteristics templates.Values `json:"characteristics"`
+	// Details and ImageIDs: absent in an update (older clients): unchanged.
+	Details  *details.Details `json:"details"`
+	ImageIDs images.IDs       `json:"image_ids"`
 }
 
 // GTIN is a confirmation: the number and the source it was checked against.
@@ -114,6 +119,8 @@ type Card struct {
 	DescriptionRU   string           `json:"description_ru"`
 	Attributes      json.RawMessage  `json:"attributes"` // text for people
 	Characteristics templates.Values `json:"characteristics"`
+	Details         details.Details  `json:"details"`
+	ImageIDs        images.IDs       `json:"image_ids"`
 	// NoGTINReason: a moderator checked that the product has no GTIN (T1).
 	NoGTINReason    *string    `json:"no_gtin_reason"`
 	GTINSourceKind  *string    `json:"gtin_source_kind"`

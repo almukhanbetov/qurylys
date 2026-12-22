@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "water-underfloor-heating",
+  "pdf_no": 213,
+  "status": "draft",
+  "name_kk": "Сулы жылы еден",
+  "name_ru": "Водяной тёплый пол",
+  "categories": ["water-underfloor-heating"],
+  "units": ["m", "m2", "set"],
+  "attributes": [
+    {"attribute": "water_underfloor_heating_tip_sistemy_ili_truby", "required": true, "filter": "secondary", "searchable": true, "variant": false, "source": "тип системы/трубы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр, мм"},
+    {"attribute": "water_underfloor_heating_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_bukhty_ili_ploschad_komplekta", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "длина бухты или площадь комплекта", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "tolschina_stenki_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина стенки", "proposal": "единица предложена"},
+    {"attribute": "rabochaya_temperatura_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "рабочая температура", "proposal": "единица предложена"},
+    {"attribute": "davlenie_bar", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "давление", "proposal": "единица предложена"},
+    {"attribute": "kislorodnyy_barer", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "кислородный барьер"}
+  ]
+}

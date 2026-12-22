@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "exterior-paints",
+  "pdf_no": 231,
+  "status": "draft",
+  "name_kk": "Сыртқы жұмыстарға арналған бояулар",
+  "name_ru": "Краски для наружных работ",
+  "categories": ["exterior-paints"],
+  "units": ["litre", "kg"],
+  "packages": ["bucket"],
+  "attributes": [
+    {"attribute": "exterior_paints_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "exterior_paints_osnovanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "tsvet_ili_baza", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "цвет/база", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "raskhod_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "atmosferostoykost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "атмосферостойкость"},
+    {"attribute": "application_temp_min_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура нанесения", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "application_temp_max_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура нанесения", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "exterior_paints_stepen_bleska", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "блеск", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

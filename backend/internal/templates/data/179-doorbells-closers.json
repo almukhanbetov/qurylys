@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "doorbells-closers",
+  "pdf_no": 179,
+  "status": "draft",
+  "name_kk": "Есік қоңыраулары және жапқыштары",
+  "name_ru": "Дверные звонки и доводчики",
+  "categories": ["doorbells-closers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "doorbells_closers_tip_ustroystva", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип устройства", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "doorbells_closers_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "doorbells_closers_pitanie", "required": true, "filter": "secondary", "searchable": false, "variant": false, "show_if": {"attribute": "doorbells_closers_tip_ustroystva", "in": ["zvonok"]}, "source": "питание (звонок) или допустимая масса двери (доводчик)", "proposal": "условие показа предложено; поле PDF разделено; список значений предложен, в PDF его нет"},
+    {"attribute": "dopustimaya_massa_dveri_kg", "required": true, "filter": "secondary", "searchable": false, "variant": false, "show_if": {"attribute": "doorbells_closers_tip_ustroystva", "in": ["dovodchik"]}, "source": "питание (звонок) или допустимая масса двери (доводчик)", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "doorbells_closers_montazh", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтаж", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "temperatura_ot_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "диапазон температуры", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "temperatura_do_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "диапазон температуры", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "doorbells_closers_regulirovka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

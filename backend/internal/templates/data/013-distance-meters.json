@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "distance-meters",
+  "pdf_no": 13,
+  "status": "draft",
+  "name_kk": "Қашықтық өлшегіштер",
+  "name_ru": "Дальномеры",
+  "categories": ["distance-meters"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "dalnost_ot_m", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон измерения, м", "proposal": "поле PDF разделено"},
+    {"attribute": "dalnost_do_m", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон измерения, м", "proposal": "поле PDF разделено"},
+    {"attribute": "tochnost_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "точность, мм"},
+    {"attribute": "distance_meters_tip_pribora", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип прибора", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "edinitsy_izmereniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "единицы измерения"},
+    {"attribute": "distance_meters_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "pamyat", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "память"},
+    {"attribute": "funktsii_ploschadi_i_obema", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "функции площади и объёма"}
+  ]
+}

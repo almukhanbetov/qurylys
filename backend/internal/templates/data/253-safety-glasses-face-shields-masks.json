@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "safety-glasses-face-shields-masks",
+  "pdf_no": 253,
+  "status": "draft",
+  "name_kk": "safety-glasses-face-shields-masks",
+  "name_ru": "Очки, щитки и маски",
+  "categories": ["safety-glasses-face-shields-masks"],
+  "units": ["piece", "pack"],
+  "attributes": [
+    {"attribute": "safety_glasses_face_shields_masks_tip_zaschity", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип защиты", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "safety_glasses_face_shields_masks_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_ili_regulirovka", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер/регулировка", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "safety_glasses_face_shields_masks_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "klass_zaschity_po_dokumentu", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "класс защиты по документу"},
+    {"attribute": "safety_glasses_face_shields_masks_tip_filtra", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип фильтра", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "wood-finishing-materials",
+  "pdf_no": 91,
+  "status": "draft",
+  "name_kk": "Ағаш әрлеу материалдары",
+  "name_ru": "Деревянные отделочные материалы",
+  "categories": ["wood-finishing-materials"],
+  "units": ["m2", "m", "piece"],
+  "attributes": [
+    {"attribute": "wood_finishing_materials_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (вагонка/планкен и др.)"},
+    {"attribute": "wood_finishing_materials_poroda", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "порода", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "wood_finishing_materials_sort", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "сорт", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "wood_finishing_materials_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vlazhnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "влажность"},
+    {"attribute": "wood_finishing_materials_profil", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "профиль", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

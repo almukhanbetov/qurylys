@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "non-ferrous-metals",
+  "pdf_no": 122,
+  "status": "draft",
+  "name_kk": "Түсті металл прокаты",
+  "name_ru": "Цветной металлопрокат",
+  "categories": ["non-ferrous-metals"],
+  "units": ["kg", "m", "sheet"],
+  "attributes": [
+    {"attribute": "non_ferrous_metals_metall_ili_splav", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "металл/сплав", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "non_ferrous_metals_forma", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "форма", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmery", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "marka_materiala", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "марка материала", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "non_ferrous_metals_sostoyanie_postavki", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "состояние поставки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "non_ferrous_metals_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
+  ]
+}

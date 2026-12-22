@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"maps"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -15,6 +16,8 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/companies"
 	"github.com/qurylys/qurylys/backend/internal/database"
+	"github.com/qurylys/qurylys/backend/internal/details"
+	"github.com/qurylys/qurylys/backend/internal/images"
 	"github.com/qurylys/qurylys/backend/internal/templates"
 )
 
@@ -65,7 +68,7 @@ func (r *Repository) list(ctx context.Context, f Filter) (Page, error) {
 	cte := ""
 	if f.Q != "" {
 		ph := arg(like(f.Q))
-		c := fmt.Sprintf("p.name_kk ILIKE %[1]s OR p.name_ru ILIKE %[1]s OR p.catalog_no ILIKE %[1]s", ph)
+		c := fmt.Sprintf("p.name_kk ILIKE %[1]s OR p.name_ru ILIKE %[1]s OR p.catalog_no ILIKE %[1]s OR p.mpn ILIKE %[1]s", ph)
 		if d := strings.NewReplacer(" ", "", "-", "").Replace(f.Q); isDigits(d) && len(d) <= 14 {
 			c += " OR p.gtin = lpad(" + arg(d) + ", 14, '0')"
 		}
@@ -111,15 +114,16 @@ func (r *Repository) list(ctx context.Context, f Filter) (Page, error) {
 	return out, rows.Err()
 }
 
-const cardColumns = itemColumns + `, p.description_kk, p.description_ru, p.attributes, p.gtin_source_kind, p.gtin_source,
+var cardColumns = itemColumns + `, p.description_kk, p.description_ru, p.attributes, p.gtin_source_kind, p.gtin_source,
 	p.gtin_confirmed_at, p.blocked_at, p.block_reason, p.version, p.updated_at, p.no_gtin_reason,
-	(SELECT min(id) FROM catalog_requests r WHERE r.product_id = p.id)`
+	(SELECT min(id) FROM catalog_requests r WHERE r.product_id = p.id), ` + details.Columns("p") + `, ` + images.OfProduct.SQL("p.id")
 
 func scanCard(row *sql.Row) (*Card, error) {
 	var c Card
 	var attrs []byte
-	err := row.Scan(append(itemDest(&c.Item), &c.DescriptionKK, &c.DescriptionRU, &attrs, &c.GTINSourceKind, &c.GTINSource,
-		&c.GTINConfirmedAt, &c.BlockedAt, &c.BlockReason, &c.Version, &c.UpdatedAt, &c.NoGTINReason, &c.RequestID)...)
+	err := row.Scan(slices.Concat(itemDest(&c.Item), []any{&c.DescriptionKK, &c.DescriptionRU, &attrs, &c.GTINSourceKind, &c.GTINSource,
+		&c.GTINConfirmedAt, &c.BlockedAt, &c.BlockReason, &c.Version, &c.UpdatedAt, &c.NoGTINReason, &c.RequestID},
+		c.Details.Dest(), []any{&c.ImageIDs})...)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, errNotFound
 	}
@@ -283,15 +287,27 @@ func (r *Repository) create(ctx context.Context, p auth.Principal, f Fields, g G
 		if err := checked.Save(ctx, tx, id); err != nil {
 			return err
 		}
-		details := map[string]any{"new": f}
-		if noGTIN == "" {
-			details["gtin"] = g
-		} else {
-			details["no_gtin_reason"] = noGTIN
+		if err := saveDetails(ctx, tx, id, *f.Details); err != nil {
+			return err
 		}
-		return writeEvent(ctx, tx, p, id, "card_created", "", details)
+		if err := images.OfProduct.Set(ctx, tx, p.UserID, id, f.ImageIDs); err != nil {
+			return err
+		}
+		event := map[string]any{"new": f}
+		if noGTIN == "" {
+			event["gtin"] = g
+		} else {
+			event["no_gtin_reason"] = noGTIN
+		}
+		return writeEvent(ctx, tx, p, id, "card_created", "", event)
 	})
 	return id, err
+}
+
+func saveDetails(ctx context.Context, tx *sql.Tx, id int64, d details.Details) error {
+	_, err := tx.ExecContext(ctx, `UPDATE products SET (`+details.Names+`) = ROW($2, $3, $4, $5::bigint, $6::bigint, $7::integer, $8::integer, $9::integer) WHERE id = $1`,
+		append([]any{id}, d.Args()...)...)
+	return err
 }
 
 // changes lists the edited fields as old and new values.
@@ -371,6 +387,17 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, ver
 				return err
 			}
 		}
+		if f.Details != nil {
+			if filled := details.Changes(c.Details, *f.Details, old, new); c.linked && !filled {
+				return errLocked
+			}
+		}
+		// A photo describes the product and is not its identity: it may be
+		// replaced on a card with offers too, the history keeps the numbers.
+		photos := f.ImageIDs != nil && !slices.Equal(f.ImageIDs, c.ImageIDs)
+		if photos {
+			old["image_ids"], new["image_ids"] = c.ImageIDs, f.ImageIDs
+		}
 		if len(new) == 0 {
 			return errNoChange
 		}
@@ -392,6 +419,16 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, ver
 		}
 		if checked != nil {
 			if err := checked.Save(ctx, tx, id); err != nil {
+				return err
+			}
+		}
+		if f.Details != nil {
+			if err := saveDetails(ctx, tx, id, *f.Details); err != nil {
+				return err
+			}
+		}
+		if photos {
+			if err := images.OfProduct.Set(ctx, tx, p.UserID, id, f.ImageIDs); err != nil {
 				return err
 			}
 		}

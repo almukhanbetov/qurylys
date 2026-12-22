@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "angle-grinders",
+  "pdf_no": 39,
+  "status": "draft",
+  "name_kk": "Бұрыштық тегістеуіштер",
+  "name_ru": "Угловые шлифмашины",
+  "categories": ["angle-grinders"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "power_source", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет", "source_also": ["мощность/напряжение"]},
+    {"attribute": "diametr_diska_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр диска, мм"},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "no_load_speed_rpm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "обороты, об/мин"},
+    {"attribute": "rezba_shpindelya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "резьба шпинделя"},
+    {"attribute": "plavnyy_pusk", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "плавный пуск"},
+    {"attribute": "angle_grinders_regulirovka_oborotov", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка оборотов", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

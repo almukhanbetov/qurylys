@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "shower-sets",
+  "pdf_no": 130,
+  "status": "draft",
+  "name_kk": "Душтар және душ жиынтықтары",
+  "name_ru": "Души и душевые гарнитуры",
+  "categories": ["shower-sets"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "shower_sets_tip_komplekta", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип комплекта", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shower_sets_sposob_montazha", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "способ монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_leyki_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр лейки, мм"},
+    {"attribute": "rezhimy_strui", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "режимы струи"},
+    {"attribute": "dlina_shtangi_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина штанги/шланга", "proposal": "поле PDF разделено"},
+    {"attribute": "dlina_shlanga_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина штанги/шланга", "proposal": "поле PDF разделено"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplekt", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект"}
+  ]
+}

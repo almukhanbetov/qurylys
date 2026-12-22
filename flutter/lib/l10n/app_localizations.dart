@@ -2431,6 +2431,582 @@ abstract class AppLocalizations {
   /// In kk, this message translates to:
   /// **'Бұл бренд сіздің компанияңызға рұқсат етілмеген. Рұқсат етілген брендті таңдаңыз немесе «Брендсіз» қалдырыңыз.'**
   String get errBrandNotAllowed;
+
+  /// No description provided for @pfManufacturer.
+  ///
+  /// In kk, this message translates to:
+  /// **'Өндіруші'**
+  String get pfManufacturer;
+
+  /// No description provided for @pfManufacturerHint.
+  ///
+  /// In kk, this message translates to:
+  /// **'Тауарды шығаратын компания. Бренді бар тауар үшін міндетті.'**
+  String get pfManufacturerHint;
+
+  /// No description provided for @pfCountry.
+  ///
+  /// In kk, this message translates to:
+  /// **'Өндірілген елі'**
+  String get pfCountry;
+
+  /// No description provided for @pfMpn.
+  ///
+  /// In kk, this message translates to:
+  /// **'Өндірушінің артикулы'**
+  String get pfMpn;
+
+  /// No description provided for @pfMpnHint.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қаптамадағы немесе өндіруші каталогындағы модель коды. Өз артикулыңызды ұсыныста көрсетесіз.'**
+  String get pfMpnHint;
+
+  /// No description provided for @pfNetWeight.
+  ///
+  /// In kk, this message translates to:
+  /// **'Нетто салмағы'**
+  String get pfNetWeight;
+
+  /// No description provided for @pfGrossWeight.
+  ///
+  /// In kk, this message translates to:
+  /// **'Брутто салмағы'**
+  String get pfGrossWeight;
+
+  /// No description provided for @pfLength.
+  ///
+  /// In kk, this message translates to:
+  /// **'Ұзындығы'**
+  String get pfLength;
+
+  /// No description provided for @pfWidth.
+  ///
+  /// In kk, this message translates to:
+  /// **'Ені'**
+  String get pfWidth;
+
+  /// No description provided for @pfHeight.
+  ///
+  /// In kk, this message translates to:
+  /// **'Биіктігі'**
+  String get pfHeight;
+
+  /// No description provided for @pfSize.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қаптама өлшемдері (Ұ × Е × Б)'**
+  String get pfSize;
+
+  /// No description provided for @pfSizeHint.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қаптамадағы тауардың бір базалық бірлігі үшін. Дерек болмаса, толтырмауға болады.'**
+  String get pfSizeHint;
+
+  /// No description provided for @pfKg.
+  ///
+  /// In kk, this message translates to:
+  /// **'кг'**
+  String get pfKg;
+
+  /// No description provided for @pfMm.
+  ///
+  /// In kk, this message translates to:
+  /// **'мм'**
+  String get pfMm;
+
+  /// No description provided for @pfPhotoHint.
+  ///
+  /// In kk, this message translates to:
+  /// **'1-ден {max}-ке дейін фотосурет, JPEG немесе PNG, 10 МБ-қа дейін. Бірінші фотосурет — басты. Тек өз фотосуреттеріңізді немесе құқығыңыз бар суреттерді пайдаланыңыз.'**
+  String pfPhotoHint(Object max);
+
+  /// No description provided for @pfPhotoAdd.
+  ///
+  /// In kk, this message translates to:
+  /// **'Фотосурет қосу'**
+  String get pfPhotoAdd;
+
+  /// No description provided for @pfPhotoUploading.
+  ///
+  /// In kk, this message translates to:
+  /// **'Жүктелуде…'**
+  String get pfPhotoUploading;
+
+  /// No description provided for @pfPhotoMain.
+  ///
+  /// In kk, this message translates to:
+  /// **'Басты'**
+  String get pfPhotoMain;
+
+  /// No description provided for @pfPhotoMakeMain.
+  ///
+  /// In kk, this message translates to:
+  /// **'Басты ету'**
+  String get pfPhotoMakeMain;
+
+  /// No description provided for @pfPhotoRemoveLabel.
+  ///
+  /// In kk, this message translates to:
+  /// **'{n}-фотосуретті алып тастау'**
+  String pfPhotoRemoveLabel(Object n);
+
+  /// No description provided for @pfPhotoAlt.
+  ///
+  /// In kk, this message translates to:
+  /// **'{n}-фотосурет'**
+  String pfPhotoAlt(Object n);
+
+  /// No description provided for @pfPhotoCamera.
+  ///
+  /// In kk, this message translates to:
+  /// **'Камерамен түсіру'**
+  String get pfPhotoCamera;
+
+  /// No description provided for @pfPhotoGallery.
+  ///
+  /// In kk, this message translates to:
+  /// **'Галереядан таңдау'**
+  String get pfPhotoGallery;
+
+  /// No description provided for @pfPhotoCameraDenied.
+  ///
+  /// In kk, this message translates to:
+  /// **'Камераға рұқсат жоқ. Телефон баптауларында қолданбаға рұқсат беріңіз.'**
+  String get pfPhotoCameraDenied;
+
+  /// No description provided for @pfPhotoGalleryDenied.
+  ///
+  /// In kk, this message translates to:
+  /// **'Фотосуреттерге рұқсат жоқ. Телефон баптауларында қолданбаға рұқсат беріңіз.'**
+  String get pfPhotoGalleryDenied;
+
+  /// No description provided for @pfPhotoNoCamera.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бұл құрылғыда камера қолжетімсіз. Фотосуретті галереядан таңдаңыз.'**
+  String get pfPhotoNoCamera;
+
+  /// No description provided for @pfPhotoRestored.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қолданба қайта іске қосылғанға дейін түсірілген сурет қосылды. Оны тексеріңіз.'**
+  String get pfPhotoRestored;
+
+  /// No description provided for @pfNotSet.
+  ///
+  /// In kk, this message translates to:
+  /// **'Көрсетілмеген'**
+  String get pfNotSet;
+
+  /// No description provided for @pfChooseCategory.
+  ///
+  /// In kk, this message translates to:
+  /// **'Санатты таңдаңыз: оның сипаттамалары мен өлшем бірліктері шығады.'**
+  String get pfChooseCategory;
+
+  /// No description provided for @pfNoTemplate.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бұл санаттың сипаттамалары әлі белгіленбеген. Тауарды оларсыз сақтауға болады.'**
+  String get pfNoTemplate;
+
+  /// No description provided for @pfRequiredNote.
+  ///
+  /// In kk, this message translates to:
+  /// **'* — міндетті сипаттамалар'**
+  String get pfRequiredNote;
+
+  /// No description provided for @pfYes.
+  ///
+  /// In kk, this message translates to:
+  /// **'Иә'**
+  String get pfYes;
+
+  /// No description provided for @pfNo.
+  ///
+  /// In kk, this message translates to:
+  /// **'Жоқ'**
+  String get pfNo;
+
+  /// No description provided for @pfFrom.
+  ///
+  /// In kk, this message translates to:
+  /// **'Кемінде {n}.'**
+  String pfFrom(Object n);
+
+  /// No description provided for @pfTo.
+  ///
+  /// In kk, this message translates to:
+  /// **'Ең көбі {n}.'**
+  String pfTo(Object n);
+
+  /// No description provided for @pfGroupCount.
+  ///
+  /// In kk, this message translates to:
+  /// **'Саны'**
+  String get pfGroupCount;
+
+  /// No description provided for @pfGroupSize.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қимасы'**
+  String get pfGroupSize;
+
+  /// No description provided for @pfGroupAdd.
+  ///
+  /// In kk, this message translates to:
+  /// **'Топ қосу'**
+  String get pfGroupAdd;
+
+  /// No description provided for @pfGroupRemove.
+  ///
+  /// In kk, this message translates to:
+  /// **'Алып тастау'**
+  String get pfGroupRemove;
+
+  /// No description provided for @pfWithoutGtin.
+  ///
+  /// In kk, this message translates to:
+  /// **'GTIN жоқ'**
+  String get pfWithoutGtin;
+
+  /// No description provided for @pfNoGtinReason.
+  ///
+  /// In kk, this message translates to:
+  /// **'Тауарда неге GTIN жоқ'**
+  String get pfNoGtinReason;
+
+  /// No description provided for @pfNoGtinHint.
+  ///
+  /// In kk, this message translates to:
+  /// **'Мысалы, тауар қаптамасыз, үйіп сатылады. Себебін модератор тексереді. Кодты ойдан шығаруға болмайды.'**
+  String get pfNoGtinHint;
+
+  /// No description provided for @pfOfferNow.
+  ///
+  /// In kk, this message translates to:
+  /// **'Баға мен қалдықты қазір толтыру'**
+  String get pfOfferNow;
+
+  /// No description provided for @pfOfferNowText.
+  ///
+  /// In kk, this message translates to:
+  /// **'Ұсыныс жобасы өтініммен бірге сақталады. Модератор оны көрмейді. Карточка мақұлданғаннан кейін ол «Менің ұсыныстарым» бөлімінде пайда болады, жариялауды өзіңіз шешесіз.'**
+  String get pfOfferNowText;
+
+  /// No description provided for @pfOfferLater.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бағаны, қалдықты және көтерме шарттарды модератор карточканы мақұлдағаннан кейін ұсыныста көрсетесіз.'**
+  String get pfOfferLater;
+
+  /// No description provided for @pfOfferUnit.
+  ///
+  /// In kk, this message translates to:
+  /// **'Алдымен санат пен өлшем бірлігін таңдаңыз: ұсыныс өрістері соларға байланысты.'**
+  String get pfOfferUnit;
+
+  /// No description provided for @pfOfferKept.
+  ///
+  /// In kk, this message translates to:
+  /// **'Өтініммен бірге ұсыныс жобасы сақталды. Модератор оны көрмейді.'**
+  String get pfOfferKept;
+
+  /// No description provided for @pfOpenOffer.
+  ///
+  /// In kk, this message translates to:
+  /// **'Ұсынысты ашу'**
+  String get pfOpenOffer;
+
+  /// No description provided for @pfNotANumber.
+  ///
+  /// In kk, this message translates to:
+  /// **'Сан енгізіңіз.'**
+  String get pfNotANumber;
+
+  /// No description provided for @pfNotAnInteger.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бүтін сан енгізіңіз.'**
+  String get pfNotAnInteger;
+
+  /// No description provided for @pfOutOfRange.
+  ///
+  /// In kk, this message translates to:
+  /// **'Мән рұқсат етілмейді.'**
+  String get pfOutOfRange;
+
+  /// No description provided for @pfTooLong.
+  ///
+  /// In kk, this message translates to:
+  /// **'Мәтін тым ұзын немесе рұқсат етілмеген таңбалар бар.'**
+  String get pfTooLong;
+
+  /// No description provided for @pfInvalidGroups.
+  ///
+  /// In kk, this message translates to:
+  /// **'Әр топта саны мен қимасын көрсетіңіз. Бірдей қималарды біріктіріңіз.'**
+  String get pfInvalidGroups;
+
+  /// No description provided for @errImageType.
+  ///
+  /// In kk, this message translates to:
+  /// **'Тек JPEG және PNG фотосуреттері жарайды.'**
+  String get errImageType;
+
+  /// No description provided for @errImageTooLarge.
+  ///
+  /// In kk, this message translates to:
+  /// **'Фотосурет 10 МБ-қа және 40 мегапиксельге дейін болуы керек.'**
+  String get errImageTooLarge;
+
+  /// No description provided for @errImages.
+  ///
+  /// In kk, this message translates to:
+  /// **'Кемінде бір фотосурет қосыңыз. Фотосурет сақталмаса, оны қайта жүктеңіз.'**
+  String get errImages;
+
+  /// No description provided for @errPackGtin.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қаптама штрихкоды қате: 8, 12, 13 немесе 14 сан, бақылау саны дұрыс болуы керек.'**
+  String get errPackGtin;
+
+  /// No description provided for @errPackKind.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бұл қаптама түрі санатта қолданылмайды.'**
+  String get errPackKind;
+
+  /// No description provided for @errPackSize.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қаптамадағы мөлшер: оң сан; даналық тауар үшін бүтін. Қаптамамен сату үшін міндетті.'**
+  String get errPackSize;
+
+  /// No description provided for @errNoGtinReason.
+  ///
+  /// In kk, this message translates to:
+  /// **'Тауарда GTIN жоқ болу себебін көрсетіңіз, 500 таңбаға дейін.'**
+  String get errNoGtinReason;
+
+  /// No description provided for @errGtinRequired.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бұл санаттағы тауарға GTIN керек.'**
+  String get errGtinRequired;
+
+  /// No description provided for @errCategoryNotLeaf.
+  ///
+  /// In kk, this message translates to:
+  /// **'Ішкі санаттары жоқ санатты таңдаңыз.'**
+  String get errCategoryNotLeaf;
+
+  /// No description provided for @errUnitNotAllowed.
+  ///
+  /// In kk, this message translates to:
+  /// **'Осы санатта қолданылатын өлшем бірлігін таңдаңыз.'**
+  String get errUnitNotAllowed;
+
+  /// No description provided for @errCharacteristics.
+  ///
+  /// In kk, this message translates to:
+  /// **'Сипаттамаларды тексеріңіз: белгіленген өрістер толтырылмаған немесе қате толтырылған.'**
+  String get errCharacteristics;
+
+  /// No description provided for @errManufacturer.
+  ///
+  /// In kk, this message translates to:
+  /// **'Өндірушіні көрсетіңіз (200 таңбаға дейін). Бренді бар тауар үшін бұл міндетті.'**
+  String get errManufacturer;
+
+  /// No description provided for @errDescriptionKk.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қазақша сипаттамасын толтырыңыз (2000 таңбаға дейін).'**
+  String get errDescriptionKk;
+
+  /// No description provided for @errDescriptionRu.
+  ///
+  /// In kk, this message translates to:
+  /// **'Орысша сипаттамасын толтырыңыз (2000 таңбаға дейін).'**
+  String get errDescriptionRu;
+
+  /// No description provided for @errNetWeight.
+  ///
+  /// In kk, this message translates to:
+  /// **'Нетто салмағы: килограммен оң сан, үтірден кейін 3 таңбаға дейін.'**
+  String get errNetWeight;
+
+  /// No description provided for @errGrossWeight.
+  ///
+  /// In kk, this message translates to:
+  /// **'Брутто салмағы: килограммен оң сан, нетто салмағынан кем емес.'**
+  String get errGrossWeight;
+
+  /// No description provided for @errCategory.
+  ///
+  /// In kk, this message translates to:
+  /// **'Санатты таңдаңыз.'**
+  String get errCategory;
+
+  /// No description provided for @errUnit.
+  ///
+  /// In kk, this message translates to:
+  /// **'Базалық өлшем бірлігін таңдаңыз.'**
+  String get errUnit;
+
+  /// No description provided for @errGtinInvalid.
+  ///
+  /// In kk, this message translates to:
+  /// **'GTIN қате: 8, 12, 13 немесе 14 сан, бақылау саны дұрыс болуы керек.'**
+  String get errGtinInvalid;
+
+  /// No description provided for @errGtinSourceMissing.
+  ///
+  /// In kk, this message translates to:
+  /// **'GTIN дереккөзін көрсетіңіз.'**
+  String get errGtinSourceMissing;
+
+  /// No description provided for @errVatStatus.
+  ///
+  /// In kk, this message translates to:
+  /// **'ҚҚС мәртебесін таңдаңыз.'**
+  String get errVatStatus;
+
+  /// No description provided for @errStock.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қалдық қате: теріс емес сан, даналық тауар үшін бүтін.'**
+  String get errStock;
+
+  /// No description provided for @errOfferQuantity.
+  ///
+  /// In kk, this message translates to:
+  /// **'РРЦ: минимум қадамға еселі, қаптамамен сатуда қадам қаптамаға еселі болуы керек. Даналап сатуда қадам — 1.'**
+  String get errOfferQuantity;
+
+  /// No description provided for @pfSectionCategory.
+  ///
+  /// In kk, this message translates to:
+  /// **'Санат және өлшем бірлігі'**
+  String get pfSectionCategory;
+
+  /// No description provided for @pfSectionName.
+  ///
+  /// In kk, this message translates to:
+  /// **'Атауы'**
+  String get pfSectionName;
+
+  /// No description provided for @pfSectionBrand.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бренд және өндіруші'**
+  String get pfSectionBrand;
+
+  /// No description provided for @pfSectionCharacteristics.
+  ///
+  /// In kk, this message translates to:
+  /// **'Техникалық сипаттамалар'**
+  String get pfSectionCharacteristics;
+
+  /// No description provided for @pfSectionPhotos.
+  ///
+  /// In kk, this message translates to:
+  /// **'Фотосуреттер'**
+  String get pfSectionPhotos;
+
+  /// No description provided for @pfSectionDescription.
+  ///
+  /// In kk, this message translates to:
+  /// **'Сипаттамасы'**
+  String get pfSectionDescription;
+
+  /// No description provided for @pfSectionSize.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қаптаманың салмағы мен өлшемдері'**
+  String get pfSectionSize;
+
+  /// No description provided for @pfSectionOffer.
+  ///
+  /// In kk, this message translates to:
+  /// **'Коммерциялық ұсыныс'**
+  String get pfSectionOffer;
+
+  /// No description provided for @packCoil.
+  ///
+  /// In kk, this message translates to:
+  /// **'бухта'**
+  String get packCoil;
+
+  /// No description provided for @packReel.
+  ///
+  /// In kk, this message translates to:
+  /// **'катушка'**
+  String get packReel;
+
+  /// No description provided for @packBox.
+  ///
+  /// In kk, this message translates to:
+  /// **'қорап'**
+  String get packBox;
+
+  /// No description provided for @packBalloon.
+  ///
+  /// In kk, this message translates to:
+  /// **'баллон'**
+  String get packBalloon;
+
+  /// No description provided for @packBucket.
+  ///
+  /// In kk, this message translates to:
+  /// **'шелек'**
+  String get packBucket;
+
+  /// No description provided for @packCanister.
+  ///
+  /// In kk, this message translates to:
+  /// **'канистр'**
+  String get packCanister;
+
+  /// No description provided for @packPallet.
+  ///
+  /// In kk, this message translates to:
+  /// **'паллет'**
+  String get packPallet;
+
+  /// No description provided for @packBag.
+  ///
+  /// In kk, this message translates to:
+  /// **'қап'**
+  String get packBag;
+
+  /// No description provided for @packKind.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қаптама түрі'**
+  String get packKind;
+
+  /// No description provided for @packGtin.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қаптама штрихкоды'**
+  String get packGtin;
+
+  /// No description provided for @packGtinHint.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қораптағы немесе паллеттегі код, егер болса. Бұл тауардың өз штрихкоды емес.'**
+  String get packGtinHint;
+
+  /// No description provided for @errPackageSide.
+  ///
+  /// In kk, this message translates to:
+  /// **'Миллиметрмен бүтін сан енгізіңіз.'**
+  String get errPackageSide;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

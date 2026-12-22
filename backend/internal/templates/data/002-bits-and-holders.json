@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "bits-and-holders",
+  "pdf_no": 2,
+  "status": "draft",
+  "name_kk": "Биталар және ұстағыштар",
+  "name_ru": "Биты и держатели",
+  "categories": ["bits-and-holders"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "bits_and_holders_tip_shlitsa", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип шлица (PH/PZ/TX/HEX)"},
+    {"attribute": "razmer_shlitsa", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "dlina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, мм"},
+    {"attribute": "bits_and_holders_tip_khvostovika", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип хвостовика", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "bits_and_holders_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "magnitnyy_derzhatel", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "магнитный держатель"},
+    {"attribute": "chislo_predmetov", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число предметов"}
+  ]
+}

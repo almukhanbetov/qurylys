@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "sealants",
+  "pdf_no": 63,
+  "status": "draft",
+  "name_kk": "Герметиктер",
+  "name_ru": "Герметики",
+  "categories": ["sealants"],
+  "units": ["piece", "kg"],
+  "attributes": [
+    {"attribute": "khimicheskaya_osnova", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "химическая основа"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём, мл или масса, кг", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "color", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sealants_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "application_temp_min_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура применения", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "application_temp_max_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура применения", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "curing_time_h", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "время отверждения", "proposal": "единица предложена"},
+    {"attribute": "elastichnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "эластичность"},
+    {"attribute": "sovmestimye_osnovaniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимые основания"}
+  ],
+  "questions": ["Единица PDF «картридж» записана как «шт.». Подходит?"]
+}

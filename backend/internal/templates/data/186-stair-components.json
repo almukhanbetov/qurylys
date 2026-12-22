@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "stair-components",
+  "pdf_no": 186,
+  "status": "draft",
+  "name_kk": "Баспалдақ элементтері",
+  "name_ru": "Элементы лестниц",
+  "categories": ["stair-components"],
+  "units": ["piece", "m"],
+  "attributes": [
+    {"attribute": "stair_components_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (ступень/перила/балясина)"},
+    {"attribute": "stair_components_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "stair_components_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "stair_components_sposob_krepleniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ крепления", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

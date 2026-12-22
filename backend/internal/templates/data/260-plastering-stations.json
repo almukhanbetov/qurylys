@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "plastering-stations",
+  "pdf_no": 260,
+  "status": "draft",
+  "name_kk": "Сылақ станциялары",
+  "name_ru": "Штукатурные станции",
+  "categories": ["plastering-stations"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "plastering_stations_tip_podachi", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип подачи", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "proizvoditelnost_l_min", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "производительность", "proposal": "единица предложена"},
+    {"attribute": "pitanie_i_moschnost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "питание/мощность", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "sovmestimye_smesi", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимые смеси"},
+    {"attribute": "davlenie_bar", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "давление", "proposal": "единица предложена"},
+    {"attribute": "dalnost_podachi_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "дальность подачи по паспорту"},
+    {"attribute": "razmery", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "размеры", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "komplektatsiya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектация"}
+  ]
+}

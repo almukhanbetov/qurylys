@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "decorative-fountains",
+  "pdf_no": 303,
+  "status": "draft",
+  "name_kk": "Сәндік субұрқақтар",
+  "name_ru": "Декоративные фонтаны",
+  "categories": ["decorative-fountains"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "decorative_fountains_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "decorative_fountains_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sposob_pitaniya_i_podachi_vody", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "способ питания/подачи воды", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "moschnost_nasosa_vt", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность насоса", "proposal": "единица предложена"},
+    {"attribute": "obem_rezervuara_l", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "объём резервуара", "proposal": "единица предложена"},
+    {"attribute": "podsvetka", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "подсветка"}
+  ]
+}

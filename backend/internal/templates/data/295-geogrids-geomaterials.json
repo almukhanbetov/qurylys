@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "geogrids-geomaterials",
+  "pdf_no": 295,
+  "status": "draft",
+  "name_kk": "Геоторлар және геоматериалдар",
+  "name_ru": "Геосетки и геоматериалы",
+  "categories": ["geogrids-geomaterials"],
+  "units": ["m2", "roll"],
+  "attributes": [
+    {"attribute": "geogrids_geomaterials_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "geogrids_geomaterials_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_yacheyki_ili_plotnost", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер ячейки или плотность", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "shirina_rulona_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина и длина рулона", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "dlina_rulona_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина и длина рулона", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "strength_passport", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "прочность по паспорту"},
+    {"attribute": "geogrids_geomaterials_naznachenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "geogrids_geomaterials_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "road-construction-equipment",
+  "pdf_no": 296,
+  "status": "draft",
+  "name_kk": "Жол құрылысына арналған жабдықтар",
+  "name_ru": "Оборудование для дорожного строительства",
+  "categories": ["road-construction-equipment"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "road_construction_equipment_tip_mashiny", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип машины", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "road_construction_equipment_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "proizvoditelnost_po_pasportu", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "производительность", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "privod_i_moschnost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "привод/мощность", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "rabochaya_shirina", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "рабочая ширина"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"},
+    {"attribute": "gabarity", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "габариты", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "komplektatsiya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектация"}
+  ]
+}

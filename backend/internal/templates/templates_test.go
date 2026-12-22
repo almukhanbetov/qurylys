@@ -1,6 +1,7 @@
 package templates
 
 import (
+	"cmp"
 	"io/fs"
 	"reflect"
 	"slices"
@@ -15,7 +16,7 @@ func TestEmbeddedFiles(t *testing.T) {
 	if err != nil || len(problems) > 0 {
 		t.Fatalf("%v\n%s", err, strings.Join(problems, "\n"))
 	}
-	if len(set.templates) != 8 {
+	if len(set.templates) < 8 { // the pilot; more come from make templates-accept
 		t.Fatalf("templates: %d", len(set.templates))
 	}
 }
@@ -153,6 +154,62 @@ func TestCheckConditionList(t *testing.T) {
 	}
 }
 
+// Every template can be filled in: with each option of each list there is a
+// product that passes, and without a required value it does not.
+func TestEveryTemplate(t *testing.T) {
+	set, _, err := Parse(Files())
+	if err != nil {
+		t.Fatal(err)
+	}
+	value := func(a Attribute) string {
+		switch a.Type {
+		case TypeEnum:
+			return a.Options[0].Code
+		case TypeBoolean:
+			return "true"
+		case TypeText:
+			return "ТЕСТ"
+		case TypeGroups:
+			return "3×" + cmp.Or(a.Min, "1")
+		}
+		return cmp.Or(a.Min, a.Max, "1")
+	}
+	for _, ft := range set.templates {
+		var tp Template
+		for _, f := range ft.Attributes {
+			a, _ := set.attribute(f.Attribute)
+			tp.Attributes = append(tp.Attributes, Field{a, f.Usage})
+		}
+		fill := func(fixed, option string) map[string]string {
+			v := map[string]string{}
+			for _, f := range tp.Attributes {
+				if f.ShowIf == nil || slices.Contains(f.ShowIf.In, v[f.ShowIf.Attribute]) {
+					v[f.Code] = value(f.Attribute)
+					if f.Code == fixed {
+						v[f.Code] = option
+					}
+				}
+			}
+			return v
+		}
+		for _, f := range tp.Attributes {
+			for _, o := range f.Options {
+				if _, errs := Check(tp, fill(f.Code, o.Code)); len(errs) > 0 {
+					t.Errorf("%s, %s=%s: %v", ft.Code, f.Code, o.Code, errs)
+				}
+			}
+			v := fill("", "")
+			if _, shown := v[f.Code]; !shown || !f.Required {
+				continue
+			}
+			delete(v, f.Code)
+			if _, errs := Check(tp, v); !slices.Contains(errs, FieldError{f.Code, ReasonRequired}) {
+				t.Errorf("%s: %s can be left out", ft.Code, f.Code)
+			}
+		}
+	}
+}
+
 // One plausible product per pilot template passes, and each listed slip is caught.
 func TestPilotTemplates(t *testing.T) {
 	set, _, err := Parse(Files())
@@ -182,12 +239,13 @@ func TestPilotTemplates(t *testing.T) {
 		"cables-wires": {vals{"cable_mark": "ВВГнг(А)-LS", "cable_marking": "ВВГнг(А)-LS 3×25+1×16", "core_groups": "3x25+1x16", "conductor_material": "copper"},
 			vals{"cable_marking": "", "core_groups": "25"}, []FieldError{{"cable_marking", ReasonRequired}, {"core_groups", ReasonGroups}}},
 	}
+	seen := 0
 	for _, ft := range set.templates {
 		p, ok := products[ft.Code]
 		if !ok {
-			t.Errorf("%s: no example", ft.Code)
-			continue
+			continue // TestEveryTemplate
 		}
+		seen++
 		var tp Template
 		for _, f := range ft.Attributes {
 			a, _ := set.attribute(f.Attribute)
@@ -202,6 +260,9 @@ func TestPilotTemplates(t *testing.T) {
 		if _, errs := Check(tp, p.ok); !reflect.DeepEqual(errs, p.errs) {
 			t.Errorf("%s: got %v, want %v", ft.Code, errs, p.errs)
 		}
+	}
+	if seen != len(products) {
+		t.Errorf("%d of %d pilot templates found", seen, len(products))
 	}
 	// Cement in bulk has no bag.
 	i := slices.IndexFunc(set.templates, func(x fileTemplate) bool { return x.Code == "cement" })

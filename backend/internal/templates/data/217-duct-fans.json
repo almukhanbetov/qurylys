@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "duct-fans",
+  "pdf_no": 217,
+  "status": "draft",
+  "name_kk": "Арналық желдеткіштер",
+  "name_ru": "Канальные вентиляторы",
+  "categories": ["duct-fans"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "duct_fans_forma_kanala", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "форма канала", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_podklyucheniya_2", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер подключения, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "proizvoditelnost_m3_ch", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "производительность, м³/ч"},
+    {"attribute": "davlenie_pa", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "давление, Па"},
+    {"attribute": "duct_fans_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moschnost_vt", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность", "proposal": "единица предложена"},
+    {"attribute": "shum_db", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "шум", "proposal": "единица предложена"},
+    {"attribute": "duct_fans_regulirovka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

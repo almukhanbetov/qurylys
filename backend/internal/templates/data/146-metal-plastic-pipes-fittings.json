@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "metal-plastic-pipes-fittings",
+  "pdf_no": 146,
+  "status": "draft",
+  "name_kk": "Металл-пластик құбырлар және фитингтер",
+  "name_ru": "Металлопластиковые трубы и фитинги",
+  "categories": ["metal-plastic-pipes-fittings"],
+  "units": ["m", "piece"],
+  "attributes": [
+    {"attribute": "metal_plastic_pipes_fittings_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр, мм"},
+    {"attribute": "tolschina_stenki_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "show_if": {"attribute": "metal_plastic_pipes_fittings_tip", "in": ["truba"]}, "source": "толщина стенки, мм (труба)", "proposal": "условие показа предложено"},
+    {"attribute": "metal_plastic_pipes_fittings_tip_soedineniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "show_if": {"attribute": "metal_plastic_pipes_fittings_tip", "in": ["press_fiting", "obzhimnoy_fiting", "aksialnyy_fiting", "drugoe"]}, "source": "тип соединения (фитинг)", "proposal": "условие показа предложено; список значений предложен, в PDF его нет"},
+    {"attribute": "metal_plastic_pipes_fittings_material_sloev", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал слоёв", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_m", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина", "proposal": "единица предложена"},
+    {"attribute": "davlenie_bar", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "давление", "proposal": "единица предложена"},
+    {"attribute": "temperatura_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура", "proposal": "единица предложена"}
+  ]
+}

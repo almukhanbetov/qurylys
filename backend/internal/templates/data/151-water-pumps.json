@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "water-pumps",
+  "pdf_no": 151,
+  "status": "draft",
+  "name_kk": "Су сорғылары",
+  "name_ru": "Водяные насосы",
+  "categories": ["water-pumps"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "water_pumps_tip_nasosa", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип насоса", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "proizvoditelnost_m3_ch", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "производительность, м³/ч"},
+    {"attribute": "napor_m", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "напор, м"},
+    {"attribute": "pitanie_i_moschnost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "питание/мощность", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "glubina_pogruzheniya_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "глубина погружения", "proposal": "единица предложена"},
+    {"attribute": "razmer_podklyucheniya", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "размер подключения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "temperatura_zhidkosti_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура жидкости", "proposal": "единица предложена"},
+    {"attribute": "avtomatika", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "автоматика"}
+  ]
+}

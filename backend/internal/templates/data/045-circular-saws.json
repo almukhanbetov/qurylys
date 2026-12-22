@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "circular-saws",
+  "pdf_no": 45,
+  "status": "draft",
+  "name_kk": "Дискілі аралар",
+  "name_ru": "Дисковые пилы",
+  "categories": ["circular-saws"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "diametr_diska_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр диска, мм"},
+    {"attribute": "power_source", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность/напряжение", "proposal": "поле PDF разделено; список значений предложен, в PDF его нет"},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "glubina_reza_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "глубина реза, мм"},
+    {"attribute": "posadka_diska_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "посадка диска, мм"},
+    {"attribute": "no_load_speed_rpm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "обороты", "proposal": "единица предложена"},
+    {"attribute": "ugol_naklona", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "угол наклона", "proposal": "единица предложена"},
+    {"attribute": "napravlyayuschaya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "направляющая"}
+  ]
+}

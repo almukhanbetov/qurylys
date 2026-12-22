@@ -10,6 +10,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/qurylys/qurylys/backend/internal/auth"
+	"github.com/qurylys/qurylys/backend/internal/gtin"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
 	"github.com/qurylys/qurylys/backend/internal/quantity"
 	"github.com/qurylys/qurylys/backend/internal/ratelimit"
@@ -34,7 +35,7 @@ func text(field, raw string, max int) (string, error) {
 
 // validate checks and normalises the input for the card's base unit. Nothing is
 // rounded or converted silently: wrong values are refused.
-func (in Input) validate(card Card, prevKind string) (Input, error) {
+func (in Input) validate(card Card, prevKind, prevGTIN string) (Input, error) {
 	unit := card.Unit
 	var err error
 	if in.SellerSKU, err = text("seller_sku", in.SellerSKU, 64); err != nil {
@@ -54,6 +55,7 @@ func (in Input) validate(card Card, prevKind string) (Input, error) {
 		}
 		in.PackSize = pack.String()
 	}
+	var ok bool
 	kind := prevKind
 	if in.PackKind != nil {
 		kind = *in.PackKind
@@ -67,7 +69,23 @@ func (in Input) validate(card Card, prevKind string) (Input, error) {
 		return in, httpx.Invalid("pack_kind", "is not used in this category")
 	}
 	in.PackKind = &kind
-	stock, ok := quantity.Parse(in.Stock)
+	code := prevGTIN
+	if in.PackGTIN != nil {
+		code = strings.TrimSpace(*in.PackGTIN)
+	}
+	switch {
+	case pack == 0 && in.PackGTIN == nil:
+		code = ""
+	case code != "" && pack == 0:
+		return in, httpx.Invalid("pack_size", "is required for a barcode of the pack")
+	case code != "":
+		if code, ok = gtin.Normalize(code); !ok {
+			return in, httpx.Invalid("pack_gtin", "must be a GTIN with a correct check digit")
+		}
+	}
+	in.PackGTIN = &code
+	var stock quantity.Q
+	stock, ok = quantity.Parse(in.Stock)
 	if !ok || (quantity.Discrete(unit) && !stock.Whole()) {
 		return in, httpx.Invalid("stock_quantity", "does not fit the unit")
 	}

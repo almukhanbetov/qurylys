@@ -22,6 +22,15 @@ def read(path):
 
 pdf = {t["no"]: t for p in sorted((ROOT / "draft").glob("*.json")) for t in read(p)["templates"]}
 cats = {c["slug"]: c for c in csv.DictReader(open(ROOT / "categories.tsv", encoding="utf8"), delimiter="\t")}
+
+# Categories approved by the customer but not on the site yet (T11): the
+# templates of these PDF numbers are built and checked against them; they are
+# created on the site before the import (docs/plans/product-templates/README.md).
+NEW_CATEGORIES = list(csv.DictReader(open(ROOT / "new-categories.tsv", encoding="utf8"), delimiter="\t"))
+for c in NEW_CATEGORIES:
+    cats[c["slug"]] = {**c, "leaf": "t", "is_active": "t", "planned": "t"}
+    pdf[int(c["pdf_no"])]["category"] = {"id": None, "slug": c["slug"], "name_kk": c["name_kk"],
+                                         "path_ru": cats[c["parent_slug"]]["name_ru"] + " > " + c["name_ru"]}
 attrs = {a["code"]: a for a in read(DATA / "attributes.json")["attributes"]}
 templates = [read(p) for p in sorted(DATA.glob("[0-9]*.json"))]
 err = []
@@ -83,6 +92,10 @@ def review():
             out += ["", "Вопросы:", ""] + [f"- {q}" for q in t["questions"]]
     return "\n".join(out) + "\n"
 
+GTIN = {int(r["pdf_no"]) for r in csv.DictReader(open(ROOT / "gtin-exceptions.tsv", encoding="utf8"), delimiter="\t") if r["reason_ru"].strip()}
+optional = {t["pdf_no"] for t in templates if t.get("gtin_optional")}
+if GTIN != optional:
+    err.append(f"gtin-exceptions.tsv must list a reason for exactly the gtin_optional templates: {sorted(optional ^ GTIN)}")
 
 if err:
     print("\n".join(["ERRORS"] + err))

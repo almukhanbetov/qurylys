@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "hdpe-pipes-fittings",
+  "pdf_no": 147,
+  "status": "draft",
+  "name_kk": "Төмен қысымды полиэтилен құбырлары және фитингтері",
+  "name_ru": "ПНД трубы и фитинги",
+  "categories": ["hdpe-pipes-fittings"],
+  "units": ["m", "piece"],
+  "attributes": [
+    {"attribute": "hdpe_pipes_fittings_tip_detali", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип детали", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр, мм"},
+    {"attribute": "hdpe_pipes_fittings_marka_polietilena", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "марка полиэтилена", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sdr_i_davlenie_po_pasportu", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "SDR/давление по паспорту", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "tolschina_stenki_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина стенки", "proposal": "единица предложена"},
+    {"attribute": "coil_length_m", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина бухты", "proposal": "единица предложена"},
+    {"attribute": "hdpe_pipes_fittings_naznachenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "hdpe_pipes_fittings_tip_soedineniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип соединения", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

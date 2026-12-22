@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "svp-system",
+  "pdf_no": 117,
+  "status": "draft",
+  "name_kk": "СВП — тақташа тегістеу жүйесі",
+  "name_ru": "СВП - система выравнивания плитки",
+  "categories": ["svp-system"],
+  "units": ["pack", "set"],
+  "attributes": [
+    {"attribute": "svp_system_tip_sistemy", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип системы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_shva_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина шва, мм"},
+    {"attribute": "tolschina_plitki_ot_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон толщины плитки, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tolschina_plitki_do_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон толщины плитки, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "sostav", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "состав"},
+    {"attribute": "kolichestvo_elementov_sht", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "количество элементов"},
+    {"attribute": "mnogorazovye_chasti", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "многоразовые части"}
+  ]
+}

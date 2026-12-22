@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "metalworking-machines",
+  "pdf_no": 264,
+  "status": "draft",
+  "name_kk": "Металл өңдеу станоктары",
+  "name_ru": "Станки для металла",
+  "categories": ["metalworking-machines"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "metalworking_machines_tip_stanka", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип станка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "metalworking_machines_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "maksimalnyy_razmer_zagotovki", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "максимальный размер заготовки"},
+    {"attribute": "moschnost_kvt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность", "proposal": "единица предложена"},
+    {"attribute": "metalworking_machines_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tochnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "точность"},
+    {"attribute": "chastota_vrascheniya_shpindelya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "скорость", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "gabarity", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "габариты", "proposal": "фильтр по PDF снят: свободный текст"}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "kitchen-backsplashes-wall-boards",
+  "pdf_no": 164,
+  "status": "draft",
+  "name_kk": "Ас үй жапқыштары және қабырға тақталары",
+  "name_ru": "Кухонные фартуки и стеновые плиты",
+  "categories": ["kitchen-backsplashes-wall-boards"],
+  "units": ["piece", "m2"],
+  "attributes": [
+    {"attribute": "kitchen_backsplashes_wall_boards_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tsvet_ili_dekor", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "декор/цвет", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "tolschina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина", "proposal": "единица предложена"},
+    {"attribute": "kitchen_backsplashes_wall_boards_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "kitchen_backsplashes_wall_boards_sposob_montazha", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "termostoykost_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "термостойкость по паспорту"}
+  ]
+}

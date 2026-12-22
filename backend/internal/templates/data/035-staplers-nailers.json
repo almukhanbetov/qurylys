@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "staplers-nailers",
+  "pdf_no": 35,
+  "status": "draft",
+  "name_kk": "Степлерлер және шеге қағу құралдары",
+  "name_ru": "Степлеры и нейлеры",
+  "categories": ["staplers-nailers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "staplers_nailers_tip_privoda", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип привода", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "staplers_nailers_vid_krepezha", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид крепежа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dopustimyy_razmer_krepezha_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "допустимый размер крепежа, мм"},
+    {"attribute": "rabochee_davlenie_bar", "required": false, "filter": "secondary", "searchable": false, "variant": false, "show_if": {"attribute": "staplers_nailers_tip_privoda", "in": ["pnevmaticheskiy"]}, "source": "давление, бар (для пневмо)", "proposal": "условие показа предложено"},
+    {"attribute": "vmestimost_magazina_sht", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "вместимость магазина", "proposal": "единица предложена"},
+    {"attribute": "staplers_nailers_regulirovka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

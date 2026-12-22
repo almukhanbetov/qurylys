@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "outdoor-improvement-elements",
+  "pdf_no": 304,
+  "status": "draft",
+  "name_kk": "Сыртқы абаттандыру элементтері",
+  "name_ru": "Элементы благоустройства",
+  "categories": ["outdoor-improvement-elements"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "outdoor_improvement_elements_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (скамья/урна/стойка и др.)"},
+    {"attribute": "outdoor_improvement_elements_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gabarity", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "габариты", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "outdoor_improvement_elements_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "outdoor_improvement_elements_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "outdoor_improvement_elements_kreplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
+  ]
+}

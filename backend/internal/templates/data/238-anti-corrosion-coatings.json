@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "anti-corrosion-coatings",
+  "pdf_no": 238,
+  "status": "draft",
+  "name_kk": "Антикоррозиялық жабындар",
+  "name_ru": "Антикоррозионные покрытия",
+  "categories": ["anti-corrosion-coatings"],
+  "units": ["litre", "kg"],
+  "attributes": [
+    {"attribute": "anti_corrosion_coatings_tip_pokrytiya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип покрытия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "anti_corrosion_coatings_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "oblast_primeneniya", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "область применения"},
+    {"attribute": "tolschina_sloya_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "толщина слоя по паспорту"},
+    {"attribute": "raskhod_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimost_grunta", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимость грунта"}
+  ]
+}

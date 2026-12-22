@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../app_providers.dart';
+import '../config/env.dart';
 import '../l10n.dart';
 import '../theme/tokens.dart';
 
 /// Icon for a category, chosen by the words of its slug. The API has no
-/// product photos and no category icons, so this keeps tiles recognisable
+/// category icons, so this keeps tiles recognisable
 /// without inventing images.
 IconData categoryIcon(String? slug) {
   final s = slug ?? '';
@@ -23,16 +26,52 @@ IconData categoryIcon(String? slug) {
   return Icons.inventory_2_outlined;
 }
 
-/// Neutral image area: there are no product photos in the API yet.
+/// The photo of a product, or a neutral area with the category icon when there
+/// is none. Photos of unpublished cards need the session, so the cookie goes
+/// along; the address is always the QURYLYS API.
 class ProductImage extends StatelessWidget {
-  const ProductImage({super.key, this.categorySlug, this.iconSize = 40, this.radius = Radii.md});
+  const ProductImage({
+    super.key,
+    this.categorySlug,
+    this.iconSize = 40,
+    this.radius = Radii.md,
+    this.imageId,
+    this.thumb = true,
+  });
 
   final String? categorySlug;
   final double iconSize;
   final double radius;
+  final int? imageId;
+
+  /// The small copy; the big one is for the product screen.
+  final bool thumb;
 
   @override
   Widget build(BuildContext context) {
+    if (imageId == null) return _placeholder();
+    return Consumer(
+      builder: (context, ref, _) {
+        final cookie = ref.watch(sessionStoreProvider).cookie;
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(radius),
+          child: ColoredBox(
+            color: Colors.white,
+            child: Image.network(
+              '${Env.apiBaseUrl}/product-images/$imageId${thumb ? '?size=thumb' : ''}',
+              headers: {'Cookie': ?cookie},
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => _placeholder(),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _placeholder() {
     return ExcludeSemantics(
       child: DecoratedBox(
         decoration: BoxDecoration(color: Surfaces.field, borderRadius: BorderRadius.circular(radius)),

@@ -1266,4 +1266,308 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get errBrandNotAllowed =>
       'Этот бренд не разрешён вашей компании. Выберите бренд из разрешённых или оставьте «Без бренда».';
+
+  @override
+  String get pfManufacturer => 'Производитель';
+
+  @override
+  String get pfManufacturerHint => 'Компания, которая выпускает товар. Для товара с брендом обязательно.';
+
+  @override
+  String get pfCountry => 'Страна производства';
+
+  @override
+  String get pfMpn => 'Артикул производителя';
+
+  @override
+  String get pfMpnHint =>
+      'Код модели с упаковки или из каталога производителя. Ваш собственный артикул указывают в предложении.';
+
+  @override
+  String get pfNetWeight => 'Вес нетто';
+
+  @override
+  String get pfGrossWeight => 'Вес брутто';
+
+  @override
+  String get pfLength => 'Длина';
+
+  @override
+  String get pfWidth => 'Ширина';
+
+  @override
+  String get pfHeight => 'Высота';
+
+  @override
+  String get pfSize => 'Размеры упаковки (Д × Ш × В)';
+
+  @override
+  String get pfSizeHint => 'Для одной базовой единицы товара в упаковке. Можно не заполнять, если данных нет.';
+
+  @override
+  String get pfKg => 'кг';
+
+  @override
+  String get pfMm => 'мм';
+
+  @override
+  String pfPhotoHint(Object max) {
+    return 'От 1 до $max фотографий, JPEG или PNG до 10 МБ. Первая фотография главная. Используйте только свои фотографии или те, на которые у вас есть права.';
+  }
+
+  @override
+  String get pfPhotoAdd => 'Добавить фотографии';
+
+  @override
+  String get pfPhotoUploading => 'Загрузка…';
+
+  @override
+  String get pfPhotoMain => 'Главная';
+
+  @override
+  String get pfPhotoMakeMain => 'Сделать главной';
+
+  @override
+  String pfPhotoRemoveLabel(Object n) {
+    return 'Убрать фотографию $n';
+  }
+
+  @override
+  String pfPhotoAlt(Object n) {
+    return 'Фотография $n';
+  }
+
+  @override
+  String get pfPhotoCamera => 'Снять камерой';
+
+  @override
+  String get pfPhotoGallery => 'Выбрать из галереи';
+
+  @override
+  String get pfPhotoCameraDenied => 'Нет доступа к камере. Разрешите его приложению в настройках телефона.';
+
+  @override
+  String get pfPhotoGalleryDenied => 'Нет доступа к фотографиям. Разрешите его приложению в настройках телефона.';
+
+  @override
+  String get pfPhotoNoCamera => 'Камера на этом устройстве недоступна. Выберите фотографию из галереи.';
+
+  @override
+  String get pfPhotoRestored => 'Снимок, сделанный до перезапуска приложения, добавлен. Проверьте его.';
+
+  @override
+  String get pfNotSet => 'Не указано';
+
+  @override
+  String get pfChooseCategory => 'Выберите категорию: появятся её характеристики и единицы.';
+
+  @override
+  String get pfNoTemplate => 'Для этой категории характеристики ещё не заданы. Товар можно сохранить без них.';
+
+  @override
+  String get pfRequiredNote => '* — обязательные характеристики';
+
+  @override
+  String get pfYes => 'Да';
+
+  @override
+  String get pfNo => 'Нет';
+
+  @override
+  String pfFrom(Object n) {
+    return 'Не меньше $n.';
+  }
+
+  @override
+  String pfTo(Object n) {
+    return 'Не больше $n.';
+  }
+
+  @override
+  String get pfGroupCount => 'Количество';
+
+  @override
+  String get pfGroupSize => 'Сечение';
+
+  @override
+  String get pfGroupAdd => 'Добавить группу';
+
+  @override
+  String get pfGroupRemove => 'Убрать';
+
+  @override
+  String get pfWithoutGtin => 'GTIN нет';
+
+  @override
+  String get pfNoGtinReason => 'Почему у товара нет GTIN';
+
+  @override
+  String get pfNoGtinHint =>
+      'Например, товар отпускают навалом без упаковки. Причину проверяет модератор. Код придумывать нельзя.';
+
+  @override
+  String get pfOfferNow => 'Заполнить цену и остаток сейчас';
+
+  @override
+  String get pfOfferNowText =>
+      'Черновик предложения сохранится вместе с заявкой. Модератор его не видит. После одобрения карточки он появится в «Моих предложениях», опубликуете его вы сами.';
+
+  @override
+  String get pfOfferLater =>
+      'Цену, остаток и оптовые условия вы укажете в предложении, когда модератор одобрит карточку.';
+
+  @override
+  String get pfOfferUnit => 'Сначала выберите категорию и единицу: от них зависят поля предложения.';
+
+  @override
+  String get pfOfferKept => 'Вместе с заявкой сохранён черновик предложения. Модератор его не видит.';
+
+  @override
+  String get pfOpenOffer => 'Открыть предложение';
+
+  @override
+  String get pfNotANumber => 'Введите число.';
+
+  @override
+  String get pfNotAnInteger => 'Введите целое число.';
+
+  @override
+  String get pfOutOfRange => 'Недопустимое значение.';
+
+  @override
+  String get pfTooLong => 'Слишком длинный текст или недопустимые символы.';
+
+  @override
+  String get pfInvalidGroups => 'Укажите количество и сечение в каждой группе. Одинаковые сечения объедините.';
+
+  @override
+  String get errImageType => 'Подходят только фотографии JPEG и PNG.';
+
+  @override
+  String get errImageTooLarge => 'Фотография должна быть до 10 МБ и до 40 мегапикселей.';
+
+  @override
+  String get errImages => 'Добавьте хотя бы одну фотографию. Если фотография не сохраняется, загрузите её ещё раз.';
+
+  @override
+  String get errPackGtin => 'Штрихкод упаковки неверный: 8, 12, 13 или 14 цифр с правильной контрольной цифрой.';
+
+  @override
+  String get errPackKind => 'Этот вид упаковки не используется в категории.';
+
+  @override
+  String get errPackSize =>
+      'Количество в упаковке: положительное число, для штучного товара целое. Обязательно для продажи упаковками.';
+
+  @override
+  String get errNoGtinReason => 'Укажите причину, по которой у товара нет GTIN, до 500 символов.';
+
+  @override
+  String get errGtinRequired => 'Для товара этой категории нужен GTIN.';
+
+  @override
+  String get errCategoryNotLeaf => 'Выберите категорию без подкатегорий.';
+
+  @override
+  String get errUnitNotAllowed => 'Выберите единицу, которая используется в этой категории.';
+
+  @override
+  String get errCharacteristics => 'Проверьте характеристики: отмеченные поля не заполнены или заполнены неверно.';
+
+  @override
+  String get errManufacturer => 'Укажите производителя (до 200 символов). Для товара с брендом это обязательно.';
+
+  @override
+  String get errDescriptionKk => 'Заполните описание на казахском (до 2000 символов).';
+
+  @override
+  String get errDescriptionRu => 'Заполните описание на русском (до 2000 символов).';
+
+  @override
+  String get errNetWeight => 'Вес нетто: положительное число в килограммах, до 3 знаков после запятой.';
+
+  @override
+  String get errGrossWeight => 'Вес брутто: положительное число в килограммах, не меньше веса нетто.';
+
+  @override
+  String get errCategory => 'Выберите категорию.';
+
+  @override
+  String get errUnit => 'Выберите базовую единицу.';
+
+  @override
+  String get errGtinInvalid => 'GTIN неверный: 8, 12, 13 или 14 цифр с правильной контрольной цифрой.';
+
+  @override
+  String get errGtinSourceMissing => 'Укажите источник GTIN.';
+
+  @override
+  String get errVatStatus => 'Выберите статус НДС.';
+
+  @override
+  String get errStock => 'Остаток неверный: неотрицательное число, для штучного товара целое.';
+
+  @override
+  String get errOfferQuantity =>
+      'РРЦ: минимум должен быть кратен шагу, а при продаже упаковками шаг — кратен упаковке. Поштучно шаг — 1.';
+
+  @override
+  String get pfSectionCategory => 'Категория и единица';
+
+  @override
+  String get pfSectionName => 'Название';
+
+  @override
+  String get pfSectionBrand => 'Бренд и производитель';
+
+  @override
+  String get pfSectionCharacteristics => 'Технические характеристики';
+
+  @override
+  String get pfSectionPhotos => 'Фотографии';
+
+  @override
+  String get pfSectionDescription => 'Описание';
+
+  @override
+  String get pfSectionSize => 'Вес и размеры упаковки';
+
+  @override
+  String get pfSectionOffer => 'Коммерческое предложение';
+
+  @override
+  String get packCoil => 'бухта';
+
+  @override
+  String get packReel => 'катушка';
+
+  @override
+  String get packBox => 'коробка';
+
+  @override
+  String get packBalloon => 'баллон';
+
+  @override
+  String get packBucket => 'ведро';
+
+  @override
+  String get packCanister => 'канистра';
+
+  @override
+  String get packPallet => 'паллета';
+
+  @override
+  String get packBag => 'мешок';
+
+  @override
+  String get packKind => 'Вид упаковки';
+
+  @override
+  String get packGtin => 'Штрихкод упаковки';
+
+  @override
+  String get packGtinHint => 'Код на коробке или паллете, если он есть. Это не штрихкод самого товара.';
+
+  @override
+  String get errPackageSide => 'Введите целое число миллиметров.';
 }

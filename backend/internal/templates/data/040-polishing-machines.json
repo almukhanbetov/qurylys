@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "polishing-machines",
+  "pdf_no": 40,
+  "status": "draft",
+  "name_kk": "Жылтырату машиналары",
+  "name_ru": "Полировальные машины",
+  "categories": ["polishing-machines"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "polishing_machines_tip_dvizheniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип движения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_podoshvy_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр подошвы, мм"},
+    {"attribute": "power_source", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность/напряжение", "proposal": "поле PDF разделено; список значений предложен, в PDF его нет"},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "no_load_speed_rpm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "обороты", "proposal": "единица предложена"},
+    {"attribute": "polishing_machines_regulirovka_oborotov", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "khod_ekstsentrika_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "ход эксцентрика, мм"},
+    {"attribute": "polishing_machines_kreplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

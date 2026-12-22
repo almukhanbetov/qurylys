@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "wallpapers",
+  "pdf_no": 160,
+  "status": "draft",
+  "name_kk": "Тұсқағаздар",
+  "name_ru": "Обои",
+  "categories": ["wallpapers"],
+  "units": ["roll", "m2"],
+  "attributes": [
+    {"attribute": "wallpapers_tip_osnovy", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип основы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_rulona_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "ширина и длина рулона, м", "proposal": "поле PDF разделено"},
+    {"attribute": "dlina_rulona_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "ширина и длина рулона, м", "proposal": "поле PDF разделено"},
+    {"attribute": "tsvet_ili_risunok", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "цвет/рисунок", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "rapport_sm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "раппорт, см"},
+    {"attribute": "wallpapers_sposob_nakleivaniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ наклеивания", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "wallpapers_faktura", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "фактура", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moyuschiesya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "моющиеся"}
+  ]
+}

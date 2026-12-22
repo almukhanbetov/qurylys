@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "welding-consumables",
+  "pdf_no": 9,
+  "status": "draft",
+  "name_kk": "Дәнекерлеуге арналған шығын материалдары",
+  "name_ru": "Сварочные расходники",
+  "categories": ["welding-consumables"],
+  "units": ["piece", "kg"],
+  "packages": ["reel"],
+  "attributes": [
+    {"attribute": "welding_consumables_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (электрод/проволока/флюс)"},
+    {"attribute": "marka", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "марка", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр, мм"},
+    {"attribute": "welding_consumables_material_svarki", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал сварки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_upakovki_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса упаковки, кг"},
+    {"attribute": "welding_consumables_tip_zaschitnoy_sredy", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип защитной среды", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"}
+  ]
+}

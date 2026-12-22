@@ -78,15 +78,42 @@ check-backend: ## gofmt, vet, build
 check-frontend: ## Lint, typecheck and production build of the frontend
 	cd frontend && npm run lint && npm run typecheck && npm run build
 
-.PHONY: check-templates templates-review templates-import
+.PHONY: check-templates templates-functional templates-review templates-import templates-plan templates-scaffold templates-accept templates-approve
+TEMPLATES := python3 docs/plans/product-templates/tools
 check-templates: ## Characteristics templates: format, conditions, match with the PDF drafts and categories
 	cd backend && $(GO) test ./internal/templates
-	python3 docs/plans/product-templates/tools/check-templates.py
+	$(TEMPLATES)/check-templates.py
+	$(TEMPLATES)/prepare-templates.py plan
 
-templates-review: ## Rewrite the list of templates for the customer's approval
-	python3 docs/plans/product-templates/tools/check-templates.py --write
+# Every template through the API (TestEveryTemplateFlow) in TEST_DATABASE_URL
+# (taken from backend/.env when not set), then the browser hints against the
+# same cases; the table of results goes to REPORT_DIR.
+templates-functional: ## Every template through the API in the test database; report in REPORT_DIR
+	$(TEMPLATES)/check-templates.py
+	@d="$${REPORT_DIR:-$${TMPDIR:-/tmp}/qurylys-templates}"; mkdir -p "$$d"; : >"$$d/cases.json"; : >"$$d/report.md"; \
+	if [ -z "$$TEST_DATABASE_URL" ]; then $(LOAD_ENV); fi; \
+	(cd backend && TEMPLATE_REPORT="$$d/report.md" TEMPLATE_CASES="$$d/cases.json" $(GO) test -count=1 -run '^TestEveryTemplateFlow$$' ./internal/router); code=$$?; \
+	if [ -s "$$d/cases.json" ]; then (cd frontend && TEMPLATE_CASES="$$d/cases.json" node --test --experimental-strip-types src/lib/characteristics-templates.test.ts) || code=1; fi; \
+	echo "report: $$d/report.md"; exit $$code
 
-templates-import: ## Load templates into the local DATABASE_URL: dry run, APPLY=1 writes
-	$(LOAD_ENV) && cd backend && $(GO) run ./cmd/admin import-templates -allow-draft $(if $(APPLY),-apply)
+templates-review: ## Rewrite the list of templates and the review pages (review/) for the customer's approval
+	$(TEMPLATES)/check-templates.py --write
+	$(TEMPLATES)/prepare-templates.py plan --write
+	$(TEMPLATES)/review-pages.py
+
+templates-plan: ## Rewrite the plan of the remaining PDF templates
+	$(TEMPLATES)/prepare-templates.py plan --write
+
+templates-scaffold: ## Start templates from the PDF drafts: NO="2 3"
+	$(TEMPLATES)/prepare-templates.py scaffold $(NO)
+
+templates-accept: ## Move finished templates to the backend as drafts: NO="2 3"
+	$(TEMPLATES)/prepare-templates.py accept $(NO)
+
+templates-approve: ## Mark templates approved, after the customer has agreed: CODES="cement bricks"
+	$(TEMPLATES)/prepare-templates.py approve $(CODES)
+
+templates-import: ## Load templates into the local DATABASE_URL: dry run, APPLY=1 writes, CODES="cement bricks" for some
+	$(LOAD_ENV) && cd backend && $(GO) run ./cmd/admin import-templates -allow-draft $(if $(CODES),-only "$(CODES)") $(if $(APPLY),-apply)
 
 check: check-backend check-frontend test ## Everything above

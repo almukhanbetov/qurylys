@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "mosquito-screens",
+  "pdf_no": 184,
+  "status": "draft",
+  "name_kk": "Маса торлары",
+  "name_ru": "Москитные сетки",
+  "categories": ["mosquito-screens"],
+  "units": ["piece", "m2"],
+  "attributes": [
+    {"attribute": "mosquito_screens_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "ширина и высота, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "ширина и высота, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "mosquito_screens_material_polotna", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал полотна", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет рамки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "mosquito_screens_tip_krepleniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип крепления", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_yacheyki", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "размер ячейки", "proposal": "фильтр по PDF снят: свободный текст"}
+  ]
+}

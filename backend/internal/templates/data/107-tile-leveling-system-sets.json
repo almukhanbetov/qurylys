@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "code": "tile-leveling-system-sets",
+  "pdf_no": 107,
+  "status": "draft",
+  "name_kk": "ТТЖ қысқыштары мен сыналарының жиынтықтары",
+  "name_ru": "Комплекты СВП",
+  "categories": ["tile-leveling-system-sets"],
+  "units": ["set"],
+  "attributes": [
+    {"attribute": "tile_leveling_system_sets_tip_sistemy", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип системы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_shva_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина шва, мм"},
+    {"attribute": "sostav_i_kolichestvo_elementov", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "состав и количество элементов"},
+    {"attribute": "tolschina_plitki", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "толщина плитки", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "instrument_v_komplekte", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "инструмент в комплекте"}
+  ]
+}

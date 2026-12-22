@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "toilet-bidet-seats",
+  "pdf_no": 135,
+  "status": "draft",
+  "name_kk": "Унитаз және биде орындықтары",
+  "name_ru": "Сиденья для унитазов и биде",
+  "categories": ["toilet-bidet-seats"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "sovmestimaya_forma_ili_model", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимая форма/модель", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "rasstoyanie_krepleniy_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "расстояние креплений, мм"},
+    {"attribute": "toilet_bidet_seats_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "mikrolift", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "микролифт"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "bystrosem", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "быстросъём"}
+  ]
+}

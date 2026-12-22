@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "bathtub-screens-curtains",
+  "pdf_no": 140,
+  "status": "draft",
+  "name_kk": "Ванна экрандары және перделері",
+  "name_ru": "Экраны и шторки для ванн",
+  "categories": ["bathtub-screens-curtains"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "bathtub_screens_curtains_tip_izdeliya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип изделия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "ширина и высота, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "ширина и высота, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "bathtub_screens_curtains_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "bathtub_screens_curtains_sposob_montazha", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "bathtub_screens_curtains_tip_otkryvaniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип открывания", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

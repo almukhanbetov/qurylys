@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "reciprocating-saws",
+  "pdf_no": 47,
+  "status": "draft",
+  "name_kk": "Қылыш тәрізді аралар",
+  "name_ru": "Сабельные пилы",
+  "categories": ["reciprocating-saws"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "power_source", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет", "source_also": ["мощность/напряжение"]},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "dlina_khoda_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина хода, мм"},
+    {"attribute": "reciprocating_saws_tip_polotna", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип полотна", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chastota_khodov_khod_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "частота ходов", "proposal": "единица предложена"},
+    {"attribute": "glubina_reza_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "глубина реза", "proposal": "единица предложена"},
+    {"attribute": "bystrosem", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "быстросъём"}
+  ]
+}

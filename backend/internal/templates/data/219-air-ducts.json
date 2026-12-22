@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "air-ducts",
+  "pdf_no": 219,
+  "status": "draft",
+  "name_kk": "Ауа өткізгіштер",
+  "name_ru": "Воздуховоды",
+  "categories": ["air-ducts"],
+  "units": ["m", "piece"],
+  "attributes": [
+    {"attribute": "air_ducts_forma", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "форма", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sechenie_ili_diametr", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "сечение/диаметр, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "air_ducts_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "tolschina_stenki_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина стенки", "proposal": "единица предложена"},
+    {"attribute": "air_ducts_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "air_ducts_tip_soedineniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип соединения", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

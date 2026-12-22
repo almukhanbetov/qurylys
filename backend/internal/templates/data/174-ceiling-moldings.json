@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "ceiling-moldings",
+  "pdf_no": 174,
+  "status": "draft",
+  "name_kk": "Төбе ернеуліктері",
+  "name_ru": "Потолочные плинтусы",
+  "categories": ["ceiling-moldings"],
+  "units": ["m", "piece"],
+  "attributes": [
+    {"attribute": "ceiling_moldings_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "shirina_secheniya_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "сечение, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "vysota_secheniya_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "сечение, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "ceiling_moldings_profil", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "профиль", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gibkost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "гибкость"},
+    {"attribute": "ceiling_moldings_tip_montazha", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип монтажа", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "filter-cartridges-parts",
+  "pdf_no": 153,
+  "status": "draft",
+  "name_kk": "Сүзгі картридждері және бөлшектері",
+  "name_ru": "Картриджи и комплектующие для фильтров",
+  "categories": ["filter-cartridges-parts"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "filter_cartridges_parts_tip_detali", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип детали", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "filter_cartridges_parts_standart_ili_razmer", "required": true, "filter": "secondary", "searchable": true, "variant": false, "source": "стандарт/размер", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"},
+    {"attribute": "filtruyuschiy_material", "required": true, "filter": "none", "searchable": false, "variant": false, "show_if": {"attribute": "filter_cartridges_parts_tip_detali", "in": ["kartridzh", "membrana", "zasypka"]}, "source": "фильтрующий материал (картридж)", "proposal": "условие показа предложено"},
+    {"attribute": "tonkost_filtratsii_mkm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "тонкость фильтрации, мкм"},
+    {"attribute": "resurs_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "ресурс по паспорту"},
+    {"attribute": "temperatura_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура", "proposal": "единица предложена"}
+  ]
+}

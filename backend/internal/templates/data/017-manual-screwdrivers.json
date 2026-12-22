@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "manual-screwdrivers",
+  "pdf_no": 17,
+  "status": "draft",
+  "name_kk": "Бұрауыштар",
+  "name_ru": "Отвёртки",
+  "categories": ["manual-screwdrivers"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "manual_screwdrivers_tip_shlitsa", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип шлица", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_nakonechnika", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер наконечника", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "dlina_sterzhnya_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина стержня, мм"},
+    {"attribute": "manual_screwdrivers_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "manual_screwdrivers_rukoyatka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "рукоятка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "manual_screwdrivers_izolyatsiya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "изоляция", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplektnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектность"}
+  ]
+}

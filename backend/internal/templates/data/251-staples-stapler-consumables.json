@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "staples-stapler-consumables",
+  "pdf_no": 251,
+  "status": "draft",
+  "name_kk": "Қапсырмалар және степлерге арналған шығын материалдары",
+  "name_ru": "Скобы и расходники для степлеров",
+  "categories": ["staples-stapler-consumables"],
+  "units": ["piece", "pack"],
+  "attributes": [
+    {"attribute": "tip_ili_seriya", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "тип/серия", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "dlina_nozhki_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина ножки, мм"},
+    {"attribute": "shirina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина, мм"},
+    {"attribute": "sovmestimost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"},
+    {"attribute": "staples_stapler_consumables_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_provoloki_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина проволоки", "proposal": "единица предложена"},
+    {"attribute": "staples_stapler_consumables_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "kolichestvo_sht", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "количество"}
+  ]
+}

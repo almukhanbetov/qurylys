@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "ready-mix-concrete",
+  "pdf_no": 97,
+  "status": "draft",
+  "name_kk": "Дайын бетон",
+  "name_ru": "Товарный бетон",
+  "categories": ["ready-mix-concrete"],
+  "units": ["m3"],
+  "gtin_optional": true,
+  "attributes": [
+    {"attribute": "ready_mix_concrete_klass_prochnosti", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "класс прочности", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "ready_mix_concrete_podvizhnost", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "подвижность", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "ready_mix_concrete_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "frost_resistance", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "морозостойкость", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vodonepronitsaemost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "водонепроницаемость"},
+    {"attribute": "fraktsiya_zapolnitelya", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "фракция заполнителя"},
+    {"attribute": "usloviya_dostavki", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "условия доставки"}
+  ]
+}

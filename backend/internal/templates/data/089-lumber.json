@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "lumber",
+  "pdf_no": 89,
+  "status": "draft",
+  "name_kk": "Кесілген ағаш материалдары",
+  "name_ru": "Пиломатериалы",
+  "categories": ["lumber"],
+  "units": ["piece", "m3", "m"],
+  "gtin_optional": true,
+  "attributes": [
+    {"attribute": "lumber_poroda", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "порода", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "lumber_sort", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "сорт", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_secheniya_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "сечение, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "vysota_secheniya_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "сечение, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "vlazhnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "влажность"},
+    {"attribute": "lumber_obrabotka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "обработка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "lumber_stroganyy_obreznoy", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "строганый/обрезной"}
+  ]
+}

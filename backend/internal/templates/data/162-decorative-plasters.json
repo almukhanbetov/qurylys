@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "decorative-plasters",
+  "pdf_no": 162,
+  "status": "draft",
+  "name_kk": "Сәндік сылақтар",
+  "name_ru": "Декоративные штукатурки",
+  "categories": ["decorative-plasters"],
+  "units": ["kg"],
+  "packages": ["bucket"],
+  "attributes": [
+    {"attribute": "decorative_plasters_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "decorative_plasters_faktura", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "фактура", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_zerna_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размер зерна, мм"},
+    {"attribute": "massa_kg", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "масса, кг"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raskhod_kg_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "primenenie", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "применение"},
+    {"attribute": "decorative_plasters_sposob_naneseniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ нанесения", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

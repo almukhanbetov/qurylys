@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "aerated-blocks",
+  "pdf_no": 102,
+  "status": "draft",
+  "name_kk": "Газоблоктар",
+  "name_ru": "Газоблоки",
+  "categories": ["aerated-blocks"],
+  "units": ["piece", "m3", "pallet"],
+  "packages": ["pallet"],
+  "attributes": [
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "plotnost_kg_m3", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "плотность", "proposal": "единица предложена"},
+    {"attribute": "aerated_blocks_klass_prochnosti", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "класс прочности", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "aerated_blocks_tip_kromki", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип кромки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "teploprovodnost_vt_m_k", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "теплопроводность", "proposal": "единица предложена"},
+    {"attribute": "pieces_per_pallet", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "шт. на паллете"}
+  ]
+}

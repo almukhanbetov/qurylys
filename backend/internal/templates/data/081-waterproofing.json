@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "waterproofing",
+  "pdf_no": 81,
+  "status": "draft",
+  "name_kk": "Су оқшаулағыштар",
+  "name_ru": "Гидроизоляция",
+  "categories": ["waterproofing"],
+  "units": ["m2", "roll", "kg", "litre"],
+  "attributes": [
+    {"attribute": "waterproofing_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (рулонная/обмазочная)"},
+    {"attribute": "waterproofing_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер или масса/объём", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "tolschina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина", "proposal": "единица предложена"},
+    {"attribute": "raskhod_kg_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "waterproofing_osnovanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "основание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "waterproofing_sposob_naneseniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ нанесения", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

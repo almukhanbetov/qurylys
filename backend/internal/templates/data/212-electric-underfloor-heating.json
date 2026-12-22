@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "electric-underfloor-heating",
+  "pdf_no": 212,
+  "status": "draft",
+  "name_kk": "Электрлі жылы еден",
+  "name_ru": "Электрический тёплый пол",
+  "categories": ["electric-underfloor-heating"],
+  "units": ["m2", "m", "set"],
+  "attributes": [
+    {"attribute": "electric_underfloor_heating_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (мат/кабель/плёнка)"},
+    {"attribute": "ploschad_ili_dlina", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "площадь/длина", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "moschnost", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "мощность, Вт или Вт/м²", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "napryazhenie_v", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "напряжение", "proposal": "единица предложена"},
+    {"attribute": "tolschina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина", "proposal": "единица предложена"},
+    {"attribute": "shag_ukladki_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "шаг укладки по паспорту"},
+    {"attribute": "electric_underfloor_heating_tip_pokrytiya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип покрытия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "termoregulyator", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "терморегулятор"}
+  ]
+}

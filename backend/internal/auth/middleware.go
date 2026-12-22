@@ -52,6 +52,22 @@ func (h *Handler) RequireUser(c *gin.Context) {
 	c.Next()
 }
 
+// OptionalUser sets the principal of a live session and lets anyone through:
+// for a resource that is public or not depending on its state.
+func (h *Handler) OptionalUser(c *gin.Context) {
+	if token := h.token(c); token != "" {
+		p, err := h.svc.repo.principal(c.Request.Context(), hashToken(token))
+		if err != nil {
+			httpx.Fail(c, h.log, err)
+			return
+		}
+		if p != nil {
+			c.Set(principalKey, *p)
+		}
+	}
+	c.Next()
+}
+
 // RequireRole allows only holders of a platform role. Use after RequireUser.
 func (h *Handler) RequireRole(role string) gin.HandlerFunc {
 	return func(c *gin.Context) {

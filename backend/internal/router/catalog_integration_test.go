@@ -16,6 +16,7 @@ import (
 	"github.com/pressly/goose/v3"
 
 	"github.com/qurylys/qurylys/backend/internal/catalog"
+	"github.com/qurylys/qurylys/backend/internal/gtin"
 	"github.com/qurylys/qurylys/backend/migrations"
 )
 
@@ -47,7 +48,8 @@ func leafCategory() (id int64) {
 func cardFields(t *testing.T) m {
 	cat := leafCategory()
 	return m{"category_id": cat, "name_kk": "Монтаж көбігі 750 мл", "name_ru": "Монтажная пена 750 мл", "brand": "", "unit": "piece",
-		"description_kk": "", "description_ru": "", "gtin": newGTIN(), "gtin_source_kind": "packaging", "gtin_source": "ТЕСТ"}
+		"description_kk": "Сипаттама", "description_ru": "Описание", "image_ids": anyPhoto,
+		"details": m{"manufacturer": "ТЕСТ зауыты"}, "gtin": newGTIN(), "gtin_source_kind": "packaging", "gtin_source": "ТЕСТ"}
 }
 
 func cr(company int64) string { return fmt.Sprintf("/companies/%d/catalog-requests", company) }
@@ -138,7 +140,7 @@ func TestCatalogNumbers(t *testing.T) {
 func TestGTINRuleInSQL(t *testing.T) {
 	requireDB(t)
 	for _, raw := range []string{"2000000000756", "2000000000755", "96385074", "036000291452", "00000000", "10012345678902", "10012345678903"} {
-		v, ok := catalog.NormalizeGTIN(raw)
+		v, ok := gtin.Normalize(raw)
 		if v == "" {
 			v = strings.Repeat("0", 14)
 		}
@@ -520,6 +522,7 @@ func TestCatalogReport(t *testing.T) {
 }
 
 func TestCatalogMigrationKeepsData(t *testing.T) {
+	clearDetails(t)
 	requireDB(t)
 	sum := func() (s string) {
 		must(testDB.QueryRow(`SELECT (SELECT md5(string_agg(concat_ws('|', id, slug, name_kk, name_ru, brand, unit, attributes, is_active, is_demo, category_id), ',' ORDER BY id)) FROM products)

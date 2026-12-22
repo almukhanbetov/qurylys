@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "rebar",
+  "pdf_no": 124,
+  "status": "draft",
+  "name_kk": "Арматура",
+  "name_ru": "Арматура",
+  "categories": ["rebar"],
+  "units": ["m", "piece", "tonne"],
+  "attributes": [
+    {"attribute": "rebar_klass_armatury", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "класс арматуры", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр, мм"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "rebar_tip_profilya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип профиля", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "marka_stali", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "марка стали", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "massa_pogonnogo_metra_kg_m", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса погонного метра", "proposal": "единица предложена"},
+    {"attribute": "standart_po_dokumentu", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "стандарт по документу"}
+  ]
+}

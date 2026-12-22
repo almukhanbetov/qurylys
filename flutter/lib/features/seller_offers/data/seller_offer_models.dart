@@ -64,6 +64,7 @@ class OfferCard {
       nameRu = str(j, 'name_ru'),
       unit = str(j, 'unit'),
       gtin = str(j, 'gtin'),
+      packages = strings(j, 'packages'),
       hasOffer = flag(j, 'has_offer');
 
   final int id;
@@ -72,6 +73,9 @@ class OfferCard {
   final String nameRu;
   final String unit;
   final String gtin;
+
+  /// Kinds of packs of the category.
+  final List<String> packages;
   final bool hasOffer;
 }
 
@@ -80,6 +84,8 @@ class SellerOfferInput {
     required this.sellerSku,
     required this.vatStatus,
     required this.packSize,
+    this.packKind = '',
+    this.packGtin = '',
     required this.stockQuantity,
     required this.city,
     required this.retail,
@@ -87,11 +93,30 @@ class SellerOfferInput {
     this.largeWholesale,
   });
 
+  /// The offer drafted together with a catalogue request.
+  SellerOfferInput.fromJson(Json j)
+    : sellerSku = str(j, 'seller_sku'),
+      vatStatus = str(j, 'vat_status'),
+      packSize = str(j, 'pack_size'),
+      packKind = str(j, 'pack_kind'),
+      packGtin = str(j, 'pack_gtin'),
+      stockQuantity = str(j, 'stock_quantity'),
+      city = str(j, 'city'),
+      retail = OfferLevel.fromJson(asJson(j['retail'])),
+      wholesale = j['wholesale'] == null ? null : OfferLevel.fromJson(asJson(j['wholesale'])),
+      largeWholesale = j['large_wholesale'] == null ? null : OfferLevel.fromJson(asJson(j['large_wholesale']));
+
   final String sellerSku;
 
   /// `with_vat` or `without_vat`.
   final String vatStatus;
   final String packSize;
+
+  /// `coil`, `box`…, only for a filled-in pack.
+  final String packKind;
+
+  /// The barcode of the supplier's pack, not of the product.
+  final String packGtin;
   final String stockQuantity;
   final String city;
   final OfferLevel retail;
@@ -102,6 +127,8 @@ class SellerOfferInput {
     'seller_sku': sellerSku,
     'vat_status': vatStatus,
     'pack_size': packSize,
+    'pack_kind': packKind,
+    'pack_gtin': packGtin,
     'stock_quantity': stockQuantity,
     'city': city,
     'retail': retail.toJson(),
@@ -120,6 +147,8 @@ class SellerOffer {
       sellerSku = str(j, 'seller_sku'),
       vatStatus = str(j, 'vat_status'),
       packSize = str(j, 'pack_size'),
+      packKind = str(j, 'pack_kind'),
+      packGtin = str(j, 'pack_gtin'),
       stockQuantity = str(j, 'stock_quantity'),
       city = str(j, 'city'),
       retail = OfferLevelView.fromJson(asJson(j['retail'])),
@@ -140,6 +169,8 @@ class SellerOffer {
   final String sellerSku;
   final String vatStatus;
   final String packSize;
+  final String packKind;
+  final String packGtin;
   final String stockQuantity;
   final String city;
   final OfferLevelView retail;
@@ -159,6 +190,19 @@ class SellerOffer {
 
   /// Present on the single-offer response.
   final bool canManage;
+
+  SellerOfferInput get input => SellerOfferInput(
+    sellerSku: sellerSku,
+    vatStatus: vatStatus,
+    packSize: packSize,
+    packKind: packKind,
+    packGtin: packGtin,
+    stockQuantity: stockQuantity,
+    city: city,
+    retail: retail,
+    wholesale: wholesale,
+    largeWholesale: largeWholesale,
+  );
 }
 
 class SellerOfferList {

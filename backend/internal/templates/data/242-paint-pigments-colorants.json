@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "paint-pigments-colorants",
+  "pdf_no": 242,
+  "status": "draft",
+  "name_kk": "Бояуға арналған пигменттер мен колерлер",
+  "name_ru": "Пигменты и колеры для краски",
+  "categories": ["paint-pigments-colorants"],
+  "units": ["piece", "litre", "kg"],
+  "attributes": [
+    {"attribute": "paint_pigments_colorants_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tsvet_ili_kod", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "цвет/код", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "sovmestimaya_osnova", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимая основа"},
+    {"attribute": "raskhod_ili_dozirovka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "расход/дозировка по паспорту", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "svetostoykost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "светостойкость"},
+    {"attribute": "paint_pigments_colorants_forma", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

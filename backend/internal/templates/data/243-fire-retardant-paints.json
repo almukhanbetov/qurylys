@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "fire-retardant-paints",
+  "pdf_no": 243,
+  "status": "draft",
+  "name_kk": "Отқа төзімді бояулар",
+  "name_ru": "Огнезащитные краски",
+  "categories": ["fire-retardant-paints"],
+  "units": ["litre", "kg"],
+  "attributes": [
+    {"attribute": "fire_retardant_paints_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "fire_retardant_paints_osnovanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "fire_retardant_paints_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "ognezaschitnaya_effektivnost_po_dokumentu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "огнезащитная эффективность по документу"},
+    {"attribute": "reglament_raskhoda", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "регламент расхода"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimaya_sistema", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимая система"}
+  ]
+}
