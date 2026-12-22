@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "gates-wickets",
+  "pdf_no": 275,
+  "status": "draft",
+  "name_kk": "Қақпалар және шағын қақпалар",
+  "name_ru": "Ворота и калитки",
+  "categories": ["gates-wickets"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "gates_wickets_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_proema_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры проёма, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "vysota_proema_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры проёма, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "gates_wickets_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gates_wickets_tip_otkryvaniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип открывания", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gates_wickets_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "avtomatika", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "автоматика"},
+    {"attribute": "komplekt", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект"}
+  ]
+}

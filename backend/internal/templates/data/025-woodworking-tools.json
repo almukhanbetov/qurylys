@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "woodworking-tools",
+  "pdf_no": 25,
+  "status": "draft",
+  "name_kk": "Ағаш өңдеу құралдары",
+  "name_ru": "Столярные инструменты",
+  "categories": ["woodworking-tools"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "woodworking_tools_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "woodworking_tools_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rabochiy_razmer_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочий размер, мм"},
+    {"attribute": "woodworking_tools_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "woodworking_tools_regulirovka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplektnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектность"}
+  ]
+}

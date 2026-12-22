@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "pliers",
+  "pdf_no": 19,
+  "status": "draft",
+  "name_kk": "Тістеуіктер және қысқыштар",
+  "name_ru": "Пассатижи и клещи",
+  "categories": ["pliers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "pliers_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, мм"},
+    {"attribute": "pliers_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "pliers_material_gubok", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал губок", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "pliers_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "pliers_izolyatsiya_rukoyatok", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "изоляция рукояток", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

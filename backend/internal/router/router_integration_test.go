@@ -539,6 +539,7 @@ func TestMigrationLock(t *testing.T) {
 
 	// Goose skips locking when nothing is pending, so roll back the last
 	// migration to give Up real work. It is re-applied at the end of the test.
+	clearDetails(t)
 	must(goose.DownContext(ctx, testDB, "."))
 
 	holder, err := testDB.Conn(ctx)

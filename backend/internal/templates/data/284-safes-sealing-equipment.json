@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "safes-sealing-equipment",
+  "pdf_no": 284,
+  "status": "draft",
+  "name_kk": "Сейфтер және пломбалау құралдары",
+  "name_ru": "Сейфы и средства опломбирования",
+  "categories": ["safes-sealing-equipment"],
+  "units": ["piece", "pack"],
+  "attributes": [
+    {"attribute": "safes_sealing_equipment_tip_izdeliya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип изделия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gabarity_ili_razmer_plomby", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "габариты/размер пломбы", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "safes_sealing_equipment_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "safes_sealing_equipment_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "safes_sealing_equipment_tip_zamka", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип замка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "klass_zaschity_po_dokumentu", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "класс защиты по документу"},
+    {"attribute": "nomer_ili_markirovka", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "номер/маркировка", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
+  ]
+}

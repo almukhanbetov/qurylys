@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "profile-pipe",
+  "pdf_no": 125,
+  "status": "draft",
+  "name_kk": "Профиль құбыр",
+  "name_ru": "Профильная труба",
+  "categories": ["profile-pipe"],
+  "units": ["m", "piece", "tonne"],
+  "attributes": [
+    {"attribute": "profile_pipe_forma", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "форма", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_secheniya_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "сечение, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "vysota_secheniya_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "сечение, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tolschina_stenki_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина стенки, мм"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "marka_stali", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "марка стали", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "profile_pipe_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_pogonnogo_metra_kg_m", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса погонного метра", "proposal": "единица предложена"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "shovels-hand-inventory",
+  "pdf_no": 256,
+  "status": "draft",
+  "name_kk": "Күректер және қол құралдары",
+  "name_ru": "Лопаты и ручной инвентарь",
+  "categories": ["shovels-hand-inventory"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "shovels_hand_inventory_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shovels_hand_inventory_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_rabochey_chasti", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размеры рабочей части, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "shovels_hand_inventory_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_rukoyatki_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина рукоятки", "proposal": "единица предложена"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"},
+    {"attribute": "shovels_hand_inventory_forma", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

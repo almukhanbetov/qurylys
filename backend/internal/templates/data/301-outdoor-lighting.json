@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "outdoor-lighting",
+  "pdf_no": 301,
+  "status": "draft",
+  "name_kk": "Сыртқы жарықтандыру",
+  "name_ru": "Наружное освещение",
+  "categories": ["outdoor-lighting"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "outdoor_lighting_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moschnost_vt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, Вт"},
+    {"attribute": "svetovoy_potok_lm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "световой поток, лм"},
+    {"attribute": "outdoor_lighting_pitanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tsvetovaya_temperatura_k", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цветовая температура, К"},
+    {"attribute": "ip", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "степень IP", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "outdoor_lighting_montazh", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтаж", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "outdoor_lighting_material_korpusa", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал корпуса", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

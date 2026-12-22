@@ -50,6 +50,8 @@ export type ProductListItem = {
   demo_offer_count: number;
   /** Total stock, in base units, of the offers counted in offer_count; null if none. */
   stock_quantity: string | null;
+  /** The main photo (imageApi.url); null when there is none. */
+  image_id: number | null;
   attributes: ProductAttribute[];
   created_at: string;
 };
@@ -83,7 +85,27 @@ export type CategoryTemplate = {
   attributes: TemplateField[];
 };
 
+export const MAX_PHOTOS = 5;
+
+/** Weights in grams, sides of the package in millimetres; null: not known. */
+export type ProductDetails = {
+  manufacturer: string;
+  country_code: string | null;
+  /** The manufacturer's article; a seller's one belongs to the offer. */
+  mpn: string;
+  net_weight_g: number | null;
+  gross_weight_g: number | null;
+  package_length_mm: number | null;
+  package_width_mm: number | null;
+  package_height_mm: number | null;
+};
+
+export type Country = { code: string; name_kk: string; name_ru: string };
+
 export type ProductDetail = ProductListItem & {
+  details: ProductDetails;
+  country: Country | null;
+  image_ids: number[];
   description_kk: string;
   description_ru: string;
   category_path: CategoryRef[];
@@ -234,7 +256,13 @@ export type CatalogRequestFields = {
   /** Instead of the GTIN, where the category allows it. */
   no_gtin_reason: string;
   characteristics: Record<string, string>;
+  details: ProductDetails;
+  /** The first one is the main one. */
+  image_ids: number[];
 };
+
+/** offer: absent — unchanged, null — removed. */
+export type CatalogRequestInput = CatalogRequestFields & { offer?: SellerOfferInput | null };
 
 export type CatalogRequest = CatalogRequestFields & {
   id: number;
@@ -263,7 +291,12 @@ export type CatalogEvent = {
   created_at: string;
 };
 
-export type CompanyCatalogRequest = CatalogRequest & { events: CatalogEvent[] };
+export type CompanyCatalogRequest = CatalogRequest & {
+  /** Drafted with the request; becomes a draft offer when the card is approved. */
+  offer: SellerOfferInput | null;
+  offer_id: number | null;
+  events: CatalogEvent[];
+};
 
 export type ModerationItem = CatalogRequest & { company_name: string; conflict: boolean };
 export type ModerationPage = { items: ModerationItem[]; page: number; total: number; total_pages: number };
@@ -322,6 +355,8 @@ export type SellerOfferInput = {
   vat_status: VatStatus;
   pack_size: string;
   pack_kind: PackKind | "";
+  /** The barcode of the supplier's pack. */
+  pack_gtin: string;
   stock_quantity: string;
   city: string;
   retail: OfferLevel;
@@ -768,6 +803,8 @@ export type CardFields = {
   brand_id: number | null;
   unit: Unit | "";
   characteristics: Record<string, string>;
+  details: ProductDetails;
+  image_ids: number[];
 };
 
 export type GtinConfirmation = { gtin: string; source_kind: GtinSourceKind; source: string };
@@ -786,6 +823,8 @@ export type AdminCard = AdminCardItem & {
   description_ru: string;
   attributes: ProductAttribute[];
   characteristics: Record<string, string>;
+  details: ProductDetails;
+  image_ids: number[];
   no_gtin_reason: string | null;
   gtin_source_kind: GtinSourceKind | null;
   gtin_source: string | null;

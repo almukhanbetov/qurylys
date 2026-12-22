@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "decking-boards",
+  "pdf_no": 92,
+  "status": "draft",
+  "name_kk": "Террасалық тақтайлар",
+  "name_ru": "Террасные доски",
+  "categories": ["decking-boards"],
+  "units": ["piece", "m2", "m"],
+  "attributes": [
+    {"attribute": "decking_boards_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина, ширина и толщина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина, ширина и толщина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "thickness_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина, ширина и толщина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "decking_boards_tip_poverkhnosti", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип поверхности", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "decking_boards_profil", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "профиль", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplekt_krepleniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект крепления"},
+    {"attribute": "ekspluatatsiya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "эксплуатация"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "security-fire-alarm-systems",
+  "pdf_no": 283,
+  "status": "draft",
+  "name_kk": "Күзет және өрт дабылы жүйелері",
+  "name_ru": "Охранно-пожарная сигнализация",
+  "categories": ["security-fire-alarm-systems"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "security_fire_alarm_systems_tip_ustroystva", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип устройства", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "security_fire_alarm_systems_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "security_fire_alarm_systems_pitanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimaya_sistema", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимая система"},
+    {"attribute": "adresnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "адресность"},
+    {"attribute": "interfeys", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "интерфейс"},
+    {"attribute": "usloviya_ekspluatatsii", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "условия эксплуатации"},
+    {"attribute": "dokumenty", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "документы"}
+  ]
+}

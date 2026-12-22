@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "radiator-accessories",
+  "pdf_no": 206,
+  "status": "draft",
+  "name_kk": "Радиатор бөлшектері",
+  "name_ru": "Комплектующие для радиаторов",
+  "categories": ["radiator-accessories"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "radiator_accessories_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_rezby", "required": true, "filter": "none", "searchable": true, "variant": true, "source": "размер резьбы", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "sovmestimost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"},
+    {"attribute": "radiator_accessories_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "davlenie_bar", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "давление", "proposal": "единица предложена"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplekt", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект"}
+  ]
+}

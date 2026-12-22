@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "door-frames-trims-extensions",
+  "pdf_no": 177,
+  "status": "draft",
+  "name_kk": "Есік жақтаулары, көмкермелері және кеңейткіштері",
+  "name_ru": "Дверные коробки, наличники и доборы",
+  "categories": ["door-frames-trims-extensions"],
+  "units": ["piece", "m", "set"],
+  "attributes": [
+    {"attribute": "door_frames_trims_extensions_tip_elementa", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип элемента", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "door_frames_trims_extensions_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "thickness_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tsvet_ili_dekor", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "цвет/декор", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "door_frames_trims_extensions_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "door_frames_trims_extensions_teleskopicheskiy_obychnyy", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "телескопический/обычный"},
+    {"attribute": "sovmestimost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"}
+  ]
+}

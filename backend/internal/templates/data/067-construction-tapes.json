@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "construction-tapes",
+  "pdf_no": 67,
+  "status": "draft",
+  "name_kk": "Құрылыс таспалары және скотчтар",
+  "name_ru": "Строительные ленты и скотчи",
+  "categories": ["construction-tapes"],
+  "units": ["roll", "m"],
+  "attributes": [
+    {"attribute": "construction_tapes_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина, мм"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "construction_tapes_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "construction_tapes_osnova", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "kleevoy_sloy", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "клеевой слой"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "temperatura_ot_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температурный диапазон", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "temperatura_do_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температурный диапазон", "proposal": "поле PDF разделено; единица предложена"}
+  ]
+}

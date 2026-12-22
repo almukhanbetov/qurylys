@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "cut-off-machines",
+  "pdf_no": 54,
+  "status": "draft",
+  "name_kk": "Кесу машиналары",
+  "name_ru": "Отрезные машины",
+  "categories": ["cut-off-machines"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "cut_off_machines_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "cut_off_machines_tip_privoda", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип привода", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_diska_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр диска, мм"},
+    {"attribute": "glubina_reza_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "глубина реза, мм"},
+    {"attribute": "moschnost_kvt", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность", "proposal": "единица предложена"},
+    {"attribute": "posadochnyy_razmer_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "посадочный размер", "proposal": "единица предложена"},
+    {"attribute": "ugol_reza", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "угол реза", "proposal": "единица предложена"}
+  ]
+}

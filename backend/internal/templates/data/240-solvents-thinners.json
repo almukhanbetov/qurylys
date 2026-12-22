@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "solvents-thinners",
+  "pdf_no": 240,
+  "status": "draft",
+  "name_kk": "Еріткіштер мен сұйылтқыштар",
+  "name_ru": "Растворители и разбавители",
+  "categories": ["solvents-thinners"],
+  "units": ["litre"],
+  "packages": ["canister"],
+  "attributes": [
+    {"attribute": "solvents_thinners_tip_ili_marka", "required": true, "filter": "secondary", "searchable": true, "variant": false, "source": "тип/марка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_l", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "объём, л"},
+    {"attribute": "sovmestimye_lkm", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимые ЛКМ"},
+    {"attribute": "solvents_thinners_naznachenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sostav_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "состав по паспорту"},
+    {"attribute": "usloviya_khraneniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "условия хранения"}
+  ]
+}

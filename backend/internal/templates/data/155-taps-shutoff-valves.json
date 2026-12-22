@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "taps-shutoff-valves",
+  "pdf_no": 155,
+  "status": "draft",
+  "name_kk": "Крандар және жапқыш клапандар",
+  "name_ru": "Краны и запорные клапаны",
+  "categories": ["taps-shutoff-valves"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "taps_shutoff_valves_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dn_ili_razmer_rezby", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "DN/размер резьбы", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "taps_shutoff_valves_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rabochee_davlenie_bar", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочее давление", "proposal": "единица предложена"},
+    {"attribute": "taps_shutoff_valves_tip_soedineniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип соединения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "temperatura_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура", "proposal": "единица предложена"},
+    {"attribute": "taps_shutoff_valves_upravlenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "управление", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "taps_shutoff_valves_sreda", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "среда", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

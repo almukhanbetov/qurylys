@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "threading-tools",
+  "pdf_no": 27,
+  "status": "draft",
+  "name_kk": "Бұранда ойғыш құралдар",
+  "name_ru": "Резьбонарезные инструменты",
+  "categories": ["threading-tools"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "threading_tools_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (метчик/плашка/клупп)"},
+    {"attribute": "threading_tools_standart_rezby", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "стандарт резьбы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_rezby", "required": true, "filter": "none", "searchable": true, "variant": true, "source": "размер резьбы", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "shag_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "шаг", "proposal": "единица предложена"},
+    {"attribute": "threading_tools_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_prokhodov", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число проходов"},
+    {"attribute": "derzhatel", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "держатель"}
+  ]
+}

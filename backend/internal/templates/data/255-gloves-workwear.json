@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "gloves-workwear",
+  "pdf_no": 255,
+  "status": "draft",
+  "name_kk": "Қолғаптар және арнайы жұмыс киімі",
+  "name_ru": "Перчатки и спецодежда",
+  "categories": ["gloves-workwear"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "gloves_workwear_tip_izdeliya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип изделия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_2", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "gloves_workwear_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gloves_workwear_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "zaschitnye_svoystva_po_dokumentu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "защитные свойства по документу"},
+    {"attribute": "season", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "сезонность", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gloves_workwear_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"}
+  ],
+  "questions": ["Единица PDF «пара» записана как «комплект». Подходит?"]
+}

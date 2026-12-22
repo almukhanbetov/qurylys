@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "tiling-tools",
+  "pdf_no": 24,
+  "status": "draft",
+  "name_kk": "Тақташа төсеу құралдары",
+  "name_ru": "Инструменты для плитки",
+  "categories": ["tiling-tools"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "tiling_tools_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (плиткорез/кусачки/шпатель)"},
+    {"attribute": "tiling_tools_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rabochiy_razmer_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочий размер, мм"},
+    {"attribute": "dlina_reza_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина реза, мм"},
+    {"attribute": "razmer_zuba", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "размер зуба, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "tiling_tools_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

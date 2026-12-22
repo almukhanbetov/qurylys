@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "roof-windows",
+  "pdf_no": 181,
+  "status": "draft",
+  "name_kk": "Мансардалық терезелер",
+  "name_ru": "Мансардные окна",
+  "categories": ["roof-windows"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "roof_windows_material_ramy", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал рамы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "roof_windows_tip_otkryvaniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип открывания", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "steklopaket", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "стеклопакет"},
+    {"attribute": "roof_windows_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dopustimyy_uklon_kryshi_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "допустимый уклон крыши по паспорту"},
+    {"attribute": "oklad", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "оклад"}
+  ]
+}

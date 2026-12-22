@@ -1,4 +1,5 @@
 import { attributeText } from "@/lib/characteristics";
+import { detailRows } from "@/lib/details";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,6 +10,7 @@ import { api, ApiError } from "@/lib/api";
 import { formatMoney } from "@/lib/format";
 import { Badge } from "@/components/ui/Badge";
 import { Icon, categoryIcon } from "@/components/ui/Icon";
+import { ProductPhotos } from "@/features/products/ProductPhotos";
 import { OffersList } from "@/features/products/OffersList";
 
 export const dynamic = "force-dynamic";
@@ -39,6 +41,10 @@ export default async function ProductPage({ params }: Props) {
   const name = pick(locale, product.name_kk, product.name_ru);
   const description = pick(locale, product.description_kk, product.description_ru);
   const unit = t.units[product.unit];
+  const facts = [
+    ...detailRows(product.details, product.country ? pick(locale, product.country.name_kk, product.country.name_ru) : "", t.productForm),
+    ...product.attributes.map((a) => [pick(locale, a.name_kk, a.name_ru), attributeText(locale, a)] as [string, string]),
+  ];
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 py-8 sm:px-6">
@@ -57,12 +63,14 @@ export default async function ProductPage({ params }: Props) {
       </nav>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+        {product.image_ids.length > 0 ? <ProductPhotos ids={product.image_ids} name={name} /> : (
         <div className="relative grid aspect-[4/3] place-items-center rounded-3xl bg-brand-50 text-brand-500 ring-1 ring-brand-100">
           <Icon name={categoryIcon(product.category.slug)} className="h-28 w-28 opacity-70" />
           {product.is_demo ? (
             <span className="absolute left-4 top-4"><Badge tone="demo">{t.common.demo}</Badge></span>
           ) : null}
         </div>
+        )}
 
         <div>
           <h1 className="text-2xl font-bold leading-tight sm:text-3xl">{name}</h1>
@@ -113,14 +121,14 @@ export default async function ProductPage({ params }: Props) {
 
           <div className="mt-6">
             <h2 className="text-lg font-bold">{t.product.attributes}</h2>
-            {product.attributes.length === 0 ? (
+            {facts.length === 0 ? (
               <p className="mt-2 text-sm text-ink-500">{t.product.noAttributes}</p>
             ) : (
               <dl className="mt-3 divide-y divide-ink-100 overflow-hidden rounded-2xl bg-white ring-1 ring-ink-100">
-                {product.attributes.map((a) => (
-                  <div key={a.key} className="grid grid-cols-2 gap-4 px-4 py-2.5 text-sm">
-                    <dt className="text-ink-500">{pick(locale, a.name_kk, a.name_ru)}</dt>
-                    <dd className="font-medium text-ink-900">{attributeText(locale, a)}</dd>
+                {facts.map(([label, value]) => (
+                  <div key={label} className="grid grid-cols-2 gap-4 px-4 py-2.5 text-sm">
+                    <dt className="text-ink-500">{label}</dt>
+                    <dd className="font-medium text-ink-900 wrap-anywhere">{value}</dd>
                   </div>
                 ))}
               </dl>

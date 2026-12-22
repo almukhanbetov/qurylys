@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "entrance-doors",
+  "pdf_no": 175,
+  "status": "draft",
+  "name_kk": "Кіреберіс есіктер",
+  "name_ru": "Входные двери",
+  "categories": ["entrance-doors"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "entrance_doors_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_bloka_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры проёма/блока, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "vysota_bloka_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры проёма/блока, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "entrance_doors_storona_otkryvaniya", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "сторона открывания", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "entrance_doors_tip_ustanovki", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип установки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_polotna_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина полотна", "proposal": "единица предложена"},
+    {"attribute": "uteplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "утепление"},
+    {"attribute": "zamki", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "замки"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplektatsiya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектация"}
+  ]
+}

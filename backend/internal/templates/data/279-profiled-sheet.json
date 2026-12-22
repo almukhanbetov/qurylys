@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "profiled-sheet",
+  "pdf_no": 279,
+  "status": "draft",
+  "name_kk": "Профнастил",
+  "name_ru": "Профнастил",
+  "categories": ["profiled-sheet"],
+  "units": ["m2", "sheet"],
+  "attributes": [
+    {"attribute": "profiled_sheet_marka_profilya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "марка профиля", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_metalla_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина металла, мм"},
+    {"attribute": "polnaya_shirina_mm", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "полная и полезная ширина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "poleznaya_shirina_mm", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "полная и полезная ширина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "dlina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, мм"},
+    {"attribute": "vysota_profilya_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "высота профиля", "proposal": "единица предложена"},
+    {"attribute": "profiled_sheet_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tsvet_ral", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "цвет RAL", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "profiled_sheet_naznachenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "vapor-barriers",
+  "pdf_no": 82,
+  "status": "draft",
+  "name_kk": "Бу оқшаулағыштар",
+  "name_ru": "Пароизоляция",
+  "categories": ["vapor-barriers"],
+  "units": ["m2", "roll"],
+  "attributes": [
+    {"attribute": "vapor_barriers_tip_materiala", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип материала", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина, м"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "paropronitsaemost_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "паропроницаемость по паспорту"},
+    {"attribute": "plotnost_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "плотность", "proposal": "единица предложена"},
+    {"attribute": "prochnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "прочность", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "vapor_barriers_storona_montazha", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "сторона монтажа", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

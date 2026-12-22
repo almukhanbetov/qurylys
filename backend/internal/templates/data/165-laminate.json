@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "laminate",
+  "pdf_no": 165,
+  "status": "draft",
+  "name_kk": "Ламинат",
+  "name_ru": "Ламинат",
+  "categories": ["laminate"],
+  "units": ["m2", "pack"],
+  "attributes": [
+    {"attribute": "klass_ekspluatatsii_po_pasportu", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "класс эксплуатации по паспорту"},
+    {"attribute": "tolschina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
+    {"attribute": "dlina_doski_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры доски, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "shirina_doski_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры доски, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "laminate_dekor", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "декор", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "laminate_tip_zamka", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип замка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "pack_area_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "площадь упаковки", "proposal": "единица предложена"},
+    {"attribute": "laminate_vlagostoykost", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "влагостойкость", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "laminate_faska", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "фаска", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

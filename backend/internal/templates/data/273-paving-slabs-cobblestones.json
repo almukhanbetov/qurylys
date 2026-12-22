@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "paving-slabs-cobblestones",
+  "pdf_no": 273,
+  "status": "draft",
+  "name_kk": "Жаяужол тақташалары және брусчатка",
+  "name_ru": "Тротуарная плитка и брусчатка",
+  "categories": ["paving-slabs-cobblestones", "paving-stones-slabs"],
+  "units": ["m2", "piece", "pallet"],
+  "packages": ["pallet"],
+  "attributes": [
+    {"attribute": "paving_slabs_cobblestones_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "paving_slabs_cobblestones_forma", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "форма", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tolschina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
+    {"attribute": "color", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "prochnost_i_morozostoykost_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "прочность/морозостойкость по паспорту", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "shtuk_v_1_m2_sht", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "шт./м²"},
+    {"attribute": "ploschad_pallety_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "площадь паллеты", "proposal": "единица предложена"}
+  ]
+}

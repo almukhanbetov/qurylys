@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "formwork-slab",
+  "pdf_no": 306,
+  "status": "draft",
+  "name_kk": "Аражабын қалыбы",
+  "name_ru": "Опалубка перекрытий",
+  "categories": ["formwork-slab"],
+  "units": ["m2", "set"],
+  "attributes": [
+    {"attribute": "formwork_slab_tip_sistemy", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип системы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vysota_perekrytiya_ot_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "высота/диапазон, м", "proposal": "поле PDF разделено"},
+    {"attribute": "vysota_perekrytiya_do_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "высота/диапазон, м", "proposal": "поле PDF разделено"},
+    {"attribute": "formwork_slab_tip_nastila", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип настила", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplektnost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "комплектность"},
+    {"attribute": "nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "нагрузка по паспорту"},
+    {"attribute": "formwork_slab_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmery_elementov", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "размеры элементов", "proposal": "фильтр по PDF снят: свободный текст"}
+  ]
+}

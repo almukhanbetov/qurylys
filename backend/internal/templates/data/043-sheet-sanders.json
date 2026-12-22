@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "sheet-sanders",
+  "pdf_no": 43,
+  "status": "draft",
+  "name_kk": "Жазық бетті тегістеуіштер",
+  "name_ru": "Плоскошлифовальные машины",
+  "categories": ["sheet-sanders"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "dlina_podoshvy_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размер подошвы, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "shirina_podoshvy_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размер подошвы, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "power_source", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность/напряжение", "proposal": "поле PDF разделено; список значений предложен, в PDF его нет"},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "chastota_kolebaniy_kol_min", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "частота колебаний", "proposal": "единица предложена"},
+    {"attribute": "khod_platformy_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "ход платформы, мм"},
+    {"attribute": "sheet_sanders_kreplenie_lista", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление листа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "pyleotvod", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "пылеотвод"}
+  ]
+}

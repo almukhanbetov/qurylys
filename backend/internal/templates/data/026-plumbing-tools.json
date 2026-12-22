@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "plumbing-tools",
+  "pdf_no": 26,
+  "status": "draft",
+  "name_kk": "Сантехникалық құралдар",
+  "name_ru": "Сантехнические инструменты",
+  "categories": ["plumbing-tools"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "plumbing_tools_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "plumbing_tools_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_truby", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "диаметр обслуживаемой трубы, мм или дюймы", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "plumbing_tools_tip_privoda", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип привода", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "plumbing_tools_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplektnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектность"}
+  ]
+}

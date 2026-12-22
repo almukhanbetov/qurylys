@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "mortar-additives",
+  "pdf_no": 77,
+  "status": "draft",
+  "name_kk": "Ерітінді қоспалары",
+  "name_ru": "Добавки для растворов",
+  "categories": ["mortar-additives"],
+  "units": ["litre", "kg"],
+  "attributes": [
+    {"attribute": "mortar_additives_vid_dobavki", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид добавки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "mortar_additives_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "mortar_additives_forma", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "форма", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "масса/объём", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "dozirovka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "дозировка по паспорту"},
+    {"attribute": "sovmestimost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"},
+    {"attribute": "application_temp_min_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура применения", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "application_temp_max_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура применения", "proposal": "поле PDF разделено; единица предложена"}
+  ]
+}

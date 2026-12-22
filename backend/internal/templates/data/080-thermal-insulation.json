@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "thermal-insulation",
+  "pdf_no": 80,
+  "status": "draft",
+  "name_kk": "Жылу оқшаулағыштар",
+  "name_ru": "Теплоизоляция",
+  "categories": ["thermal-insulation"],
+  "units": ["m2", "m3", "pack"],
+  "attributes": [
+    {"attribute": "thermal_insulation_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "teploprovodnost_vt_m_k", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "теплопроводность, Вт/(м·К)"},
+    {"attribute": "plotnost_kg_m3", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "плотность", "proposal": "единица предложена"},
+    {"attribute": "pack_area_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "площадь упаковки", "proposal": "единица предложена"},
+    {"attribute": "prochnost_na_szhatie", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "прочность", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "combustibility_class", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "класс горючести по паспорту"}
+  ]
+}

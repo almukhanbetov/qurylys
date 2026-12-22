@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "batteries-chargers",
+  "pdf_no": 59,
+  "status": "draft",
+  "name_kk": "Аккумуляторлар және қуаттау құрылғылары",
+  "name_ru": "Аккумуляторы и зарядные устройства",
+  "categories": ["batteries-chargers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "batteries_chargers_tip_ustroystva", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип устройства", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "napryazhenie_v", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "напряжение, В"},
+    {"attribute": "sovmestimaya_platforma", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимая платформа"},
+    {"attribute": "battery_capacity_ah", "required": true, "filter": "secondary", "searchable": false, "variant": false, "show_if": {"attribute": "batteries_chargers_tip_ustroystva", "in": ["akkumulyator", "komplekt"]}, "source": "ёмкость, А·ч (АКБ) или ток заряда, А (ЗУ)", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "tok_zaryada_a", "required": true, "filter": "secondary", "searchable": false, "variant": false, "show_if": {"attribute": "batteries_chargers_tip_ustroystva", "in": ["zaryadnoe_ustroystvo", "komplekt"]}, "source": "ёмкость, А·ч (АКБ) или ток заряда, А (ЗУ)", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "batteries_chargers_tip_khimii", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип химии", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_portov", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число портов"},
+    {"attribute": "indikatsiya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "индикация"}
+  ]
+}

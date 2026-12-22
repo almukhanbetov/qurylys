@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "solid-fuel-boilers",
+  "pdf_no": 210,
+  "status": "draft",
+  "name_kk": "Қатты отын қазандықтары",
+  "name_ru": "Твердотопливные котлы",
+  "categories": ["solid-fuel-boilers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "solid_fuel_boilers_vid_topliva", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид топлива", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moschnost_kvt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, кВт"},
+    {"attribute": "solid_fuel_boilers_material_teploobmennika", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал теплообменника", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_kamery_l", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "объём камеры", "proposal": "единица предложена"},
+    {"attribute": "diametr_dymokhoda_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "диаметр дымохода", "proposal": "единица предложена"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"},
+    {"attribute": "davlenie_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "давление по паспорту"}
+  ]
+}

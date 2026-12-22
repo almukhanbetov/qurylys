@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "cable-trays-conduits",
+  "pdf_no": 192,
+  "status": "draft",
+  "name_kk": "Кабель арналары және құбырлары",
+  "name_ru": "Кабель-каналы и трубы",
+  "categories": ["cable-trays-conduits"],
+  "units": ["m", "piece"],
+  "attributes": [
+    {"attribute": "cable_trays_conduits_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "cable_trays_conduits_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sechenie_ili_diametr", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "сечение/диаметр, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gibkost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "гибкость"},
+    {"attribute": "ip", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "IP", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "cable_trays_conduits_kreplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

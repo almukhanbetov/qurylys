@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "tile-adhesive",
+  "pdf_no": 229,
+  "status": "draft",
+  "name_kk": "Плитка желімі",
+  "name_ru": "Плиточный клей",
+  "categories": ["tile-adhesive"],
+  "units": ["kg", "bag"],
+  "packages": ["bucket"],
+  "attributes": [
+    {"attribute": "tile_adhesive_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_kg", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "масса, кг"},
+    {"attribute": "tile_adhesive_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "klass_kleya_po_pasportu", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "класс клея по паспорту (если указан)", "proposal": "отдельного поля «класс указан» нет, поэтому характеристика необязательна"},
+    {"attribute": "tip_i_razmer_plitki", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "тип и размер плитки", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "raskhod_kg_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "otkrytoe_vremya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "открытое время"},
+    {"attribute": "tile_adhesive_osnovanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "основание", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

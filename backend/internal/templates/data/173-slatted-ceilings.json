@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "slatted-ceilings",
+  "pdf_no": 173,
+  "status": "draft",
+  "name_kk": "Рейкалы төбелер",
+  "name_ru": "Реечные потолки",
+  "categories": ["slatted-ceilings"],
+  "units": ["m2", "piece", "set"],
+  "attributes": [
+    {"attribute": "slatted_ceilings_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_reyki_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина и ширина рейки, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "shirina_reyki_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина и ширина рейки, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "slatted_ceilings_tip_sistemy", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип системы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "slatted_ceilings_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplekt_podvesov", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект подвесов"},
+    {"attribute": "ploschad_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "площадь", "proposal": "единица предложена"}
+  ]
+}

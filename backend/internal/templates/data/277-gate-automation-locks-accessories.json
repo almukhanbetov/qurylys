@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "gate-automation-locks-accessories",
+  "pdf_no": 277,
+  "status": "draft",
+  "name_kk": "Қақпа автоматикасы, құлыптар және жиынтықтаушылар",
+  "name_ru": "Автоматика, замки и комплектующие ворот",
+  "categories": ["gate-automation-locks-accessories"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "gate_automation_locks_accessories_tip_detali", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип детали", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"},
+    {"attribute": "parametry_vorot_ili_dveri", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "параметры ворот/двери", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "gate_automation_locks_accessories_tip_pitaniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип питания (если нужен)", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "usilie_ili_nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "усилие/нагрузка по паспорту", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "gate_automation_locks_accessories_upravlenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "управление", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gate_automation_locks_accessories_montazh", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтаж", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

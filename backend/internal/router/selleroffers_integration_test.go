@@ -526,6 +526,7 @@ func TestMoneyRuleInSQL(t *testing.T) {
 // Company columns of later migrations (00016, 00017) are lost by going down to
 // 9 and are not compared.
 func TestOffersMigration(t *testing.T) {
+	clearDetails(t)
 	requireDB(t)
 	ctx := context.Background()
 	owner, _ := registered(t)

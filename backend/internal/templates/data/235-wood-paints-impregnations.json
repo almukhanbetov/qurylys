@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "wood-paints-impregnations",
+  "pdf_no": 235,
+  "status": "draft",
+  "name_kk": "Ағашқа арналған бояулар мен сіңдіргіштер",
+  "name_ru": "Краски и пропитки для дерева",
+  "categories": ["wood-paints-impregnations"],
+  "units": ["litre", "kg"],
+  "attributes": [
+    {"attribute": "wood_paints_impregnations_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "wood_paints_impregnations_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "wood_paints_impregnations_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raskhod_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "wood_paints_impregnations_mesto_primeneniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "наружные/внутренние работы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "zaschitnye_svoystva_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "защитные свойства по паспорту"}
+  ]
+}

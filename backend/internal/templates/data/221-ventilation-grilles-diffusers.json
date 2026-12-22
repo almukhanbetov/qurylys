@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "ventilation-grilles-diffusers",
+  "pdf_no": 221,
+  "status": "draft",
+  "name_kk": "Желдету торлары мен диффузорлар",
+  "name_ru": "Вентиляционные решётки и диффузоры",
+  "categories": ["ventilation-grilles-diffusers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "ventilation_grilles_diffusers_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "ustanovochnye_razmery", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "установочные размеры, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "ventilation_grilles_diffusers_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "ventilation_grilles_diffusers_sposob_montazha", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "способ монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "ventilation_grilles_diffusers_regulirovka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "ventilation_grilles_diffusers_napravlenie_potoka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "направление потока", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

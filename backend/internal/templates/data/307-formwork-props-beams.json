@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "formwork-props-beams",
+  "pdf_no": 307,
+  "status": "draft",
+  "name_kk": "Тіреулер, арқалықтар және үшаяқтар",
+  "name_ru": "Стойки, балки и треноги",
+  "categories": ["formwork-props-beams"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "formwork_props_beams_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vysota_regulirovki_ot_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "formwork_props_beams_tip", "in": ["teleskopicheskaya_stoyka"]}, "source": "размер/диапазон регулировки", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "vysota_regulirovki_do_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "formwork_props_beams_tip", "in": ["teleskopicheskaya_stoyka"]}, "source": "размер/диапазон регулировки", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "formwork_props_beams_tip", "in": ["balka", "rigel", "trenoga", "univilka"]}, "source": "размер/диапазон регулировки", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "formwork_props_beams_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimaya_sistema", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимая система"},
+    {"attribute": "dopustimaya_nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "допустимая нагрузка по паспорту"},
+    {"attribute": "krepleniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "крепления"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
+  ]
+}

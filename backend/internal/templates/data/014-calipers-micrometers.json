@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "calipers-micrometers",
+  "pdf_no": 14,
+  "status": "draft",
+  "name_kk": "Штангенциркульдер және микрометрлер",
+  "name_ru": "Штангенциркули и микрометры",
+  "categories": ["calipers-micrometers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "calipers_micrometers_tip_pribora", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип прибора", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diapazon_ot_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "diapazon_do_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tsena_deleniya_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "цена деления, мм"},
+    {"attribute": "pogreshnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "погрешность"},
+    {"attribute": "calipers_micrometers_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tsifrovoy_displey", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "цифровой дисплей"},
+    {"attribute": "calipers_micrometers_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

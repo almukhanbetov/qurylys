@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "washbasins-pedestals",
+  "pdf_no": 141,
+  "status": "draft",
+  "name_kk": "Қолжуғыштар және тұғырлар",
+  "name_ru": "Раковины и пьедесталы",
+  "categories": ["washbasins-pedestals"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "washbasins_pedestals_tip_izdeliya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип изделия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "washbasins_pedestals_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "washbasins_pedestals_tip_montazha", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "otverstie_pod_smesitel", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "отверстие под смеситель"},
+    {"attribute": "pereliv", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "перелив"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplekt", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "siphons",
+  "pdf_no": 143,
+  "status": "draft",
+  "name_kk": "Сифондар",
+  "name_ru": "Сифоны",
+  "categories": ["siphons"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "siphons_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "siphons_konstruktsiya", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "конструкция", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_vkhoda_i_vykhoda", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "диаметр входа/выхода, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "siphons_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "pereliv", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "перелив"},
+    {"attribute": "siphons_podklyuchenie_tekhniki", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "подключение техники", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

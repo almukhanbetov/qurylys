@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "floor-drains",
+  "pdf_no": 144,
+  "status": "draft",
+  "name_kk": "Траптар және су ағызу жүйелері",
+  "name_ru": "Трапы и сливные системы",
+  "categories": ["floor-drains"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "floor_drains_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "diametr_vypuska_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр выпуска, мм"},
+    {"attribute": "floor_drains_napravlenie_vypuska", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "направление выпуска", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "propusknaya_sposobnost_l_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "пропускная способность", "proposal": "единица предложена"},
+    {"attribute": "floor_drains_gidrozatvor_sukhoy_zatvor", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "гидрозатвор/сухой затвор"},
+    {"attribute": "floor_drains_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

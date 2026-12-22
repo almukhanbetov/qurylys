@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "putties",
+  "pdf_no": 73,
+  "status": "draft",
+  "name_kk": "Тығындау қоспалары",
+  "name_ru": "Шпатлёвки",
+  "categories": ["putties"],
+  "units": ["kg", "bag"],
+  "packages": ["bucket"],
+  "attributes": [
+    {"attribute": "putties_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (стартовая/финишная)"},
+    {"attribute": "putties_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_kg", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "масса, кг"},
+    {"attribute": "tolschina_sloya_ot_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина слоя, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tolschina_sloya_do_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина слоя, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "raskhod_kg_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vremya_vysykhaniya_ch", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "время высыхания", "proposal": "единица предложена"},
+    {"attribute": "putties_gotovaya_sukhaya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "готовая/сухая"}
+  ]
+}

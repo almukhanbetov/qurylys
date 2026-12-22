@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "ppr-pipes-fittings",
+  "pdf_no": 145,
+  "status": "draft",
+  "name_kk": "Полипропилен құбырлары және фитингтері",
+  "name_ru": "Полипропиленовые трубы и фитинги",
+  "categories": ["ppr-pipes-fittings"],
+  "units": ["m", "piece"],
+  "attributes": [
+    {"attribute": "ppr_pipes_fittings_tip_detali", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип детали", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "naruzhnyy_diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "наружный диаметр, мм"},
+    {"attribute": "ppr_pipes_fittings_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "ppr_pipes_fittings_klass_davleniya_po_markirovke", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "класс давления по маркировке", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "armirovanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "армирование"},
+    {"attribute": "dlina_m", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина", "proposal": "единица предложена"},
+    {"attribute": "ppr_pipes_fittings_tip_soedineniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип соединения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rabochaya_temperatura_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "рабочая температура", "proposal": "единица предложена"}
+  ]
+}

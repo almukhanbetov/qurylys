@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "construction-vacuum-cleaners",
+  "pdf_no": 258,
+  "status": "draft",
+  "name_kk": "Құрылыс шаңсорғыштары",
+  "name_ru": "Строительные пылесосы",
+  "categories": ["construction-vacuum-cleaners"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "construction_vacuum_cleaners_tip_uborki", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип уборки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moschnost_vt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, Вт"},
+    {"attribute": "obem_baka_l", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "объём бака, л"},
+    {"attribute": "razrezhenie_po_pasportu", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "разрежение по паспорту"},
+    {"attribute": "raskhod_vozdukha_l_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход воздуха", "proposal": "единица предложена"},
+    {"attribute": "construction_vacuum_cleaners_klass_filtratsii", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "класс фильтрации", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rozetka_instrumenta", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "розетка инструмента"},
+    {"attribute": "shlang", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "шланг"}
+  ]
+}

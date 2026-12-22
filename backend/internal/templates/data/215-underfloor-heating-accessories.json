@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "underfloor-heating-accessories",
+  "pdf_no": 215,
+  "status": "draft",
+  "name_kk": "Жылы еден бөлшектері",
+  "name_ru": "Комплектующие для тёплого пола",
+  "categories": ["underfloor-heating-accessories"],
+  "units": ["piece", "m", "set"],
+  "attributes": [
+    {"attribute": "underfloor_heating_accessories_tip_elementa", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип элемента", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "underfloor_heating_accessories_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_2", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "sovmestimaya_sistema", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимая система"},
+    {"attribute": "underfloor_heating_accessories_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "temperatura_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура", "proposal": "единица предложена"},
+    {"attribute": "davlenie_bar", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "давление", "proposal": "единица предложена"},
+    {"attribute": "underfloor_heating_accessories_sposob_krepleniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ крепления", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

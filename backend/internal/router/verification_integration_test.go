@@ -580,6 +580,7 @@ func sameRows(t *testing.T, step string, old, got map[string]map[string]any) {
 // TestOffersMigration compares them.
 func migrationKeepsData(t *testing.T, version int64, tables map[string]string) {
 	t.Helper()
+	clearDetails(t)
 	// The first card moves behind the others, as after any edit: the check must
 	// not depend on the physical order.
 	_, err := testDB.Exec(`UPDATE products SET name_ru = name_ru WHERE id = (SELECT min(id) FROM products)`)

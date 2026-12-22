@@ -1245,4 +1245,308 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get errBrandNotAllowed =>
       'Бұл бренд сіздің компанияңызға рұқсат етілмеген. Рұқсат етілген брендті таңдаңыз немесе «Брендсіз» қалдырыңыз.';
+
+  @override
+  String get pfManufacturer => 'Өндіруші';
+
+  @override
+  String get pfManufacturerHint => 'Тауарды шығаратын компания. Бренді бар тауар үшін міндетті.';
+
+  @override
+  String get pfCountry => 'Өндірілген елі';
+
+  @override
+  String get pfMpn => 'Өндірушінің артикулы';
+
+  @override
+  String get pfMpnHint =>
+      'Қаптамадағы немесе өндіруші каталогындағы модель коды. Өз артикулыңызды ұсыныста көрсетесіз.';
+
+  @override
+  String get pfNetWeight => 'Нетто салмағы';
+
+  @override
+  String get pfGrossWeight => 'Брутто салмағы';
+
+  @override
+  String get pfLength => 'Ұзындығы';
+
+  @override
+  String get pfWidth => 'Ені';
+
+  @override
+  String get pfHeight => 'Биіктігі';
+
+  @override
+  String get pfSize => 'Қаптама өлшемдері (Ұ × Е × Б)';
+
+  @override
+  String get pfSizeHint => 'Қаптамадағы тауардың бір базалық бірлігі үшін. Дерек болмаса, толтырмауға болады.';
+
+  @override
+  String get pfKg => 'кг';
+
+  @override
+  String get pfMm => 'мм';
+
+  @override
+  String pfPhotoHint(Object max) {
+    return '1-ден $max-ке дейін фотосурет, JPEG немесе PNG, 10 МБ-қа дейін. Бірінші фотосурет — басты. Тек өз фотосуреттеріңізді немесе құқығыңыз бар суреттерді пайдаланыңыз.';
+  }
+
+  @override
+  String get pfPhotoAdd => 'Фотосурет қосу';
+
+  @override
+  String get pfPhotoUploading => 'Жүктелуде…';
+
+  @override
+  String get pfPhotoMain => 'Басты';
+
+  @override
+  String get pfPhotoMakeMain => 'Басты ету';
+
+  @override
+  String pfPhotoRemoveLabel(Object n) {
+    return '$n-фотосуретті алып тастау';
+  }
+
+  @override
+  String pfPhotoAlt(Object n) {
+    return '$n-фотосурет';
+  }
+
+  @override
+  String get pfPhotoCamera => 'Камерамен түсіру';
+
+  @override
+  String get pfPhotoGallery => 'Галереядан таңдау';
+
+  @override
+  String get pfPhotoCameraDenied => 'Камераға рұқсат жоқ. Телефон баптауларында қолданбаға рұқсат беріңіз.';
+
+  @override
+  String get pfPhotoGalleryDenied => 'Фотосуреттерге рұқсат жоқ. Телефон баптауларында қолданбаға рұқсат беріңіз.';
+
+  @override
+  String get pfPhotoNoCamera => 'Бұл құрылғыда камера қолжетімсіз. Фотосуретті галереядан таңдаңыз.';
+
+  @override
+  String get pfPhotoRestored => 'Қолданба қайта іске қосылғанға дейін түсірілген сурет қосылды. Оны тексеріңіз.';
+
+  @override
+  String get pfNotSet => 'Көрсетілмеген';
+
+  @override
+  String get pfChooseCategory => 'Санатты таңдаңыз: оның сипаттамалары мен өлшем бірліктері шығады.';
+
+  @override
+  String get pfNoTemplate => 'Бұл санаттың сипаттамалары әлі белгіленбеген. Тауарды оларсыз сақтауға болады.';
+
+  @override
+  String get pfRequiredNote => '* — міндетті сипаттамалар';
+
+  @override
+  String get pfYes => 'Иә';
+
+  @override
+  String get pfNo => 'Жоқ';
+
+  @override
+  String pfFrom(Object n) {
+    return 'Кемінде $n.';
+  }
+
+  @override
+  String pfTo(Object n) {
+    return 'Ең көбі $n.';
+  }
+
+  @override
+  String get pfGroupCount => 'Саны';
+
+  @override
+  String get pfGroupSize => 'Қимасы';
+
+  @override
+  String get pfGroupAdd => 'Топ қосу';
+
+  @override
+  String get pfGroupRemove => 'Алып тастау';
+
+  @override
+  String get pfWithoutGtin => 'GTIN жоқ';
+
+  @override
+  String get pfNoGtinReason => 'Тауарда неге GTIN жоқ';
+
+  @override
+  String get pfNoGtinHint =>
+      'Мысалы, тауар қаптамасыз, үйіп сатылады. Себебін модератор тексереді. Кодты ойдан шығаруға болмайды.';
+
+  @override
+  String get pfOfferNow => 'Баға мен қалдықты қазір толтыру';
+
+  @override
+  String get pfOfferNowText =>
+      'Ұсыныс жобасы өтініммен бірге сақталады. Модератор оны көрмейді. Карточка мақұлданғаннан кейін ол «Менің ұсыныстарым» бөлімінде пайда болады, жариялауды өзіңіз шешесіз.';
+
+  @override
+  String get pfOfferLater =>
+      'Бағаны, қалдықты және көтерме шарттарды модератор карточканы мақұлдағаннан кейін ұсыныста көрсетесіз.';
+
+  @override
+  String get pfOfferUnit => 'Алдымен санат пен өлшем бірлігін таңдаңыз: ұсыныс өрістері соларға байланысты.';
+
+  @override
+  String get pfOfferKept => 'Өтініммен бірге ұсыныс жобасы сақталды. Модератор оны көрмейді.';
+
+  @override
+  String get pfOpenOffer => 'Ұсынысты ашу';
+
+  @override
+  String get pfNotANumber => 'Сан енгізіңіз.';
+
+  @override
+  String get pfNotAnInteger => 'Бүтін сан енгізіңіз.';
+
+  @override
+  String get pfOutOfRange => 'Мән рұқсат етілмейді.';
+
+  @override
+  String get pfTooLong => 'Мәтін тым ұзын немесе рұқсат етілмеген таңбалар бар.';
+
+  @override
+  String get pfInvalidGroups => 'Әр топта саны мен қимасын көрсетіңіз. Бірдей қималарды біріктіріңіз.';
+
+  @override
+  String get errImageType => 'Тек JPEG және PNG фотосуреттері жарайды.';
+
+  @override
+  String get errImageTooLarge => 'Фотосурет 10 МБ-қа және 40 мегапиксельге дейін болуы керек.';
+
+  @override
+  String get errImages => 'Кемінде бір фотосурет қосыңыз. Фотосурет сақталмаса, оны қайта жүктеңіз.';
+
+  @override
+  String get errPackGtin => 'Қаптама штрихкоды қате: 8, 12, 13 немесе 14 сан, бақылау саны дұрыс болуы керек.';
+
+  @override
+  String get errPackKind => 'Бұл қаптама түрі санатта қолданылмайды.';
+
+  @override
+  String get errPackSize => 'Қаптамадағы мөлшер: оң сан; даналық тауар үшін бүтін. Қаптамамен сату үшін міндетті.';
+
+  @override
+  String get errNoGtinReason => 'Тауарда GTIN жоқ болу себебін көрсетіңіз, 500 таңбаға дейін.';
+
+  @override
+  String get errGtinRequired => 'Бұл санаттағы тауарға GTIN керек.';
+
+  @override
+  String get errCategoryNotLeaf => 'Ішкі санаттары жоқ санатты таңдаңыз.';
+
+  @override
+  String get errUnitNotAllowed => 'Осы санатта қолданылатын өлшем бірлігін таңдаңыз.';
+
+  @override
+  String get errCharacteristics =>
+      'Сипаттамаларды тексеріңіз: белгіленген өрістер толтырылмаған немесе қате толтырылған.';
+
+  @override
+  String get errManufacturer => 'Өндірушіні көрсетіңіз (200 таңбаға дейін). Бренді бар тауар үшін бұл міндетті.';
+
+  @override
+  String get errDescriptionKk => 'Қазақша сипаттамасын толтырыңыз (2000 таңбаға дейін).';
+
+  @override
+  String get errDescriptionRu => 'Орысша сипаттамасын толтырыңыз (2000 таңбаға дейін).';
+
+  @override
+  String get errNetWeight => 'Нетто салмағы: килограммен оң сан, үтірден кейін 3 таңбаға дейін.';
+
+  @override
+  String get errGrossWeight => 'Брутто салмағы: килограммен оң сан, нетто салмағынан кем емес.';
+
+  @override
+  String get errCategory => 'Санатты таңдаңыз.';
+
+  @override
+  String get errUnit => 'Базалық өлшем бірлігін таңдаңыз.';
+
+  @override
+  String get errGtinInvalid => 'GTIN қате: 8, 12, 13 немесе 14 сан, бақылау саны дұрыс болуы керек.';
+
+  @override
+  String get errGtinSourceMissing => 'GTIN дереккөзін көрсетіңіз.';
+
+  @override
+  String get errVatStatus => 'ҚҚС мәртебесін таңдаңыз.';
+
+  @override
+  String get errStock => 'Қалдық қате: теріс емес сан, даналық тауар үшін бүтін.';
+
+  @override
+  String get errOfferQuantity =>
+      'РРЦ: минимум қадамға еселі, қаптамамен сатуда қадам қаптамаға еселі болуы керек. Даналап сатуда қадам — 1.';
+
+  @override
+  String get pfSectionCategory => 'Санат және өлшем бірлігі';
+
+  @override
+  String get pfSectionName => 'Атауы';
+
+  @override
+  String get pfSectionBrand => 'Бренд және өндіруші';
+
+  @override
+  String get pfSectionCharacteristics => 'Техникалық сипаттамалар';
+
+  @override
+  String get pfSectionPhotos => 'Фотосуреттер';
+
+  @override
+  String get pfSectionDescription => 'Сипаттамасы';
+
+  @override
+  String get pfSectionSize => 'Қаптаманың салмағы мен өлшемдері';
+
+  @override
+  String get pfSectionOffer => 'Коммерциялық ұсыныс';
+
+  @override
+  String get packCoil => 'бухта';
+
+  @override
+  String get packReel => 'катушка';
+
+  @override
+  String get packBox => 'қорап';
+
+  @override
+  String get packBalloon => 'баллон';
+
+  @override
+  String get packBucket => 'шелек';
+
+  @override
+  String get packCanister => 'канистр';
+
+  @override
+  String get packPallet => 'паллет';
+
+  @override
+  String get packBag => 'қап';
+
+  @override
+  String get packKind => 'Қаптама түрі';
+
+  @override
+  String get packGtin => 'Қаптама штрихкоды';
+
+  @override
+  String get packGtinHint => 'Қораптағы немесе паллеттегі код, егер болса. Бұл тауардың өз штрихкоды емес.';
+
+  @override
+  String get errPackageSide => 'Миллиметрмен бүтін сан енгізіңіз.';
 }

@@ -5,11 +5,14 @@ package router
 // template of a category over the API.
 
 import (
+	"bytes"
 	"context"
 	"database/sql"
+	"encoding/json"
 	"fmt"
 	"io/fs"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -55,14 +58,53 @@ func importTemplates(t *testing.T, fsys fs.FS, opt templates.Options) *templates
 	return rep
 }
 
+// pilotFiles are the pilot templates as drafts, whatever has been approved or
+// added since; attributes used only by other templates are left out.
+func pilotFiles() fstest.MapFS {
+	out := fstest.MapFS{}
+	used := map[string]bool{}
+	names, err := fs.Glob(templates.Files(), "[0-9]*.json")
+	must(err)
+	for _, n := range names {
+		b, err := fs.ReadFile(templates.Files(), n)
+		must(err)
+		var t struct {
+			Code       string
+			Attributes []struct{ Attribute string }
+		}
+		must(json.Unmarshal(b, &t))
+		if !slices.Contains(pilotSlugs, t.Code) {
+			continue
+		}
+		for _, a := range t.Attributes {
+			used[a.Attribute] = true
+		}
+		out[n] = &fstest.MapFile{Data: bytes.Replace(b, []byte(`"status": "approved"`), []byte(`"status": "draft"`), 1)}
+	}
+	b, err := fs.ReadFile(templates.Files(), "attributes.json")
+	must(err)
+	var d struct {
+		Attributes []struct{ Code string }
+	}
+	var raw struct{ Attributes []json.RawMessage }
+	must(json.Unmarshal(b, &d))
+	must(json.Unmarshal(b, &raw))
+	for i, a := range d.Attributes {
+		if !used[a.Code] {
+			b = bytes.Replace(b, append([]byte(",\n    "), raw.Attributes[i]...), nil, 1)
+		}
+	}
+	out["attributes.json"] = &fstest.MapFile{Data: b}
+	return out
+}
+
 // edited copies the embedded files with one replacement.
 func edited(t *testing.T, name, old, new string) fs.FS {
 	t.Helper()
 	out := fstest.MapFS{}
-	names, _ := fs.Glob(templates.Files(), "*.json")
-	for _, n := range names {
-		b, err := fs.ReadFile(templates.Files(), n)
-		must(err)
+	pilot := pilotFiles()
+	for n, f := range pilot {
+		b := f.Data
 		if n == name {
 			if strings.Count(string(b), old) == 0 {
 				t.Fatalf("%s has no %q", name, old)
@@ -98,23 +140,23 @@ func TestTemplateImport(t *testing.T) {
 	all := templates.Options{Apply: true, AllowDraft: true}
 
 	// Dry run: the full report, nothing written.
-	rep := importTemplates(t, templates.Files(), templates.Options{AllowDraft: true})
+	rep := importTemplates(t, pilotFiles(), templates.Options{AllowDraft: true})
 	if rep.Applied || len(rep.Added) == 0 || count("attributes")+count("attribute_templates") != 0 {
 		t.Fatalf("dry run: %+v", rep)
 	}
 	// Drafts are not loaded without the flag.
-	rep = importTemplates(t, templates.Files(), templates.Options{Apply: true})
+	rep = importTemplates(t, pilotFiles(), templates.Options{Apply: true})
 	if len(rep.Skipped) != len(pilotSlugs) || count("attributes") != 0 {
 		t.Fatalf("drafts: %+v", rep)
 	}
 	// Apply: the same report as the dry run.
 	audits := count("audit_events")
-	rep = importTemplates(t, templates.Files(), all)
+	rep = importTemplates(t, pilotFiles(), all)
 	if !rep.Applied || count("category_templates") != len(pilotSlugs) || count("attribute_templates") != len(pilotSlugs) || count("audit_events") != audits+1 {
 		t.Fatalf("apply: %+v", rep)
 	}
 	// Repeat: no change of any row and no journal entry.
-	rep = importTemplates(t, templates.Files(), all)
+	rep = importTemplates(t, pilotFiles(), all)
 	if len(rep.Added)+len(rep.Changed)+len(rep.Missing)+len(rep.Conflicts) != 0 || count("audit_events") != audits+1 {
 		t.Fatalf("repeat: %+v", rep)
 	}
@@ -165,7 +207,7 @@ func TestTemplateImport(t *testing.T) {
 	_, err = testDB.Exec(`UPDATE attributes SET name_ru = 'Правка', managed = 'manual' WHERE code = 'torque_nm'; UPDATE attribute_templates SET managed = 'manual' WHERE code = 'cement'`)
 	must(err)
 	versions := count("attribute_template_versions")
-	rep = importTemplates(t, templates.Files(), all)
+	rep = importTemplates(t, pilotFiles(), all)
 	var name string
 	must(testDB.QueryRow(`SELECT name_ru FROM attributes WHERE code = 'torque_nm'`).Scan(&name))
 	if strings.Join(rep.Conflicts, ",") != "attribute torque_nm,template cement" || name != "Правка" || count("attribute_template_versions") != versions {
@@ -186,22 +228,22 @@ func TestTemplateImportCategories(t *testing.T) {
 	refused(edited(t, "191-cables-wires.json", `["cables-wires"]`, `["no-such-category"]`), "no-such-category does not exist")
 	var child int64
 	must(testDB.QueryRow(`INSERT INTO categories (slug, name_kk, name_ru, parent_id) VALUES ('templates-child', 'ТЕСТ шаблоны', 'ТЕСТ шаблоны', $1) RETURNING id`, categoryID("cables-wires")).Scan(&child))
-	refused(templates.Files(), "cables-wires is inactive or has subcategories")
+	refused(pilotFiles(), "cables-wires is inactive or has subcategories")
 	_, err := testDB.Exec(`DELETE FROM categories WHERE id = $1`, child)
 	must(err)
 
-	importTemplates(t, templates.Files(), all)
+	importTemplates(t, pilotFiles(), all)
 	// A category linked to another template by hand is left alone.
 	_, err = testDB.Exec(`UPDATE category_templates SET template_id = (SELECT id FROM attribute_templates WHERE code = 'cement') WHERE category_id = $1`, categoryID("bricks"))
 	must(err)
-	if rep := importTemplates(t, templates.Files(), all); len(rep.Conflicts) != 1 || !strings.Contains(rep.Conflicts[0], "bricks has template cement") {
+	if rep := importTemplates(t, pilotFiles(), all); len(rep.Conflicts) != 1 || !strings.Contains(rep.Conflicts[0], "bricks has template cement") {
 		t.Fatalf("link: %+v", rep)
 	}
 }
 
 func TestCategoryTemplateAPI(t *testing.T) {
 	pilotCategories(t)
-	importTemplates(t, templates.Files(), templates.Options{Apply: true, AllowDraft: true})
+	importTemplates(t, pilotFiles(), templates.Options{Apply: true, AllowDraft: true})
 	path := func(id int64) string { return fmt.Sprintf("/categories/%d/template", id) }
 	get(t, "/api/v1"+path(categoryID("cement")), 401, nil)
 	user, _ := registered(t)
@@ -238,7 +280,7 @@ func TestCategoryTemplateAPI(t *testing.T) {
 
 func TestTemplateVersionsImmutable(t *testing.T) {
 	pilotCategories(t)
-	importTemplates(t, templates.Files(), templates.Options{Apply: true, AllowDraft: true})
+	importTemplates(t, pilotFiles(), templates.Options{Apply: true, AllowDraft: true})
 	for _, q := range []string{
 		`UPDATE attribute_template_versions SET units = ARRAY['kg']`,
 		`UPDATE attribute_template_versions SET status = 'draft', published_at = NULL`,
@@ -296,6 +338,7 @@ func TestTemplateVersionsImmutable(t *testing.T) {
 
 // 00023 down and up on a database with cards, offers and requests: nothing else changes.
 func TestTemplateMigrationKeepsData(t *testing.T) {
+	clearDetails(t)
 	pilotCategories(t)
 	// Without the unit "set": 00024 refuses to go down while a template uses it.
 	importTemplates(t, edited(t, "001-drill-bits.json", `["piece", "set"]`, `["piece"]`), templates.Options{Apply: true, AllowDraft: true})
@@ -311,5 +354,76 @@ func TestTemplateMigrationKeepsData(t *testing.T) {
 	must(goose.UpContext(ctx, testDB, "."))
 	if catalogSum() != before {
 		t.Fatal("data changed")
+	}
+}
+
+// One batch at a time: the rest is neither loaded nor reported.
+func TestTemplateImportOnly(t *testing.T) {
+	pilotCategories(t)
+	rep := importTemplates(t, pilotFiles(), templates.Options{Apply: true, AllowDraft: true, Only: []string{"cement"}})
+	if n := count("attribute_templates"); n != 1 || len(rep.Skipped) != 0 {
+		t.Fatalf("%d templates, %+v", n, rep)
+	}
+	rep, err := templates.Import(context.Background(), testDB, pilotFiles(), templates.Options{AllowDraft: true, Only: []string{"cemment"}})
+	if err == nil || len(rep.Problems) != 1 {
+		t.Fatalf("a wrong code: %v %+v", err, rep)
+	}
+}
+
+// Everything built into the binaries loads together, drafts included, and a
+// repeated import changes nothing; the categories are taken from the files.
+func TestTemplateImportAll(t *testing.T) {
+	pilotCategories(t)
+	names, err := fs.Glob(templates.Files(), "[0-9]*.json")
+	must(err)
+	for _, n := range names {
+		b, err := fs.ReadFile(templates.Files(), n)
+		must(err)
+		var f struct{ Categories []string }
+		must(json.Unmarshal(b, &f))
+		for _, slug := range f.Categories {
+			_, err := testDB.Exec(`INSERT INTO categories (slug, name_kk, name_ru) VALUES ($1, 'ТЕСТ шаблоны', 'ТЕСТ шаблоны') ON CONFLICT (slug) DO NOTHING`, slug)
+			must(err)
+		}
+	}
+	siteTree(t)
+	all := templates.Options{Apply: true, AllowDraft: true}
+	importTemplates(t, templates.Files(), all)
+	if n := count("attribute_templates"); n != len(names) {
+		t.Fatalf("templates: %d of %d", n, len(names))
+	}
+	if rep := importTemplates(t, templates.Files(), all); len(rep.Added)+len(rep.Changed)+len(rep.Conflicts) != 0 {
+		t.Fatalf("repeat: %+v", rep)
+	}
+}
+
+// siteTree shapes the test tree as on the site for one test: the demo tree
+// (seed/demo.sql) puts subcategories under wall-materials and blocks, both
+// leaf categories on the site (categories.tsv of docs/plans/product-templates).
+func siteTree(t *testing.T) {
+	t.Helper()
+	type parent struct {
+		id     int64
+		parent sql.NullInt64
+	}
+	var moved []parent
+	rows, err := testDB.Query(`SELECT c.id, c.parent_id FROM categories c JOIN categories p ON p.id = c.parent_id
+		WHERE p.slug IN ('wall-materials', 'blocks') ORDER BY c.id`)
+	must(err)
+	for rows.Next() {
+		var m parent
+		must(rows.Scan(&m.id, &m.parent))
+		moved = append(moved, m)
+	}
+	must(rows.Err())
+	t.Cleanup(func() {
+		for _, m := range moved {
+			_, err := testDB.Exec(`UPDATE categories SET parent_id = $2 WHERE id = $1`, m.id, m.parent)
+			must(err)
+		}
+	})
+	for _, m := range moved {
+		_, err := testDB.Exec(`UPDATE categories SET parent_id = NULL WHERE id = $1`, m.id)
+		must(err)
 	}
 }

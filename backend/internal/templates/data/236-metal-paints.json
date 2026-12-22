@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "metal-paints",
+  "pdf_no": 236,
+  "status": "draft",
+  "name_kk": "Металлға арналған бояулар",
+  "name_ru": "Краски по металлу",
+  "categories": ["metal-paints"],
+  "units": ["litre", "kg"],
+  "attributes": [
+    {"attribute": "metal_paints_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "metal_paints_tip_metalla", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип металла", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "color", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raskhod_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "antikorrozionnye_svoystva", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "антикоррозионные свойства"},
+    {"attribute": "maksimalnaya_temperatura_ekspluatatsii_c", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "температура", "proposal": "единица предложена"},
+    {"attribute": "podgotovka_poverkhnosti", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "подготовка поверхности"}
+  ]
+}

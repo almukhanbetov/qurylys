@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "road-curbs",
+  "pdf_no": 293,
+  "status": "draft",
+  "name_kk": "Жол жиектастары",
+  "name_ru": "Дорожные бордюры",
+  "categories": ["road-curbs"],
+  "units": ["piece", "m"],
+  "attributes": [
+    {"attribute": "road_curbs_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "road_curbs_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "marka_po_pasportu", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "марка по паспорту"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "frost_resistance", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "морозостойкость", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "roof-ventilation-accessories",
+  "pdf_no": 271,
+  "status": "draft",
+  "name_kk": "Шатыр желдеткіші және жиынтықтаушылар",
+  "name_ru": "Кровельная вентиляция и комплектующие",
+  "categories": ["roof-ventilation-accessories"],
+  "units": ["piece", "m"],
+  "attributes": [
+    {"attribute": "roof_ventilation_accessories_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "roof_ventilation_accessories_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "sovmestimyy_tip_krovli", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимый тип кровли"},
+    {"attribute": "roof_ventilation_accessories_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "roof_ventilation_accessories_tip_krepleniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип крепления", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "prokhodnoy_diametr", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "проходной диаметр"}
+  ]
+}

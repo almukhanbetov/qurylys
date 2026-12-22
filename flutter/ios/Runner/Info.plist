@@ -21,6 +21,10 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Тауарды суретке түсіру үшін. Для съёмки фотографий товара.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Тауар фотосуреттерін таңдау үшін. Для выбора фотографий товара.</string>
 	<key>CFBundleName</key>
 	<string>qurylys_mobile</string>
 	<key>CFBundlePackageType</key>

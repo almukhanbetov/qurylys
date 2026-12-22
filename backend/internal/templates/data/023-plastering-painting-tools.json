@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "plastering-painting-tools",
+  "pdf_no": 23,
+  "status": "draft",
+  "name_kk": "Сылақ және сырлау құралдары",
+  "name_ru": "Штукатурно-малярные инструменты",
+  "categories": ["plastering-painting-tools"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "plastering_painting_tools_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (шпатель/кельма/кисть/валик)"},
+    {"attribute": "rabochaya_shirina_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочая ширина, мм"},
+    {"attribute": "plastering_painting_tools_material_rabochey_chasti", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал рабочей части", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "plastering_painting_tools_tip_rukoyatki", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип рукоятки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_vorsa_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина ворса", "proposal": "единица предложена"},
+    {"attribute": "plastering_painting_tools_forma", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "plastering_painting_tools_naznachenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

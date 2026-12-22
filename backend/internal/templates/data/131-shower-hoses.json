@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "shower-hoses",
+  "pdf_no": 131,
+  "status": "draft",
+  "name_kk": "Душ шлангілері",
+  "name_ru": "Душевые шланги",
+  "categories": ["shower-hoses"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "razmery_soedineniy", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размеры соединений", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "shower_hoses_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shower_hoses_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "zaschita_ot_perekruchivaniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "защита от перекручивания"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

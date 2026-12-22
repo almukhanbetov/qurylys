@@ -3,6 +3,8 @@ package products
 import (
 	"encoding/json"
 	"time"
+
+	"github.com/qurylys/qurylys/backend/internal/details"
 )
 
 // Units allowed by the products_unit_valid constraint (migration 00004).
@@ -49,9 +51,11 @@ type ListItem struct {
 	DemoOfferCount int    `json:"demo_offer_count"`
 	// StockQuantity is the total stock, in base units, of the offers counted in
 	// OfferCount; null when there are none.
-	StockQuantity *string     `json:"stock_quantity"`
-	Attributes    []Attribute `json:"attributes"`
-	CreatedAt     time.Time   `json:"created_at"`
+	StockQuantity *string `json:"stock_quantity"`
+	// ImageID is the main photo (GET /product-images/:id), null when there is none.
+	ImageID    *int64      `json:"image_id"`
+	Attributes []Attribute `json:"attributes"`
+	CreatedAt  time.Time   `json:"created_at"`
 }
 
 type Attribute struct {
@@ -68,8 +72,13 @@ type Attribute struct {
 // Detail is the full product card for GET /products/:id.
 type Detail struct {
 	ListItem
-	DescriptionKK string `json:"description_kk"`
-	DescriptionRU string `json:"description_ru"`
+	DescriptionKK string          `json:"description_kk"`
+	DescriptionRU string          `json:"description_ru"`
+	Details       details.Details `json:"details"`
+	// Country is the name of details.country_code.
+	Country *details.Country `json:"country"`
+	// ImageIDs: all photos, the main one first.
+	ImageIDs []int64 `json:"image_ids"`
 	// CategoryPath goes from the root category down to the product's category.
 	CategoryPath []CategoryRef `json:"category_path"`
 	UpdatedAt    time.Time     `json:"updated_at"`

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "dowels-dowel-nails",
+  "pdf_no": 246,
+  "status": "draft",
+  "name_kk": "Дюбельдер және дюбель-шегелер",
+  "name_ru": "Дюбели и дюбель-гвозди",
+  "categories": ["dowels-dowel-nails"],
+  "units": ["piece", "pack"],
+  "attributes": [
+    {"attribute": "dowels_dowel_nails_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр, мм"},
+    {"attribute": "dlina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, мм"},
+    {"attribute": "dowels_dowel_nails_material_osnovaniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал основания", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dowels_dowel_nails_material_dyubelya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал дюбеля", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_vinta", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "размер винта", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "нагрузка по паспорту"}
+  ]
+}

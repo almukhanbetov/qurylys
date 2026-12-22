@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "shower-trays-enclosures",
+  "pdf_no": 133,
+  "status": "draft",
+  "name_kk": "Душ табандары және қоршаулары",
+  "name_ru": "Душевые поддоны и ограждения",
+  "categories": ["shower-trays-enclosures"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "shower_trays_enclosures_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "shower_trays_enclosures_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shower_trays_enclosures_forma", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "форма", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vysota_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "высота", "proposal": "единица предложена"},
+    {"attribute": "tolschina_stekla_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина стекла", "proposal": "единица предложена"},
+    {"attribute": "shower_trays_enclosures_tip_dverey", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип дверей", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_sliva_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "диаметр слива", "proposal": "единица предложена"}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "drills",
+  "pdf_no": 61,
+  "status": "draft",
+  "name_kk": "Бұрғылар",
+  "name_ru": "Дрели",
+  "categories": ["drills"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "power_source", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет", "source_also": ["мощность/напряжение"]},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "chuck_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип патрона", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_patrona_ot_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон диаметра патрона, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "diametr_patrona_do_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон диаметра патрона, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "udarnyy_rezhim", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "ударный режим"},
+    {"attribute": "no_load_speed_rpm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "обороты", "proposal": "единица предложена"},
+    {"attribute": "diametry_sverleniya_po_materialam", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "диаметры сверления по материалам", "proposal": "фильтр по PDF снят: свободный текст"}
+  ]
+}

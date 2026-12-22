@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "window-hardware-seals",
+  "pdf_no": 183,
+  "status": "draft",
+  "name_kk": "Терезе фурнитурасы және тығыздағыштары",
+  "name_ru": "Оконная фурнитура и уплотнители",
+  "categories": ["window-hardware-seals"],
+  "units": ["piece", "m", "set"],
+  "attributes": [
+    {"attribute": "window_hardware_seals_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmery", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размеры", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "sovmestimyy_profil_ili_sistema", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимый профиль/система", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "window_hardware_seals_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "window_hardware_seals_storona_otkryvaniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "сторона открывания", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "window_hardware_seals_kreplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

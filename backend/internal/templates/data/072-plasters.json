@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "plasters",
+  "pdf_no": 72,
+  "status": "draft",
+  "name_kk": "Сылақтар",
+  "name_ru": "Штукатурки",
+  "categories": ["plasters"],
+  "units": ["kg", "bag"],
+  "attributes": [
+    {"attribute": "plasters_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "plasters_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_upakovki_kg", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "масса упаковки, кг"},
+    {"attribute": "tolschina_sloya_ot_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина слоя, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tolschina_sloya_do_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина слоя, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "raskhod_kg_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход, кг/м²"},
+    {"attribute": "zhiznesposobnost_ch", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "жизнеспособность", "proposal": "единица предложена"},
+    {"attribute": "plasters_sposob_naneseniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ нанесения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "zerno", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "зерно"}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "drainage-channels",
+  "pdf_no": 294,
+  "status": "draft",
+  "name_kk": "Су ағызу науалары",
+  "name_ru": "Водоотводные лотки",
+  "categories": ["drainage-channels"],
+  "units": ["piece", "m"],
+  "attributes": [
+    {"attribute": "drainage_channels_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "drainage_channels_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "klass_nagruzki_po_pasportu", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "класс нагрузки по паспорту"},
+    {"attribute": "reshetka", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "решётка"},
+    {"attribute": "gidravlicheskoe_sechenie", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "гидравлическое сечение"},
+    {"attribute": "drainage_channels_sposob_soedineniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ соединения", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

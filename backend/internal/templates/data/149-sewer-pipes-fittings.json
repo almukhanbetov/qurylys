@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "sewer-pipes-fittings",
+  "pdf_no": 149,
+  "status": "draft",
+  "name_kk": "Кәріз құбырлары және фитингтері",
+  "name_ru": "Канализационные трубы и фитинги",
+  "categories": ["sewer-pipes-fittings"],
+  "units": ["m", "piece"],
+  "attributes": [
+    {"attribute": "sewer_pipes_fittings_tip_detali", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип детали", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр, мм"},
+    {"attribute": "sewer_pipes_fittings_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sewer_pipes_fittings_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение (внутренняя/наружная)"},
+    {"attribute": "dlina_m", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина", "proposal": "единица предложена"},
+    {"attribute": "ugol_otvoda", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "угол отвода", "proposal": "единица предложена"},
+    {"attribute": "sewer_pipes_fittings_klass_koltsevoy_zhestkosti", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "класс кольцевой жёсткости", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "uplotnenie", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "уплотнение"}
+  ]
+}

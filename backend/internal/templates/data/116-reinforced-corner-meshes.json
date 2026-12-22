@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "reinforced-corner-meshes",
+  "pdf_no": 116,
+  "status": "draft",
+  "name_kk": "Арматуралық бұрыштық торлар",
+  "name_ru": "Армирующие угловые сетки",
+  "categories": ["reinforced-corner-meshes"],
+  "units": ["piece", "m"],
+  "attributes": [
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "shirina_polok_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина полок, мм"},
+    {"attribute": "reinforced_corner_meshes_material_setki", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал сетки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_yacheyki", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "размер ячейки", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "plotnost_setki_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "плотность", "proposal": "единица предложена"},
+    {"attribute": "ugol", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "угол", "proposal": "единица предложена"},
+    {"attribute": "schelochestoykost", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "щёлочестойкость"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "expansion-joint-profiles",
+  "pdf_no": 111,
+  "status": "draft",
+  "name_kk": "Деформациялық профильдер",
+  "name_ru": "Деформационные профили",
+  "categories": ["expansion-joint-profiles"],
+  "units": ["piece", "m"],
+  "attributes": [
+    {"attribute": "expansion_joint_profiles_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_shva_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина шва, мм"},
+    {"attribute": "vysota_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "высота, мм"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "expansion_joint_profiles_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dopustimoe_peremeschenie_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "допустимое перемещение по паспорту"},
+    {"attribute": "dopustimaya_nagruzka_kn_m", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "нагрузка", "proposal": "единица предложена"}
+  ]
+}

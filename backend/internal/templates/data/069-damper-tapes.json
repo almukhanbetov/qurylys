@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "damper-tapes",
+  "pdf_no": 69,
+  "status": "draft",
+  "name_kk": "Демпферные ленты",
+  "name_ru": "Демпферные ленты",
+  "categories": ["damper-tapes"],
+  "units": ["roll", "m"],
+  "attributes": [
+    {"attribute": "damper_tapes_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина, мм"},
+    {"attribute": "tolschina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "samokleyaschiysya_sloy", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "самоклеящийся слой"},
+    {"attribute": "fartuk", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "фартук"},
+    {"attribute": "damper_tapes_naznachenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

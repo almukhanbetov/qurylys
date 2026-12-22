@@ -25,7 +25,7 @@ import type {
   CardFilter,
   CatalogBrand,
   CatalogRequest,
-  CatalogRequestFields,
+  CatalogRequestInput,
   CategoryInput,
   CategoryNode,
   CategoryTemplate,
@@ -38,6 +38,7 @@ import type {
   CompanyMember,
   CompanyRole,
   CompanyVerification,
+  Country,
   DeliveryOptions,
   DocumentKind,
   GtinConfirmation,
@@ -185,6 +186,7 @@ export const api = {
   categoryTree: (signal?: AbortSignal) => request<CategoryNode[]>("/categories/tree", { signal }),
   /** null: the category has no characteristics template yet. */
   categoryTemplate: (id: number, signal?: AbortSignal) => request<CategoryTemplate | null>(`/categories/${id}/template`, { signal }),
+  countries: (signal?: AbortSignal) => request<Country[]>("/countries", { signal }),
   products: (q: ProductQuery, signal?: AbortSignal) =>
     request<ProductPage>("/products" + productQueryString(q), { signal }),
   product: (id: number) => request<ProductDetail>(`/products/${id}`),
@@ -315,9 +317,9 @@ export const catalogRequestApi = {
     request<CatalogRequest[]>(`/companies/${companyId}/catalog-requests`, { signal }),
   get: (companyId: number, id: number, signal?: AbortSignal) =>
     request<CompanyCatalogRequest>(`/companies/${companyId}/catalog-requests/${id}`, { signal }),
-  create: (companyId: number, f: CatalogRequestFields) =>
+  create: (companyId: number, f: CatalogRequestInput) =>
     post<{ id: number }>(`/companies/${companyId}/catalog-requests`, f),
-  update: (companyId: number, id: number, body: CatalogRequestFields) =>
+  update: (companyId: number, id: number, body: CatalogRequestInput) =>
     request<void>(`/companies/${companyId}/catalog-requests/${id}`, { method: "PUT", body }),
   submit: (companyId: number, id: number) => post(`/companies/${companyId}/catalog-requests/${id}/submit`),
   /** Brands the company may choose in a request. */
@@ -453,6 +455,16 @@ export const brandApi = {
   logoUrl: (id: number, sha256: string) => `${baseUrl()}/admin/brands/${id}/logo?v=${sha256.slice(0, 16)}`,
   remove: (id: number, version: number) => request<void>(`/admin/brands/${id}`, { method: "DELETE", body: { version } }),
   link: (id: number, text: string) => request<{ linked: number }>(`/admin/brands/${id}/link`, { method: "POST", body: { text } }),
+};
+
+export const imageApi = {
+  upload: (file: File) => {
+    const body = new FormData();
+    body.append("file", file);
+    return request<{ id: number; width: number; height: number }>("/product-images", { method: "POST", body });
+  },
+  /** The browser's address also when a page is rendered on the server. */
+  url: (id: number, size?: "thumb") => `${process.env.NEXT_PUBLIC_API_BASE_URL || "/api/v1"}/product-images/${id}${size ? `?size=${size}` : ""}`,
 };
 
 export const cardApi = {

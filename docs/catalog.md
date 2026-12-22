@@ -156,6 +156,7 @@ CI прогоняет интеграционные тесты на обеих р
 ```bash
 make check-templates            # формат, условия, соответствие PDF и категориям
 make templates-review           # обновить список на утверждение
+make templates-scaffold NO="2"  # начать следующий шаблон из PDF: plans/product-templates/README.md
 make templates-import           # пробный прогон в локальную базу; APPLY=1 — запись
 admin import-templates [-apply] # в образе backend; только утверждённые шаблоны
 ```
@@ -171,6 +172,10 @@ admin import-templates [-apply] # в образе backend; только утве
 | Характеристики: 400 `invalid_characteristics` и `error.fields` = `[{code, reason}]` | то же и правка характеристик |
 | Без GTIN — только если в шаблоне `gtin_optional`, с причиной `no_gtin_reason` (`gtin_required`) | создание, отправка, смена категории |
 
+- **Разделы** общие для всех кабинетов: `ProductSections.tsx` (категория по шагам, название, бренд, производитель, страна, артикул производителя, характеристики, фото, описание, GTIN, вес и габариты, предпросмотр). Соответствие PDF — [plans/product-form-compliance.md](plans/product-form-compliance.md).
+- **Сведения о товаре** (`internal/details`): `manufacturer` до 200, `country_code` (ISO 3166-1, список стран RU/KK — `GET /countries`), `mpn` до 64, `net_weight_g`/`gross_weight_g` (граммы, брутто ≥ нетто), `package_*_mm`; в API — объект `details`. Отсутствует в запросе — не меняется (старые клиенты). У карточки с настоящими предложениями пустые поля можно дополнить, заполненные — нет (`products_details_guard`).
+- **Фото** (`internal/images`): загрузка `POST /product-images`, затем `image_ids` в форме, первое — главное; правила — [plans/stage-3-product-files.md](plans/stage-3-product-files.md).
+- **Черновик предложения в заявке**: поле `offer` заявки (тело как у `POST /companies/:id/offers`; `null` — удалить; нет поля — не менять). Видит только компания; после одобрения — черновик `offers` у новой карточки (`offer_id` в ответе). Штрихкод упаковки — `pack_gtin`, хранится 14 цифрами.
 - **Хранение.** `product_attribute_values`: значение текстом и числом (для фильтров этапа 4); `products.template_version_id` — версия, по которой заполнено; `products.attributes` — готовый текст на двух языках (`value_kk`, `value_ru`; `value` — русский, для старых клиентов).
 - **Черновик заявки** может быть неполным, проверяется отправка. Заявку на проверке новая версия шаблона не возвращает: одобрение использует версию отправки.
 - **Старые карточки** заполнять не обязательно. Если характеристики в запросе не переданы, они не меняются.

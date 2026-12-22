@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "concrete-paints",
+  "pdf_no": 237,
+  "status": "draft",
+  "name_kk": "Бетонға арналған бояулар",
+  "name_ru": "Краски по бетону",
+  "categories": ["concrete-paints"],
+  "units": ["litre", "kg"],
+  "attributes": [
+    {"attribute": "concrete_paints_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "concrete_paints_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение (пол/стены/фасад)"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "color", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raskhod_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "iznosostoykost_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "износостойкость по паспорту"},
+    {"attribute": "concrete_paints_stepen_bleska", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "блеск", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vremya_vysykhaniya_ch", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "время высыхания", "proposal": "единица предложена"}
+  ]
+}

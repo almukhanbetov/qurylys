@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "plastering-corner-profiles",
+  "pdf_no": 109,
+  "status": "draft",
+  "name_kk": "Бұрыштық сылақ профильдері",
+  "name_ru": "Угловые штукатурные профили",
+  "categories": ["plastering-corner-profiles"],
+  "units": ["piece", "m"],
+  "attributes": [
+    {"attribute": "plastering_corner_profiles_tip_ugla", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип угла", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "plastering_corner_profiles_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_polki_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размер полок, мм"},
+    {"attribute": "nalichie_setki", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "наличие сетки"},
+    {"attribute": "plastering_corner_profiles_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "ugol_gradusy", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "угол, градусы"}
+  ]
+}

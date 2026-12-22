@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "tile-guide-profiles",
+  "pdf_no": 110,
+  "status": "draft",
+  "name_kk": "Тақташаға арналған бағыттаушы профильдер",
+  "name_ru": "Направляющие профили для плитки",
+  "categories": ["tile-guide-profiles"],
+  "units": ["piece", "m"],
+  "attributes": [
+    {"attribute": "tile_guide_profiles_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "razmer_secheniya", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер сечения, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "tile_guide_profiles_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tile_guide_profiles_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dopustimaya_tolschina_plitki", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "допустимая толщина плитки"}
+  ]
+}

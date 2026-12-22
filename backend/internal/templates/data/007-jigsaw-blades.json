@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "jigsaw-blades",
+  "pdf_no": 7,
+  "status": "draft",
+  "name_kk": "Ара жүздері",
+  "name_ru": "Полотна для лобзиков",
+  "categories": ["jigsaw-blades"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "jigsaw_blades_material_reza", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал реза", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "jigsaw_blades_tip_khvostovika", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип хвостовика", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rabochaya_dlina_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочая длина, мм"},
+    {"attribute": "shag_zubev_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "шаг зубьев, мм"},
+    {"attribute": "jigsaw_blades_material_polotna", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал полотна", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "jigsaw_blades_tip_reza", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип реза", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "kolichestvo_sht", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "количество"}
+  ]
+}

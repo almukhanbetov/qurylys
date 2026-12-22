@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "floor-underlays-skirting",
+  "pdf_no": 169,
+  "status": "draft",
+  "name_kk": "Еден төсемдері және ернеуліктері",
+  "name_ru": "Подложки и напольные плинтусы",
+  "categories": ["floor-underlays-skirting"],
+  "units": ["m2", "m", "piece"],
+  "attributes": [
+    {"attribute": "floor_underlays_skirting_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "floor_underlays_skirting_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_podlozhki_ili_sechenie_plintusa", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "толщина подложки или сечение плинтуса, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "razmery", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размеры", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "ploschad_ili_dlina_v_upakovke", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "площадь/длина упаковки", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "kabel_kanal", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "кабель-канал"},
+    {"attribute": "floor_underlays_skirting_montazh", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтаж", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

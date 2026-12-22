@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "nails-threaded-rods",
+  "pdf_no": 249,
+  "status": "draft",
+  "name_kk": "Шегелер және құрылыс шпилькалары",
+  "name_ru": "Гвозди и строительные шпильки",
+  "categories": ["nails-threaded-rods"],
+  "units": ["piece", "kg", "pack"],
+  "attributes": [
+    {"attribute": "nails_threaded_rods_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, мм"},
+    {"attribute": "diametr_ili_rezba", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "диаметр/резьба", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "nails_threaded_rods_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "nails_threaded_rods_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "nails_threaded_rods_forma_golovki", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма головки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shag_rezby_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "шаг резьбы", "proposal": "единица предложена"},
+    {"attribute": "standart", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "стандарт", "proposal": "фильтр по PDF снят: свободный текст"}
+  ]
+}

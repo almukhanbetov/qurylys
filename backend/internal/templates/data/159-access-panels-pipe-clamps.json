@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "access-panels-pipe-clamps",
+  "pdf_no": 159,
+  "status": "draft",
+  "name_kk": "Тексеру люктері және сантехникалық қамыттар",
+  "name_ru": "Ревизионные люки и сантехнические хомуты",
+  "categories": ["access-panels-pipe-clamps"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "access_panels_pipe_clamps_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_proema_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "access_panels_pipe_clamps_tip", "in": ["revizionnyy_lyuk"]}, "source": "размер проёма (люк) или диаметр трубы (хомут)", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "vysota_proema_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "access_panels_pipe_clamps_tip", "in": ["revizionnyy_lyuk"]}, "source": "размер проёма (люк) или диаметр трубы (хомут)", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "diametr_truby", "required": true, "filter": "none", "searchable": false, "variant": true, "show_if": {"attribute": "access_panels_pipe_clamps_tip", "in": ["khomut"]}, "source": "размер проёма (люк) или диаметр трубы (хомут)", "proposal": "фильтр по PDF снят: свободный текст; условие показа предложено; поле PDF разделено"},
+    {"attribute": "access_panels_pipe_clamps_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "access_panels_pipe_clamps_tip_krepleniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип крепления", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "nagruzka_kg", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "нагрузка", "proposal": "единица предложена"},
+    {"attribute": "access_panels_pipe_clamps_regulirovka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

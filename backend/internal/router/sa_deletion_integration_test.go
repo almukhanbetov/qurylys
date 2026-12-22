@@ -450,6 +450,7 @@ func TestSADeletionJournalAndDashboard(t *testing.T) {
 // TestSoftDeleteMigrationRollback: the rollback of 00021 refuses while deleted
 // rows exist; with the operator setting it keeps them blocked/suspended.
 func TestSoftDeleteMigrationRollback(t *testing.T) {
+	clearDetails(t)
 	requireDB(t)
 	undeleteAll(t)
 	ctx := context.Background()

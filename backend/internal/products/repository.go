@@ -3,11 +3,14 @@ package products
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
+	"github.com/qurylys/qurylys/backend/internal/details"
 	"github.com/qurylys/qurylys/backend/internal/offers"
 	"github.com/qurylys/qurylys/backend/internal/suppliers"
 )
@@ -62,7 +65,7 @@ func statsJoin(supplier string) string {
 }
 
 const statsColumns = `os.min_price_tiyn, COALESCE(os.offer_count, 0), ds.min_price_tiyn, COALESCE(ds.offer_count, 0), os.stock_quantity::text,
-			p.attributes, p.created_at`
+			(SELECT l.image_id FROM product_image_links l WHERE l.product_id = p.id ORDER BY l.position LIMIT 1), p.attributes, p.created_at`
 
 func setStats(it *ListItem, minPrice, demoMin sql.NullInt64) {
 	if minPrice.Valid {
@@ -154,7 +157,7 @@ func buildWhere(f ListFilter) (cte string, where string, b *queryBuilder) {
 			gtin = " OR p.gtin = " + b.arg(g)
 		}
 		conds = append(conds, fmt.Sprintf(
-			"(p.name_kk ILIKE %[1]s OR p.name_ru ILIKE %[1]s OR p.brand ILIKE %[1]s OR p.catalog_no ILIKE %[1]s"+
+			"(p.name_kk ILIKE %[1]s OR p.name_ru ILIKE %[1]s OR p.brand ILIKE %[1]s OR p.catalog_no ILIKE %[1]s OR p.mpn ILIKE %[1]s"+
 				" OR EXISTS (SELECT 1 FROM "+offers.PublicView+" so WHERE so.product_id = p.id AND so.seller_sku ILIKE %[1]s)%[2]s)", ph, gtin))
 	}
 
@@ -207,7 +210,7 @@ func (r *Repository) List(ctx context.Context, f ListFilter) ([]ListItem, int, e
 		var attrs []byte
 		if err := rows.Scan(&it.ID, &it.Slug, &it.CatalogNo, &it.GTIN, &it.NameKK, &it.NameRU, &it.Brand, &it.BrandID, &it.Unit, &it.IsDemo,
 			&it.Category.ID, &it.Category.Slug, &it.Category.NameKK, &it.Category.NameRU,
-			&minPrice, &it.OfferCount, &demoMin, &it.DemoOfferCount, &it.StockQuantity, &attrs, &it.CreatedAt); err != nil {
+			&minPrice, &it.OfferCount, &demoMin, &it.DemoOfferCount, &it.StockQuantity, &it.ImageID, &attrs, &it.CreatedAt); err != nil {
 			return nil, 0, fmt.Errorf("scan product: %w", err)
 		}
 		setStats(&it, minPrice, demoMin)
@@ -247,19 +250,20 @@ func (r *Repository) Get(ctx context.Context, id int64) (*Detail, error) {
 		SELECT p.id, p.slug, p.catalog_no, p.gtin, p.name_kk, p.name_ru, p.brand, ` + publicBrandIDSQL + `, p.unit, p.is_demo,
 			cat.id, cat.slug, cat.name_kk, cat.name_ru,
 			` + statsColumns + `,
-			p.description_kk, p.description_ru, p.updated_at
+			p.description_kk, p.description_ru, p.updated_at, ` + details.Columns("p") + `,
+			COALESCE((SELECT json_agg(l.image_id ORDER BY l.position) FROM product_image_links l WHERE l.product_id = p.id), '[]')::text
 		FROM products p
 		JOIN categories cat ON cat.id = p.category_id`
 
 	var d Detail
 	var minPrice, demoMin sql.NullInt64
-	var attrs []byte
+	var attrs, photos []byte
 	err := r.db.QueryRowContext(ctx, q+statsJoin("")+`
-		WHERE p.id = $1 AND `+PublicCardSQL, id).Scan(
+		WHERE p.id = $1 AND `+PublicCardSQL, id).Scan(slices.Concat([]any{
 		&d.ID, &d.Slug, &d.CatalogNo, &d.GTIN, &d.NameKK, &d.NameRU, &d.Brand, &d.BrandID, &d.Unit, &d.IsDemo,
 		&d.Category.ID, &d.Category.Slug, &d.Category.NameKK, &d.Category.NameRU,
-		&minPrice, &d.OfferCount, &demoMin, &d.DemoOfferCount, &d.StockQuantity, &attrs, &d.CreatedAt,
-		&d.DescriptionKK, &d.DescriptionRU, &d.UpdatedAt)
+		&minPrice, &d.OfferCount, &demoMin, &d.DemoOfferCount, &d.StockQuantity, &d.ImageID, &attrs, &d.CreatedAt,
+		&d.DescriptionKK, &d.DescriptionRU, &d.UpdatedAt}, d.Details.Dest(), []any{&photos})...)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
 	}
@@ -267,6 +271,10 @@ func (r *Repository) Get(ctx context.Context, id int64) (*Detail, error) {
 		return nil, fmt.Errorf("get product: %w", err)
 	}
 	setStats(&d.ListItem, minPrice, demoMin)
+	if err := json.Unmarshal(photos, &d.ImageIDs); err != nil {
+		return nil, fmt.Errorf("photos of product %d: %w", id, err)
+	}
+	d.Country = details.Lookup(d.Details.Country)
 	if d.Attributes, err = decodeAttributes(attrs); err != nil {
 		return nil, fmt.Errorf("decode attributes of product %d: %w", id, err)
 	}

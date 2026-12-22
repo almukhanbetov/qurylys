@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "code": "scaffolding",
+  "pdf_no": 309,
+  "status": "draft",
+  "name_kk": "Құрылыс ормалары",
+  "name_ru": "Строительные леса",
+  "categories": ["scaffolding"],
+  "units": ["m2", "set", "piece"],
+  "attributes": [
+    {"attribute": "scaffolding_tip_lesov", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (рамные/клиновые/хомутовые)"},
+    {"attribute": "dlina_sektsii_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры секции", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "vysota_sektsii_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры секции", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "shirina_prokhoda_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры секции", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "scaffolding_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vysota_sistemy_po_pasportu_m", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "высота системы по паспорту"},
+    {"attribute": "nagruzka_po_dokumentu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "нагрузка по документу"},
+    {"attribute": "nastil", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "настил"},
+    {"attribute": "ograzhdeniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "ограждения"},
+    {"attribute": "komplekt", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект"}
+  ],
+  "questions": ["Единица PDF «секция» записана как «шт.». Подходит?"]
+}

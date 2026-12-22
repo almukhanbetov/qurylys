@@ -53,6 +53,9 @@ func newEmail() string {
 
 func (c *client) request(method, path string, body any) *http.Request {
 	var rd io.Reader
+	if f, ok := body.(m); ok && f["image_ids"] == anyPhoto {
+		body = with(f, "image_ids", []int64{c.photo()})
+	}
 	if body != nil {
 		b, _ := json.Marshal(body)
 		rd = strings.NewReader(string(b))

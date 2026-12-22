@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "facade-panels-decor",
+  "pdf_no": 272,
+  "status": "draft",
+  "name_kk": "Қасбеттік панельдер және сәндік элементтер",
+  "name_ru": "Фасадные панели и декор",
+  "categories": ["facade-panels-decor"],
+  "units": ["piece", "m2"],
+  "attributes": [
+    {"attribute": "facade_panels_decor_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "thickness_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tsvet_ili_faktura", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "цвет/фактура", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "facade_panels_decor_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "poleznaya_ploschad", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "полезная площадь"},
+    {"attribute": "facade_panels_decor_kreplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "facade_panels_decor_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sistema_montazha", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "система монтажа"}
+  ]
+}

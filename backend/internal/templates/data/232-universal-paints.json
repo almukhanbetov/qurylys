@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "universal-paints",
+  "pdf_no": 232,
+  "status": "draft",
+  "name_kk": "Әмбебап бояулар",
+  "name_ru": "Универсальные краски",
+  "categories": ["universal-paints"],
+  "units": ["litre", "kg"],
+  "attributes": [
+    {"attribute": "universal_paints_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "perechen_osnovaniy", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "перечень оснований"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "color", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raskhod_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "universal_paints_stepen_bleska", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "блеск", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "universal_paints_mesto_primeneniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "применение внутри/снаружи", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sushka", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "сушка"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "stretch-ceilings-accessories",
+  "pdf_no": 172,
+  "status": "draft",
+  "name_kk": "Керме төбелер және жиынтықтаушылар",
+  "name_ru": "Натяжные потолки и комплектующие",
+  "categories": ["stretch-ceilings-accessories"],
+  "units": ["m2", "m", "piece"],
+  "attributes": [
+    {"attribute": "stretch_ceilings_accessories_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (полотно/профиль/деталь)"},
+    {"attribute": "stretch_ceilings_accessories_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_ili_razmer", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "ширина/размер, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "stretch_ceilings_accessories_faktura", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "фактура", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "stretch_ceilings_accessories_kreplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimaya_sistema", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимая система"}
+  ]
+}

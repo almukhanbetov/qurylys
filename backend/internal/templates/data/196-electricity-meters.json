@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "electricity-meters",
+  "pdf_no": 196,
+  "status": "draft",
+  "name_kk": "Электр есептегіштер",
+  "name_ru": "Электросчётчики",
+  "categories": ["electricity-meters"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "chislo_faz", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "число фаз"},
+    {"attribute": "rated_voltage_v", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "номинальное напряжение, В"},
+    {"attribute": "tok_bazovyy_a", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон тока, А", "proposal": "поле PDF разделено"},
+    {"attribute": "tok_maksimalnyy_a", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон тока, А", "proposal": "поле PDF разделено"},
+    {"attribute": "klass_tochnosti", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "класс точности", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "electricity_meters_tarifnost", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "тарифность", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "interfeys_svyazi", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "интерфейс связи"},
+    {"attribute": "electricity_meters_montazh", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтаж", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "poverka_po_dokumentu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "поверка по документу"}
+  ]
+}

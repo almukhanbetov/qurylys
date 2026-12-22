@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "geotextile",
+  "pdf_no": 274,
+  "status": "draft",
+  "name_kk": "Геотекстиль",
+  "name_ru": "Геотекстиль",
+  "categories": ["geotextile"],
+  "units": ["m2", "roll"],
+  "attributes": [
+    {"attribute": "geotextile_tip_proizvodstva", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип производства", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "geotextile_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "plotnost_g_m2", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "плотность, г/м²"},
+    {"attribute": "shirina_rulona_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры рулона", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "dlina_rulona_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры рулона", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "prochnost_i_filtratsiya_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "прочность и фильтрация по паспорту"},
+    {"attribute": "geotextile_naznachenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

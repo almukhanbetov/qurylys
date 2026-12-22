@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "bathing-tubs-phyto-barrels",
+  "pdf_no": 287,
+  "status": "draft",
+  "name_kk": "Шомылу күбілері және фитобөшкелер",
+  "name_ru": "Купели и фитобочки",
+  "categories": ["bathing-tubs-phyto-barrels"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "bathing_tubs_phyto_barrels_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "bathing_tubs_phyto_barrels_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "obem_l", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "объём, л"},
+    {"attribute": "chislo_mest", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число мест"},
+    {"attribute": "sliv", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "слив"},
+    {"attribute": "nagrev", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "нагрев"},
+    {"attribute": "komplekt", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект"}
+  ]
+}

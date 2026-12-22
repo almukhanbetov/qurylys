@@ -10,7 +10,9 @@ import (
 	"unicode/utf8"
 
 	"github.com/qurylys/qurylys/backend/internal/auth"
+	"github.com/qurylys/qurylys/backend/internal/gtin"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/images"
 	"github.com/qurylys/qurylys/backend/internal/products"
 	"github.com/qurylys/qurylys/backend/internal/ratelimit"
 )
@@ -39,9 +41,17 @@ func text(field, raw string, max int, multiline bool) (string, error) {
 	return v, nil
 }
 
+func (f Fields) noGTIN() string {
+	if f.NoGTINReason == nil {
+		return ""
+	}
+	return *f.NoGTINReason
+}
+
 // clean validates what is filled in; completeness is checked on submission.
 func clean(f Fields) (Fields, error) {
 	var err error
+	reason := f.noGTIN()
 	for _, x := range []struct {
 		field string
 		value *string
@@ -50,11 +60,21 @@ func clean(f Fields) (Fields, error) {
 	}{
 		{"name_kk", &f.NameKK, 200, false}, {"name_ru", &f.NameRU, 200, false}, {"brand", &f.Brand, 100, false},
 		{"description_kk", &f.DescriptionKK, 2000, true}, {"description_ru", &f.DescriptionRU, 2000, true},
-		{"gtin_source", &f.Source, 500, false}, {"no_gtin_reason", &f.NoGTINReason, 500, false},
+		{"gtin_source", &f.Source, 500, false}, {"no_gtin_reason", &reason, 500, false},
 	} {
 		if *x.value, err = text(x.field, *x.value, x.max, x.multi); err != nil {
 			return f, err
 		}
+	}
+	if f.NoGTINReason != nil {
+		f.NoGTINReason = &reason
+	}
+	if f.Details != nil {
+		d, err := f.Details.Clean()
+		if err != nil {
+			return f, err
+		}
+		f.Details = &d
 	}
 	if f.Unit != "" && !slices.Contains(products.Units, f.Unit) {
 		return f, httpx.Invalid("unit", "unknown unit")
@@ -63,7 +83,7 @@ func clean(f Fields) (Fields, error) {
 		f.GTIN = nil
 	}
 	if f.GTIN != nil {
-		v, ok := NormalizeGTIN(*f.GTIN)
+		v, ok := gtin.Normalize(*f.GTIN)
 		if !ok {
 			return f, httpx.Invalid("gtin", "must be a GTIN with a correct check digit")
 		}
@@ -75,7 +95,7 @@ func clean(f Fields) (Fields, error) {
 	if f.SourceKind != nil && !slices.Contains(SourceKinds, *f.SourceKind) {
 		return f, httpx.Invalid("gtin_source", "unknown source")
 	}
-	if f.GTIN != nil && f.NoGTINReason != "" {
+	if f.GTIN != nil && reason != "" {
 		return f, errGTINChoice
 	}
 	f.Characteristics, err = f.Characteristics.Trim()
@@ -93,7 +113,7 @@ func (f Fields) complete() error {
 		return httpx.Invalid("name_ru", "is required")
 	case f.Unit == "":
 		return httpx.Invalid("unit", "is required")
-	case f.NoGTINReason != "":
+	case f.noGTIN() != "":
 		return nil
 	case f.GTIN == nil:
 		return httpx.Invalid("gtin", "is required")
@@ -103,8 +123,26 @@ func (f Fields) complete() error {
 	return nil
 }
 
-func (s *Service) Create(ctx context.Context, p auth.Principal, companyID int64, f Fields) (int64, error) {
-	f, err := clean(f)
+// completeNew is what a submission needs beyond complete: the PDF asks for a
+// description, a photo and the manufacturer of a branded product. It is not
+// asked again on the decision: older requests under review stay decidable.
+func (f Fields) completeNew() error {
+	switch {
+	case f.DescriptionKK == "":
+		return httpx.Invalid("description_kk", "is required")
+	case f.DescriptionRU == "":
+		return httpx.Invalid("description_ru", "is required")
+	case f.Brand != "" && (f.Details == nil || f.Details.Manufacturer == ""):
+		return httpx.Invalid("manufacturer", "is required for a branded product")
+	case len(f.ImageIDs) == 0:
+		return images.ErrRequired
+	}
+	return nil
+}
+
+func (s *Service) Create(ctx context.Context, p auth.Principal, companyID int64, f Input) (int64, error) {
+	var err error
+	f.Fields, err = clean(f.Fields)
 	if err != nil {
 		return 0, err
 	}
@@ -114,8 +152,9 @@ func (s *Service) Create(ctx context.Context, p auth.Principal, companyID int64,
 	return s.repo.create(ctx, p, companyID, f)
 }
 
-func (s *Service) Update(ctx context.Context, p auth.Principal, companyID, id int64, f Fields) error {
-	f, err := clean(f)
+func (s *Service) Update(ctx context.Context, p auth.Principal, companyID, id int64, f Input) error {
+	var err error
+	f.Fields, err = clean(f.Fields)
 	if err != nil {
 		return err
 	}

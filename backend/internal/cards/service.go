@@ -12,7 +12,10 @@ import (
 
 	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/catalog"
+	"github.com/qurylys/qurylys/backend/internal/details"
+	"github.com/qurylys/qurylys/backend/internal/gtin"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/images"
 	"github.com/qurylys/qurylys/backend/internal/products"
 	"github.com/qurylys/qurylys/backend/internal/ratelimit"
 )
@@ -68,11 +71,18 @@ func (f Fields) clean() (Fields, error) {
 	if f.Characteristics, err = f.Characteristics.Trim(); err != nil {
 		return f, err
 	}
+	if f.Details != nil {
+		d, err := f.Details.Clean()
+		if err != nil {
+			return f, err
+		}
+		f.Details = &d
+	}
 	return f, nil
 }
 
 func (g GTIN) clean() (GTIN, error) {
-	v, ok := catalog.NormalizeGTIN(g.GTIN)
+	v, ok := gtin.Normalize(g.GTIN)
 	if !ok {
 		return g, errGTINUnknown
 	}
@@ -119,6 +129,19 @@ func (s *Service) Create(ctx context.Context, p auth.Principal, f Fields, g GTIN
 	f, err := f.clean()
 	if err != nil {
 		return 0, err
+	}
+	if f.Details == nil {
+		f.Details = &details.Details{}
+	}
+	switch { // the same as catalog asks of a supplier
+	case f.DescriptionKK == "":
+		return 0, httpx.Invalid("description_kk", "is required")
+	case f.DescriptionRU == "":
+		return 0, httpx.Invalid("description_ru", "is required")
+	case f.BrandID != nil && f.Details.Manufacturer == "":
+		return 0, httpx.Invalid("manufacturer", "is required for a branded product")
+	case len(f.ImageIDs) == 0:
+		return 0, images.ErrRequired
 	}
 	if noGTIN, err = text("no_gtin_reason", noGTIN, 500, false, false); err != nil {
 		return 0, err

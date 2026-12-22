@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "code": "blocks",
+  "pdf_no": 104,
+  "status": "draft",
+  "name_kk": "Блоктар",
+  "name_ru": "Блоки",
+  "categories": ["blocks"],
+  "units": ["piece", "m3", "pallet"],
+  "packages": ["pallet"],
+  "attributes": [
+    {"attribute": "blocks_tip_bloka", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип блока", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "blocks_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "blocks_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "prochnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "прочность", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "void_percent", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "пустотность", "proposal": "единица предложена"},
+    {"attribute": "plotnost_kg_m3", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "плотность", "proposal": "единица предложена"},
+    {"attribute": "pieces_per_pallet", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "шт. на паллете"}
+  ]
+}

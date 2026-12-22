@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "tile-leveling-clips",
+  "pdf_no": 105,
+  "status": "draft",
+  "name_kk": "ТТЖ қысқыштары",
+  "name_ru": "Зажимы СВП",
+  "categories": ["tile-leveling-clips"],
+  "units": ["piece", "pack"],
+  "attributes": [
+    {"attribute": "shirina_shva_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина шва, мм"},
+    {"attribute": "tolschina_plitki_ot_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон толщины плитки, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tolschina_plitki_do_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон толщины плитки, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tile_leveling_clips_tip_sistemy", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип системы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tile_leveling_clips_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimye_klinya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимые клинья"},
+    {"attribute": "kolichestvo_sht", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "количество"}
+  ]
+}

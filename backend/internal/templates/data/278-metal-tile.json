@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "metal-tile",
+  "pdf_no": 278,
+  "status": "draft",
+  "name_kk": "Металл жабынқыш",
+  "name_ru": "Металлочерепица",
+  "categories": ["metal-tile"],
+  "units": ["m2", "sheet"],
+  "attributes": [
+    {"attribute": "metal_tile_profil", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "профиль", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_metalla_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина металла, мм"},
+    {"attribute": "polnaya_shirina_mm", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "полная и полезная ширина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "poleznaya_shirina_mm", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "полная и полезная ширина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "dlina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, мм"},
+    {"attribute": "tsvet_ral", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "цвет RAL", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "metal_tile_tip_pokrytiya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип покрытия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vysota_volny_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "высота волны", "proposal": "единица предложена"},
+    {"attribute": "massa_kg_m2", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
+  ]
+}

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { allowedUnit, applicable, attributeText, groupRows, joinRows, leftOver, problems, visibleFields } from "./characteristics.ts";
+import { allowedUnit, applicable, attributeText, groupRows, joinRows, leftOver, problems, shownValue, visibleFields } from "./characteristics.ts";
 import type { CategoryTemplate, TemplateField } from "../types/api";
 
 const field = (code: string, type: TemplateField["type"], extra: Partial<TemplateField> = {}): TemplateField =>
@@ -68,4 +68,13 @@ test("text by language, one text on older cards", () => {
   const base = { key: "a", name_kk: "", name_ru: "", value: "старое" };
   assert.equal(attributeText("kk", base), "старое");
   assert.equal(attributeText("kk", { ...base, value_kk: "жаңа", value_ru: "новое" }), "жаңа");
+});
+
+test("value as people read it", () => {
+  const words = { yes: "да", no: "нет" };
+  assert.equal(shownValue("ru", { ...field("w", "number"), unit_ru: "кг", unit_kk: "кг" }, "2.5", words), "2,5 кг");
+  assert.equal(shownValue("ru", field("b", "boolean"), "false", words), "нет");
+  assert.equal(shownValue("ru", field("t", "text"), "М150.1", words), "М150.1");
+  const o = { code: "x", name_kk: "қызыл", name_ru: "красный" };
+  assert.equal(shownValue("kk", { ...field("e", "enum"), options: [o] }, "x", words), "қызыл");
 });

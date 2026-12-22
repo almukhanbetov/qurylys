@@ -1,11 +1,12 @@
-package catalog
+// Package gtin checks product barcodes (GS1 GTIN).
+package gtin
 
 import "strings"
 
-// NormalizeGTIN accepts GTIN-8, -12, -13 and -14 with a correct check digit and
+// Normalize accepts GTIN-8, -12, -13 and -14 with a correct check digit and
 // returns the 14-digit form. It proves only that the number is well formed; the
 // source of the number is checked by a moderator.
-func NormalizeGTIN(raw string) (string, bool) {
+func Normalize(raw string) (string, bool) {
 	v := strings.NewReplacer(" ", "", "-", "").Replace(strings.TrimSpace(raw))
 	switch len(v) {
 	case 8, 12, 13, 14:

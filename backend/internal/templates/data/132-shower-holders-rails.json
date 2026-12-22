@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "shower-holders-rails",
+  "pdf_no": 132,
+  "status": "draft",
+  "name_kk": "Душ ұстағыштары және тіректері",
+  "name_ru": "Держатели и стойки для душа",
+  "categories": ["shower-holders-rails"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "shower_holders_rails_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shower_holders_rails_sposob_montazha", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "способ монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "shower_holders_rails_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shower_holders_rails_regulirovka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

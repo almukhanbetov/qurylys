@@ -1,5 +1,6 @@
 import '../../../core/format/money.dart';
 import '../../../core/json.dart';
+import '../../product_form/data/product_details.dart';
 
 class CategoryNode {
   CategoryNode({
@@ -79,6 +80,7 @@ class ProductListItem {
       isDemo = flag(j, 'is_demo'),
       category = CategoryRef.fromJson(asJson(j['category'])),
       minPrice = j['min_price'] == null ? null : Money.fromJson(asJson(j['min_price'])),
+      imageId = intOrNull(j, 'image_id'),
       offerCount = integer(j, 'offer_count'),
       demoMinPrice = j['demo_min_price'] == null ? null : Money.fromJson(asJson(j['demo_min_price'])),
       demoOfferCount = intOrNull(j, 'demo_offer_count') ?? 0;
@@ -101,6 +103,9 @@ class ProductListItem {
   final bool isDemo;
   final CategoryRef category;
 
+  /// The main photo.
+  final int? imageId;
+
   /// Lowest retail price (РРЦ, per base unit) among real public offers whose
   /// retail level is in stock. Demo offers never count (R7).
   final Money? minPrice;
@@ -116,24 +121,33 @@ class ProductAttribute {
     : key = str(j, 'key'),
       nameKk = str(j, 'name_kk'),
       nameRu = str(j, 'name_ru'),
-      value = str(j, 'value');
+      // Older cards have one text for both languages.
+      valueKk = str(j, 'value_kk').isEmpty ? str(j, 'value') : str(j, 'value_kk'),
+      valueRu = str(j, 'value_ru').isEmpty ? str(j, 'value') : str(j, 'value_ru');
 
   final String key;
   final String nameKk;
   final String nameRu;
-  final String value;
+  final String valueKk;
+  final String valueRu;
 }
 
 class ProductDetail extends ProductListItem {
   ProductDetail.fromJson(super.j)
     : descriptionKk = str(j, 'description_kk'),
       descriptionRu = str(j, 'description_ru'),
+      details = j['details'] == null ? const ProductDetails() : ProductDetails.fromJson(asJson(j['details'])),
+      country = j['country'] == null ? null : Country.fromJson(asJson(j['country'])),
+      imageIds = (j['image_ids'] as List? ?? const []).cast<int>(),
       attributes = asJsonList(j['attributes']).map(ProductAttribute.fromJson).toList(),
       categoryPath = asJsonList(j['category_path']).map(CategoryRef.fromJson).toList(),
       super.fromJson();
 
   final String descriptionKk;
   final String descriptionRu;
+  final ProductDetails details;
+  final Country? country;
+  final List<int> imageIds;
   final List<ProductAttribute> attributes;
   final List<CategoryRef> categoryPath;
 }

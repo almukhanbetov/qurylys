@@ -12,7 +12,7 @@
 //	admin import-report -batch <id>                           # counts and every row that was not added
 //	admin load-references -list oked|tax-regimes|kato -file <list.csv> [-apply] [-deactivate-missing] [-allow-test]
 //	                                                          # official ОКЭД, tax regime and КАТО lists, dry run by default
-//	admin import-templates [-apply] [-allow-draft]            # characteristics templates built into this binary, dry run by default
+//	admin import-templates [-apply] [-allow-draft] [-only a,b] # characteristics templates built into this binary, dry run by default
 //
 // Applying or rolling back an import needs LEGACY_IMPORT_ENABLED=true
 // (docs/migration/didar.md).
@@ -273,6 +273,7 @@ func importTemplates(args []string) error {
 	fs := flag.NewFlagSet("import-templates", flag.ContinueOnError)
 	apply := fs.Bool("apply", false, "write the changes (default: dry run, everything is rolled back)")
 	allowDraft := fs.Bool("allow-draft", false, "also load templates not approved by the customer (local stands only)")
+	only := fs.String("only", "", "template codes separated by commas (default: all)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -290,7 +291,8 @@ func importTemplates(args []string) error {
 		return err
 	}
 	defer db.Close()
-	rep, err := templates.Import(ctx, db, templates.Files(), templates.Options{Apply: *apply, AllowDraft: *allowDraft})
+	rep, err := templates.Import(ctx, db, templates.Files(), templates.Options{Apply: *apply, AllowDraft: *allowDraft,
+		Only: strings.FieldsFunc(*only, func(r rune) bool { return r == ',' || r == ' ' })})
 	if rep != nil {
 		rep.Write(os.Stdout)
 	}

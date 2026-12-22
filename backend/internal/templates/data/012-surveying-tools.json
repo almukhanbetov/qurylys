@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "surveying-tools",
+  "pdf_no": 12,
+  "status": "draft",
+  "name_kk": "Нивелирлер және теодолиттер",
+  "name_ru": "Нивелиры и теодолиты",
+  "categories": ["surveying-tools"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "surveying_tools_tip_pribora", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип прибора", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tochnost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "точность"},
+    {"attribute": "rabochiy_diapazon", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "рабочий диапазон"},
+    {"attribute": "uvelichenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "show_if": {"attribute": "surveying_tools_tip_pribora", "in": ["opticheskiy_nivelir", "tsifrovoy_nivelir", "teodolit", "takheometr"]}, "source": "увеличение (для оптики)", "proposal": "условие показа предложено; единица предложена"},
+    {"attribute": "kompensator", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "компенсатор"},
+    {"attribute": "surveying_tools_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "surveying_tools_kreplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplektnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектность"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "hammers-mallets",
+  "pdf_no": 20,
+  "status": "draft",
+  "name_kk": "Молотки и киянки",
+  "name_ru": "Молотки и резиновые киянки",
+  "categories": ["hammers-mallets"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "hammers_mallets_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_boyka_g", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "масса бойка, г"},
+    {"attribute": "hammers_mallets_material_boyka", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал бойка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "hammers_mallets_material_rukoyatki", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал рукоятки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина, мм"},
+    {"attribute": "diametr_boyka_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "диаметр бойка, мм"}
+  ]
+}

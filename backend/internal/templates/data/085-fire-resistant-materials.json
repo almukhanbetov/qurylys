@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "fire-resistant-materials",
+  "pdf_no": 85,
+  "status": "draft",
+  "name_kk": "Отқа төзімді материалдар",
+  "name_ru": "Огнестойкие материалы",
+  "categories": ["fire-resistant-materials"],
+  "units": ["piece", "m2", "kg"],
+  "attributes": [
+    {"attribute": "fire_resistant_materials_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "fire_resistant_materials_forma_postavki", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "форма поставки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "fire_resistant_materials_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_ili_massa", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "ognestoykost_po_dokumentu", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "класс или предел огнестойкости по документу", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "fire_resistant_materials_montazh", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтаж", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина", "proposal": "единица предложена"}
+  ]
+}

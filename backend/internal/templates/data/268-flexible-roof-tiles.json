@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "flexible-roof-tiles",
+  "pdf_no": 268,
+  "status": "draft",
+  "name_kk": "Икемді жабынқыш",
+  "name_ru": "Гибкая черепица",
+  "categories": ["flexible-roof-tiles"],
+  "units": ["m2", "pack"],
+  "attributes": [
+    {"attribute": "flexible_roof_tiles_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "flexible_roof_tiles_forma_narezki", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "форма нарезки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_gonta_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры гонта, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "shirina_gonta_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры гонта, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "color", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_sloev", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число слоёв"},
+    {"attribute": "pack_area_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "площадь упаковки", "proposal": "единица предложена"},
+    {"attribute": "flexible_roof_tiles_osnova", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "flexible_roof_tiles_kreplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

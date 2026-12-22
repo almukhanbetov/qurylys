@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "water-leak-protection",
+  "pdf_no": 158,
+  "status": "draft",
+  "name_kk": "Су ағуынан қорғау жүйелері",
+  "name_ru": "Системы защиты от протечек",
+  "categories": ["water-leak-protection"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "water_leak_protection_tip_ustroystva", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип устройства", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sostav_komplekta", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "состав комплекта"},
+    {"attribute": "water_leak_protection_pitanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_datchikov", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число датчиков"},
+    {"attribute": "water_leak_protection_razmer_kranov", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "размер кранов", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "water_leak_protection_svyaz", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "связь", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "paint-removers",
+  "pdf_no": 241,
+  "status": "draft",
+  "name_kk": "Бояу кетіргіштер",
+  "name_ru": "Смывки для краски",
+  "categories": ["paint-removers"],
+  "units": ["litre", "kg"],
+  "attributes": [
+    {"attribute": "paint_removers_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "udalyaemoe_pokrytie", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "удаляемое покрытие"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "sovmestimoe_osnovanie", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимое основание"},
+    {"attribute": "paint_removers_forma", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raskhod_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "vremya_deystviya_po_instruktsii_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "время действия по инструкции", "proposal": "единица предложена"},
+    {"attribute": "usloviya_khraneniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "условия хранения"}
+  ]
+}

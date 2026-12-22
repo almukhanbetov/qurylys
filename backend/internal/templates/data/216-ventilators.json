@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "ventilators",
+  "pdf_no": 216,
+  "status": "draft",
+  "name_kk": "Желдеткіштер",
+  "name_ru": "Вентиляторы",
+  "categories": ["ventilators"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "ventilators_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "proizvoditelnost_m3_ch", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "производительность, м³/ч"},
+    {"attribute": "moschnost_vt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, Вт"},
+    {"attribute": "diametr_podklyucheniya_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "диаметр/размер подключения"},
+    {"attribute": "napryazhenie_v", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "напряжение", "proposal": "единица предложена"},
+    {"attribute": "shum_db_db", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "шум, дБ", "proposal": "единица предложена"},
+    {"attribute": "ip", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "IP", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "ventilators_sposob_montazha", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ монтажа", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

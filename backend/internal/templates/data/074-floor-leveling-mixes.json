@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "floor-leveling-mixes",
+  "pdf_no": 74,
+  "status": "draft",
+  "name_kk": "Еден тегістегіш қоспалар",
+  "name_ru": "Ровнители и наливные полы",
+  "categories": ["floor-leveling-mixes"],
+  "units": ["kg", "bag"],
+  "attributes": [
+    {"attribute": "floor_leveling_mixes_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_kg", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "масса, кг"},
+    {"attribute": "tolschina_sloya_ot_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина слоя, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tolschina_sloya_do_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина слоя, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "floor_leveling_mixes_osnovanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raskhod_kg_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "vremya_do_khozhdeniya_ch", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "время до хождения", "proposal": "единица предложена"},
+    {"attribute": "strength_passport", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "прочность по паспорту"},
+    {"attribute": "floor_leveling_mixes_sposob_naneseniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ нанесения", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

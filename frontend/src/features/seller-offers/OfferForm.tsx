@@ -13,8 +13,8 @@ import { Alert, Field } from "@/components/ui/Field";
 import { controlClass } from "@/features/catalog-requests/parts";
 
 type LevelText = { on: boolean; price: string; mode: SaleMode; min: string; step: string };
-type FormState = {
-  sku: string; vat: VatStatus; pack: string; packKind: PackKind | ""; stock: string; city: string;
+export type OfferText = {
+  sku: string; vat: VatStatus; pack: string; packKind: PackKind | ""; packGtin: string; stock: string; city: string;
   levels: Record<PriceLevel, LevelText>;
 };
 
@@ -26,9 +26,15 @@ function levelText(l: OfferLevel | null): LevelText {
     : { on: false, price: "", mode: "pack", min: "", step: "" };
 }
 
-function toState(i: SellerOfferInput): FormState {
+export const emptyOffer: SellerOfferInput = {
+  seller_sku: "", vat_status: "", pack_size: "", pack_kind: "", pack_gtin: "", stock_quantity: "0", city: "",
+  retail: { price_tiyn: null, sale_mode: "piece", min_quantity: "1", step_quantity: "1" },
+  wholesale: null, large_wholesale: null,
+};
+
+export function offerText(i: SellerOfferInput): OfferText {
   return {
-    sku: i.seller_sku, vat: i.vat_status, pack: show(i.pack_size), packKind: i.pack_kind, stock: show(i.stock_quantity), city: i.city,
+    sku: i.seller_sku, vat: i.vat_status, pack: show(i.pack_size), packKind: i.pack_kind, packGtin: i.pack_gtin, stock: show(i.stock_quantity), city: i.city,
     levels: { retail: levelText(i.retail), wholesale: levelText(i.wholesale), large_wholesale: levelText(i.large_wholesale) },
   };
 }
@@ -36,7 +42,7 @@ function toState(i: SellerOfferInput): FormState {
 const bad = (code: string) => new ApiError(400, code, code);
 
 /** Text -> exact values. Business rules are checked by the API. */
-function toInput(f: FormState): SellerOfferInput {
+export function offerInput(f: OfferText): SellerOfferInput {
   const level = (name: PriceLevel): OfferLevel | null => {
     const l = f.levels[name];
     if (!l.on) return null;
@@ -54,7 +60,8 @@ function toInput(f: FormState): SellerOfferInput {
   const retail = level("retail");
   if (!retail) throw bad("invalid_number");
   return {
-    seller_sku: f.sku, vat_status: f.vat, pack_size: pack, pack_kind: pack === "" ? "" : f.packKind, stock_quantity: stock, city: f.city,
+    seller_sku: f.sku, vat_status: f.vat, pack_size: pack, pack_kind: pack === "" ? "" : f.packKind,
+    pack_gtin: pack === "" ? "" : f.packGtin.trim(), stock_quantity: stock, city: f.city,
     retail, wholesale: level("wholesale"), large_wholesale: level("large_wholesale"),
   };
 }
@@ -76,16 +83,32 @@ export function OfferForm({
   onDirty?: (dirty: boolean) => void;
 }) {
   const { t } = useI18n();
-  const o = t.offers;
-  const u = t.units[unit];
+  const { pending, error, run } = useSubmit();
+  const [f, setF] = useState(() => offerText(initial));
   // A kind saved before stays selectable.
   const kinds = initial.pack_kind && !packages.includes(initial.pack_kind) ? [initial.pack_kind, ...packages] : packages;
-  const { pending, error, run } = useSubmit();
-  const [f, setF] = useState(() => toState(initial));
-  const set = (patch: Partial<FormState>) => {
-    onDirty?.(true);
-    setF((prev) => ({ ...prev, ...patch }));
-  };
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        void run(async () => onSave(offerInput(f)));
+      }}
+    >
+      <fieldset disabled={disabled || pending} className="space-y-5">
+        <OfferFields value={f} unit={unit} kinds={kinds} onChange={(v) => { onDirty?.(true); setF(v); }} />
+        {error ? <Alert>{error}</Alert> : null}
+        {disabled ? null : <Button type="submit">{pending ? t.common.loading : t.offers.save}</Button>}
+      </fieldset>
+    </form>
+  );
+}
+
+/** The fields of an offer, also inside the request for a new card. */
+export function OfferFields({ value: f, unit, kinds, onChange }: { value: OfferText; unit: Unit; kinds: PackKind[]; onChange: (v: OfferText) => void }) {
+  const { t } = useI18n();
+  const o = t.offers;
+  const u = t.units[unit];
+  const set = (patch: Partial<OfferText>) => onChange({ ...f, ...patch });
   const setLevel = (name: PriceLevel, patch: Partial<LevelText>) =>
     set({ levels: { ...f.levels, [name]: { ...f.levels[name], ...patch } } });
 
@@ -97,13 +120,7 @@ export function OfferForm({
   };
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        void run(async () => onSave(toInput(f)));
-      }}
-    >
-      <fieldset disabled={disabled || pending} className="space-y-5">
+    <div className="space-y-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={o.sellerSku} name="seller_sku" value={f.sku} maxLength={64} onChange={(e) => set({ sku: e.target.value })} />
           <label className="min-w-0 text-sm font-medium">
@@ -126,6 +143,7 @@ export function OfferForm({
               </select>
             </label>
           ) : null}
+          <Field label={o.packGtin} hint={o.packGtinHint} name="pack_gtin" inputMode="numeric" value={f.packGtin} maxLength={20} onChange={(e) => set({ packGtin: e.target.value })} />
           <Field label={format(o.stock, { unit: u })} name="stock_quantity" inputMode="decimal" value={f.stock} onChange={(e) => set({ stock: e.target.value })} />
           <Field label={o.city} name="city" value={f.city} maxLength={100} onChange={(e) => set({ city: e.target.value })} />
         </div>
@@ -170,9 +188,6 @@ export function OfferForm({
             </fieldset>
           );
         })}
-        {error ? <Alert>{error}</Alert> : null}
-        {disabled ? null : <Button type="submit">{pending ? t.common.loading : o.save}</Button>}
-      </fieldset>
-    </form>
+    </div>
   );
 }

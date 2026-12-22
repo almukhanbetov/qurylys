@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "road-signs",
+  "pdf_no": 289,
+  "status": "draft",
+  "name_kk": "Жол белгілері",
+  "name_ru": "Дорожные знаки",
+  "categories": ["road-signs"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "tip_ili_oboznachenie_znaka", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "тип/обозначение", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "road_signs_tiporazmer", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "типоразмер", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "road_signs_material_osnovy", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал основы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "klass_svetovozvraschayuschey_plenki_po_pasportu", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "класс световозвращающей плёнки по паспорту"},
+    {"attribute": "road_signs_forma", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "road_signs_kreplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "standart_po_dokumentu", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "стандарт по документу"}
+  ]
+}

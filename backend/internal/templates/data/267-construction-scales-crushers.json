@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "construction-scales-crushers",
+  "pdf_no": 267,
+  "status": "draft",
+  "name_kk": "Құрылыс таразылары және ұсатқыштар",
+  "name_ru": "Строительные весы и дробилки",
+  "categories": ["construction-scales-crushers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "construction_scales_crushers_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "predel_vzveshivaniya_kg", "required": true, "filter": "secondary", "searchable": false, "variant": false, "show_if": {"attribute": "construction_scales_crushers_tip", "in": ["vesy"]}, "source": "предел взвешивания и дискретность (весы) или производительность и размер подачи (дробилка)", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "diskretnost_g", "required": true, "filter": "secondary", "searchable": false, "variant": false, "show_if": {"attribute": "construction_scales_crushers_tip", "in": ["vesy"]}, "source": "предел взвешивания и дискретность (весы) или производительность и размер подачи (дробилка)", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "proizvoditelnost_kg_ch", "required": true, "filter": "secondary", "searchable": false, "variant": false, "show_if": {"attribute": "construction_scales_crushers_tip", "in": ["drobilka"]}, "source": "предел взвешивания и дискретность (весы) или производительность и размер подачи (дробилка)", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "razmer_podachi_mm", "required": true, "filter": "secondary", "searchable": false, "variant": false, "show_if": {"attribute": "construction_scales_crushers_tip", "in": ["drobilka"]}, "source": "предел взвешивания и дискретность (весы) или производительность и размер подачи (дробилка)", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "construction_scales_crushers_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tochnost_ili_fraktsiya_na_vykhode", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "точность/фракция выхода", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "gabarity", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "габариты", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
+  ]
+}

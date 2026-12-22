@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "air-filters",
+  "pdf_no": 222,
+  "status": "draft",
+  "name_kk": "Ауа сүзгілері",
+  "name_ru": "Воздушные фильтры",
+  "categories": ["air-filters"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "air_filters_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "klass_filtratsii_po_pasportu", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "класс фильтрации по паспорту"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "габариты, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "габариты, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "габариты, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "nominalnyy_raskhod_vozdukha_m3_ch", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "номинальный расход воздуха", "proposal": "единица предложена"},
+    {"attribute": "filtruyuschiy_material", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "фильтрующий материал"},
+    {"attribute": "soprotivlenie_pa", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "сопротивление, Па"},
+    {"attribute": "sovmestimost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"}
+  ]
+}

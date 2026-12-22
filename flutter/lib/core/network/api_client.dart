@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
@@ -69,11 +70,21 @@ class ApiClient {
   Future<T> delete<T>(String path, {Object? body, T Function(Object? data)? parse}) =>
       _send('DELETE', path, body: body, parse: parse);
 
+  /// One file as `multipart/form-data`; a photo may take longer than a usual request.
+  Future<T> upload<T>(String path, Uint8List bytes, {required T Function(Object? data) parse}) => _send(
+    'POST',
+    path,
+    body: FormData.fromMap({'file': MultipartFile.fromBytes(bytes, filename: 'photo.jpg')}),
+    parse: parse,
+    timeout: const Duration(minutes: 2),
+  );
+
   Future<T> _send<T>(
     String method,
     String path, {
     Map<String, Object?>? query,
     Object? body,
+    Duration? timeout,
     T Function(Object? data)? parse,
   }) async {
     final hadSession = _session.hasSession;
@@ -90,7 +101,7 @@ class ApiClient {
                 for (final e in query.entries)
                   if (e.value != null) e.key: e.value,
               },
-        options: Options(method: method),
+        options: Options(method: method, sendTimeout: timeout, receiveTimeout: timeout),
       );
     } on DioException catch (e) {
       if (traced) authTrace('$method $path network error: ${e.type.name} ${e.error?.runtimeType ?? ''}');

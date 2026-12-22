@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "interfloor-stairs",
+  "pdf_no": 187,
+  "status": "draft",
+  "name_kk": "Қабатаралық баспалдақтар",
+  "name_ru": "Межэтажные лестницы",
+  "categories": ["interfloor-stairs"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "interfloor_stairs_tip_konstruktsii", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип конструкции", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "interfloor_stairs_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vysota_podema_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "высота подъёма, мм"},
+    {"attribute": "gabarity", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "габариты", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "shirina_marsha_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "ширина марша", "proposal": "единица предложена"},
+    {"attribute": "chislo_stupeney", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число ступеней"},
+    {"attribute": "otdelka", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "отделка"},
+    {"attribute": "interfloor_stairs_montazh", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтаж", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

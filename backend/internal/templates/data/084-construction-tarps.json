@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "construction-tarps",
+  "pdf_no": 84,
+  "status": "draft",
+  "name_kk": "Құрылыс тенттері",
+  "name_ru": "Строительные тенты",
+  "categories": ["construction-tarps"],
+  "units": ["piece", "m2"],
+  "attributes": [
+    {"attribute": "construction_tarps_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина и ширина, м", "proposal": "поле PDF разделено"},
+    {"attribute": "shirina_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина и ширина, м", "proposal": "поле PDF разделено"},
+    {"attribute": "plotnost_g_m2", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "плотность, г/м²"},
+    {"attribute": "construction_tarps_vlagostoykost", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "влагостойкость", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "lyuversy", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "люверсы"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "uf_stoykost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "УФ-стойкость"}
+  ]
+}

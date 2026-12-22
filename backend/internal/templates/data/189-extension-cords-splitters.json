@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "extension-cords-splitters",
+  "pdf_no": 189,
+  "status": "draft",
+  "name_kk": "Ұзартқыштар және жалғастырғыштар",
+  "name_ru": "Удлинители и разветвители",
+  "categories": ["extension-cords-splitters"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "extension_cords_splitters_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_rozetok", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "число розеток"},
+    {"attribute": "dlina_kabelya_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "show_if": {"attribute": "extension_cords_splitters_tip", "in": ["udlinitel_na_katushke", "bytovoy_udlinitel", "setevoy_filtr", "drugoe"]}, "source": "длина кабеля, м (если есть)", "proposal": "условие показа предложено"},
+    {"attribute": "nominalnyy_tok_a", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "номинальный ток, А"},
+    {"attribute": "moschnost_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "мощность по паспорту"},
+    {"attribute": "zazemlenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "заземление"},
+    {"attribute": "vyklyuchatel", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "выключатель"},
+    {"attribute": "ip", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "IP", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

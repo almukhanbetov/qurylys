@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "intercoms-accessories",
+  "pdf_no": 281,
+  "status": "draft",
+  "name_kk": "Домофондар және керек-жарақтар",
+  "name_ru": "Домофоны и аксессуары",
+  "categories": ["intercoms-accessories"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "intercoms_accessories_tip_ustroystva", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип устройства", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "intercoms_accessories_sposob_svyazi", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "способ связи", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "intercoms_accessories_pitanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"},
+    {"attribute": "ekran", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "экран"},
+    {"attribute": "chislo_abonentov", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число абонентов"},
+    {"attribute": "intercoms_accessories_montazh", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтаж", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "ip", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "IP", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

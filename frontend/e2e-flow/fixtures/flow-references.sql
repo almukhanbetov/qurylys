@@ -30,3 +30,11 @@ SELECT v.slug, p.id, v.kk, v.ru FROM (VALUES
 ON CONFLICT (slug) DO NOTHING;
 INSERT INTO platform_permissions (user_id, permission)
 SELECT id, 'catalog.moderate' FROM users WHERE email = 'sa-test@visual.test' ON CONFLICT DO NOTHING;
+
+-- A moderator with the MRX role (product-form.spec.ts). The password is the one of the other stand users.
+INSERT INTO users (full_name, email, email_verified_at, password_hash)
+SELECT 'ТЕСТ Модератор MRX', 'mrx-test@visual.test', now(), password_hash FROM users WHERE email = 'cabinet-owner@visual.test'
+ON CONFLICT DO NOTHING;
+INSERT INTO platform_roles (user_id, role) SELECT id, 'mrx' FROM users WHERE email = 'mrx-test@visual.test' ON CONFLICT DO NOTHING;
+INSERT INTO platform_permissions (user_id, permission)
+SELECT id, 'catalog.moderate' FROM users WHERE email = 'mrx-test@visual.test' ON CONFLICT DO NOTHING;

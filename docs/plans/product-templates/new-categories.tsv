@@ -1,0 +1,8 @@
+pdf_no	slug	parent_slug	name_ru	name_kk	sort_order
+305	formwork-panel-modular	formwork-scaffolding	Щитовая и модульная опалубка	Щитті және модульді қалып	10
+306	formwork-slab	formwork-scaffolding	Опалубка перекрытий	Аражабын қалыбы	20
+307	formwork-props-beams	formwork-scaffolding	Стойки, балки и треноги	Тіреулер, арқалықтар және үшаяқтар	30
+308	formwork-ties-accessories	formwork-scaffolding	Замки, стяжки и крепления опалубки	Қалып құлыптары, тартқыштары және бекіткіштері	40
+309	scaffolding	formwork-scaffolding	Строительные леса	Құрылыс ормалары	50
+310	scaffold-towers	formwork-scaffolding	Вышки-туры	Жылжымалы орма мұнаралары	60
+311	scaffold-decks-components	formwork-scaffolding	Настилы и элементы строительных лесов	Орма төсемдері мен элементтері	70

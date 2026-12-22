@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "formwork-panel-modular",
+  "pdf_no": 305,
+  "status": "draft",
+  "name_kk": "Щитті және модульді қалып",
+  "name_ru": "Щитовая и модульная опалубка",
+  "categories": ["formwork-panel-modular"],
+  "units": ["piece", "m2", "set"],
+  "attributes": [
+    {"attribute": "formwork_panel_modular_tip_sistemy", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип системы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vysota_schita_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры щита, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "shirina_schita_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры щита, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "formwork_panel_modular_material_schita", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "formwork_panel_modular_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dopustimoe_davlenie_betona_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "допустимое давление по паспорту"},
+    {"attribute": "sovmestimost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
+  ]
+}

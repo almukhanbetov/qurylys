@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "toilet-installation-systems",
+  "pdf_no": 136,
+  "status": "draft",
+  "name_kk": "Инсталляциялар",
+  "name_ru": "Инсталляции",
+  "categories": ["toilet-installation-systems"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "toilet_installation_systems_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "toilet_installation_systems_tip_montazha", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_ramy_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры рамы, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "vysota_ramy_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры рамы, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "obem_bachka_l", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "объём бачка, л"},
+    {"attribute": "toilet_installation_systems_tip_knopki", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип кнопки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplekt", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект"},
+    {"attribute": "nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "нагрузка по паспорту"}
+  ]
+}

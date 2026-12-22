@@ -1,4 +1,5 @@
 import { attributeText } from "@/lib/characteristics";
+import { imageApi } from "@/lib/api";
 import Link from "next/link";
 import type { CatalogBrand, ProductListItem } from "@/types/api";
 import { format, pick, type Dictionary, type Locale } from "@/lib/i18n";
@@ -13,8 +14,8 @@ const grid = "grid auto-rows-fr grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:gri
 
 /**
  * Product card of the catalogue page only; other pages keep features/products.
- * Cards have no photos, ratings or cart yet, so nothing stands in for them
- * except the category icon.
+ * There are no ratings or cart yet, so nothing stands in for them; a card
+ * without a photo shows the category icon.
  */
 export function CatalogCard({
   product: p,
@@ -43,7 +44,11 @@ export function CatalogCard({
       className="group flex h-full flex-col rounded-2xl border border-ink-200 bg-white p-3 transition hover:border-brand-700 hover:shadow-md hover:shadow-brand-900/5 focus-visible:outline-2 focus-visible:outline-brand-700"
     >
       <div className="relative grid aspect-[4/3] place-items-center rounded-xl bg-ink-50 text-brand-700">
-        <CatalogIcon name={icon} className="h-11 w-11 opacity-70 sm:h-14 sm:w-14" />
+        {p.image_id ? (
+          // The API serves a ready size with its own cache headers.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={imageApi.url(p.image_id, "thumb")} alt="" loading="lazy" className="absolute inset-0 h-full w-full rounded-xl bg-white object-contain" />
+        ) : <CatalogIcon name={icon} className="h-11 w-11 opacity-70 sm:h-14 sm:w-14" />}
         <span className="absolute left-2 top-2 flex flex-wrap gap-1">
           {p.is_demo ? <Badge tone="demo">{t.common.demo}</Badge> : isNew ? <Badge>{t.catalog.newBadge}</Badge> : null}
         </span>

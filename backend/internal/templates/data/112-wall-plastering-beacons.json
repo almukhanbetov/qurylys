@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "wall-plastering-beacons",
+  "pdf_no": 112,
+  "status": "draft",
+  "name_kk": "Қабырғаға арналған маяктар",
+  "name_ru": "Маяки для стен",
+  "categories": ["wall-plastering-beacons"],
+  "units": ["piece", "m"],
+  "attributes": [
+    {"attribute": "vysota_profilya_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "высота профиля, мм"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "wall_plastering_beacons_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина", "proposal": "единица предложена"},
+    {"attribute": "wall_plastering_beacons_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "wall_plastering_beacons_tip_krepleniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип крепления", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

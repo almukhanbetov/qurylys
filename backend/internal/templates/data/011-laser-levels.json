@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "laser-levels",
+  "pdf_no": 11,
+  "status": "draft",
+  "name_kk": "Лазерлік деңгейөлшегіштер",
+  "name_ru": "Лазерные уровни",
+  "categories": ["laser-levels"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "rabochaya_dalnost_m", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочая дальность, м"},
+    {"attribute": "tochnost_mm_m", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "точность, мм/м"},
+    {"attribute": "chislo_liniy_ili_ploskostey", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "число линий/плоскостей"},
+    {"attribute": "laser_levels_tsvet_lucha", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет луча", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "samovyravnivanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "самовыравнивание"},
+    {"attribute": "laser_levels_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "laser_levels_kreplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "klass_zaschity_korpusa", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "класс защиты корпуса", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "contactors-relays",
+  "pdf_no": 199,
+  "status": "draft",
+  "name_kk": "Контакторлар және релелер",
+  "name_ru": "Контакторы и реле",
+  "categories": ["contactors-relays"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "contactors_relays_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "nominalnyy_tok_a", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "номинальный ток, А"},
+    {"attribute": "napryazhenie_katushki_ili_pitaniya", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "напряжение катушки/питания, В", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "chislo_kontaktov", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "число контактов"},
+    {"attribute": "kategoriya_primeneniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "категория применения"},
+    {"attribute": "contactors_relays_montazh", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтаж", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diapazon_regulirovaniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "диапазон регулирования", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "zaderzhka", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "задержка"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "heat-recovery-units",
+  "pdf_no": 223,
+  "status": "draft",
+  "name_kk": "Рекуператорлар",
+  "name_ru": "Рекуператоры",
+  "categories": ["heat-recovery-units"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "heat_recovery_units_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "proizvoditelnost_m3_ch", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "производительность, м³/ч"},
+    {"attribute": "effektivnost_po_pasportu", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "эффективность по паспорту, %"},
+    {"attribute": "heat_recovery_units_pitanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moschnost_vt", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность", "proposal": "единица предложена"},
+    {"attribute": "heat_recovery_units_tip_teploobmennika", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип теплообменника", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "filtry", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "фильтры"},
+    {"attribute": "heat_recovery_units_upravlenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "управление", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

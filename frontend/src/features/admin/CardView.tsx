@@ -2,20 +2,22 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { cardApi } from "@/lib/api";
+import { api, ApiError, cardApi } from "@/lib/api";
 import { attributeText, problems } from "@/lib/characteristics";
+import { detailsText, parseDetails, type DetailsText } from "@/lib/details";
 import { useI18n } from "@/lib/i18n/client";
 import { format, pick } from "@/lib/i18n";
 import { formatDate } from "@/lib/format";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import { useSubmit } from "@/hooks/useSubmit";
-import type { AdminCard, CardEvent, CardFields, GtinConfirmation } from "@/types/api";
+import type { AdminCard, CardEvent, CardFields, GtinConfirmation, ProductDetails } from "@/types/api";
 import { Button } from "@/components/ui/Button";
 import { Alert, Card, Field } from "@/components/ui/Field";
 import { QueryState } from "@/features/account/QueryState";
-import { AttributeFields } from "@/features/product-form/ProductFields";
+import { ProductSections } from "@/features/product-form/ProductSections";
 import { useProductForm } from "@/features/product-form/useProductForm";
-import { CardFieldsForm, GtinFields, TextArea } from "./CardForm";
+import { BrandPicker } from "./BrandPicker";
+import { GtinFields, TextArea } from "./CardForm";
 import { CardBadges } from "./ProductsView";
 
 export function CardView({ id }: { id: number }) {
@@ -77,7 +79,9 @@ export function CardView({ id }: { id: number }) {
   );
 }
 
-function fieldsOf(c: AdminCard): CardFields {
+type FormFields = Omit<CardFields, "details"> & { details: DetailsText };
+
+function fieldsOf(c: AdminCard): FormFields {
   return {
     category_id: c.category_id,
     name_kk: c.name_kk,
@@ -87,6 +91,8 @@ function fieldsOf(c: AdminCard): CardFields {
     brand_id: c.brand_id,
     unit: c.unit,
     characteristics: c.characteristics,
+    details: detailsText(c.details),
+    image_ids: c.image_ids,
   };
 }
 
@@ -100,13 +106,15 @@ function sameValues(a: Record<string, string>, b: Record<string, string>): boole
 function EditCard({ card: c, readOnly, onSaved }: Props) {
   const { t } = useI18n();
   const a = t.admin;
+  const tree = useApiQuery("category-tree", (signal) => api.categoryTree(signal));
   const [f, setF] = useState(fieldsOf(c));
   const [brandName, setBrandName] = useState(c.brand);
   const [reason, setReason] = useState("");
   const [checked, setChecked] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const { pending, error, fields, run } = useSubmit();
   const linked = c.offer_count > 0;
-  const form = useProductForm(f.category_id, f.unit, f.characteristics);
+  const form = useProductForm(f.category_id || null, f.unit, f.characteristics);
   const moved = f.category_id !== c.category_id;
   // An older card need not be filled in to correct something else.
   const same = !moved && sameValues(form.values, c.characteristics);
@@ -123,40 +131,52 @@ function EditCard({ card: c, readOnly, onSaved }: Props) {
           setChecked(true);
           if (Object.keys(wrong).length > 0) return;
           const unit = form.unit || (moved ? "" : c.unit);
-          void run(() => cardApi.update(c.id, c.version, { ...f, unit, characteristics: same ? c.characteristics : form.values }, reason)).then((ok) => ok && onSaved());
+          void run(async () => {
+            const details = parseDetails(f.details);
+            if (details.wrong) throw new ApiError(400, `invalid_${details.wrong}`, "");
+            await cardApi.update(c.id, c.version, { ...f, unit, characteristics: same ? c.characteristics : form.values, details: details.value }, reason);
+          }).then((ok) => ok && onSaved());
         }}
       >
-        <CardFieldsForm
-          value={f}
-          form={form}
-          savedUnit={moved ? undefined : c.unit}
-          brandName={brandName}
-          locked={linked}
-          disabled={readOnly || pending}
-          onChange={(next, name) => {
-            setF(next);
-            if (name !== undefined) setBrandName(name);
-          }}
-        />
-        {readOnly ? null : (
-          <>
-            <fieldset disabled={pending} className="border-t border-ink-100 pt-4">
-              <legend className="sr-only">{a.card.attributes}</legend>
-              <h3 className="mb-3 font-bold">{a.card.attributes}</h3>
-              <AttributeFields
+        <QueryState result={tree}>
+          {(nodes) => (
+            <fieldset disabled={readOnly || pending}>
+              <ProductSections
+                value={{ ...f, category_id: f.category_id || null }}
+                nodes={nodes}
                 form={form}
-                chosen
-                values={f.characteristics}
+                savedUnit={moved ? undefined : c.unit}
+                brandName={brandName}
+                required
+                locked={linked}
+                readOnly={readOnly}
+                lockedCodes={linked ? Object.keys(c.characteristics) : []}
+                lockedDetails={linked ? (Object.keys(c.details) as (keyof ProductDetails)[]).filter((k) => c.details[k]) : []}
+                onBusy={setUploading}
+                brand={(
+                  <BrandPicker
+                    label={t.catalogRequests.brand}
+                    value={f.brand_id}
+                    current={brandName}
+                    allowNone
+                    disabled={linked && f.brand_id !== null}
+                    onChange={(id, name) => { setF((prev) => ({ ...prev, brand_id: id })); setBrandName(name); }}
+                  />
+                )}
+                gtinText={c.gtin ?? c.no_gtin_reason ?? ""}
                 problems={{ ...fields, ...(checked ? wrong : {}) }}
-                locked={linked ? Object.keys(c.characteristics) : []}
-                onChange={(characteristics) => setF({ ...f, characteristics })}
+                onChange={({ category_id, ...patch }) => setF((prev) => ({ ...prev, ...patch, ...(category_id === undefined ? {} : { category_id: category_id ?? 0 }) }))}
               />
             </fieldset>
+          )}
+        </QueryState>
+        {readOnly ? null : (
+          <>
             <TextArea label={a.card.reason} value={reason} rows={2} required onChange={setReason}>
               <span className="mt-1 block text-xs text-ink-500">{a.card.reasonHint}</span>
             </TextArea>
             {error ? <Alert>{error}</Alert> : invalid ? <Alert>{t.errors.invalid_characteristics}</Alert> : null}
-            <Button type="submit" disabled={pending || !form.ready}>{pending ? t.common.loading : a.save}</Button>
+            <Button type="submit" disabled={pending || uploading || !f.category_id || !form.ready}>{pending ? t.common.loading : a.save}</Button>
           </>
         )}
       </form>

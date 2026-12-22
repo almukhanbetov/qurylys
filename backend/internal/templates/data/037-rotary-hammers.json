@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "rotary-hammers",
+  "pdf_no": 37,
+  "status": "draft",
+  "name_kk": "Перфораторлар",
+  "name_ru": "Перфораторы",
+  "categories": ["rotary-hammers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "power_source", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет", "source_also": ["мощность, Вт или напряжение, В"]},
+    {"attribute": "rotary_hammers_tip_patrona", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип патрона", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "energiya_udara_dzh", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "энергия удара, Дж"},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность, Вт или напряжение, В", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность, Вт или напряжение, В", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "rezhimy", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "режимы"},
+    {"attribute": "diametr_sverleniya_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "диаметр сверления, мм"},
+    {"attribute": "chastota_udarov_ud_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "частота ударов", "proposal": "единица предложена"},
+    {"attribute": "komplekt", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект"}
+  ]
+}

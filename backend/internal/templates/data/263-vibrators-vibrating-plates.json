@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "vibrators-vibrating-plates",
+  "pdf_no": 263,
+  "status": "draft",
+  "name_kk": "Дірілдеткіштер және діріл плиталары",
+  "name_ru": "Вибраторы и виброплиты",
+  "categories": ["vibrators-vibrating-plates"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "vibrators_vibrating_plates_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vibrators_vibrating_plates_privod", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "привод", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moschnost_kvt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность", "proposal": "единица предложена"},
+    {"attribute": "chastota_i_tsentrobezhnaya_sila_po_pasportu", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "частота/центробежная сила по паспорту", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "razmer_plity_ili_bulavy", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "размер плиты/булавы", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "glubina_uplotneniya_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "глубина уплотнения по паспорту"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
+  ]
+}

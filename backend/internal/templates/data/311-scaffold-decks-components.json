@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "scaffold-decks-components",
+  "pdf_no": 311,
+  "status": "draft",
+  "name_kk": "Орма төсемдері мен элементтері",
+  "name_ru": "Настилы и элементы строительных лесов",
+  "categories": ["scaffold-decks-components"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "scaffold_decks_components_tip_elementa", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип элемента", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина и ширина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "scaffold_decks_components_tip_elementa", "in": ["nastil", "rama", "lestnitsa"]}, "source": "длина и ширина, мм", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "scaffold_decks_components_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"},
+    {"attribute": "nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "нагрузка по паспорту"},
+    {"attribute": "scaffold_decks_components_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "scaffold_decks_components_sposob_krepleniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ крепления", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "wood-panels",
+  "pdf_no": 90,
+  "status": "draft",
+  "name_kk": "Ағаш тақталы материалдар",
+  "name_ru": "Древесные плитные материалы",
+  "categories": ["wood-panels"],
+  "units": ["sheet", "m2"],
+  "attributes": [
+    {"attribute": "wood_panels_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (OSB/фанера/ДСП/МДФ)"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tolschina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
+    {"attribute": "wood_panels_sort", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "сорт", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "wood_panels_vlagostoykost", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "влагостойкость", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "klass_emissii_po_dokumentu", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "класс эмиссии по документу"}
+  ]
+}

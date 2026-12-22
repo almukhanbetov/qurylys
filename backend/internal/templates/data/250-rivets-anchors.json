@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "rivets-anchors",
+  "pdf_no": 250,
+  "status": "draft",
+  "name_kk": "Тойтармалар және анкерлер",
+  "name_ru": "Заклёпки и анкеры",
+  "categories": ["rivets-anchors"],
+  "units": ["piece", "pack"],
+  "attributes": [
+    {"attribute": "rivets_anchors_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр, мм"},
+    {"attribute": "dlina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, мм"},
+    {"attribute": "rivets_anchors_material_osnovaniya_ili_soedineniya", "required": true, "filter": "secondary", "searchable": true, "variant": false, "source": "материал основания/соединения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rivets_anchors_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_soedineniya_ot_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "диапазон толщин", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "tolschina_soedineniya_do_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "диапазон толщин", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "rivets_anchors_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "нагрузка по паспорту"}
+  ]
+}

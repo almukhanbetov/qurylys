@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "cutting-discs",
+  "pdf_no": 4,
+  "status": "draft",
+  "name_kk": "Аралау және кесу дискілері",
+  "name_ru": "Пильные и отрезные диски",
+  "categories": ["cutting-discs"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "cutting_discs_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "naruzhnyy_diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "наружный диаметр, мм"},
+    {"attribute": "posadochnyy_diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "посадочный диаметр, мм"},
+    {"attribute": "tolschina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
+    {"attribute": "chislo_zubev", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число зубьев"},
+    {"attribute": "dopustimye_oboroty_ob_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "допустимые обороты, об/мин"},
+    {"attribute": "cutting_discs_material_diska", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал диска", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

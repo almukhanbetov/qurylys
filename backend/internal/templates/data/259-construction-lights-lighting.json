@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "construction-lights-lighting",
+  "pdf_no": 259,
+  "status": "draft",
+  "name_kk": "Құрылысқа арналған шамдар және жарықтандыру",
+  "name_ru": "Фонари и освещение для стройки",
+  "categories": ["construction-lights-lighting"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "construction_lights_lighting_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "svetovoy_potok_lm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "световой поток, лм"},
+    {"attribute": "construction_lights_lighting_pitanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moschnost_vt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, Вт"},
+    {"attribute": "tsvetovaya_temperatura_k", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цветовая температура, К"},
+    {"attribute": "ip", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "IP", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "construction_lights_lighting_kreplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "vremya_raboty_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "время работы по паспорту"}
+  ]
+}

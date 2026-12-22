@@ -18,6 +18,8 @@ import (
 type Options struct {
 	Apply      bool // default: dry run
 	AllowDraft bool // also load templates the customer has not approved (local stands only)
+	// Only these template codes; empty: all. One batch of the plan at a time.
+	Only []string
 }
 
 // Report says what the import changes. Nothing is ever deleted.
@@ -132,7 +134,15 @@ func (im *importer) run(ctx context.Context, opt Options) error {
 	}
 	var todo []fileTemplate
 	needed := map[string]bool{}
+	for _, code := range opt.Only {
+		if !slices.ContainsFunc(im.set.templates, func(t fileTemplate) bool { return t.Code == code }) {
+			im.problem("template %s is not in the files", code)
+		}
+	}
 	for _, t := range im.set.templates {
+		if len(opt.Only) > 0 && !slices.Contains(opt.Only, t.Code) {
+			continue
+		}
 		if t.Status != StatusApproved && !opt.AllowDraft {
 			im.rep.Skipped = append(im.rep.Skipped, "template "+t.Code)
 			continue

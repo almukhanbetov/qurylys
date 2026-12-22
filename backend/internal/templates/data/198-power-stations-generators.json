@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "power-stations-generators",
+  "pdf_no": 198,
+  "status": "draft",
+  "name_kk": "Электр станциялары және генераторлар",
+  "name_ru": "Электростанции и генераторы",
+  "categories": ["power-stations-generators"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "power_stations_generators_tip_topliva", "required": true, "filter": "secondary", "searchable": true, "variant": false, "source": "тип топлива/привода", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "nominalnaya_moschnost_kvt", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "номинальная мощность, кВт"},
+    {"attribute": "napryazhenie_v", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "напряжение, В"},
+    {"attribute": "chislo_faz", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "число фаз"},
+    {"attribute": "rezervnaya_moschnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "резервная мощность"},
+    {"attribute": "bak", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "бак"},
+    {"attribute": "power_stations_generators_zapusk", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "запуск", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"},
+    {"attribute": "shum_db", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "шум", "proposal": "единица предложена"}
+  ]
+}

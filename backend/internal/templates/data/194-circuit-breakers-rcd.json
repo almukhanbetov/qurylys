@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "circuit-breakers-rcd",
+  "pdf_no": 194,
+  "status": "draft",
+  "name_kk": "Автоматты ажыратқыштар және қорғаныстық ажырату құрылғылары",
+  "name_ru": "Автоматические выключатели и УЗО",
+  "categories": ["circuit-breakers-rcd"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "circuit_breakers_rcd_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "nominalnyy_tok_a", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "номинальный ток, А"},
+    {"attribute": "chislo_polyusov", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "число полюсов"},
+    {"attribute": "napryazhenie_v", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "напряжение, В"},
+    {"attribute": "circuit_breakers_rcd_kharakteristika_srabatyvaniya", "required": false, "filter": "none", "searchable": false, "variant": false, "show_if": {"attribute": "circuit_breakers_rcd_tip", "in": ["avtomaticheskiy_vyklyuchatel", "differentsialnyy_avtomat"]}, "source": "характеристика срабатывания (автомат)", "proposal": "условие показа предложено; список значений предложен, в PDF его нет"},
+    {"attribute": "tok_utechki_ma", "required": false, "filter": "secondary", "searchable": false, "variant": false, "show_if": {"attribute": "circuit_breakers_rcd_tip", "in": ["uzo", "differentsialnyy_avtomat"]}, "source": "ток утечки, мА (УЗО)", "proposal": "условие показа предложено"},
+    {"attribute": "otklyuchayuschaya_sposobnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "отключающая способность"},
+    {"attribute": "circuit_breakers_rcd_tip_uzo", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип УЗО", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

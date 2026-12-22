@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "tile-leveling-wedges",
+  "pdf_no": 106,
+  "status": "draft",
+  "name_kk": "ТТЖ сыналары",
+  "name_ru": "Клинья СВП",
+  "categories": ["tile-leveling-wedges"],
+  "units": ["piece", "pack"],
+  "attributes": [
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tile_leveling_wedges_tip_sistemy", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип системы", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimost_s_zazhimami", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимость с зажимами"},
+    {"attribute": "tile_leveling_wedges_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tile_leveling_wedges_mnogorazovye_odnorazovye", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "многоразовые/одноразовые"},
+    {"attribute": "kolichestvo_sht", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "количество"}
+  ]
+}

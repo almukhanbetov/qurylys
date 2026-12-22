@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "gas-heaters-cylinders",
+  "pdf_no": 201,
+  "status": "draft",
+  "name_kk": "Газ жылытқыштары және баллондары",
+  "name_ru": "Газовые обогреватели и баллоны",
+  "categories": ["gas-heaters-cylinders"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "gas_heaters_cylinders_tip_izdeliya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип изделия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gas_heaters_cylinders_vid_gaza", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид газа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moschnost_kvt", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "gas_heaters_cylinders_tip_izdeliya", "in": ["obogrevatel"]}, "source": "мощность, кВт (обогреватель) или объём, л (баллон)", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "obem_ballona_l", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "gas_heaters_cylinders_tip_izdeliya", "in": ["ballon"]}, "source": "мощность, кВт (обогреватель) или объём, л (баллон)", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "gas_heaters_cylinders_tip_podklyucheniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип подключения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "davlenie_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "давление по паспорту"},
+    {"attribute": "raskhod_gaza_kg_ch", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход газа", "proposal": "единица предложена"},
+    {"attribute": "dokumenty", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "документы"}
+  ]
+}

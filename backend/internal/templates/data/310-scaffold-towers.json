@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "scaffold-towers",
+  "pdf_no": 310,
+  "status": "draft",
+  "name_kk": "Жылжымалы орма мұнаралары",
+  "name_ru": "Вышки-туры",
+  "categories": ["scaffold-towers"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "vysota_platformy_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "высота платформы, м"},
+    {"attribute": "dlina_ploschadki_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры рабочей площадки, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "shirina_ploschadki_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры рабочей площадки, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "scaffold_towers_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dopustimaya_nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "допустимая нагрузка по паспорту"},
+    {"attribute": "kolesa", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "колёса"},
+    {"attribute": "stabilizatory", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "стабилизаторы"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "code": "reinforced-concrete-products",
+  "pdf_no": 98,
+  "status": "draft",
+  "name_kk": "Темірбетон бұйымдары",
+  "name_ru": "Железобетонные изделия",
+  "categories": ["reinforced-concrete-products"],
+  "units": ["piece", "m3"],
+  "gtin_optional": true,
+  "attributes": [
+    {"attribute": "reinforced_concrete_products_tip_izdeliya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип изделия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "marka_izdeliya", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "марка изделия", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "габариты, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "габариты, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "габариты, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "massa_kg", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "масса, кг"},
+    {"attribute": "reinforced_concrete_products_klass_betona", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "класс бетона", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raschetnaya_nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "расчётная нагрузка по паспорту"},
+    {"attribute": "zakladnye_detali", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "закладные детали"}
+  ]
+}

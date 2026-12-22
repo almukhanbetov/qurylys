@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "window-sills-drips-reveals",
+  "pdf_no": 182,
+  "status": "draft",
+  "name_kk": "Терезе алды тақтайлары, су ағызғыштары және жақтаулары",
+  "name_ru": "Подоконники, отливы и откосы",
+  "categories": ["window-sills-drips-reveals"],
+  "units": ["m", "piece"],
+  "attributes": [
+    {"attribute": "window_sills_drips_reveals_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "window_sills_drips_reveals_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина и ширина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина и ширина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "color", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина", "proposal": "единица предложена"},
+    {"attribute": "window_sills_drips_reveals_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "komplekt_zaglushek", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект заглушек"}
+  ]
+}

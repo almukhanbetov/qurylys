@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "welding-machines",
+  "pdf_no": 29,
+  "status": "draft",
+  "name_kk": "Дәнекерлеу аппараттары",
+  "name_ru": "Сварочные аппараты",
+  "categories": ["welding-machines"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "welding_machines_metod_svarki", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "метод сварки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "napryazhenie_pitaniya_v", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание, В"},
+    {"attribute": "svarochnyy_tok_ot_a", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон сварочного тока, А", "proposal": "поле PDF разделено"},
+    {"attribute": "svarochnyy_tok_do_a", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон сварочного тока, А", "proposal": "поле PDF разделено"},
+    {"attribute": "moschnost_kvt", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность, кВт"},
+    {"attribute": "prodolzhitelnost_vklyucheniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "продолжительность включения, %"},
+    {"attribute": "sovmestimost_raskhodnikov", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимость расходников"}
+  ]
+}

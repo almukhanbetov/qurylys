@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "acrylic-glass",
+  "pdf_no": 99,
+  "status": "draft",
+  "name_kk": "Органикалық шыны және акрил",
+  "name_ru": "Оргстекло и акрил",
+  "categories": ["acrylic-glass"],
+  "units": ["sheet", "m2"],
+  "attributes": [
+    {"attribute": "acrylic_glass_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина и ширина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина и ширина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tolschina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
+    {"attribute": "tsvet_ili_prozrachnost", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "цвет/прозрачность", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "acrylic_glass_tip_proizvodstva", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип производства", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "acrylic_glass_faktura", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "фактура", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "zaschitnaya_plenka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "защитная плёнка"}
+  ]
+}

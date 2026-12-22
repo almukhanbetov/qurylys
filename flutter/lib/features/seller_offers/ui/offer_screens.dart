@@ -15,17 +15,12 @@ import '../../account/data/session_controller.dart';
 import '../../account/ui/guards.dart';
 import '../data/seller_offer_models.dart';
 import '../data/seller_offer_repository.dart';
+import 'offer_fields.dart';
 
 String offerStateLabel(AppLocalizations l, OfferState s) => switch (s) {
   OfferState.draft => l.offerDraft,
   OfferState.published => l.offerPublished,
   OfferState.hidden => l.offerHidden,
-};
-
-String levelLabel(AppLocalizations l, PriceLevel p) => switch (p) {
-  PriceLevel.retail => l.levelRetail,
-  PriceLevel.wholesale => l.levelWholesale,
-  PriceLevel.largeWholesale => l.levelLargeWholesale,
 };
 
 class OffersScreen extends ConsumerWidget {
@@ -421,6 +416,8 @@ class _OfferDetailBody extends StatelessWidget {
                   label: l.packSize,
                   value: o.packSize.isEmpty ? '—' : l.unitPerPack('${formatQuantity(o.packSize)} $unit'),
                 ),
+                if (o.packKind.isNotEmpty) SpecRow(label: l.packKind, value: packKindLabel(l, o.packKind)),
+                if (o.packGtin.isNotEmpty) SpecRow(label: l.packGtin, value: o.packGtin),
                 SpecRow(label: l.city, value: o.city),
               ]),
             ),
@@ -506,48 +503,9 @@ class OfferFormScreen extends ConsumerStatefulWidget {
   ConsumerState<OfferFormScreen> createState() => _OfferFormScreenState();
 }
 
-class _LevelControllers {
-  _LevelControllers({this.enabled = true});
-
-  bool enabled;
-  final price = TextEditingController();
-  final min = TextEditingController(text: '1');
-  final step = TextEditingController(text: '1');
-  String mode = 'piece';
-
-  void fill(OfferLevel v) {
-    price.text = v.priceTiyn == null ? '' : tiynToInput(v.priceTiyn!);
-    min.text = v.minQuantity;
-    step.text = v.stepQuantity;
-    mode = v.saleMode.isEmpty ? 'piece' : v.saleMode;
-  }
-
-  OfferLevel toLevel() => OfferLevel(
-    priceTiyn: parseTengeToTiyn(price.text),
-    saleMode: mode,
-    minQuantity: normalizeQuantity(min.text) ?? min.text.trim(),
-    stepQuantity: normalizeQuantity(step.text) ?? step.text.trim(),
-  );
-
-  void dispose() {
-    price.dispose();
-    min.dispose();
-    step.dispose();
-  }
-}
-
 class _OfferFormScreenState extends ConsumerState<OfferFormScreen> {
   final _form = GlobalKey<FormState>();
-  final _sku = TextEditingController();
-  final _pack = TextEditingController();
-  final _stock = TextEditingController(text: '0');
-  final _city = TextEditingController();
-  String _vat = '';
-  final _levels = {
-    PriceLevel.retail: _LevelControllers(),
-    PriceLevel.wholesale: _LevelControllers(enabled: false),
-    PriceLevel.largeWholesale: _LevelControllers(enabled: false),
-  };
+  final _offer = OfferEditor();
   OfferCard? _card;
   int? _version;
   bool _filled = false;
@@ -558,18 +516,10 @@ class _OfferFormScreenState extends ConsumerState<OfferFormScreen> {
 
   bool get _isEdit => widget.offerId != null;
 
-  Iterable<TextEditingController> get _controllers => [
-    _sku,
-    _pack,
-    _stock,
-    _city,
-    for (final c in _levels.values) ...[c.price, c.min, c.step],
-  ];
-
   @override
   void initState() {
     super.initState();
-    for (final c in _controllers) {
+    for (final c in _offer.controllers) {
       c.addListener(_markDirty);
     }
   }
@@ -588,12 +538,7 @@ class _OfferFormScreenState extends ConsumerState<OfferFormScreen> {
 
   @override
   void dispose() {
-    for (final c in [_sku, _pack, _stock, _city]) {
-      c.dispose();
-    }
-    for (final c in _levels.values) {
-      c.dispose();
-    }
+    _offer.dispose();
     super.dispose();
   }
 
@@ -603,22 +548,7 @@ class _OfferFormScreenState extends ConsumerState<OfferFormScreen> {
     _filling = true;
     _card = o.card;
     _version = o.version;
-    _sku.text = o.sellerSku;
-    _pack.text = o.packSize;
-    _stock.text = o.stockQuantity;
-    _city.text = o.city;
-    _vat = o.vatStatus;
-    _levels[PriceLevel.retail]!.fill(o.retail);
-    if (o.wholesale != null) {
-      _levels[PriceLevel.wholesale]!
-        ..enabled = true
-        ..fill(o.wholesale!);
-    }
-    if (o.largeWholesale != null) {
-      _levels[PriceLevel.largeWholesale]!
-        ..enabled = true
-        ..fill(o.largeWholesale!);
-    }
+    _offer.fill(o.input);
     _filling = false;
   }
 
@@ -631,18 +561,7 @@ class _OfferFormScreenState extends ConsumerState<OfferFormScreen> {
     }
     if (!_form.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
-    final input = SellerOfferInput(
-      sellerSku: _sku.text.trim(),
-      vatStatus: _vat,
-      packSize: _pack.text.trim().isEmpty ? '' : (normalizeQuantity(_pack.text) ?? _pack.text.trim()),
-      stockQuantity: normalizeQuantity(_stock.text) ?? _stock.text.trim(),
-      city: _city.text.trim(),
-      retail: _levels[PriceLevel.retail]!.toLevel(),
-      wholesale: _levels[PriceLevel.wholesale]!.enabled ? _levels[PriceLevel.wholesale]!.toLevel() : null,
-      largeWholesale: _levels[PriceLevel.largeWholesale]!.enabled
-          ? _levels[PriceLevel.largeWholesale]!.toLevel()
-          : null,
-    );
+    final input = _offer.input();
     setState(() => _busy = true);
     final repo = ref.read(sellerOfferRepositoryProvider);
     final companyId = ref.read(activeCompanyIdProvider)!;
@@ -700,16 +619,6 @@ class _OfferFormScreenState extends ConsumerState<OfferFormScreen> {
     );
   }
 
-  Widget _section(String title, List<Widget> children) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      BlockTitle(title: title, padding: const EdgeInsets.fromLTRB(Space.xs, Space.lg, Space.xs, Space.sm)),
-      Panel(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
-      ),
-    ],
-  );
-
   Widget _body(BuildContext context) {
     final l = context.l;
     final t = Theme.of(context).textTheme;
@@ -724,86 +633,48 @@ class _OfferFormScreenState extends ConsumerState<OfferFormScreen> {
               padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.xl),
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               children: [
-                _section(l.offerBlockCard, [
-                  InkWell(
-                    borderRadius: BorderRadius.circular(Radii.md),
-                    onTap: _isEdit ? null : _pickCard,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 56),
-                      child: Row(
-                        children: [
-                          const SizedBox(width: 48, height: 48, child: ProductImage(iconSize: 24)),
-                          const SizedBox(width: Space.md),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  _card == null ? l.pickCard : pick(context.locale, _card!.nameKk, _card!.nameRu),
-                                  style: t.titleSmall,
-                                ),
-                                Text(
-                                  _card == null
-                                      ? l.pickCardHelp
-                                      : '${_card!.catalogNo} · ${l.gtin} ${_card!.gtin} · ${unitLabel(l, _card!.unit)}',
-                                  style: t.bodySmall?.copyWith(color: Neutral.c600),
-                                ),
-                              ],
+                OfferSection(
+                  title: l.offerBlockCard,
+                  children: [
+                    InkWell(
+                      borderRadius: BorderRadius.circular(Radii.md),
+                      onTap: _isEdit ? null : _pickCard,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 56),
+                        child: Row(
+                          children: [
+                            const SizedBox(width: 48, height: 48, child: ProductImage(iconSize: 24)),
+                            const SizedBox(width: Space.md),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    _card == null ? l.pickCard : pick(context.locale, _card!.nameKk, _card!.nameRu),
+                                    style: t.titleSmall,
+                                  ),
+                                  Text(
+                                    _card == null
+                                        ? l.pickCardHelp
+                                        : '${_card!.catalogNo} · ${l.gtin} ${_card!.gtin} · ${unitLabel(l, _card!.unit)}',
+                                    style: t.bodySmall?.copyWith(color: Neutral.c600),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          if (!_isEdit) const Icon(Icons.search_rounded, color: Brand.c700),
-                        ],
+                            if (!_isEdit) const Icon(Icons.search_rounded, color: Brand.c700),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ]),
-                _section(l.offerBlockMain, [
-                  TextFormField(
-                    controller: _sku,
-                    maxLength: 64,
-                    decoration: InputDecoration(labelText: l.sellerSku, helperText: l.sellerSkuHelp),
-                  ),
-                  const SizedBox(height: Space.sm),
-                  Text(l.vat, style: t.labelLarge),
-                  const SizedBox(height: Space.xs),
-                  SegmentedButton<String>(
-                    emptySelectionAllowed: true,
-                    showSelectedIcon: false,
-                    segments: [
-                      ButtonSegment(value: 'with_vat', label: Text(l.withVat)),
-                      ButtonSegment(value: 'without_vat', label: Text(l.withoutVat)),
-                    ],
-                    selected: _vat.isEmpty ? {} : {_vat},
-                    onSelectionChanged: (v) => _change(() => _vat = v.isEmpty ? '' : v.first),
-                  ),
-                  const SizedBox(height: Space.md),
-                  TextFormField(
-                    controller: _city,
-                    maxLength: 100,
-                    textInputAction: TextInputAction.next,
-                    decoration: InputDecoration(labelText: l.city, counterText: ''),
-                  ),
-                ]),
-                _section(l.offerBlockStock, [
-                  _quantityField(
-                    _stock,
-                    l.stockLabel,
-                    unit,
-                    required: true,
-                    helper: unit.isEmpty ? null : l.stockUnitHelp(unit),
-                  ),
-                  _quantityField(
-                    _pack,
-                    l.packSize,
-                    unit,
-                    helper: unit.isEmpty ? l.packSizeHelp : l.packSizeUnitHelp(unit),
-                  ),
-                ]),
-                BlockTitle(
-                  title: l.offerBlockPrices,
-                  padding: const EdgeInsets.fromLTRB(Space.xs, Space.lg, Space.xs, Space.sm),
+                  ],
                 ),
-                for (final level in PriceLevel.values) _levelEditor(context, level, unit),
+                OfferFields(
+                  editor: _offer,
+                  unit: unit,
+                  packages: _card?.packages ?? const [],
+                  onChanged: () => _change(() {}),
+                ),
                 const SizedBox(height: Space.sm),
                 Text(l.offerSaveNote, style: t.bodySmall?.copyWith(color: Neutral.c600)),
               ],
@@ -826,80 +697,6 @@ class _OfferFormScreenState extends ConsumerState<OfferFormScreen> {
       builder: (_) => const _CardPicker(),
     );
     if (picked != null) _change(() => _card = picked);
-  }
-
-  Widget _quantityField(TextEditingController c, String label, String unit, {bool required = false, String? helper}) {
-    final l = context.l;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Space.md),
-      child: TextFormField(
-        controller: c,
-        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        textInputAction: TextInputAction.next,
-        decoration: InputDecoration(labelText: label, suffixText: unit, helperText: helper),
-        validator: (v) {
-          final s = (v ?? '').trim();
-          if (s.isEmpty) return required ? l.required : null;
-          return normalizeQuantity(s) == null ? l.quantityRule : null;
-        },
-      ),
-    );
-  }
-
-  Widget _levelEditor(BuildContext context, PriceLevel level, String unit) {
-    final l = context.l;
-    final t = Theme.of(context).textTheme;
-    final c = _levels[level]!;
-    final retail = level == PriceLevel.retail;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Space.gap),
-      child: Panel(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (retail)
-              Text(levelLabel(l, level), style: t.titleSmall)
-            else
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(levelLabel(l, level), style: t.titleSmall),
-                subtitle: Text(l.wholesalePrivate, style: t.bodySmall?.copyWith(color: Neutral.c600)),
-                value: c.enabled,
-                onChanged: (v) => _change(() => c.enabled = v),
-              ),
-            if (c.enabled) ...[
-              const SizedBox(height: Space.sm),
-              TextFormField(
-                controller: c.price,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(labelText: l.pricePerUnit(unit.isEmpty ? '—' : unit), suffixText: '₸'),
-                validator: (v) {
-                  final s = (v ?? '').trim();
-                  if (s.isEmpty) return retail ? null : l.required;
-                  return parseTengeToTiyn(s) == null ? l.priceRule : null;
-                },
-              ),
-              const SizedBox(height: Space.md),
-              Text(l.saleMode, style: t.labelLarge),
-              const SizedBox(height: Space.xs),
-              SegmentedButton<String>(
-                showSelectedIcon: false,
-                segments: [
-                  ButtonSegment(value: 'piece', label: Text(l.byPiece)),
-                  ButtonSegment(value: 'pack', label: Text(l.byPack)),
-                ],
-                selected: {c.mode},
-                onSelectionChanged: (v) => _change(() => c.mode = v.first),
-              ),
-              const SizedBox(height: Space.md),
-              _quantityField(c.min, l.minQuantityLabel, unit, required: true),
-              _quantityField(c.step, l.stepQuantityLabel, unit, required: true),
-            ],
-          ],
-        ),
-      ),
-    );
   }
 }
 

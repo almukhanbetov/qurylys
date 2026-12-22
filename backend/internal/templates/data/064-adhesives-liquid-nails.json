@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "adhesives-liquid-nails",
+  "pdf_no": 64,
+  "status": "draft",
+  "name_kk": "Желімдер және сұйық шегелер",
+  "name_ru": "Клеи и жидкие гвозди",
+  "categories": ["adhesives-liquid-nails"],
+  "units": ["piece", "kg", "litre"],
+  "attributes": [
+    {"attribute": "adhesives_liquid_nails_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "adhesives_liquid_nails_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "prikleivaemye_materialy", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "приклеиваемые материалы"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rabochee_vremya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "рабочее время"},
+    {"attribute": "raskhod_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "usloviya_otverzhdeniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "условия отверждения"}
+  ]
+}

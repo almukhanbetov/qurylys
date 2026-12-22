@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "socket-boxes",
+  "pdf_no": 190,
+  "status": "draft",
+  "name_kk": "Розетка қораптары және монтаж қораптары",
+  "name_ru": "Подрозетники и монтажные коробки",
+  "categories": ["socket-boxes"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "socket_boxes_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmery_ili_diametr", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "socket_boxes_tip_montazha", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "socket_boxes_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_vvodov", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число вводов"},
+    {"attribute": "ip", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "IP", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "socket_boxes_tip_steny", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип стены", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

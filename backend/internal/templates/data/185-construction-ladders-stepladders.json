@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "construction-ladders-stepladders",
+  "pdf_no": 185,
+  "status": "draft",
+  "name_kk": "Құрылыс сатылары және жиналмалы сатылар",
+  "name_ru": "Строительные лестницы и стремянки",
+  "categories": ["construction-ladders-stepladders"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "construction_ladders_stepladders_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "construction_ladders_stepladders_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "chislo_stupeney", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "число ступеней"},
+    {"attribute": "rabochaya_vysota_m", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "рабочая высота, м"},
+    {"attribute": "gabarity", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "габариты", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "dopustimaya_nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "допустимая нагрузка по паспорту"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
+  ]
+}

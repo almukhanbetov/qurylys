@@ -619,6 +619,7 @@ func TestSALinksUnavailableWithoutSite(t *testing.T) {
 // TestAuthLinksMigrationRollback: the rollback of 00022 refuses while open
 // links exist; with the operator setting it drops them; up again works.
 func TestAuthLinksMigrationRollback(t *testing.T) {
+	clearDetails(t)
 	requireDB(t)
 	closeLinks(t)
 	ctx := context.Background()

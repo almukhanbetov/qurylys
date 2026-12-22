@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "hand-saws",
+  "pdf_no": 22,
+  "status": "draft",
+  "name_kk": "Қол аралары",
+  "name_ru": "Ручные пилы",
+  "categories": ["hand-saws"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "hand_saws_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_polotna_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина полотна, мм"},
+    {"attribute": "hand_saws_tip_zubev", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип зубьев", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shag_zubev_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "шаг зубьев", "proposal": "единица предложена"},
+    {"attribute": "hand_saws_material_polotna", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал полотна", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "smennoe_polotno", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "сменное полотно"}
+  ]
+}

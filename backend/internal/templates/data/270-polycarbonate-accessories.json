@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "polycarbonate-accessories",
+  "pdf_no": 270,
+  "status": "draft",
+  "name_kk": "Поликарбонат және жиынтықтаушылар",
+  "name_ru": "Поликарбонат и комплектующие",
+  "categories": ["polycarbonate-accessories"],
+  "units": ["sheet", "m2", "m", "piece"],
+  "attributes": [
+    {"attribute": "polycarbonate_accessories_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (лист/профиль)"},
+    {"attribute": "tolschina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "color", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "struktura", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "структура"},
+    {"attribute": "uf_zaschita", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "УФ-защита"},
+    {"attribute": "svetopropuskanie", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "светопропускание"},
+    {"attribute": "sovmestimost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"}
+  ]
+}

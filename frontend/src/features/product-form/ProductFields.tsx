@@ -1,16 +1,17 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
+import { categoryPath, categorySteps } from "@/lib/categories";
 import { groupRows, joinRows, visibleFields, type Problems, type Values } from "@/lib/characteristics";
 import { useI18n } from "@/lib/i18n/client";
 import { format, pick } from "@/lib/i18n";
 import { UNITS, type CategoryNode, type TemplateField, type Unit } from "@/types/api";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/StateMessage";
-import { controlClass, flattenCategories } from "@/features/catalog-requests/parts";
+import { controlClass } from "@/features/catalog-requests/parts";
 import type { ProductFormState } from "./useProductForm";
 
-/** Products live only in categories without subcategories; the others are headings. */
+/** Step by step: main category, subcategory, final category. Products live only in the final ones. */
 export function CategorySelect({ nodes, value, disabled, onChange }: {
   nodes: CategoryNode[];
   value: number | null;
@@ -18,18 +19,39 @@ export function CategorySelect({ nodes, value, disabled, onChange }: {
   onChange: (id: number | null) => void;
 }) {
   const { t, locale } = useI18n();
-  const items = flattenCategories(nodes, locale);
+  // Headings chosen so far, while there is no final category.
+  const [headings, setHeadings] = useState<number[]>([]);
+  const path = categoryPath(nodes, value);
+  const chosen = value ? path.map((n) => n.id) : headings;
+  const steps = categorySteps(nodes, chosen);
+  const lost = value !== null && nodes.length > 0 && path.length === 0;
   return (
-    <label className="block min-w-0 text-sm font-medium text-ink-900">
-      {t.catalogRequests.category}
-      <select name="category_id" value={value ?? ""} disabled={disabled} onChange={(e) => onChange(Number(e.target.value) || null)} className={controlClass}>
-        <option value="">{t.catalogRequests.choose}</option>
-        {value && !items.some((x) => x.id === value) ? <option value={value}>#{value}</option> : null}
-        {items.map((x) => (
-          <option key={x.id} value={x.id} disabled={!x.leaf}>{x.label}</option>
+    <div className="min-w-0 space-y-3 sm:col-span-2">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {steps.map((step, level) => (
+          <label key={`${level}:${step.items[0]?.id}`} className="block min-w-0 text-sm font-medium text-ink-900">
+            {level === 0 ? t.catalogRequests.category : t.productForm.subcategory}
+            <select
+              name={`category_${level}`}
+              value={step.value ?? ""}
+              disabled={disabled}
+              onChange={(e) => {
+                const id = Number(e.target.value) || null;
+                const next = [...chosen.slice(0, level), ...(id ? [id] : [])];
+                setHeadings(next);
+                onChange(id && step.items.find((n) => n.id === id)?.children.length === 0 ? id : null);
+              }}
+              className={controlClass}
+            >
+              <option value="">{lost && level === 0 ? `#${value}` : t.catalogRequests.choose}</option>
+              {step.items.map((n) => (
+                <option key={n.id} value={n.id}>{pick(locale, n.name_kk, n.name_ru)}</option>
+              ))}
+            </select>
+          </label>
         ))}
-      </select>
-    </label>
+      </div>
+    </div>
   );
 }
 

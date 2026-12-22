@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "heat-blowers",
+  "pdf_no": 200,
+  "status": "draft",
+  "name_kk": "Жылу зеңбіректері",
+  "name_ru": "Тепловые пушки",
+  "categories": ["heat-blowers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "heat_blowers_pitanie_ili_toplivo", "required": true, "filter": "secondary", "searchable": true, "variant": false, "source": "тип питания/топлива", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "teplovaya_moschnost_kvt", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "тепловая мощность, кВт"},
+    {"attribute": "proizvoditelnost_vozdukha_m3_ch", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "производительность воздуха, м³/ч"},
+    {"attribute": "napryazhenie_v", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "напряжение", "proposal": "единица предложена"},
+    {"attribute": "raskhod_topliva_kg_ch", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход топлива", "proposal": "единица предложена"},
+    {"attribute": "termostat", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "термостат"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
+  ]
+}

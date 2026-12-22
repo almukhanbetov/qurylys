@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "pvc-windows",
+  "pdf_no": 180,
+  "status": "draft",
+  "name_kk": "Пластик терезелер",
+  "name_ru": "Пластиковые окна",
+  "categories": ["pvc-windows"],
+  "units": ["piece", "m2"],
+  "attributes": [
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "габариты, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": false, "source": "габариты, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "pvc_windows_profil", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "профиль", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "konfiguratsiya_stvorok", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "конфигурация створок"},
+    {"attribute": "steklopaket", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "стеклопакет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "montazhnaya_glubina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтажная глубина", "proposal": "единица предложена"},
+    {"attribute": "furnitura", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "фурнитура"},
+    {"attribute": "teplotekhnicheskie_kharakteristiki", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "теплотехнические характеристики"}
+  ]
+}

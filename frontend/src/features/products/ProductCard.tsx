@@ -1,3 +1,4 @@
+import { imageApi } from "@/lib/api";
 import Link from "next/link";
 import type { ProductListItem } from "@/types/api";
 import { format, pick, type Dictionary, type Locale } from "@/lib/i18n";
@@ -16,7 +17,10 @@ export function ProductCard({ product, locale, t }: { product: ProductListItem; 
       className="group flex gap-4 rounded-2xl border border-ink-200 bg-white p-3 transition hover:border-brand-700 hover:shadow-md hover:shadow-brand-900/5 focus-visible:outline-2 focus-visible:outline-brand-700 sm:flex-col sm:gap-3 sm:p-4"
     >
       <div className="relative grid h-28 w-28 shrink-0 place-items-center rounded-xl bg-ink-50 text-brand-700 sm:aspect-[4/3] sm:h-auto sm:w-full">
-        <Icon name={categoryIcon(product.category.slug)} className="h-12 w-12 opacity-70 sm:h-14 sm:w-14" />
+        {product.image_id ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={imageApi.url(product.image_id, "thumb")} alt="" loading="lazy" className="absolute inset-0 h-full w-full rounded-xl bg-white object-contain" />
+        ) : <Icon name={categoryIcon(product.category.slug)} className="h-12 w-12 opacity-70 sm:h-14 sm:w-14" />}
         {product.is_demo ? (
           <span className="absolute left-2 top-2">
             <Badge tone="demo">{t.common.demo}</Badge>

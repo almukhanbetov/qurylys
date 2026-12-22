@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "wall-panels",
+  "pdf_no": 161,
+  "status": "draft",
+  "name_kk": "Қабырға панельдері",
+  "name_ru": "Стеновые панели",
+  "categories": ["wall-panels"],
+  "units": ["piece", "m2"],
+  "attributes": [
+    {"attribute": "wall_panels_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина, ширина и толщина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина, ширина и толщина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "thickness_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина, ширина и толщина, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "tsvet_ili_dekor", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "цвет/декор", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "wall_panels_tip_styka", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип стыка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "wall_panels_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "wall_panels_naznachenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "wall_panels_sposob_montazha", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ монтажа", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

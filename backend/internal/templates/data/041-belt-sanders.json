@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "belt-sanders",
+  "pdf_no": 41,
+  "status": "draft",
+  "name_kk": "Таспалы тегістеуіштер",
+  "name_ru": "Ленточные шлифмашины",
+  "categories": ["belt-sanders"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "shirina_lenty_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размер ленты, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "dlina_lenty_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размер ленты, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "power_source", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность/напряжение", "proposal": "поле PDF разделено; список значений предложен, в PDF его нет"},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "skorost_lenty_m_min", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "скорость ленты, м/мин"},
+    {"attribute": "belt_sanders_regulirovka_skorosti", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "pyleotvod", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "пылеотвод"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса, кг"}
+  ]
+}

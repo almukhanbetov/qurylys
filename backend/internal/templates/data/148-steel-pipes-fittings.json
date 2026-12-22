@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "steel-pipes-fittings",
+  "pdf_no": 148,
+  "status": "draft",
+  "name_kk": "Болат құбырлар және фитингтер",
+  "name_ru": "Стальные трубы и фитинги",
+  "categories": ["steel-pipes-fittings"],
+  "units": ["m", "piece"],
+  "attributes": [
+    {"attribute": "steel_pipes_fittings_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_ili_dn", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "диаметр или DN", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "tolschina_stenki_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина стенки, мм"},
+    {"attribute": "steel_pipes_fittings_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_m", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина", "proposal": "единица предложена"},
+    {"attribute": "steel_pipes_fittings_rezba_svarka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "резьба/сварка"},
+    {"attribute": "davlenie_bar", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "давление", "proposal": "единица предложена"},
+    {"attribute": "steel_pipes_fittings_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

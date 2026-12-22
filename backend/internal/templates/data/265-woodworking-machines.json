@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "woodworking-machines",
+  "pdf_no": 265,
+  "status": "draft",
+  "name_kk": "Ағаш өңдеу станоктары",
+  "name_ru": "Станки для дерева",
+  "categories": ["woodworking-machines"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "woodworking_machines_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "woodworking_machines_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rabochie_razmery_zagotovki", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "рабочие размеры заготовки"},
+    {"attribute": "moschnost_kvt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность", "proposal": "единица предложена"},
+    {"attribute": "woodworking_machines_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "no_load_speed_rpm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "обороты", "proposal": "единица предложена"},
+    {"attribute": "rabochiy_stol", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "рабочий стол"},
+    {"attribute": "pyleotvod", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "пылеотвод"}
+  ]
+}

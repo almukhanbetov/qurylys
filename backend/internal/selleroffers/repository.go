@@ -51,7 +51,7 @@ func packages(s string) []string {
 	return strings.Split(s, ",")
 }
 
-const offerColumns = `o.id, p.id, p.catalog_no, p.name_kk, p.name_ru, p.unit, COALESCE(p.gtin, ''), ` + packagesSQL + `, COALESCE(o.pack_kind, ''),
+const offerColumns = `o.id, p.id, p.catalog_no, p.name_kk, p.name_ru, p.unit, COALESCE(p.gtin, ''), ` + packagesSQL + `, COALESCE(o.pack_kind, ''), COALESCE(o.pack_gtin, ''),
 	o.owner_state, COALESCE(o.seller_sku, ''), COALESCE(o.vat_status, ''), COALESCE(trim_scale(o.pack_size)::text, ''),
 	trim_scale(o.stock_quantity)::text, COALESCE(o.city, ''),
 	o.price_tiyn, o.retail_sale_mode, trim_scale(o.min_order_quantity)::text, trim_scale(o.retail_step)::text,
@@ -74,7 +74,7 @@ func (r *Repository) load(ctx context.Context, q database.Querier, companyID int
 	for rows.Next() {
 		var o Offer
 		var reasons, packs string
-		if err := rows.Scan(&o.ID, &o.Card.ID, &o.Card.CatalogNo, &o.Card.NameKK, &o.Card.NameRU, &o.Card.Unit, &o.Card.GTIN, &packs, &o.PackKind,
+		if err := rows.Scan(&o.ID, &o.Card.ID, &o.Card.CatalogNo, &o.Card.NameKK, &o.Card.NameRU, &o.Card.Unit, &o.Card.GTIN, &packs, &o.PackKind, &o.PackGTIN,
 			&o.OwnerState, &o.SellerSKU, &o.VAT, &o.PackSize, &o.Stock, &o.City,
 			&o.Retail.PriceTiyn, &o.Retail.SaleMode, &o.Retail.Min, &o.Retail.Step, &o.Version, &o.UpdatedAt, &reasons, &o.Public); err != nil {
 			return nil, err
@@ -195,7 +195,7 @@ func (r *Repository) cards(ctx context.Context, p auth.Principal, companyID int6
 			EXISTS (SELECT 1 FROM offers o WHERE o.product_id = p.id AND o.supplier_company_id = $1)
 		FROM products p JOIN categories cat ON cat.id = p.category_id
 		WHERE `+usableCard+` AND ($2 = '' OR p.name_kk ILIKE $3 OR p.name_ru ILIKE $3 OR p.brand ILIKE $3
-			OR p.catalog_no ILIKE $3 OR p.gtin = lpad($2, 14, '0'))
+			OR p.catalog_no ILIKE $3 OR p.mpn ILIKE $3 OR p.gtin = lpad($2, 14, '0'))
 		ORDER BY p.name_ru, p.id LIMIT 30`, companyID, query, "%"+escapeLike(query)+"%")
 	if err != nil {
 		return nil, err
@@ -251,38 +251,43 @@ func (r *Repository) create(ctx context.Context, p auth.Principal, companyID, pr
 		if err := lockOwner(ctx, tx, p, companyID, true); err != nil {
 			return err
 		}
-		// The share lock keeps the card and its unit until the offer exists.
-		var card Card
-		var packs string
-		err := tx.QueryRowContext(ctx, `
-			SELECT p.unit, `+packagesSQL+` FROM products p JOIN categories cat ON cat.id = p.category_id
-			WHERE p.id = $1 AND `+usableCard+` FOR SHARE OF p`, productID).Scan(&card.Unit, &packs)
-		if errors.Is(err, sql.ErrNoRows) {
-			return errCard
-		}
-		if err != nil {
-			return err
-		}
-		card.Packages = packages(packs)
-		v, err := in.validate(card, "")
-		if err != nil {
-			return err
-		}
-		if err := tx.QueryRowContext(ctx, `
-			INSERT INTO offers (product_id, supplier_company_id, is_active, owner_state, seller_sku, vat_status, pack_size, stock_quantity, city,
-				price_tiyn, retail_sale_mode, min_order_quantity, retail_step, pack_kind)
-			VALUES ($1, $2, FALSE, 'draft', NULLIF($3, ''), NULLIF($4, ''), NULLIF($5, '')::numeric, $6::numeric, NULLIF($7, ''), $8, $9, $10::numeric, $11::numeric, NULLIF($12, ''))
-			RETURNING id`,
-			productID, companyID, v.SellerSKU, v.VAT, v.PackSize, v.Stock, v.City,
-			v.Retail.PriceTiyn, v.Retail.SaleMode, v.Retail.Min, v.Retail.Step, *v.PackKind).Scan(&id); err != nil {
-			return mapUnique(err)
-		}
-		if err := writeTiers(ctx, tx, id, v); err != nil {
-			return err
-		}
-		return writeEvent(ctx, tx, p, companyID, productID, id, 1, "created", map[string]any{"new": v})
+		id, err = insertDraft(ctx, tx, p.UserID, companyID, productID, in)
+		return err
 	})
 	return id, err
+}
+
+func insertDraft(ctx context.Context, tx *sql.Tx, actorID, companyID, productID int64, in Input) (id int64, err error) {
+	// The share lock keeps the card and its unit until the offer exists.
+	var card Card
+	var packs string
+	err = tx.QueryRowContext(ctx, `
+		SELECT p.unit, `+packagesSQL+` FROM products p JOIN categories cat ON cat.id = p.category_id
+		WHERE p.id = $1 AND `+usableCard+` FOR SHARE OF p`, productID).Scan(&card.Unit, &packs)
+	if errors.Is(err, sql.ErrNoRows) {
+		return 0, errCard
+	}
+	if err != nil {
+		return 0, err
+	}
+	card.Packages = packages(packs)
+	v, err := in.validate(card, "", "")
+	if err != nil {
+		return 0, err
+	}
+	if err := tx.QueryRowContext(ctx, `
+		INSERT INTO offers (product_id, supplier_company_id, is_active, owner_state, seller_sku, vat_status, pack_size, stock_quantity, city,
+			price_tiyn, retail_sale_mode, min_order_quantity, retail_step, pack_kind, pack_gtin)
+		VALUES ($1, $2, FALSE, 'draft', NULLIF($3, ''), NULLIF($4, ''), NULLIF($5, '')::numeric, $6::numeric, NULLIF($7, ''), $8, $9, $10::numeric, $11::numeric, NULLIF($12, ''), NULLIF($13, ''))
+		RETURNING id`,
+		productID, companyID, v.SellerSKU, v.VAT, v.PackSize, v.Stock, v.City,
+		v.Retail.PriceTiyn, v.Retail.SaleMode, v.Retail.Min, v.Retail.Step, *v.PackKind, *v.PackGTIN).Scan(&id); err != nil {
+		return 0, mapUnique(err)
+	}
+	if err := writeTiers(ctx, tx, id, v); err != nil {
+		return 0, err
+	}
+	return id, writeEvent(ctx, tx, actorID, companyID, productID, id, 1, "created", map[string]any{"new": v})
 }
 
 func writeTiers(ctx context.Context, tx *sql.Tx, offerID int64, v Input) error {
@@ -300,22 +305,22 @@ func writeTiers(ctx context.Context, tx *sql.Tx, offerID int64, v Input) error {
 }
 
 // writeEvent keeps values in the offer history; audit_events gets no prices.
-func writeEvent(ctx context.Context, tx *sql.Tx, p auth.Principal, companyID, productID, offerID int64, version int, action string, details map[string]any) error {
+func writeEvent(ctx context.Context, tx *sql.Tx, actorID, companyID, productID, offerID int64, version int, action string, details map[string]any) error {
 	d, err := json.Marshal(details)
 	if err != nil {
 		return err
 	}
 	if _, err := tx.ExecContext(ctx, `
 		INSERT INTO offer_events (offer_id, company_id, product_id, actor_user_id, action, version, details)
-		VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb)`, offerID, companyID, productID, p.UserID, action, version, string(d)); err != nil {
+		VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb)`, offerID, companyID, productID, actorID, action, version, string(d)); err != nil {
 		return fmt.Errorf("offer event: %w", err)
 	}
-	return audit.Write(ctx, tx, audit.Event{ActorID: p.UserID, CompanyID: companyID, Action: "offer." + action,
+	return audit.Write(ctx, tx, audit.Event{ActorID: actorID, CompanyID: companyID, Action: "offer." + action,
 		Details: map[string]any{"offer_id": offerID, "version": version}})
 }
 
 func (o *Offer) input() Input {
-	in := Input{SellerSKU: o.SellerSKU, VAT: o.VAT, PackSize: o.PackSize, PackKind: &o.PackKind, Stock: o.Stock, City: o.City, Retail: o.Retail.Level}
+	in := Input{SellerSKU: o.SellerSKU, VAT: o.VAT, PackSize: o.PackSize, PackKind: &o.PackKind, PackGTIN: &o.PackGTIN, Stock: o.Stock, City: o.City, Retail: o.Retail.Level}
 	if o.Wholesale != nil {
 		in.Wholesale = &o.Wholesale.Level
 	}
@@ -347,7 +352,7 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, companyID, id
 		if err != nil {
 			return err
 		}
-		v, err := in.validate(o.Card, o.PackKind)
+		v, err := in.validate(o.Card, o.PackKind, o.PackGTIN)
 		if err != nil {
 			return err
 		}
@@ -362,15 +367,15 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, companyID, id
 		if _, err := tx.ExecContext(ctx, `
 			UPDATE offers SET seller_sku = NULLIF($2, ''), vat_status = NULLIF($3, ''), pack_size = NULLIF($4, '')::numeric,
 				stock_quantity = $5::numeric, city = NULLIF($6, ''), price_tiyn = $7, retail_sale_mode = $8,
-				min_order_quantity = $9::numeric, retail_step = $10::numeric, pack_kind = NULLIF($11, ''), version = version + 1
+				min_order_quantity = $9::numeric, retail_step = $10::numeric, pack_kind = NULLIF($11, ''), pack_gtin = NULLIF($12, ''), version = version + 1
 			WHERE id = $1`,
-			id, v.SellerSKU, v.VAT, v.PackSize, v.Stock, v.City, v.Retail.PriceTiyn, v.Retail.SaleMode, v.Retail.Min, v.Retail.Step, *v.PackKind); err != nil {
+			id, v.SellerSKU, v.VAT, v.PackSize, v.Stock, v.City, v.Retail.PriceTiyn, v.Retail.SaleMode, v.Retail.Min, v.Retail.Step, *v.PackKind, *v.PackGTIN); err != nil {
 			return mapUnique(err)
 		}
 		if err := writeTiers(ctx, tx, id, v); err != nil {
 			return err
 		}
-		return writeEvent(ctx, tx, p, companyID, o.Card.ID, id, version+1, "updated", map[string]any{"old": o.input(), "new": v})
+		return writeEvent(ctx, tx, p.UserID, companyID, o.Card.ID, id, version+1, "updated", map[string]any{"old": o.input(), "new": v})
 	})
 }
 
@@ -392,6 +397,6 @@ func (r *Repository) setState(ctx context.Context, p auth.Principal, companyID, 
 		if _, err := tx.ExecContext(ctx, `UPDATE offers SET owner_state = $2, version = version + 1 WHERE id = $1`, id, state); err != nil {
 			return err
 		}
-		return writeEvent(ctx, tx, p, companyID, o.Card.ID, id, version+1, state, map[string]any{"from": o.OwnerState})
+		return writeEvent(ctx, tx, p.UserID, companyID, o.Card.ID, id, version+1, state, map[string]any{"from": o.OwnerState})
 	})
 }

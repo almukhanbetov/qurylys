@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "access-control-systems",
+  "pdf_no": 282,
+  "status": "draft",
+  "name_kk": "Қолжетімділікті бақылау және басқару жүйелері",
+  "name_ru": "Системы контроля и управления доступом",
+  "categories": ["access-control-systems"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "access_control_systems_tip_ustroystva", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип устройства", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "access_control_systems_sposob_identifikatsii", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "способ идентификации", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "access_control_systems_pitanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "sovmestimost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"},
+    {"attribute": "chislo_tochek_dostupa", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число точек доступа"},
+    {"attribute": "interfeysy", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "интерфейсы"},
+    {"attribute": "access_control_systems_sposob_montazha", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ монтажа", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

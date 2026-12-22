@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "ventilation-units",
+  "pdf_no": 227,
+  "status": "draft",
+  "name_kk": "Желдету қондырғылары",
+  "name_ru": "Вентиляционные установки",
+  "categories": ["ventilation-units"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "ventilation_units_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (приточная/вытяжная/комбинированная)"},
+    {"attribute": "proizvoditelnost_m3_ch", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "производительность, м³/ч"},
+    {"attribute": "davlenie_pa", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "давление, Па"},
+    {"attribute": "ventilation_units_pitanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moschnost_kvt", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность", "proposal": "единица предложена"},
+    {"attribute": "filtry", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "фильтры"},
+    {"attribute": "rekuperatsiya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "рекуперация"},
+    {"attribute": "gabarity", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "габариты", "proposal": "фильтр по PDF снят: свободный текст"}
+  ]
+}

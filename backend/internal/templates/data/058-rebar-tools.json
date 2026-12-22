@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "rebar-tools",
+  "pdf_no": 58,
+  "status": "draft",
+  "name_kk": "Арматура кесу және байлау құралдары",
+  "name_ru": "Инструменты для резки и вязки арматуры",
+  "categories": ["rebar-tools"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "rebar_tools_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение (резка/вязка)"},
+    {"attribute": "rebar_tools_tip_privoda", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип привода", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "diametr_armatury_ot_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон диаметра арматуры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "diametr_armatury_do_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "диапазон диаметра арматуры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "moschnost_i_napryazhenie", "required": false, "filter": "none", "searchable": false, "variant": true, "source": "мощность/напряжение", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "sovmestimaya_provoloka", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "совместимая проволока"},
+    {"attribute": "komplekt", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект"}
+  ]
+}

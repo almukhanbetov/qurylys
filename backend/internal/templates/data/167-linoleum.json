@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "linoleum",
+  "pdf_no": 167,
+  "status": "draft",
+  "name_kk": "Линолеум",
+  "name_ru": "Линолеум",
+  "categories": ["linoleum"],
+  "units": ["m2", "roll"],
+  "attributes": [
+    {"attribute": "linoleum_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_rulona_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина рулона, м"},
+    {"attribute": "obschaya_tolschina_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "общая толщина, мм"},
+    {"attribute": "klass_primeneniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "класс применения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_zaschitnogo_sloya_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина защитного слоя", "proposal": "единица предложена"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "linoleum_osnova", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_rulona_m", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина рулона", "proposal": "единица предложена"}
+  ]
+}

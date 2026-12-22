@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "sound-insulation",
+  "pdf_no": 83,
+  "status": "draft",
+  "name_kk": "Дыбыс оқшаулағыштар",
+  "name_ru": "Звукоизоляция",
+  "categories": ["sound-insulation"],
+  "units": ["m2", "m3", "pack"],
+  "attributes": [
+    {"attribute": "sound_insulation_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "tolschina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
+    {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "sound_insulation_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "pokazateli_zvukoizolyatsii_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "показатели звукоизоляции по паспорту"},
+    {"attribute": "plotnost_kg_m3", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "плотность", "proposal": "единица предложена"},
+    {"attribute": "sound_insulation_montazh", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтаж", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

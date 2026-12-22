@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "wall-chasers",
+  "pdf_no": 53,
+  "status": "draft",
+  "name_kk": "Ойық кескіштер",
+  "name_ru": "Штроборезы",
+  "categories": ["wall-chasers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "power_w", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность", "proposal": "единица предложена"},
+    {"attribute": "diametr_diska_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр диска, мм"},
+    {"attribute": "glubina_shtroby_mm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "глубина штробы, мм"},
+    {"attribute": "shirina_shtroby_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина штробы, мм"},
+    {"attribute": "chislo_diskov", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число дисков"},
+    {"attribute": "no_load_speed_rpm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "обороты", "proposal": "единица предложена"},
+    {"attribute": "podklyuchenie_pylesosa", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "подключение пылесоса"}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "enamels",
+  "pdf_no": 233,
+  "status": "draft",
+  "name_kk": "Эмальдар",
+  "name_ru": "Эмали",
+  "categories": ["enamels"],
+  "units": ["litre", "kg", "piece"],
+  "attributes": [
+    {"attribute": "enamels_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "enamels_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём/масса", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "color", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "enamels_stepen_bleska", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "блеск", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raskhod_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "vremya_vysykhaniya_ch", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "время высыхания", "proposal": "единица предложена"},
+    {"attribute": "rastvoritel", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "растворитель"}
+  ],
+  "questions": ["Единица PDF «банка» записана как «шт.». Подходит?"]
+}

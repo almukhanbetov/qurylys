@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "hoists-winch",
+  "pdf_no": 261,
+  "status": "draft",
+  "name_kk": "Көтергіштер және шығырлар",
+  "name_ru": "Подъёмники и лебёдки",
+  "categories": ["hoists-winch"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "hoists_winch_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gruzopodemnost_kg", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "грузоподъёмность, кг"},
+    {"attribute": "vysota_podema_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "высота подъёма, м"},
+    {"attribute": "hoists_winch_privod", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "привод", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "skorost_m_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "скорость", "proposal": "единица предложена"},
+    {"attribute": "hoists_winch_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gabarity", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "габариты", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "dokumenty_i_ogranicheniya_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "документы и ограничения по паспорту"}
+  ]
+}

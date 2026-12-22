@@ -28,6 +28,8 @@ import 'package:qurylys_mobile/features/catalog/data/catalog_models.dart';
 import 'package:qurylys_mobile/features/catalog/data/catalog_repository.dart';
 import 'package:qurylys_mobile/features/catalog_requests/data/catalog_request_models.dart';
 import 'package:qurylys_mobile/features/catalog_requests/data/catalog_request_repository.dart';
+import 'package:qurylys_mobile/features/product_form/data/product_details.dart';
+import 'package:qurylys_mobile/features/product_form/data/product_form_repository.dart';
 import 'package:qurylys_mobile/features/seller_offers/data/seller_offer_models.dart';
 import 'package:qurylys_mobile/features/seller_offers/data/seller_offer_repository.dart';
 
@@ -49,7 +51,14 @@ class Device {
   late final catalog = CatalogRepository(api);
   late final offers = SellerOfferRepository(api);
   late final requests = CatalogRequestRepository(api);
+  late final form = ProductFormRepository(api);
 }
+
+/// A plain 64×48 PNG: no real product is shown.
+final photo = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAEAAAAAwCAIAAAAuKetIAAAARElEQVR42u3PQQkAAAgEsItjEuPY/2kFv8JgBZaafi0CAgICAgIC'
+  'AgICAgICAgICAgICAgICAgICAgICAgICAgICAlcLK59Qlw1vGPEAAAAASUVORK5CYII=',
+);
 
 final runId = DateTime.now().millisecondsSinceEpoch;
 var seq = 0;
@@ -157,11 +166,13 @@ void main() {
     cardId = await admin.api.post(
       '/admin/products',
       body: {
+        'image_ids': [await admin.form.uploadPhoto(photo)],
+        'details': const ProductDetails(manufacturer: 'Mobile Brand').toJson(),
         'category_id': categoryId,
         'name_kk': 'Мобиль цемент М500 $runId',
         'name_ru': 'Мобильный цемент М500 $runId',
-        'description_kk': '',
-        'description_ru': '',
+        'description_kk': 'Тест',
+        'description_ru': 'Тест',
         'brand_id': brandId,
         'unit': 'bag',
         'gtin': {'gtin': gtin(runId % 10000000000000), 'source_kind': 'manufacturer', 'source': 'Тест'},
@@ -364,8 +375,27 @@ void main() {
         brand: 'Mobile Brand $runId',
         brandId: brandId,
         unit: 'bag',
-        descriptionKk: '',
-        descriptionRu: '',
+        descriptionKk: 'Сипаттама',
+        descriptionRu: 'Описание',
+        noGtinReason: '',
+        characteristics: const {},
+        details: const ProductDetails(
+          manufacturer: 'Mobile Brand',
+          countryCode: 'KZ',
+          mpn: 'MB-1',
+          netWeightG: 25000,
+          lengthMm: 600,
+        ),
+        imageIds: [await owner.form.uploadPhoto(photo)],
+        offer: const SellerOfferInput(
+          sellerSku: 'SKU-DRAFT',
+          vatStatus: 'with_vat',
+          packSize: '40',
+          packGtin: '4870000000012',
+          stockQuantity: '80',
+          city: 'Алматы',
+          retail: OfferLevel(priceTiyn: 199900, saleMode: 'piece', minQuantity: '1', stepQuantity: '1'),
+        ),
         gtin: gtin(runId % 1000000000000 + 7),
         gtinSourceKind: 'packaging',
         gtinSource: 'Фото упаковки',
@@ -408,6 +438,14 @@ void main() {
       var r = await owner.requests.get(companyId, id);
       expect(r.status, 'draft');
       expect(r.brandId, brandId);
+      expect((r.details.countryCode, r.details.netWeightG, r.details.lengthMm), ('KZ', 25000, 600));
+      expect(r.imageIds, fields.imageIds);
+      expect(
+        (r.offer!.sellerSku, r.offer!.packGtin, r.offer!.retail.priceTiyn),
+        ('SKU-DRAFT', '04870000000012', 199900),
+      );
+      expect((await owner.form.countries()).where((c) => c.code == 'KZ').single.nameRu, 'Казахстан');
+      expect(await owner.form.template(categoryId), isNull);
       await owner.requests.update(
         companyId,
         id,
@@ -418,8 +456,13 @@ void main() {
           brand: fields.brand,
           brandId: fields.brandId,
           unit: fields.unit,
-          descriptionKk: '',
-          descriptionRu: '',
+          descriptionKk: fields.descriptionKk,
+          descriptionRu: fields.descriptionRu,
+          noGtinReason: '',
+          characteristics: const {},
+          details: r.details,
+          imageIds: r.imageIds,
+          offer: r.offer,
           gtin: fields.gtin,
           gtinSourceKind: fields.gtinSourceKind,
           gtinSource: fields.gtinSource,

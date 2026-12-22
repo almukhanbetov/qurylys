@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "road-marking-materials",
+  "pdf_no": 291,
+  "status": "draft",
+  "name_kk": "Жол таңбалау материалдары",
+  "name_ru": "Материалы для дорожной разметки",
+  "categories": ["road-marking-materials"],
+  "units": ["kg", "litre"],
+  "attributes": [
+    {"attribute": "road_marking_materials_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (краска/пластик/лента)"},
+    {"attribute": "color", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "масса/объём", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "road_marking_materials_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "raskhod_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},
+    {"attribute": "vremya_vysykhaniya_min", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "время высыхания", "proposal": "единица предложена"},
+    {"attribute": "svetovozvraschenie", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "световозвращение"},
+    {"attribute": "usloviya_naneseniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "условия нанесения"}
+  ]
+}

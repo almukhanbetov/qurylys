@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "fireplaces-stoves",
+  "pdf_no": 202,
+  "status": "draft",
+  "name_kk": "Каминдер және пештер",
+  "name_ru": "Камины и печи",
+  "categories": ["fireplaces-stoves"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "fireplaces_stoves_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "fireplaces_stoves_vid_topliva", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид топлива", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moschnost_kvt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, кВт"},
+    {"attribute": "fireplaces_stoves_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gabarity", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "габариты", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "diametr_dymokhoda_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "диаметр дымохода", "proposal": "единица предложена"},
+    {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"},
+    {"attribute": "oblitsovka", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "облицовка"}
+  ]
+}

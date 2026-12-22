@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "nuts-washer",
+  "pdf_no": 248,
+  "status": "draft",
+  "name_kk": "Сомындар және шайбалар",
+  "name_ru": "Гайки и шайбы",
+  "categories": ["nuts-washer"],
+  "units": ["piece", "kg", "pack"],
+  "attributes": [
+    {"attribute": "nuts_washer_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_rezby_ili_vnutrenniy_diametr", "required": true, "filter": "none", "searchable": true, "variant": true, "source": "размер резьбы/внутренний диаметр", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "nuts_washer_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_ili_tolschina", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер/толщина", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "nuts_washer_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "klass_prochnosti", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "класс прочности", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "standart", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "стандарт", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "nuts_washer_forma", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

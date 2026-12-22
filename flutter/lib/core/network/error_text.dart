@@ -60,6 +60,52 @@ String errorText(AppLocalizations l, Object error) {
       return l.errNotSupplier;
     case 'brand_not_allowed':
       return l.errBrandNotAllowed;
+    case 'image_type':
+      return l.errImageType;
+    case 'image_too_large':
+      return l.errImageTooLarge;
+    case 'invalid_images':
+      return l.errImages;
+    case 'invalid_pack_gtin':
+      return l.errPackGtin;
+    case 'invalid_pack_kind':
+      return l.errPackKind;
+    case 'invalid_pack_size':
+      return l.errPackSize;
+    case 'invalid_no_gtin_reason':
+      return l.errNoGtinReason;
+    case 'gtin_required':
+      return l.errGtinRequired;
+    case 'category_not_leaf':
+      return l.errCategoryNotLeaf;
+    case 'unit_not_allowed':
+      return l.errUnitNotAllowed;
+    case 'invalid_characteristics':
+      return l.errCharacteristics;
+    case 'invalid_manufacturer':
+      return l.errManufacturer;
+    case 'invalid_description_kk':
+      return l.errDescriptionKk;
+    case 'invalid_description_ru':
+      return l.errDescriptionRu;
+    case 'invalid_net_weight_g':
+      return l.errNetWeight;
+    case 'invalid_gross_weight_g':
+      return l.errGrossWeight;
+    case 'invalid_category':
+      return l.errCategory;
+    case 'invalid_unit':
+      return l.errUnit;
+    case 'invalid_gtin':
+      return l.errGtinInvalid;
+    case 'invalid_gtin_source':
+      return l.errGtinSourceMissing;
+    case 'invalid_vat_status':
+      return l.errVatStatus;
+    case 'invalid_stock_quantity':
+      return l.errStock;
+    case 'invalid_retail_quantity':
+      return l.errOfferQuantity;
     case 'already_member':
       return l.errAlreadyMember;
     case 'last_owner':

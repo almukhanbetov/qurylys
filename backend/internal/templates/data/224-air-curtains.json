@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "code": "air-curtains",
+  "pdf_no": 224,
+  "status": "draft",
+  "name_kk": "Ауа перделері",
+  "name_ru": "Воздушные завесы",
+  "categories": ["air-curtains"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "air_curtains_tip_nagreva", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип нагрева", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "dlina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, мм"},
+    {"attribute": "teplovaya_moschnost_kvt", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "тепловая мощность, кВт"},
+    {"attribute": "potok_vozdukha", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "поток воздуха"},
+    {"attribute": "air_curtains_pitanie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "rekomenduemaya_vysota_montazha", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "рекомендуемая высота монтажа"},
+    {"attribute": "air_curtains_upravlenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "управление", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}

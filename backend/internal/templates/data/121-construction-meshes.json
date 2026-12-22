@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "construction-meshes",
+  "pdf_no": 121,
+  "status": "draft",
+  "name_kk": "Құрылыс торлары",
+  "name_ru": "Строительные сетки",
+  "categories": ["construction-meshes"],
+  "units": ["m2", "roll", "sheet"],
+  "attributes": [
+    {"attribute": "construction_meshes_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "razmer_yacheyki", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "размер ячейки, мм", "proposal": "фильтр по PDF снят: свободный текст"},
+    {"attribute": "diametr_provoloki_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр проволоки, мм"},
+    {"attribute": "dlina_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры полотна", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "shirina_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры полотна", "proposal": "поле PDF разделено; единица предложена"},
+    {"attribute": "construction_meshes_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "construction_meshes_tip_soedineniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип соединения", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "massa_kg_m2", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
+  ],
+  "questions": ["Единица PDF «карта» записана как «лист». Подходит?"]
+}

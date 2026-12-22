@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "electric-boilers",
+  "pdf_no": 209,
+  "status": "draft",
+  "name_kk": "Электр қазандықтары",
+  "name_ru": "Электрические котлы",
+  "categories": ["electric-boilers"],
+  "units": ["piece"],
+  "attributes": [
+    {"attribute": "moschnost_kvt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, кВт"},
+    {"attribute": "napryazhenie_v", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "напряжение, В"},
+    {"attribute": "chislo_faz", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "число фаз"},
+    {"attribute": "electric_boilers_sposob_montazha", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "способ монтажа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "stupeni_moschnosti", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "ступени мощности"},
+    {"attribute": "chislo_konturov", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число контуров"},
+    {"attribute": "electric_boilers_upravlenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "управление", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "gabarity", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "габариты", "proposal": "фильтр по PDF снят: свободный текст"}
+  ]
+}

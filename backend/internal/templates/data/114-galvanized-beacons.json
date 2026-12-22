@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "code": "galvanized-beacons",
+  "pdf_no": 114,
+  "status": "draft",
+  "name_kk": "Мырышталған маяктар",
+  "name_ru": "Оцинкованные маяки",
+  "categories": ["galvanized-beacons"],
+  "units": ["piece", "m"],
+  "attributes": [
+    {"attribute": "vysota_profilya_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "высота профиля, мм"},
+    {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
+    {"attribute": "tolschina_metalla_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина металла, мм"},
+    {"attribute": "galvanized_beacons_tip_pokrytiya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип покрытия", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "galvanized_beacons_naznachenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "shirina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "ширина", "proposal": "единица предложена"}
+  ]
+}

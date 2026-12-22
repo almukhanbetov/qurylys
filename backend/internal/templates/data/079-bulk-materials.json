@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "code": "bulk-materials",
+  "pdf_no": 79,
+  "status": "draft",
+  "name_kk": "Сусымалы материалдар",
+  "name_ru": "Сыпучие материалы",
+  "categories": ["bulk-materials"],
+  "units": ["kg", "tonne", "m3"],
+  "gtin_optional": true,
+  "attributes": [
+    {"attribute": "bulk_materials_vid_materiala", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид материала", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "fraction_min_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "фракция, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "fraction_max_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "фракция, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "bulk_materials_forma_postavki", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "форма поставки", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "nasypnaya_plotnost_kg_m3", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "насыпная плотность", "proposal": "единица предложена"},
+    {"attribute": "vlazhnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "влажность"},
+    {"attribute": "proiskhozhdenie", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "происхождение"}
+  ]
+}

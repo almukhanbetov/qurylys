@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "code": "interior-doors",
+  "pdf_no": 176,
+  "status": "draft",
+  "name_kk": "Бөлме аралық есіктер",
+  "name_ru": "Межкомнатные двери",
+  "categories": ["interior-doors"],
+  "units": ["piece", "set"],
+  "attributes": [
+    {"attribute": "shirina_polotna_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры полотна, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "vysota_polotna_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры полотна, мм", "proposal": "поле PDF разделено"},
+    {"attribute": "interior_doors_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "interior_doors_pokrytie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "interior_doors_tip_otkryvaniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип открывания", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "interior_doors_osteklenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "остекление", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "korobka", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "коробка"},
+    {"attribute": "interior_doors_storona_otkryvaniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "сторона открывания", "proposal": "список значений предложен, в PDF его нет"}
+  ]
+}
