@@ -27,14 +27,14 @@ func TestSMTPConfig(t *testing.T) {
 	t.Setenv("DATABASE_URL", "postgres://x")
 	t.Setenv("APP_ENV", "production")
 	t.Setenv("CONTACT_DELIVERY", "smtp")
-	t.Setenv("SMTP_HOST", "smtp.gmail.com")
-	t.Setenv("SMTP_USERNAME", "box@gmail.com")
+	t.Setenv("SMTP_HOST", "mail.example.kz")
+	t.Setenv("SMTP_USERNAME", "box@example.kz")
 	if _, err := Load(); err == nil {
 		t.Fatal("a missing password must stop the start")
 	}
 	t.Setenv("SMTP_PASSWORD", secret)
 	cfg, err := Load()
-	if err != nil || cfg.SMTP.Port != "587" || cfg.SMTP.TLS != "starttls" || cfg.SMTP.From != "box@gmail.com" || cfg.EmailDailyLimit != 400 {
+	if err != nil || cfg.SMTP.Port != "587" || cfg.SMTP.TLS != "starttls" || cfg.SMTP.From != "box@example.kz" || cfg.EmailDailyLimit != 400 {
 		t.Fatalf("defaults: %v", err)
 	}
 	for k, v := range map[string]string{"SMTP_TLS": "none", "SMTP_PORT": "x", "SMTP_FROM": "Name <a@b.kz>", "SMTP_HOST": "a:25"} {
