@@ -48,6 +48,7 @@
 | `make test-flow` | функциональный сценарий SA (`frontend/e2e-flow`); меняет данные стенда, после него `make stand-up FRESH=1` |
 | `make acceptance-up` / `make acceptance-templates` | стенд ручной приёмки (`scripts/acceptance.sh`): стенд с нуля, аккаунты поставщика и покупателя, справочники, все шаблоны и новые категории; `acceptance.sh set-password` — общий пароль тестовых аккаунтов (ввод скрыт); стенд помечается грязным |
 | `make stand-apk [PORT=8193]` | Android-приложение «QURYLYS Стенд» для стенда в `flutter/release/stand/<дата-время>-<коммит>/` (вне git) с `.sha256` и `BUILD-INFO.txt`; установка — `flutter/README.md` |
+| `scripts/smtp-check.sh [--send EMAIL]` | почта production, только чтение: DNS (SPF, DKIM, DMARC, MX, PTR), сертификат и STARTTLS, порт 587 из контейнера API, настройки `api.env` без пароля; `--send` — одно тестовое письмо. Переключение и откат — `scripts/smtp-switch.sh` владельцем, [email.md](email.md) |
 | `make test-migrations` | копия базы стенда на PostgreSQL 16 и 17: откат до версии `origin/main`, снова вверх, сравнение данных |
 | `make shots PAGES='/,/catalog' [AS=sa]` | снимки страниц: ru/kk × компьютер/телефон, в `.work/shots/<время>` |
 | `make report` | отчёт в `.work/reports/` из записанных результатов |

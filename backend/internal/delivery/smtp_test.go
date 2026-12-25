@@ -69,8 +69,8 @@ func newServer(t *testing.T, mod func(*fakeServer)) (*fakeServer, SMTPConfig) {
 		}
 	}()
 	_, port, _ := net.SplitHostPort(s.ln.Addr().String())
-	cfg := SMTPConfig{Host: "localhost", Port: port, TLS: TLSStartTLS, Username: "box@gmail.com", Password: "app-secret",
-		From: "box@gmail.com", FromName: "QURYLYS B2B", rootCAs: s.pool}
+	cfg := SMTPConfig{Host: "localhost", Port: port, TLS: TLSStartTLS, Username: "box@example.kz", Password: "app-secret",
+		From: "box@example.kz", FromName: "QURYLYS B2B", rootCAs: s.pool}
 	if s.implicit {
 		cfg.TLS = TLSImplicit
 	}
@@ -115,10 +115,10 @@ func (s *fakeServer) serve(c net.Conn) {
 				s.mu.Unlock()
 			}
 			b, _ := base64.StdEncoding.DecodeString(l[strings.LastIndex(l, " ")+1:])
-			if string(b) == "\x00box@gmail.com\x00app-secret" {
+			if string(b) == "\x00box@example.kz\x00app-secret" {
 				say("235 ok")
 			} else {
-				say("535 5.7.8 rejected box@gmail.com")
+				say("535 5.7.8 rejected box@example.kz")
 			}
 		case "MAIL":
 			say("250 ok")
@@ -182,7 +182,7 @@ func TestSMTPDelivers(t *testing.T) {
 		subj, _ := new(mime.WordDecoder).DecodeHeader(msg.Header.Get("Subject"))
 		body, _ := io.ReadAll(quotedprintable.NewReader(msg.Body))
 		if subj != "QURYLYS B2B: подтверждение регистрации" || !strings.Contains(string(body), "012345") ||
-			msg.Header.Get("To") != "<a@example.kz>" || !strings.Contains(msg.Header.Get("From"), "<box@gmail.com>") || s.leaked() {
+			msg.Header.Get("To") != "<a@example.kz>" || !strings.Contains(msg.Header.Get("From"), "<box@example.kz>") || s.leaked() {
 			t.Fatalf("subject %q headers %v body %s", subj, msg.Header, body)
 		}
 	}
