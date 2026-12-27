@@ -1,25 +1,87 @@
 #!/usr/bin/env bash
-# The local visual-test stand of docs/testing/visual.md, built the same way
-# every time: database qurylys_visual in the PostgreSQL 17 test container
-# (scripts/pg.sh), migrations, seed, visual-stand.sql, the stand users in the
-# order the reference snapshots were taken, visual-cabinet.sql, the limits
-# cleaner role; then the API (:8193) and the production build of Next.js
-# (:3193). Never against a shared database or the VPS.
+# A local stand, built the same way every time: database qurylys_visual,
+# migrations, seed, visual-stand.sql, the stand users in the order the
+# reference snapshots were taken, visual-cabinet.sql, the limits cleaner role;
+# then the API and the production build of Next.js. Never against a shared
+# database or the VPS. Two stands, apart in everything (docs/development.md):
+#
+#   STAND=visual (default)  the automatic stand of docs/testing/visual.md for the
+#       visual suite, flows and the migration rehearsal (check-all rebuilds it):
+#       the PostgreSQL 17 test container (scripts/pg.sh, tmpfs, 127.0.0.1:55417),
+#       API :8293, site :3293, files in WORK/stand.
+#   STAND=accept  the manual-acceptance stand (scripts/acceptance.sh builds it):
+#       its own PostgreSQL 17 container qurylys-accept-pg17 with data on the
+#       volume qurylys-accept-pg17-data (127.0.0.1:55517, own password), API
+#       :8193 (the stand APK), site :3193 (its own copy of the Next.js server),
+#       files in WORK/accept. A rebuild needs ACCEPT_REBUILD=yes and first
+#       dumps the database to WORK/accept/backups.
 #
 #   scripts/stand.sh up [--fresh]   build if needed and start (--fresh: new database)
-#   scripts/stand.sh down           stop API and web (the database stays until pg.sh down)
+#   scripts/stand.sh down           stop API and web (the database stays)
 #   scripts/stand.sh status
 #   scripts/stand.sh env            print `source` line for the stand variables
 #
-# Random passwords are made at build time and kept only in WORK/stand/env
-# (mode 600) for the tests: VISUAL_PASSWORD, VISUAL_OUTBOX, VISUAL_DATABASE_URL.
-# After scripts/flow.sh the stand holds extra data and the visual suite is
-# refused until `up --fresh` (WORK/stand/dirty).
+# Random passwords are made at build time and kept only in WORK/<stand>/env
+# (mode 600) for the tests: VISUAL_PASSWORD, VISUAL_OUTBOX, VISUAL_DATABASE_URL,
+# VISUAL_BASE_URL, VISUAL_API_URL. After scripts/flow.sh the visual stand holds
+# extra data and the visual suite is refused until `up --fresh` (WORK/stand/dirty).
 source "$(dirname "$0")/lib.sh"
 
-S=$WORK/stand
-API_PORT=8193 WEB_PORT=3193
+KIND=${STAND:-visual}
+case $KIND in
+  visual) S=$WORK/stand API_PORT=8293 WEB_PORT=3293 PG_PORT=55417
+    LABEL='qurylys-visual-stand: local visual tests only' ;;
+  accept) S=$WORK/accept API_PORT=8193 WEB_PORT=3193 PG_PORT=55517
+    LABEL='qurylys-acceptance-stand: manual acceptance only'
+    ACC_N=qurylys-accept-pg17 ACC_VOL=qurylys-accept-pg17-data ;;
+  *) die "STAND is visual or accept" ;;
+esac
 mkdir -p "$S" && chmod 700 "$S"
+
+# The database server of the stand and its URLs.
+pg_up() {
+  if [[ $KIND == visual ]]; then "$SCRIPTS_DIR/pg.sh" up 17; return; fi
+  local pwf=$S/pg-password ref
+  if docker volume inspect "$ACC_VOL" >/dev/null 2>&1; then
+    [[ -s $pwf ]] || die "volume $ACC_VOL exists but $pwf is missing: the database cannot be opened (docs/development.md, stands)"
+  else
+    ( umask 077; openssl rand -hex 24 >"$pwf" )
+  fi
+  if ! docker ps --format '{{.Names}}' | grep -qx "$ACC_N"; then
+    if docker container inspect "$ACC_N" >/dev/null 2>&1; then
+      docker start "$ACC_N" >/dev/null
+    else
+      ref=$(image_ref postgres17)
+      docker image inspect "$ref" >/dev/null 2>&1 || docker pull -q "$ref" >/dev/null
+      docker run -d --name "$ACC_N" --label qurylys.purpose=manual-acceptance --restart unless-stopped \
+        -p "127.0.0.1:$PG_PORT:5432" -v "$ACC_VOL:/var/lib/postgresql/data" \
+        -e POSTGRES_USER=qurylys -e POSTGRES_PASSWORD="$(cat "$pwf")" -e POSTGRES_DB=postgres \
+        -e POSTGRES_INITDB_ARGS='--encoding=UTF8 --locale-provider=builtin --builtin-locale=C.UTF-8' "$ref" >/dev/null
+    fi
+  fi
+  for _ in $(seq 60); do
+    docker exec "$ACC_N" psql -qAt -U qurylys -d postgres -h 127.0.0.1 -c 'SELECT 1' >/dev/null 2>&1 && return 0
+    sleep 1
+  done
+  die "acceptance PostgreSQL did not start; docker logs $ACC_N"
+}
+pg_url() {
+  if [[ $KIND == visual ]]; then "$SCRIPTS_DIR/pg.sh" url 17 "$1"; return; fi
+  echo "postgres://qurylys:$(cat "$S/pg-password")@127.0.0.1:$PG_PORT/$1?sslmode=disable"
+}
+db_exists() {
+  psql -qAt "$(pg_url postgres)" -c "SELECT 1 FROM pg_database WHERE datname = 'qurylys_visual'" | grep -q 1
+}
+
+# Before the acceptance stand is rebuilt: an explicit yes and a dump of it.
+guard_rebuild() {
+  [[ $KIND == accept ]] && db_exists || return 0
+  [[ ${ACCEPT_REBUILD:-} == yes ]] || die "the acceptance stand exists: rebuild only with ACCEPT_REBUILD=yes (scripts/acceptance.sh rebuild)"
+  mkdir -p "$S/backups" && chmod 700 "$S/backups"
+  local f; f=$S/backups/qurylys_visual-$(date +%Y%m%d-%H%M%S-%N).dump
+  ( umask 077; docker exec "$ACC_N" pg_dump -U qurylys -Fc qurylys_visual >"$f" )
+  log "acceptance stand saved before the rebuild: $f"
+}
 
 alive() { [[ -f $S/$1.pid ]] && kill -0 "$(cat "$S/$1.pid")" 2>/dev/null; }
 healthy() {
@@ -36,8 +98,8 @@ chromium() {
 
 build_db() {
   local db admin
-  db=$("$SCRIPTS_DIR/pg.sh" url 17 qurylys_visual)
-  admin=$("$SCRIPTS_DIR/pg.sh" url 17 postgres)
+  db=$(pg_url qurylys_visual)
+  admin=$(pg_url postgres)
   ( umask 077
     cat >"$S/env" <<EOF
 export DATABASE_URL='$db'
@@ -45,8 +107,10 @@ export VISUAL_PASSWORD='$(openssl rand -hex 12)'
 export CLEANER_PASSWORD='$(openssl rand -hex 24)'
 export VISUAL_OUTBOX='$S/outbox/outbox.jsonl'
 export PLAYWRIGHT_CHROMIUM_PATH='$(chromium)'
+export VISUAL_BASE_URL='http://localhost:$WEB_PORT'
+export VISUAL_API_URL='http://localhost:$API_PORT/api/v1'
 EOF
-    echo "export VISUAL_DATABASE_URL=\"postgres://qurylys_visual_cleaner:\$CLEANER_PASSWORD@127.0.0.1:55417/qurylys_visual?sslmode=disable\"" >>"$S/env" )
+    echo "export VISUAL_DATABASE_URL=\"postgres://qurylys_visual_cleaner:\$CLEANER_PASSWORD@127.0.0.1:$PG_PORT/qurylys_visual?sslmode=disable\"" >>"$S/env" )
   # shellcheck disable=SC1091
   source "$S/env"
   rm -rf "$S/outbox" "$S/dirty"; mkdir -p "$S/outbox"
@@ -62,13 +126,13 @@ EOF
   user -contact sa-test@visual.test -name "ТЕСТ Суперадмин"
   user -plain -contact sa-target@visual.test -name "ТЕСТ Пользователь"
   psql -q -v ON_ERROR_STOP=1 "$DATABASE_URL" -f "$fx/visual-cabinet.sql" >/dev/null
-  psql -q -v ON_ERROR_STOP=1 -v pw="$CLEANER_PASSWORD" "$DATABASE_URL" <<'SQL'
+  psql -q -v ON_ERROR_STOP=1 -v pw="$CLEANER_PASSWORD" -v label="$LABEL" "$DATABASE_URL" <<'SQL'
 CREATE ROLE qurylys_visual_cleaner LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT PASSWORD :'pw';
 REVOKE ALL ON DATABASE qurylys_visual FROM PUBLIC;
 GRANT CONNECT ON DATABASE qurylys_visual TO qurylys_visual_cleaner;
 GRANT USAGE ON SCHEMA public TO qurylys_visual_cleaner;
 GRANT SELECT, DELETE ON rate_limits TO qurylys_visual_cleaner;
-COMMENT ON DATABASE qurylys_visual IS 'qurylys-visual-stand: local visual tests only';
+COMMENT ON DATABASE qurylys_visual IS :'label';
 SQL
   git -C "$ROOT" rev-parse HEAD >"$S/db.rev"
 }
@@ -86,6 +150,20 @@ web_build() {
   echo "$want" >"$ROOT/frontend/.next/qurylys-stand"
 }
 
+# The acceptance stand serves its own copy of the standalone server, so a later
+# build for the visual stand (another API address) does not change it.
+web_copy() {
+  local want; want=$(cat "$ROOT/frontend/.next/qurylys-stand")
+  [[ -f $S/web/.next/qurylys-stand && $(cat "$S/web/.next/qurylys-stand") == "$want" ]] && return 0
+  rm -rf "$S/web.new" && mkdir -p "$S/web.new"
+  cp -a "$ROOT/frontend/.next/standalone/." "$S/web.new/"
+  cp -a "$ROOT/frontend/.next/static" "$S/web.new/.next/static"
+  cp -a "$ROOT/frontend/public" "$S/web.new/public"
+  echo "$want" >"$S/web.new/.next/qurylys-stand"
+  if alive web; then kill -- -"$(cat "$S/web.pid")" 2>/dev/null || true; rm -f "$S/web.pid"; fi
+  rm -rf "$S/web" && mv "$S/web.new" "$S/web"
+}
+
 start() {
   # shellcheck disable=SC1091
   source "$S/env"
@@ -96,8 +174,13 @@ start() {
       setsid nohup "$S/api" >"$S/api.log" 2>&1 </dev/null & echo $! >"$S/api.pid"
   fi
   if ! alive web; then
-    API_INTERNAL_URL=http://127.0.0.1:$API_PORT/api/v1 \
-      setsid nohup bash -c "cd '$ROOT/frontend' && exec npx next start -p $WEB_PORT" >"$S/web.log" 2>&1 </dev/null &
+    if [[ $KIND == accept ]]; then
+      API_INTERNAL_URL=http://127.0.0.1:$API_PORT/api/v1 PORT=$WEB_PORT HOSTNAME=127.0.0.1 \
+        setsid nohup bash -c "cd '$S/web' && exec node server.js" >"$S/web.log" 2>&1 </dev/null &
+    else
+      API_INTERNAL_URL=http://127.0.0.1:$API_PORT/api/v1 \
+        setsid nohup bash -c "cd '$ROOT/frontend' && exec npx next start -p $WEB_PORT" >"$S/web.log" 2>&1 </dev/null &
+    fi
     echo $! >"$S/web.pid"
   fi
   for _ in $(seq 60); do healthy && { log "stand ready: http://localhost:$WEB_PORT"; return 0; }; sleep 1; done
@@ -116,10 +199,11 @@ stop() {
 
 case ${1:-} in
   up)
-    "$SCRIPTS_DIR/pg.sh" up 17
+    pg_up
     fresh=0; [[ ${2:-} == --fresh ]] && fresh=1
-    [[ -f $S/env ]] && psql -qAt "$("$SCRIPTS_DIR/pg.sh" url 17 postgres)" -c "SELECT 1 FROM pg_database WHERE datname = 'qurylys_visual'" | grep -q 1 || fresh=1
+    [[ -f $S/env ]] && db_exists || fresh=1
     if [[ $fresh == 1 ]]; then
+      guard_rebuild
       stop
       log "building the stand database"
       t=$(date +%s); ( build_db ); log "database ready ($(($(date +%s) - t)) s)"
@@ -127,11 +211,12 @@ case ${1:-} in
       log "note: the database was built at another commit; use --fresh after migration or fixture changes"
     fi
     web_build
+    if [[ $KIND == accept ]]; then web_copy; fi
     start ;;
   down) stop; log "stand stopped" ;;
   status)
     for p in api web; do alive "$p" && echo "$p: running (pid $(cat "$S/$p.pid"))" || echo "$p: stopped"; done
     [[ -f $S/dirty ]] && echo "data: changed by the functional flow; visual suite needs up --fresh" || echo "data: as built" ;;
   env) echo "source '$S/env'" ;;
-  *) sed -n '2,18p' "$0"; exit 2 ;;
+  *) sed -n '2,27p' "$0"; exit 2 ;;
 esac

@@ -37,22 +37,25 @@
 
 | Команда | Что делает |
 |---|---|
-| `make pg-up` / `make pg-down` | PostgreSQL 16 и 17 из GHCR на 127.0.0.1:55416 и :55417 (tmpfs) |
+| `make pg-up` / `make pg-down` | временные PostgreSQL 16 и 17 из GHCR на 127.0.0.1:55416 и :55417 (tmpfs); `pg-down` останавливает и визуальный стенд, стенд ручной приёмки не трогает |
 | `make test-backend PG=16\|17\|both PKG=./internal/router RUN=TestSA` | gofmt/vet/build и `go test` на свежей `qurylys_test`; `both` — параллельно |
 | `make test-frontend [BUILD=1]` | eslint, tsc, unit-тесты; `BUILD=1` — ещё `next build` |
 | `make test-flutter` | как в CI: format, gen-l10n без расхождений, analyze, тесты без тега integration |
+| `make test-flutter-integration` | интеграционные тесты Flutter с настоящим backend, как задача CI `flutter-integration`: новая база `qurylys_e2e` во временном PostgreSQL 16, миграции, демо-данные, SA, API на 127.0.0.1:8381, почта в локальный ящик; после — API остановлен, база удалена |
 | `make test-sa` | интеграционные тесты SA и функциональный сценарий SA |
-| `make stand-up [FRESH=1]` / `stand-down` / `stand-status` | визуальный стенд: база `qurylys_visual`, API :8193, сайт :3193; см. [testing/visual.md](testing/visual.md) |
+| `make stand-up [FRESH=1]` / `stand-down` / `stand-status` | автоматический визуальный стенд: база `qurylys_visual` во временном PostgreSQL 17, API :8293, сайт :3293; см. [testing/visual.md](testing/visual.md) |
 | `make test-visual [TIMES=2]` | визуальные тесты на стенде |
 | `make visual-compare` | свежие снимки против эталонов: «до / после / разница» в `.work/visual/compare`, эталоны не меняются |
 | `make test-flow` | функциональный сценарий SA (`frontend/e2e-flow`); меняет данные стенда, после него `make stand-up FRESH=1` |
-| `make acceptance-up` / `make acceptance-templates` | стенд ручной приёмки (`scripts/acceptance.sh`): стенд с нуля, аккаунты поставщика и покупателя, справочники, все шаблоны и новые категории; `acceptance.sh set-password` — общий пароль тестовых аккаунтов (ввод скрыт); стенд помечается грязным |
+| `make acceptance-up` / `acceptance-down` / `acceptance-status` / `acceptance-backup` / `acceptance-templates` | постоянный стенд ручной приёмки (`scripts/acceptance.sh`, сайт :3193, API :8193): при первом запуске — аккаунты поставщика и покупателя, справочники, шаблоны и новые категории, дальше только запуск; копия базы, загрузка новых шаблонов. Проход сценариев ручной приёмки в браузере — `acceptance.sh walk` (сначала копия базы, итог в `.work/accept/walk/<время>`). Пересборка — `acceptance.sh rebuild` (подтверждение вводом `rebuild`, сначала копия), восстановление — `acceptance.sh restore FILE`, общий пароль тестовых аккаунтов — `acceptance.sh set-password` (ввод скрыт). См. «Контейнеры и стенды» |
+| `make stand-phone [APK=…]` | установить «QURYLYS Стенд» на телефон, подключённый кабелем (не эмулятор): проверка `.sha256`, `adb install -r`, `adb reverse` порта API из `BUILD-INFO.txt`, проверка API с телефона, запуск; `scripts/stand-phone.sh reverse` — только `adb reverse` после переподключения |
+| `make prod-diagnose` / `prod-rehearsal` / `prod-rehearsal-selftest` / `prod-rollback-check` | production только чтением: версии, контейнеры, счётчики, резервные копии, категории шаблонов (`scripts/prod-diagnose.sh`). Репетиция выпуска на копии production только на этой машине (`scripts/prod-rehearsal.sh`): дамп — только с разрешением заказчика (`PROD_DUMP_ALLOWED=yes`); затем PostgreSQL той же версии из GHCR на 127.0.0.1, миграции туда и обратно, импорт шаблонов, старое и новое приложение, доступ, откат, сайт; все соединения программ — под `strace`; копия удаляется. Отчёт без персональных данных — `.work/prod-rehearsal/`. Самопроверка — на копии резервной копии стенда приёмки. `prod-rollback-check` — откат после импорта шаблонов (`deploy/sql/catalog-v2-templates-off.sql`) со старым приложением на копии резервной копии стенда приёмки, затем повторный импорт; копия удаляется |
 | `make stand-apk [PORT=8193]` | Android-приложение «QURYLYS Стенд» для стенда в `flutter/release/stand/<дата-время>-<коммит>/` (вне git) с `.sha256` и `BUILD-INFO.txt`; установка — `flutter/README.md` |
 | `scripts/smtp-check.sh [--send EMAIL]` | почта production, только чтение: DNS (SPF, DKIM, DMARC, MX, PTR), сертификат и STARTTLS, порт 587 из контейнера API, настройки `api.env` без пароля; `--send` — одно тестовое письмо. Переключение и откат — `scripts/smtp-switch.sh` владельцем, [email.md](email.md) |
 | `make test-migrations` | копия базы стенда на PostgreSQL 16 и 17: откат до версии `origin/main`, снова вверх, сравнение данных |
 | `make shots PAGES='/,/catalog' [AS=sa]` | снимки страниц: ru/kk × компьютер/телефон, в `.work/shots/<время>` |
 | `make report` | отчёт в `.work/reports/` из записанных результатов |
-| `make clean-work [ALL=1]` | остановить стенд и контейнеры, удалить секреты стенда; `ALL=1` — весь `.work` |
+| `make clean-work [ALL=1]` | остановить визуальный стенд и временные контейнеры, удалить секреты визуального стенда; `ALL=1` — весь `.work`, кроме `.work/accept` |
 
 Прежние цели (`make check-backend`, `make test`, `make check-frontend`, `make check`) работают как раньше, на базе из `.env`.
 
@@ -67,6 +70,23 @@
 Пароли стенда генерируются при первом запуске. Они хранятся в `.work/stand/env` (права 600) и в отчёты не попадают.
 
 Стенд с изменёнными данными (после `make test-flow`) помечается грязным, и визуальные тесты на нём не запускаются.
+
+## Контейнеры и стенды
+
+| Контейнер | Порт (только 127.0.0.1) | Данные | Назначение | Кто создаёт и удаляет |
+|---|---|---|---|---|
+| `qurylys-test-pg16` | 55416 | tmpfs, пропадают с контейнером | тесты backend на PostgreSQL 16 (`qurylys_test`) | `scripts/pg.sh up/down`, `test-backend`, `check-all`, `clean.sh` |
+| `qurylys-test-pg17` | 55417 | tmpfs, пропадают с контейнером | тесты backend на PostgreSQL 17; база автоматического визуального стенда `qurylys_visual` (визуальные тесты, сценарии, репетиция миграций) | то же; `check-all` и `stand.sh up --fresh` пересобирают стенд |
+| `qurylys-accept-pg17` | 55517 | том `qurylys-accept-pg17-data`, сохраняется после остановки, перезапуска Docker и компьютера | стенд ручной приёмки `qurylys_visual`: сайт :3193, API :8193, приложение «QURYLYS Стенд» | только `scripts/acceptance.sh` |
+| `qurylys-perf-pg16` | 55516 | том `qurylys-perf-pg16` | нагрузочная проверка (`qurylys_perf`, синтетические карточки «ПЕРФ») | `scripts/perf.sh up/load/down` |
+
+Защита стенда ручной приёмки:
+- Контейнер с меткой `qurylys.purpose=manual-acceptance`. `scripts/pg.sh` удаляет только свои контейнеры `qurylys-test-pg16/17` и отказывается удалять контейнер с другой меткой. `stand.sh`, `visual.sh`, `flow.sh`, `migrations.sh`, `check-all` и `clean.sh` (в том числе `ALL=1`) работают только с визуальным стендом и `.work/stand`.
+- У базы свой пароль суперпользователя (`.work/accept/pg-password`, права 600), не общий пароль тестовых контейнеров. Без этого файла базу на томе не открыть: его не удалять.
+- `acceptance.sh up` на существующем стенде только запускает его. Пересборка (`acceptance.sh rebuild`) требует ввода `rebuild` или `ACCEPT_REBUILD=yes` и перед этим сохраняет базу в `.work/accept/backups/`. Копия по запросу — `make acceptance-backup`, восстановление — `acceptance.sh restore FILE` (текущая база тоже сохраняется заранее).
+- Метка базы (`COMMENT ON DATABASE`) — `qurylys-acceptance-stand`: очистка лимитов визуальных тестов (`globalSetup`) на ней не работает.
+- Сайт приёмки — своя копия сервера Next.js (`.work/accept/web`): сборка визуального стенда с другим адресом API его не меняет.
+- Удалить стенд целиком можно только вручную: `docker rm -f qurylys-accept-pg17 && docker volume rm qurylys-accept-pg17-data`. Скрипты этого не делают.
 
 ## Отчёт
 

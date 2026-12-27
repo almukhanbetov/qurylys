@@ -80,26 +80,46 @@ check-frontend: ## Lint, typecheck and production build of the frontend
 
 .PHONY: check-templates templates-functional templates-review templates-import templates-plan templates-scaffold templates-accept templates-approve
 TEMPLATES := python3 docs/plans/product-templates/tools
-check-templates: ## Characteristics templates: format, conditions, match with the PDF drafts and categories
+check-templates: ## Characteristics templates: format, conditions, match with the PDF drafts and categories, content audit (Catalog 2.0 stage 8)
 	cd backend && $(GO) test ./internal/templates
 	$(TEMPLATES)/check-templates.py
 	$(TEMPLATES)/prepare-templates.py plan
+	$(CATALOG_V2)/audit.py
 
 # Every template through the API (TestEveryTemplateFlow) in TEST_DATABASE_URL
-# (taken from backend/.env when not set), then the browser hints against the
-# same cases; the table of results goes to REPORT_DIR.
+# (taken from backend/.env when not set), then the browser and the Flutter
+# hints against the same cases (Flutter when installed); the table of results
+# goes to REPORT_DIR.
 templates-functional: ## Every template through the API in the test database; report in REPORT_DIR
 	$(TEMPLATES)/check-templates.py
 	@d="$${REPORT_DIR:-$${TMPDIR:-/tmp}/qurylys-templates}"; mkdir -p "$$d"; : >"$$d/cases.json"; : >"$$d/report.md"; \
 	if [ -z "$$TEST_DATABASE_URL" ]; then $(LOAD_ENV); fi; \
 	(cd backend && TEMPLATE_REPORT="$$d/report.md" TEMPLATE_CASES="$$d/cases.json" $(GO) test -count=1 -run '^TestEveryTemplateFlow$$' ./internal/router); code=$$?; \
 	if [ -s "$$d/cases.json" ]; then (cd frontend && TEMPLATE_CASES="$$d/cases.json" node --test --experimental-strip-types src/lib/characteristics-templates.test.ts) || code=1; fi; \
+	fl="$${FLUTTER_BIN:-$$(test -x $$HOME/snap/flutter/common/flutter/bin/flutter && echo $$HOME/snap/flutter/common/flutter/bin/flutter || command -v flutter)}"; \
+	if [ -s "$$d/cases.json" ] && [ -n "$$fl" ]; then (cd flutter && TEMPLATE_CASES="$$d/cases.json" "$$fl" test test/core/template_cases_test.dart) || code=1; \
+	elif [ -s "$$d/cases.json" ]; then echo "Flutter hints: skipped, no flutter (FLUTTER_BIN)"; fi; \
 	echo "report: $$d/report.md"; exit $$code
+
+# Catalog 2.0: the templates of schema 1 (CATALOG_V1_REF, the last commit before
+# the conversion) against the files of schema 2. Only approved changes may differ
+# (docs/plans/catalog-2.0/README.md, sections 2 and 9).
+.PHONY: catalog-v2-v1 catalog-v2-convert catalog-v2-compare
+CATALOG_V1_REF ?= 1ba263f
+CATALOG_V2 := python3 -I docs/plans/catalog-2.0/tools
+catalog-v2-v1:
+	@rm -rf .work/catalog-v1 && mkdir -p .work/catalog-v1 && git archive $(CATALOG_V1_REF) backend/internal/templates/data | tar -x -C .work/catalog-v1
+catalog-v2-convert: catalog-v2-v1 ## Rebuild data/ of schema 2 from the schema-1 files of CATALOG_V1_REF (overwrites data/)
+	$(CATALOG_V2)/convert.py .work/catalog-v1/backend/internal/templates/data .work/catalog-v2-data
+	rm -rf backend/internal/templates/data && cp -r .work/catalog-v2-data backend/internal/templates/data
+catalog-v2-compare: catalog-v2-v1 ## Templates of schema 1 and 2 field by field; report docs/plans/catalog-2.0/compare.md
+	$(CATALOG_V2)/compare.py .work/catalog-v1/backend/internal/templates/data backend/internal/templates/data docs/plans/catalog-2.0/compare.md
 
 templates-review: ## Rewrite the list of templates and the review pages (review/) for the customer's approval
 	$(TEMPLATES)/check-templates.py --write
 	$(TEMPLATES)/prepare-templates.py plan --write
 	$(TEMPLATES)/review-pages.py
+	$(CATALOG_V2)/audit.py --write
 
 templates-plan: ## Rewrite the plan of the remaining PDF templates
 	$(TEMPLATES)/prepare-templates.py plan --write
@@ -122,9 +142,9 @@ check: check-backend check-frontend test ## Everything above
 # Three levels: check-fast after a small change, test-* for the affected module,
 # check-all once on the final commit. Results, logs, screenshots and reports go
 # to .work/ (not in git); `make report` summarises them.
-.PHONY: check-fast check-all test-backend test-frontend test-flutter test-sa test-visual visual-compare \
+.PHONY: check-fast check-all test-backend test-frontend test-flutter test-flutter-integration test-sa test-visual visual-compare \
 	test-flow test-migrations stand-up stand-down stand-status pg-up pg-down shots report clean-work \
-	acceptance-up acceptance-templates stand-apk
+	acceptance-up acceptance-down acceptance-status acceptance-backup acceptance-templates stand-apk stand-phone perf-load perf-bench perf-ab perf-down prod-diagnose prod-rehearsal prod-rehearsal-selftest prod-rollback-check
 PG ?= 17
 check-fast: ## Fast level: only what changed against origin/main (Go, frontend, Flutter)
 	scripts/check-fast.sh
@@ -140,6 +160,9 @@ test-frontend: ## Frontend lint, typecheck, unit tests (BUILD=1: also next build
 
 test-flutter: ## Flutter as in CI: format, l10n, analyze, unit and widget tests
 	scripts/test-flutter.sh
+
+test-flutter-integration: ## Flutter integration tests against a real backend, as CI flutter-integration (PostgreSQL 16 test container, API :8381)
+	scripts/test-flutter-integration.sh
 
 test-sa: ## SA module: its integration tests on PostgreSQL $(PG) and the SA functional flow
 	scripts/test-backend.sh --pg $(PG) --pkg ./internal/router --run 'TestSA|TestSuperAdmin|TestAdmin|TestAuthLinks'
@@ -157,16 +180,41 @@ test-flow: ## SA functional flow on the stand (changes the stand data)
 test-migrations: ## New migrations on copies of the stand DB: up, down to origin/main, up; data compared
 	scripts/migrations.sh
 
-acceptance-up: ## Acceptance stand: visual stand from scratch plus accounts, references and templates (marks it dirty)
+acceptance-up: ## Persistent manual-acceptance stand (:3193, API :8193): built once, then only started; rebuild: scripts/acceptance.sh rebuild
 	scripts/acceptance.sh up
+
+acceptance-down: ## Stop its API and site (the database keeps running)
+	scripts/acceptance.sh down
+
+acceptance-status: ## Its container, processes and latest backups
+	scripts/acceptance.sh status
+
+prod-diagnose: ## Read-only state of production (versions, containers, counts, backups, template categories)
+	scripts/prod-diagnose.sh
+
+prod-rehearsal-selftest: ## Guards and tools of the rehearsal on a copy of the acceptance stand backup (the stand is not touched)
+	scripts/prod-rehearsal.sh selftest
+
+prod-rollback-check: ## Rollback after the template import with the running release, on a copy of the acceptance stand backup (the copy is removed after)
+	scripts/prod-rehearsal.sh rollback; code=$$?; scripts/prod-rehearsal.sh clean; exit $$code
+
+prod-rehearsal: ## Release rehearsal on a local copy of production (PROD_DUMP_ALLOWED=yes only with permission; the copy is removed after)
+	scripts/prod-rehearsal.sh fetch
+	scripts/prod-rehearsal.sh run; code=$$?; scripts/prod-rehearsal.sh clean; exit $$code
+
+acceptance-backup: ## Dump its database to .work/accept/backups
+	scripts/acceptance.sh backup
 
 acceptance-templates: ## Acceptance stand: load the current template JSON (draft included) and the new categories again
 	scripts/acceptance.sh refresh-templates
 
-stand-apk: ## Android test app "QURYLYS Стенд" for the stand (PORT=8193) into flutter/release/stand/
+stand-apk: ## Android test app "QURYLYS Стенд" for the acceptance stand (PORT=8193) into flutter/release/stand/
 	scripts/stand-apk.sh $(or $(PORT),8193)
 
-stand-up: ## Start the visual stand (FRESH=1: rebuild its database)
+stand-phone: ## Install the stand app on the phone connected by USB and connect it to the acceptance stand (APK=…: another build)
+	scripts/stand-phone.sh $(APK)
+
+stand-up: ## Start the automatic visual stand :3293 (FRESH=1: rebuild its database)
 	scripts/stand.sh up $(if $(FRESH),--fresh)
 
 stand-down: ## Stop the stand's API and web
@@ -181,11 +229,23 @@ pg-up: ## Throwaway PostgreSQL 16 and 17 from GHCR (127.0.0.1:55416, :55417)
 pg-down: ## Remove them
 	scripts/pg.sh down both
 
+perf-load: ## Load check database (own PostgreSQL 16 on a volume): N=100000 synthetic cards
+	scripts/perf.sh load $(or $(N),100000)
+
+perf-bench: ## Timing, facet counts, 8 clients, EXPLAIN (ANALYZE, BUFFERS) and regressions on it: .work/perf/
+	scripts/perf.sh bench && scripts/perf.sh explain >/dev/null && scripts/perf.sh regress
+
+perf-ab: ## Interleaved A/B timing of API binaries on the loaded data: make perf-ab BINS='before=.work/perf/bin/api-before after=.work/perf/bin/api'
+	scripts/perf.sh ab $(BINS)
+
+perf-down: ## Remove the load check database and its volume
+	scripts/perf.sh down
+
 shots: ## Screenshots ru/kk x desktop/phone: make shots PAGES='/,/catalog' [AS=sa]
 	scripts/shots.sh --as $(or $(AS),guest) '$(PAGES)'
 
 report: ## Report from the recorded results (.work/reports)
 	scripts/report.sh
 
-clean-work: ## Stop the stand and test containers, remove secrets (ALL=1: all of .work)
+clean-work: ## Stop the visual stand and test containers, remove its secrets (ALL=1: all of .work but .work/accept)
 	scripts/clean.sh $(if $(ALL),--all)

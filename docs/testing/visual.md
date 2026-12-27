@@ -47,6 +47,8 @@
 
 Набор загружается только в базу с именем `qurylys_visual`, в любой другой отказывается работать. На VPS и в общие базы его не загружать.
 
+Визуальные тесты и сценарии работают на автоматическом стенде (`scripts/stand.sh`, сайт :3293, API :8293, база во временном PostgreSQL 17). Стенд ручной приёмки (сайт :3193, API :8193, свой контейнер на томе) они не трогают: [development.md](../development.md), «Контейнеры и стенды».
+
 ```bash
 # PostgreSQL 17 на 127.0.0.1:<порт>, новая пустая база qurylys_visual
 cd backend
@@ -74,12 +76,12 @@ GRANT SELECT, DELETE ON rate_limits TO qurylys_visual_cleaner;
 COMMENT ON DATABASE qurylys_visual IS 'qurylys-visual-stand: local visual tests only';
 SQL
 export VISUAL_DATABASE_URL="postgres://qurylys_visual_cleaner:$CLEANER_PASSWORD@127.0.0.1:<порт>/qurylys_visual?sslmode=disable"
-APP_ENV=development HTTP_ADDR=127.0.0.1:8193 CORS_ALLOWED_ORIGINS=http://localhost:3193 PUBLIC_SITE_URL=http://localhost:3193 \
+APP_ENV=development HTTP_ADDR=127.0.0.1:8293 CORS_ALLOWED_ORIGINS=http://localhost:3293 PUBLIC_SITE_URL=http://localhost:3293 \
   CONTACT_DELIVERY=local CONTACT_LOCAL_DIR="$(dirname "$VISUAL_OUTBOX")" go run ./cmd/api
 
 cd ../frontend
-NEXT_PUBLIC_API_BASE_URL=http://localhost:8193/api/v1 npm run build
-API_INTERNAL_URL=http://127.0.0.1:8193/api/v1 npx next start -p 3193
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8293/api/v1 npm run build
+API_INTERNAL_URL=http://127.0.0.1:8293/api/v1 npx next start -p 3293
 ```
 
 `make check-frontend` пересобирает `.next` с другим адресом API. После него стенд нужно собрать заново командой выше.
@@ -89,7 +91,7 @@ API_INTERNAL_URL=http://127.0.0.1:8193/api/v1 npx next start -p 3193
 ```bash
 cd frontend
 npx playwright install chromium   # один раз; либо PLAYWRIGHT_CHROMIUM_PATH=<путь к chrome>
-VISUAL_PASSWORD=… VISUAL_OUTBOX=… VISUAL_DATABASE_URL=… npm run test:visual   # стенд: VISUAL_BASE_URL (http://localhost:3193), API: VISUAL_API_URL (http://localhost:8193/api/v1)
+VISUAL_PASSWORD=… VISUAL_OUTBOX=… VISUAL_DATABASE_URL=… npm run test:visual   # стенд: VISUAL_BASE_URL (http://localhost:3293), API: VISUAL_API_URL (http://localhost:8293/api/v1)
 ```
 
 Без `VISUAL_PASSWORD` тесты кабинетов, без `VISUAL_OUTBOX` тесты кабинета SA падают с понятным сообщением (не пропускаются).
