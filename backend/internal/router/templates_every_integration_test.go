@@ -6,16 +6,18 @@ package router
 // each: the template the form loads matches its file and the dictionary;
 // required fields only are enough and each one is needed; wrong values,
 // conditions and units are refused; SA creates, MRX edits, the card is saved,
-// opened again and moved to another category and back; a supplier's request is
+// opened again and moved to another category and back; every catalogue filter
+// finds it by its value (in every unit of a number) and the facets count it
+// (templates_filters_integration_test.go); a supplier's request is
 // approved by MRX and its offer published; the public card shows the values in
 // Russian and Kazakh. TEMPLATE_REPORT writes the table of results,
 // TEMPLATE_CASES the cases the browser hints must agree with
 // (frontend/src/lib/characteristics-templates.test.ts).
 
 import (
+	"database/sql"
 	"encoding/json"
 	"fmt"
-	"io/fs"
 	"maps"
 	"os"
 	"slices"
@@ -37,39 +39,50 @@ type templateFile struct {
 	Categories   []string
 	Units        []string
 	GTINOptional bool `json:"gtin_optional"`
-	Attributes   []struct {
-		Attribute string
-		Required  bool
-		Source    string
-		ShowIf    *templates.Condition `json:"show_if"`
-	}
-	Omitted []struct{ Source string }
+	// Above: categories of the included base sets; the template's stand under them.
+	Above      []string
+	Attributes []templateFileField
+	Omitted    []struct{ Source string }
 }
 
+type templateFileField struct {
+	Attribute string
+	Required  bool
+	Source    string
+	ShowIf    *templates.Condition
+}
+
+// templateFiles are the templates of the files, base sets expanded (templates.Parse).
 func templateFiles(t *testing.T) []templateFile {
 	t.Helper()
-	names, err := fs.Glob(templates.Files(), "[0-9]*.json")
-	must(err)
+	set, problems, err := templates.Parse(templates.Files())
+	if err != nil || len(problems) > 0 {
+		t.Fatalf("templates: %v %v", err, problems)
+	}
 	var out []templateFile
-	for _, n := range names {
-		b, err := fs.ReadFile(templates.Files(), n)
-		must(err)
-		var f templateFile
-		must(json.Unmarshal(b, &f))
+	for _, ft := range set.Templates() {
+		f := templateFile{Code: ft.Code, PDFNo: ft.PDFNo, NameRU: ft.NameRU, NameKK: ft.NameKK, Categories: ft.Categories, Units: ft.Units, GTINOptional: ft.GTINOptional}
+		for _, b := range ft.Bases {
+			f.Above = append(f.Above, set.BaseCategory(b))
+		}
+		for _, a := range ft.Attributes {
+			f.Attributes = append(f.Attributes, templateFileField{a.Attribute, a.Required, a.Source, a.ShowIf})
+		}
+		for _, o := range ft.Omitted {
+			f.Omitted = append(f.Omitted, struct{ Source string }{o.Source})
+		}
 		out = append(out, f)
 	}
 	return out
 }
 
-// dictionary is attributes.json: type and option codes of every attribute.
+// dictionary is attributes.json with the unit symbols of units.json.
 func dictionary(t *testing.T) map[string]templates.Attribute {
 	t.Helper()
-	b, err := fs.ReadFile(templates.Files(), "attributes.json")
+	set, _, err := templates.Parse(templates.Files())
 	must(err)
-	var d struct{ Attributes []templates.Attribute }
-	must(json.Unmarshal(b, &d))
 	out := map[string]templates.Attribute{}
-	for _, a := range d.Attributes {
+	for _, a := range set.Attributes() {
 		out[a.Code] = a
 	}
 	return out
@@ -81,17 +94,30 @@ func everyTemplate(t *testing.T) []templateFile {
 	t.Helper()
 	pilotCategories(t)
 	files := templateFiles(t)
-	for _, f := range files {
-		for _, slug := range f.Categories {
-			_, err := testDB.Exec(`INSERT INTO categories (slug, name_kk, name_ru) VALUES ($1, 'ТЕСТ шаблоны', 'ТЕСТ шаблоны') ON CONFLICT (slug) DO NOTHING`, slug)
-			must(err)
-		}
-	}
+	templateCategories(t, files)
 	siteTree(t)
 	importTemplates(t, templates.Files(), templates.Options{Apply: true, AllowDraft: true})
 	keepCatalog(t)
 	hideRealCards(t)
 	return files
+}
+
+// templateCategories creates the categories the templates name; those of a
+// template with a base set stand under the category of the set, as on the site.
+func templateCategories(t *testing.T, files []templateFile) {
+	t.Helper()
+	for _, f := range files {
+		var parent sql.NullInt64
+		for _, above := range f.Above {
+			_, err := testDB.Exec(`INSERT INTO categories (slug, name_kk, name_ru) VALUES ($1, 'ТЕСТ шаблоны', 'ТЕСТ шаблоны') ON CONFLICT (slug) DO NOTHING`, above)
+			must(err)
+			must(testDB.QueryRow(`SELECT id FROM categories WHERE slug = $1`, above).Scan(&parent))
+		}
+		for _, slug := range f.Categories {
+			_, err := testDB.Exec(`INSERT INTO categories (slug, name_kk, name_ru, parent_id) VALUES ($1, 'ТЕСТ шаблоны', 'ТЕСТ шаблоны', $2) ON CONFLICT (slug) DO NOTHING`, slug, parent)
+			must(err)
+		}
+	}
 }
 
 // sample is a valid value of a field.
@@ -111,6 +137,11 @@ func sample(f templates.Attribute) string {
 	}
 	switch f.Type {
 	case templates.TypeEnum:
+		return f.Options[0].Code
+	case templates.TypeMultiEnum: // several values, written in another order
+		if len(f.Options) > 1 {
+			return f.Options[1].Code + "," + f.Options[0].Code
+		}
 		return f.Options[0].Code
 	case templates.TypeBoolean:
 		return "true"
@@ -134,6 +165,8 @@ func wrongValues(f templates.Attribute) []wrong {
 	switch f.Type {
 	case templates.TypeEnum:
 		return []wrong{{"нет-такого-значения", templates.ReasonOption}}
+	case templates.TypeMultiEnum:
+		return []wrong{{f.Options[0].Code + ",нет-такого-значения", templates.ReasonOption}, {f.Options[0].Code + ",", templates.ReasonOption}}
 	case templates.TypeBoolean:
 		return []wrong{{"может быть", templates.ReasonNotBoolean}}
 	case templates.TypeText:
@@ -210,7 +243,8 @@ type templateRow struct {
 	Code, Name                                 string
 	Categories, Fields, Required, Optional     int
 	Conditional, PDFFields, Units, Checks      int
-	Load, Create, Edit, Saved, Switch, Request string
+	Load, Create, Edit, Saved, Switch, Filters string
+	Request                                    string
 	Ran                                        bool
 	Errors                                     []string
 }
@@ -394,7 +428,8 @@ func TestEveryTemplateFlow(t *testing.T) {
 				fixed := reveal(tp, a.Code, map[string]string{})
 				for _, w := range wrongValues(a.Attribute) {
 					fixed[a.Code] = w.value
-					browser := a.Type != templates.TypeEnum && a.Type != templates.TypeBoolean
+					// Lists and yes/no are chosen in the browser, never typed.
+					browser := a.Type != templates.TypeEnum && a.Type != templates.TypeMultiEnum && a.Type != templates.TypeBoolean
 					expect(fill(tp, false, fixed), a.Code, w.reason, browser)
 				}
 				if a.ShowIf == nil {
@@ -433,6 +468,18 @@ func TestEveryTemplateFlow(t *testing.T) {
 			clean, _ := templates.Check(tp, minimal)
 			if c := sa.formCard(created.ID); !maps.Equal(c.Characteristics, clean) || c.Unit != tp.Units[0] || len(c.Attributes) != len(clean) {
 				bad("созданная карточка: %v, ожидалось %v", c.Characteristics, clean)
+			}
+			// Every chosen option of a list is a row (Catalog 2.0), several for multi_enum.
+			options := 0
+			for _, a := range tp.Attributes {
+				if v := clean[a.Code]; v != "" && (a.Type == templates.TypeEnum || a.Type == templates.TypeMultiEnum) {
+					options += len(strings.Split(v, ","))
+				}
+			}
+			var rows int
+			must(testDB.QueryRow(`SELECT count(*) FROM product_attribute_options WHERE product_id = $1`, created.ID).Scan(&rows))
+			if rows != options {
+				bad("строк выбранных значений %d, ожидалось %d", rows, options)
 			}
 			for _, u := range tp.Units[1:] {
 				check()
@@ -507,7 +554,14 @@ func TestEveryTemplateFlow(t *testing.T) {
 			}
 			row.Switch = "да"
 
-			// 7. A supplier's request with required fields only: MRX approves, the offer is published.
+			// 7. Every filter of the template finds the card by its value, a
+			// different value leaves it out, the facets count it; a number
+			// gives the same in another unit of its quantity (README, section 9.10).
+			step = "фильтры"
+			filterCard(t, f, tp, created.ID, wantFull, bad, check)
+			row.Filters = "да"
+
+			// 8. A supplier's request with required fields only: MRX approves, the offer is published.
 			step = "заявка и предложение"
 			r := with(cardFields(t), "category_id", categoryID(f.Categories[0]), "unit", tp.Units[0], "characteristics", asM(minimal))
 			id := owner.newRequest(company, r)
@@ -600,8 +654,8 @@ func writeTemplateReport(t *testing.T, rows []*templateRow) {
 		}
 	}
 	fmt.Fprintf(&b, "# Функциональная проверка шаблонов\n\nШаблонов: %d, проверено: %d, без ошибок: %d, с ошибками: %d.\n\n", len(rows), ran, passed, ran-passed)
-	b.WriteString("| PDF | Категория | Код | Полей PDF | Характеристик | Обяз. | Доп. | Условных | Единиц | Загрузка | Создание | Редактирование | Сохранение | Смена категории | Заявка и публикация | Проверок | Результат | Ошибки |\n")
-	b.WriteString("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
+	b.WriteString("| PDF | Категория | Код | Полей PDF | Характеристик | Обяз. | Доп. | Условных | Единиц | Загрузка | Создание | Редактирование | Сохранение | Смена категории | Фильтры | Заявка и публикация | Проверок | Результат | Ошибки |\n")
+	b.WriteString("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
 	or := func(s string) string {
 		if s == "" {
 			return "—"
@@ -616,8 +670,8 @@ func writeTemplateReport(t *testing.T, rows []*templateRow) {
 		case len(r.Errors) > 0:
 			result = "ошибка"
 		}
-		fmt.Fprintf(&b, "| %03d | %s | `%s` | %d | %d | %d | %d | %d | %d | %s | %s | %s | %s | %s | %s | %d | %s | %s |\n", r.PDF, r.Name, r.Code, r.PDFFields,
-			r.Fields, r.Required, r.Optional, r.Conditional, r.Units, or(r.Load), or(r.Create), or(r.Edit), or(r.Saved), or(r.Switch), or(r.Request),
+		fmt.Fprintf(&b, "| %03d | %s | `%s` | %d | %d | %d | %d | %d | %d | %s | %s | %s | %s | %s | %s | %s | %d | %s | %s |\n", r.PDF, r.Name, r.Code, r.PDFFields,
+			r.Fields, r.Required, r.Optional, r.Conditional, r.Units, or(r.Load), or(r.Create), or(r.Edit), or(r.Saved), or(r.Switch), or(r.Filters), or(r.Request),
 			r.Checks, result, strings.ReplaceAll(strings.Join(r.Errors, "; "), "|", "/"))
 	}
 	must(os.WriteFile(path, []byte(b.String()), 0o644))

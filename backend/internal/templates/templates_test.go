@@ -22,16 +22,29 @@ func TestEmbeddedFiles(t *testing.T) {
 }
 
 const (
-	dict = `{"schema":1,"attributes":[
+	dict = `{"schema":2,"attributes":[
 		{"code":"kind","type":"enum","name_kk":"Түрі","name_ru":"Вид","options":[{"code":"a","name_kk":"А","name_ru":"А"},{"code":"b","name_kk":"Б","name_ru":"Б"}]},
-		{"code":"size","type":"number","name_kk":"Өлшемі","name_ru":"Размер","unit_kk":"мм","unit_ru":"мм","min":"0.50","max":"100"}]}`
-	tmpl = `{"schema":1,"code":"one","pdf_no":1,"status":"draft","name_kk":"Бір","name_ru":"Один","categories":["one"],"units":["piece"],"attributes":[
+		{"code":"uses","type":"multi_enum","name_kk":"Қолданылуы","name_ru":"Применение","options":[{"code":"x","name_kk":"Х","name_ru":"Х"},{"code":"y","name_kk":"У","name_ru":"У"}]},
+		{"code":"size","type":"number","name_kk":"Өлшемі","name_ru":"Размер","unit":"mm","min":"0.50","max":"100"}]}`
+	tmpl = `{"schema":2,"code":"one","pdf_no":1,"status":"draft","name_kk":"Бір","name_ru":"Один","categories":["one"],"units":["piece"],"attributes":[
 		{"attribute":"kind","required":true,"filter":"primary","searchable":false,"variant":false,"source":"вид"},
+		{"attribute":"uses","required":false,"filter":"primary","searchable":false,"variant":false,"source":"применение"},
 		{"attribute":"size","required":true,"filter":"primary","searchable":false,"variant":true,"show_if":{"attribute":"kind","in":["a"]},"source":"размер"}]}`
+	units = `{"schema":2,"units":[
+		{"code":"mm","quantity":"length","symbol_kk":"мм","symbol_ru":"мм","to_base":"0.001"},
+		{"code":"m","quantity":"length","symbol_kk":"м","symbol_ru":"м","to_base":"1","base":true}]}`
+	merges = `{"schema":2,"note":"","renamed":[{"from":"razmer","to":"size"}]}`
 )
 
 func files(d string, templates ...string) fs.FS {
-	m := fstest.MapFS{dictionaryFile: {Data: []byte(d)}}
+	return filesWith(d, units, merges, nil, templates...)
+}
+
+func filesWith(d, u, mg string, bases map[string]string, templates ...string) fs.FS {
+	m := fstest.MapFS{dictionaryFile: {Data: []byte(d)}, unitsFile: {Data: []byte(u)}, mergesFile: {Data: []byte(mg)}}
+	for name, b := range bases {
+		m[basesDir+"/"+name+".json"] = &fstest.MapFile{Data: []byte(b)}
+	}
 	for i, t := range templates {
 		m["t"+string(rune('0'+i))+".json"] = &fstest.MapFile{Data: []byte(t)}
 	}
@@ -43,21 +56,25 @@ func TestParseProblems(t *testing.T) {
 		t.Fatalf("valid files: %v %v", err, problems)
 	}
 	for name, c := range map[string]struct{ in, old, new, want string }{
-		"unknown key":          {"t", `"pdf_no"`, `"pdf_number"`, "unknown field"},
-		"schema":               {"t", `{"schema":1`, `{"schema":2`, "schema 2"},
-		"no Kazakh name":       {"d", `"name_kk":"Түрі"`, `"name_kk":""`, "name_kk is required"},
-		"bad type":             {"d", `"type":"number"`, `"type":"float"`, "unknown type"},
-		"list without options": {"d", `"type":"number"`, `"type":"enum"`, "has options"},
-		"limits":               {"d", `"max":"100"`, `"max":"0.1"`, "min is greater"},
-		"repeated option":      {"d", `"code":"b"`, `"code":"a"`, "repeated"},
-		"unit in one language": {"d", `"unit_kk":"мм",`, ``, "both languages"},
-		"unknown attribute":    {"t", `"attribute":"size"`, `"attribute":"weight"`, "not in attributes.json"},
-		"repeated attribute":   {"t", `"attribute":"size"`, `"attribute":"kind"`, "repeated"},
-		"unknown unit":         {"t", `["piece"]`, `["bucket"]`, `unit "bucket"`},
-		"unknown filter":       {"t", `"filter":"primary"`, `"filter":"yes"`, "filter must be"},
-		"condition option":     {"t", `"in":["a"]`, `"in":["a","c"]`, "show_if"},
-		"condition order":      {"t", `"show_if":{"attribute":"kind"`, `"show_if":{"attribute":"size"`, "show_if"},
-		"status":               {"t", `"draft"`, `"ready"`, "status must be"},
+		"unknown key":           {"t", `"pdf_no"`, `"pdf_number"`, "unknown field"},
+		"schema":                {"t", `{"schema":2`, `{"schema":1`, "schema 1"},
+		"no Kazakh name":        {"d", `"name_kk":"Түрі"`, `"name_kk":""`, "name_kk is required"},
+		"bad type":              {"d", `"type":"number"`, `"type":"float"`, "unknown type"},
+		"list without options":  {"d", `"type":"number"`, `"type":"enum"`, "has options"},
+		"limits":                {"d", `"max":"100"`, `"max":"0.1"`, "min is greater"},
+		"repeated option":       {"d", `"code":"b"`, `"code":"a"`, "repeated"},
+		"unit text of schema 1": {"d", `"unit":"mm"`, `"unit_kk":"мм","unit_ru":"мм"`, "unknown field"},
+		"unknown unit":          {"d", `"unit":"mm"`, `"unit":"cm"`, `unit "cm" is not in units.json`},
+		"unit of a list":        {"d", `"name_ru":"Вид",`, `"name_ru":"Вид","unit":"mm",`, "for numbers only"},
+		"multi without options": {"d", `"type":"number"`, `"type":"multi_enum"`, "has options"},
+		"multi as a condition":  {"t", `"show_if":{"attribute":"kind","in":["a"]}`, `"show_if":{"attribute":"uses","in":["x"]}`, "one value"},
+		"unknown attribute":     {"t", `"attribute":"size"`, `"attribute":"weight"`, "not in attributes.json"},
+		"repeated attribute":    {"t", `"attribute":"size"`, `"attribute":"kind"`, "repeated"},
+		"unknown sale unit":     {"t", `["piece"]`, `["bucket"]`, `unit "bucket"`},
+		"unknown filter":        {"t", `"filter":"primary"`, `"filter":"yes"`, "filter must be"},
+		"condition option":      {"t", `"in":["a"]`, `"in":["a","c"]`, "show_if"},
+		"condition order":       {"t", `"show_if":{"attribute":"kind"`, `"show_if":{"attribute":"size"`, "show_if"},
+		"status":                {"t", `"draft"`, `"ready"`, "status must be"},
 	} {
 		d, tp := dict, tmpl
 		if c.in == "d" {
@@ -72,6 +89,11 @@ func TestParseProblems(t *testing.T) {
 		if err != nil || !strings.Contains(strings.Join(problems, "\n"), c.want) {
 			t.Errorf("%s: want %q, got %v %q", name, c.want, err, problems)
 		}
+	}
+	// A list of several values cannot be a variant.
+	multiVariant := strings.Replace(tmpl, `"variant":false,"source":"применение"`, `"variant":true,"source":"применение"`, 1)
+	if _, problems, _ := Parse(files(dict, multiVariant)); !strings.Contains(strings.Join(problems, "\n"), "cannot be a variant") {
+		t.Errorf("multi_enum variant: %q", problems)
 	}
 	// One category cannot have two templates.
 	_, problems, _ := Parse(files(dict, tmpl, strings.Replace(tmpl, `"code":"one"`, `"code":"two"`, 1)))
@@ -163,7 +185,7 @@ func TestEveryTemplate(t *testing.T) {
 	}
 	value := func(a Attribute) string {
 		switch a.Type {
-		case TypeEnum:
+		case TypeEnum, TypeMultiEnum:
 			return a.Options[0].Code
 		case TypeBoolean:
 			return "true"
@@ -304,5 +326,154 @@ func TestValuesTrim(t *testing.T) {
 	}
 	if v, err := Values(nil).Trim(); v != nil || err != nil {
 		t.Error("absent values must stay absent")
+	}
+}
+
+func TestParseUnitsAndMerges(t *testing.T) {
+	set, problems, err := Parse(files(dict, tmpl))
+	if err != nil || len(problems) > 0 {
+		t.Fatal(err, problems)
+	}
+	if a, _ := set.attribute("size"); a.UnitCode != "mm" || a.UnitKK != "мм" || a.UnitRU != "мм" {
+		t.Fatalf("unit of size: %+v", a)
+	}
+	for name, c := range map[string]struct{ u, mg, want string }{
+		"two base units":    {strings.Replace(units, `"to_base":"0.001"`, `"to_base":"1","base":true`, 1), merges, "the only one"},
+		"base unit not 1":   {strings.Replace(units, `"to_base":"1","base":true`, `"to_base":"2","base":true`, 1), merges, "to_base 1"},
+		"no base unit":      {strings.Replace(units, `,"base":true`, ``, 1), merges, "has no base unit"},
+		"zero factor":       {strings.Replace(units, `"0.001"`, `"0"`, 1), merges, "positive"},
+		"repeated symbol":   {strings.Replace(units, `"symbol_ru":"м"`, `"symbol_ru":"мм"`, 1), merges, "unique"},
+		"merged code stays": {units, strings.Replace(merges, `"razmer"`, `"kind"`, 1), "still in attributes.json"},
+		"merged into none":  {units, strings.Replace(merges, `"to":"size"`, `"to":"weight"`, 1), "not in attributes.json"},
+	} {
+		_, problems, err := Parse(filesWith(dict, c.u, c.mg, nil, tmpl))
+		if err != nil || !strings.Contains(strings.Join(problems, "\n"), c.want) {
+			t.Errorf("%s: want %q, got %v %q", name, c.want, err, problems)
+		}
+	}
+}
+
+func TestParseBases(t *testing.T) {
+	base := `{"schema":2,"code":"sizes","category":"all","name_kk":"Өлшемдер","name_ru":"Размеры","attributes":[
+		{"attribute":"kind","required":true,"filter":"secondary","searchable":false,"variant":false,"source":"вид"},
+		{"attribute":"uses","required":false,"filter":"primary","searchable":false,"variant":false,"source":"применение"}]}`
+	include := strings.Replace(tmpl, `{"attribute":"kind","required":true,"filter":"primary","searchable":false,"variant":false,"source":"вид"},
+		{"attribute":"uses","required":false,"filter":"primary","searchable":false,"variant":false,"source":"применение"},`,
+		`{"include":"sizes","override":{"kind":{"filter":"primary"}}},`, 1)
+	if include == tmpl {
+		t.Fatal("nothing replaced")
+	}
+	plain, _, _ := Parse(files(dict, tmpl))
+	set, problems, err := Parse(filesWith(dict, units, merges, map[string]string{"sizes": base}, include))
+	if err != nil || len(problems) > 0 {
+		t.Fatal(err, problems)
+	}
+	// The expanded template is the plain one, field by field.
+	if !reflect.DeepEqual(set.templates[0].Attributes, plain.templates[0].Attributes) || !slices.Equal(set.templates[0].Bases, []string{"sizes"}) {
+		t.Fatalf("expanded:\n%+v\nwant\n%+v", set.templates[0].Attributes, plain.templates[0].Attributes)
+	}
+	for name, c := range map[string]struct{ base, tmpl, want string }{
+		"unknown set":         {base, strings.Replace(include, `"include":"sizes"`, `"include":"dims"`, 1), "names a base set"},
+		"include and field":   {base, strings.Replace(include, `"include":"sizes",`, `"include":"sizes","required":true,`, 1), "nothing else"},
+		"override elsewhere":  {base, strings.Replace(include, `"override":{"kind"`, `"override":{"size"`, 1), "not a field of the set"},
+		"exclude elsewhere":   {base, strings.Replace(include, `"override":{"kind":{"filter":"primary"}}`, `"exclude":["size"]`, 1), "not a field of the set"},
+		"field twice":         {strings.Replace(base, `"source":"применение"}]}`, `"source":"применение"},{"attribute":"size","required":true,"filter":"primary","searchable":false,"variant":true,"source":"размер"}]}`, 1), include, "repeated"},
+		"override of a field": {base, strings.Replace(tmpl, `"source":"вид"}`, `"source":"вид","override":{"kind":{}}}`, 1), "belong to an include"},
+		"unused set":          {base, tmpl, "no template includes it"},
+	} {
+		_, problems, err := Parse(filesWith(dict, units, merges, map[string]string{"sizes": c.base}, c.tmpl))
+		if err != nil || !strings.Contains(strings.Join(problems, "\n"), c.want) {
+			t.Errorf("%s: want %q, got %v %q", name, c.want, err, problems)
+		}
+	}
+	// An excluded field is not in the expanded template.
+	ex := strings.Replace(include, `"override":{"kind":{"filter":"primary"}}`, `"exclude":["uses"],"override":{"kind":{"filter":"primary"}}`, 1)
+	set, problems, _ = Parse(filesWith(dict, units, merges, map[string]string{"sizes": base}, ex))
+	// The dictionary entry it leaves unused is reported as any unused attribute.
+	if !slices.Equal(problems, []string{"attribute uses: no template uses it"}) || len(set.templates[0].Attributes) != 2 || set.templates[0].Attributes[1].Attribute != "size" {
+		t.Fatalf("exclude: %v %+v", problems, set.templates[0].Attributes)
+	}
+}
+
+func TestCheckMultiEnum(t *testing.T) {
+	a := Attribute{Code: "uses", Type: TypeMultiEnum, Options: []Option{{Code: "x"}, {Code: "y"}, {Code: "z"}}}
+	tp := Template{Attributes: []Field{{a, Usage{Required: true, Filter: "primary"}}}}
+	for in, want := range map[string]string{"x": "x", "z, x": "x,z", "y,y,x": "x,y", " z ": "z"} {
+		if clean, errs := Check(tp, map[string]string{"uses": in}); len(errs) > 0 || clean["uses"] != want {
+			t.Errorf("%q: %v %v", in, clean, errs)
+		}
+	}
+	for _, in := range []string{"w", "x,", "x,,y", ",", "x;y", "X"} {
+		if _, errs := Check(tp, map[string]string{"uses": in}); !slices.Equal(errs, []FieldError{{"uses", ReasonOption}}) {
+			t.Errorf("%q: %v", in, errs)
+		}
+	}
+	if _, errs := Check(tp, map[string]string{}); !slices.Equal(errs, []FieldError{{"uses", ReasonRequired}}) {
+		t.Errorf("required: %v", errs)
+	}
+	a.Options = []Option{{Code: "x", NameKK: "Х", NameRU: "Икс"}, {Code: "y", NameKK: "У", NameRU: "Игрек"}}
+	shown := Show(Template{Attributes: []Field{{a, Usage{}}}}, Values{"uses": "x,y"})
+	if len(shown) != 1 || shown[0].ValueRU != "Икс, Игрек" || shown[0].ValueKK != "Х, У" {
+		t.Errorf("show: %+v", shown)
+	}
+}
+
+func TestKinds(t *testing.T) {
+	if !slices.Equal(Types(), []string{"boolean", "enum", "groups", "integer", "multi_enum", "number", "text"}) {
+		t.Fatalf("types: %v", Types())
+	}
+	for _, tp := range Types() {
+		if kinds[tp].Normalize == nil {
+			t.Errorf("%s: no Normalize", tp)
+		}
+	}
+	// Only a list of one value controls a condition; text is never a filter.
+	if !kinds[TypeEnum].Condition || kinds[TypeMultiEnum].Condition || kinds[TypeMultiEnum].Variant || kinds[TypeText].Filter {
+		t.Error("kinds")
+	}
+	if got := typesWhere(func(k Kind) bool { return k.Number }); !slices.Equal(got, []string{"integer", "number"}) {
+		t.Errorf("one number: %v", got)
+	}
+	if got := typesWhere(func(k Kind) bool { return k.Options }); !slices.Equal(got, []string{"enum", "multi_enum"}) {
+		t.Errorf("options: %v", got)
+	}
+}
+
+func TestMaxLength(t *testing.T) {
+	a := Attribute{Code: "mark", Type: TypeText, MaxLength: 5}
+	tp := Template{Attributes: []Field{{a, Usage{Filter: "none"}}}}
+	if _, errs := Check(tp, map[string]string{"mark": "АБВГД"}); len(errs) > 0 {
+		t.Errorf("5 characters: %v", errs)
+	}
+	if _, errs := Check(tp, map[string]string{"mark": "АБВГДЕ"}); !slices.Equal(errs, []FieldError{{"mark", ReasonText}}) {
+		t.Errorf("6 characters: %v", errs)
+	}
+	text := dict
+	for name, c := range map[string]struct{ old, new string }{
+		"on a number": {`"unit":"mm"`, `"unit":"mm","max_length":10`},
+		"too long":    {`"type":"number","name_kk":"Өлшемі","name_ru":"Размер","unit":"mm","min":"0.50","max":"100"`, `"type":"text","name_kk":"Өлшемі","name_ru":"Размер","max_length":201`},
+	} {
+		_, problems, _ := Parse(files(strings.Replace(text, c.old, c.new, 1), tmpl))
+		if !strings.Contains(strings.Join(problems, "\n"), "max_length is for text only") {
+			t.Errorf("%s: %q", name, problems)
+		}
+	}
+}
+
+func TestMissingFeature(t *testing.T) {
+	tp := &Template{Attributes: []Field{{Attribute{Code: "uses", Type: TypeMultiEnum}, Usage{}}}}
+	for _, c := range []struct{ agent, features, want string }{
+		{"QURYLYS-Mobile/1.0", "", "multi_enum"},
+		{"QURYLYS-Mobile/1.0", "groups", "multi_enum"},
+		{"QURYLYS-Mobile/2.0", "groups, multi_enum", ""},
+		{"Mozilla/5.0", "", ""},
+	} {
+		if got := tp.Missing(c.agent, c.features); got != c.want {
+			t.Errorf("%q %q: %q", c.agent, c.features, got)
+		}
+	}
+	var none *Template
+	if none.Missing("QURYLYS-Mobile/1.0", "") != "" {
+		t.Error("no template")
 	}
 }

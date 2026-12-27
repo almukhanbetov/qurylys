@@ -98,10 +98,11 @@ func Load(ctx context.Context, q database.Querier, versionID int64) (Template, e
 }
 
 const attributeColumns = `a.code, a.value_type, a.name_kk, a.name_ru, COALESCE(a.unit_kk, ''), COALESCE(a.unit_ru, ''),
-	COALESCE(trim_scale(a.min_value)::text, ''), COALESCE(trim_scale(a.max_value)::text, '')`
+	COALESCE(trim_scale(a.min_value)::text, ''), COALESCE(trim_scale(a.max_value)::text, ''), COALESCE(a.unit_code, ''),
+	COALESCE((SELECT u.quantity FROM measure_units u WHERE u.code = a.unit_code), ''), COALESCE(a.max_length, 0)`
 
 func (a *Attribute) dest() []any {
-	return []any{&a.Code, &a.Type, &a.NameKK, &a.NameRU, &a.UnitKK, &a.UnitRU, &a.Min, &a.Max}
+	return []any{&a.Code, &a.Type, &a.NameKK, &a.NameRU, &a.UnitKK, &a.UnitRU, &a.Min, &a.Max, &a.UnitCode, &a.Quantity, &a.MaxLength}
 }
 
 // loadOptions returns the active options by attribute id; attrs is a fixed

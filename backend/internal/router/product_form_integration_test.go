@@ -45,6 +45,15 @@ func productForm(t *testing.T) {
 	keepCatalog(t)
 }
 
+// productFormSingleLists is productForm with the lists as before Catalog 2.0
+// (singleLists), for tests that roll back below 00026.
+func productFormSingleLists(t *testing.T) {
+	t.Helper()
+	pilotCategories(t)
+	importTemplates(t, singleLists(pilotFiles()), templates.Options{Apply: true, AllowDraft: true})
+	keepCatalog(t)
+}
+
 // keepCatalog removes the cards, offers and requests a test makes.
 func keepCatalog(t *testing.T) {
 	t.Helper()
@@ -255,8 +264,32 @@ func TestProductWithoutGTIN(t *testing.T) {
 	owner, company := verifiedSupplier(t)
 	f := with2(cardFields(t), "category_id", categoryID("construction-sand"), "unit", "m3", "characteristics", formProducts["construction-sand"].ok,
 		"gtin", nil, "gtin_source_kind", nil, "gtin_source", nil, "no_gtin_reason", reason)
-	id := owner.newRequest(company, f)
-	owner.do("POST", fmt.Sprintf("%s/%d/submit", cr(company), id), nil, 204, "", nil)
+	// «GTIN нет» is kept only by its reason (the site and the app ask for it
+	// already in a draft, frontend lib/gtin.ts): a draft with neither a GTIN nor a
+	// reason is saved but not sent; a saved reason comes back to the form.
+	draft := with2(f, "no_gtin_reason", nil)
+	id := owner.newRequest(company, draft)
+	url := fmt.Sprintf("%s/%d", cr(company), id)
+	var saved struct {
+		GTIN         *string `json:"gtin"`
+		NoGTINReason string  `json:"no_gtin_reason"`
+	}
+	owner.do("GET", url, nil, 200, "", &saved)
+	if saved.GTIN != nil || saved.NoGTINReason != "" {
+		t.Fatalf("draft: %+v", saved)
+	}
+	owner.do("POST", url+"/submit", nil, 400, "invalid_gtin", nil)
+	owner.do("PUT", url, f, 204, "", nil)
+	owner.do("GET", url, nil, 200, "", &saved)
+	if saved.GTIN != nil || saved.NoGTINReason != reason {
+		t.Fatalf("saved with the reason: %+v", saved)
+	}
+	owner.do("PUT", url, draft, 204, "", nil) // an older client sends neither: the reason stays
+	owner.do("GET", url, nil, 200, "", &saved)
+	if saved.NoGTINReason != reason {
+		t.Fatalf("kept: %+v", saved)
+	}
+	owner.do("POST", url+"/submit", nil, 204, "", nil)
 	mod.moderate(id, 1, "approve", "", 409, "gtin_unconfirmed")
 	mod.confirm(id, 1, 400, "invalid_gtin")
 	mod.do("POST", mod.noGTIN(id), m{"submission_no": 2}, 409, "catalog_request_conflict", nil)
@@ -288,7 +321,7 @@ func TestProductWithoutGTIN(t *testing.T) {
 func (c *client) noGTIN(id int64) string { return mod(id) + "/no-gtin" }
 
 func TestRequestForm(t *testing.T) {
-	productForm(t)
+	productFormSingleLists(t) // 00026 may go down below
 	hideRealCards(t)
 	mod := newModerator(t)
 	owner, company := verifiedSupplier(t)
@@ -308,7 +341,7 @@ func TestRequestForm(t *testing.T) {
 	owner.do("POST", url+"/submit", nil, 204, "", nil)
 
 	// A newer template does not send a submitted request back.
-	importTemplates(t, edited(t, "096-cement.json", `"attribute": "additives", "required": false`, `"attribute": "additives", "required": true`), templates.Options{Apply: true, AllowDraft: true})
+	importTemplates(t, singleLists(edited(t, "096-cement.json", `"attribute": "additives", "required": false`, `"attribute": "additives", "required": true`)), templates.Options{Apply: true, AllowDraft: true})
 	var rev struct {
 		Attributes []templates.Shown
 		GTINFlag   bool `json:"no_gtin_confirmed"`
@@ -332,7 +365,8 @@ func TestRequestForm(t *testing.T) {
 		t.Error("characteristics changed under review")
 	}
 
-	// 00025 (and 00024 below it) refuses to go down while its data exists, and loses nothing.
+	// 00026 goes down (no multi_enum here); 00025 (and 00024 below it) refuses
+	// while its data exists, and loses nothing.
 	goose.SetBaseFS(migrations.FS)
 	if err := goose.DownToContext(context.Background(), testDB, ".", 23); err == nil || !strings.Contains(err.Error(), "00025 cannot be rolled back") {
 		t.Fatalf("down: %v", err)
@@ -340,6 +374,8 @@ func TestRequestForm(t *testing.T) {
 	if v, err := goose.GetDBVersionContext(context.Background(), testDB); err != nil || v < 25 {
 		t.Fatalf("version %d %v", v, err)
 	}
+	// Migrations above 00025 went down before it refused; later tests need them.
+	must(goose.UpContext(context.Background(), testDB, "."))
 }
 
 func TestOfferPackKind(t *testing.T) {

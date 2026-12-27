@@ -7,7 +7,6 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"unicode/utf8"
 )
 
 const maxText = 200
@@ -75,44 +74,11 @@ func Check(t Template, values map[string]string) (map[string]string, []FieldErro
 }
 
 func (a Attribute) normalize(v string) (value, reason string) {
-	switch a.Type {
-	case TypeInteger, TypeNumber:
-		n, ok := decimal(v)
-		if !ok {
-			return "", ReasonNotNumber
-		}
-		if a.Type == TypeInteger && strings.Contains(n, ".") {
-			return "", ReasonNotInteger
-		}
-		if a.Min != "" && less(n, a.Min) || a.Max != "" && less(a.Max, n) {
-			return "", ReasonRange
-		}
-		return n, ""
-	case TypeGroups:
-		groups, ok := ParseGroups(v)
-		if !ok {
-			return "", ReasonGroups
-		}
-		for _, g := range groups {
-			if a.Min != "" && less(g.Value, a.Min) || a.Max != "" && less(a.Max, g.Value) {
-				return "", ReasonRange
-			}
-		}
-		return FormatGroups(groups), ""
-	case TypeBoolean:
-		if v != "true" && v != "false" {
-			return "", ReasonNotBoolean
-		}
-	case TypeEnum:
-		if !slices.ContainsFunc(a.Options, func(o Option) bool { return o.Code == v }) {
-			return "", ReasonOption
-		}
-	default:
-		if !utf8.ValidString(v) || utf8.RuneCountInString(v) > maxText || strings.ContainsFunc(v, func(r rune) bool { return r < ' ' || r == 0x7f }) {
-			return "", ReasonText
-		}
+	k, ok := kinds[a.Type]
+	if !ok { // the dictionary check refuses unknown types; never trust it blindly
+		return "", ReasonText
 	}
-	return v, ""
+	return k.Normalize(a, v)
 }
 
 var decimalRE = regexp.MustCompile(`^(-?)0*([0-9]{1,12})(?:[.,]([0-9]{1,6}))?$`)
