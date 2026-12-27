@@ -22,7 +22,10 @@ class PhotoField extends ConsumerStatefulWidget {
   ConsumerState<PhotoField> createState() => _PhotoFieldState();
 }
 
-class _PhotoFieldState extends ConsumerState<PhotoField> {
+/// The field keeps its state while the form list scrolls it away, and an upload
+/// reaches the form even if the field is gone by then (F-5): the shot kept by
+/// Android over a restart is given only once.
+class _PhotoFieldState extends ConsumerState<PhotoField> with AutomaticKeepAliveClientMixin {
   late List<int> _ids = [...widget.initial];
   bool _busy = false;
 
@@ -69,26 +72,34 @@ class _PhotoFieldState extends ConsumerState<PhotoField> {
 
   /// Uploads what [pick] gives, one by one: what is uploaded stays when a later photo fails.
   Future<void> _upload(Future<List<Uint8List>> Function() pick, {bool restored = false}) async {
+    // Everything the upload needs is taken now: the field may be gone when it answers.
+    final l = context.l;
+    final messenger = ScaffoldMessenger.of(context);
+    final onChanged = widget.onChanged;
+    final onBusy = widget.onBusy;
+    final repo = ref.read(productFormRepositoryProvider);
+    var ids = [..._ids];
+    void say(String text) => messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
     setState(() => _busy = true);
-    widget.onBusy(true);
+    onBusy(true);
     try {
-      final repo = ref.read(productFormRepositoryProvider);
       final photos = await pick();
-      for (final bytes in photos.take(maxPhotos - _ids.length)) {
+      for (final bytes in photos.take(maxPhotos - ids.length)) {
         final id = await repo.uploadPhoto(bytes);
-        if (!mounted) return;
-        _set([..._ids, id]);
-        if (restored) showMessage(context, context.l.pfPhotoRestored);
+        ids = [...ids, id];
+        if (mounted) setState(() => _ids = ids);
+        onChanged(ids);
+        if (restored) say(l.pfPhotoRestored);
       }
     } on PhotoPickException catch (e) {
-      if (mounted) showMessage(context, _problem(context.l, e.problem));
+      say(_problem(l, e.problem));
     } catch (e) {
       if (mounted) showError(context, e);
     } finally {
-      if (mounted) {
-        setState(() => _busy = false);
-        widget.onBusy(false);
-      }
+      if (mounted) setState(() => _busy = false);
+      onBusy(false);
     }
   }
 
@@ -100,7 +111,11 @@ class _PhotoFieldState extends ConsumerState<PhotoField> {
   };
 
   @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
     final l = context.l;
     final t = Theme.of(context).textTheme;
     return Column(

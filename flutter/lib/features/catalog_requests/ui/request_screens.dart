@@ -586,8 +586,13 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
           heading(l.pfSectionPhotos),
           PhotoField(
             initial: _images,
-            onChanged: (v) => setState(() => _images = v),
-            onBusy: (v) => setState(() => _uploading = v),
+            // An upload may answer after the form is closed.
+            onChanged: (v) {
+              if (mounted) setState(() => _images = v);
+            },
+            onBusy: (v) {
+              if (mounted) setState(() => _uploading = v);
+            },
           ),
           heading(l.pfSectionDescription),
           text(_descKk, l.descriptionKk, lines: 3, max: 2000),

@@ -334,7 +334,14 @@ extension ProductSortApi on ProductSort {
 /// Filters the API supports for `GET /products`. City, price range and
 /// availability filters do not exist on the server yet, so there are none here.
 class ProductQuery {
-  const ProductQuery({this.q = '', this.category, this.brandId, this.supplierId, this.sort = ProductSort.newest});
+  const ProductQuery({
+    this.q = '',
+    this.category,
+    this.brandId,
+    this.supplierId,
+    this.sort = ProductSort.newest,
+    this.attrs = const {},
+  });
 
   final String q;
   final String? category;
@@ -344,20 +351,40 @@ class ProductQuery {
   final int? supplierId;
   final ProductSort sort;
 
-  ProductQuery copyWith({String? q, String? Function()? category, int? Function()? brandId, ProductSort? sort}) =>
-      ProductQuery(
-        q: q ?? this.q,
-        category: category != null ? category() : this.category,
-        brandId: brandId != null ? brandId() : this.brandId,
-        supplierId: supplierId,
-        sort: sort ?? this.sort,
-      );
+  /// Characteristic filters as the API takes them: `f.<code>`, `b.<code>`,
+  /// `min.<code>`, `max.<code>` (data/facets.dart); only with a category.
+  final Map<String, String> attrs;
 
-  Map<String, Object?> toQuery(int page, int pageSize) => {
+  /// Another category has another template, so its filters are dropped.
+  ProductQuery copyWith({
+    String? q,
+    String? Function()? category,
+    int? Function()? brandId,
+    ProductSort? sort,
+    Map<String, String>? attrs,
+  }) {
+    final nextCategory = category != null ? category() : this.category;
+    return ProductQuery(
+      q: q ?? this.q,
+      category: nextCategory,
+      brandId: brandId != null ? brandId() : this.brandId,
+      supplierId: supplierId,
+      sort: sort ?? this.sort,
+      attrs: nextCategory != this.category ? const {} : (attrs ?? this.attrs),
+    );
+  }
+
+  /// The filters without sort and paging, as `GET /categories/:slug/facets` takes them.
+  Map<String, Object?> filterQuery() => {
     if (q.trim().isNotEmpty) 'q': q.trim(),
-    'category': ?category,
     'brand': ?brandId,
     'supplier': ?supplierId,
+    if (category != null) ...attrs,
+  };
+
+  Map<String, Object?> toQuery(int page, int pageSize) => {
+    ...filterQuery(),
+    'category': ?category,
     'sort': sort.api,
     'page': page,
     'page_size': pageSize,
@@ -370,8 +397,78 @@ class ProductQuery {
       other.category == category &&
       other.brandId == brandId &&
       other.supplierId == supplierId &&
-      other.sort == sort;
+      other.sort == sort &&
+      other.attrs.length == attrs.length &&
+      attrs.entries.every((e) => other.attrs[e.key] == e.value);
 
   @override
-  int get hashCode => Object.hash(q, category, brandId, supplierId, sort);
+  int get hashCode => Object.hash(
+    q,
+    category,
+    brandId,
+    supplierId,
+    sort,
+    Object.hashAllUnordered(attrs.entries.map((e) => '${e.key}=${e.value}')),
+  );
+}
+
+/// A value of a list filter with the number of cards that have it.
+typedef FacetOption = ({String code, String nameKk, String nameRu, int count});
+
+/// The filter of one characteristic with counts (`GET /categories/:slug/facets`).
+/// The counts of a characteristic ignore its own filter.
+class Facet {
+  Facet.fromJson(Json j)
+    : code = str(j, 'code'),
+      nameKk = str(j, 'name_kk'),
+      nameRu = str(j, 'name_ru'),
+      kind = str(j, 'kind'),
+      primary = str(j, 'filter') == 'primary',
+      unitKk = str(j, 'unit_kk'),
+      unitRu = str(j, 'unit_ru'),
+      options = [
+        for (final o in asJsonList(j['options']))
+          (code: str(o, 'code'), nameKk: str(o, 'name_kk'), nameRu: str(o, 'name_ru'), count: integer(o, 'count')),
+        // groups: the values met, shown as they are
+        for (final v in asJsonList(j['values']))
+          (code: str(v, 'value'), nameKk: str(v, 'value'), nameRu: str(v, 'value'), count: integer(v, 'count')),
+      ],
+      trueCount = intOrNull(j, 'true_count') ?? 0,
+      falseCount = intOrNull(j, 'false_count') ?? 0,
+      min = strOrNull(j, 'min'),
+      max = strOrNull(j, 'max'),
+      count = integer(j, 'count'),
+      selected = flag(j, 'selected');
+
+  final String code;
+  final String nameKk;
+  final String nameRu;
+
+  /// `options`, `values`, `boolean` or `number`.
+  final String kind;
+
+  /// Shown at once; the others are under "more".
+  final bool primary;
+  final String unitKk;
+  final String unitRu;
+  final List<FacetOption> options;
+  final int trueCount;
+  final int falseCount;
+
+  /// Exact decimal text in the unit of the characteristic; null without values.
+  final String? min;
+  final String? max;
+  final int count;
+  final bool selected;
+
+  bool get isList => kind == 'options' || kind == 'values';
+}
+
+class Facets {
+  Facets.fromJson(Object? d)
+    : total = integer(asJson(d), 'total'),
+      facets = asJsonList(asJson(d)['facets']).map(Facet.fromJson).toList();
+
+  final int total;
+  final List<Facet> facets;
 }

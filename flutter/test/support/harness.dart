@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qurylys_mobile/core/app_providers.dart';
 import 'package:qurylys_mobile/core/l10n.dart';
+import 'package:qurylys_mobile/core/routing/app_router.dart';
 import 'package:qurylys_mobile/core/theme/app_theme.dart';
 import 'package:qurylys_mobile/features/account/data/account_models.dart';
 import 'package:qurylys_mobile/features/account/data/session_controller.dart';
@@ -13,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'fakes.dart';
 
 final ru = lookupAppLocalizations(const Locale('ru'));
+final kk = lookupAppLocalizations(const Locale('kk'));
 
 /// Session fixed to a given user (or a guest) without any network.
 class FixedSession extends SessionController {
@@ -58,7 +60,9 @@ Map<String, Object?> membership({
 };
 
 /// Pumps [child] (or a router with [routes]) in Russian with the app theme.
-Future<void> pumpApp(
+/// Pumps a screen in a test router, or with [appRouter] the routes of the app
+/// itself (tabs, pages above them) opened at [initial]; returns the router.
+Future<GoRouter> pumpApp(
   WidgetTester tester, {
   Widget? child,
   List<RouteBase>? routes,
@@ -66,17 +70,21 @@ Future<void> pumpApp(
   Me? me,
   double textScale = 1,
   List overrides = const [],
+  bool appRouter = false,
+  String locale = 'ru',
 }) async {
   // A typical phone: 390×844 logical pixels.
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues({'locale': 'ru'});
+  SharedPreferences.setMockInitialValues({'locale': locale});
   final prefs = await SharedPreferences.getInstance();
-  final router = GoRouter(
-    initialLocation: initial,
-    routes: routes ?? [GoRoute(path: '/', builder: (_, _) => child!)],
-  );
+  var router = appRouter
+      ? null
+      : GoRouter(
+          initialLocation: initial,
+          routes: routes ?? [GoRoute(path: '/', builder: (_, _) => child!)],
+        );
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
@@ -86,14 +94,14 @@ Future<void> pumpApp(
         sessionProvider.overrideWith(() => FixedSession(me)),
         ...overrides,
       ],
-      child: Builder(
-        builder: (_) => MaterialApp.router(
+      child: Consumer(
+        builder: (_, ref, _) => MaterialApp.router(
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
           theme: AppTheme.light(),
-          locale: const Locale('ru'),
+          locale: Locale(locale),
           supportedLocales: supportedLocales,
           localizationsDelegates: const [
             AppLocalizations.delegate,
@@ -101,10 +109,15 @@ Future<void> pumpApp(
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          routerConfig: router,
+          routerConfig: router ??= ref.watch(routerProvider),
         ),
       ),
     ),
   );
   await tester.pumpAndSettle();
+  if (appRouter) {
+    router!.go(initial);
+    await tester.pumpAndSettle();
+  }
+  return router!;
 }

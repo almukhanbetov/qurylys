@@ -30,7 +30,7 @@ final _request = <String, Object?>{
   'gtin_source_kind': null,
   'gtin_source': '',
   'no_gtin_reason': 'Навалом',
-  'characteristics': {'length_m': '100'},
+  'characteristics': {'length_m': '100', 'laying': 'ground'},
   'details': {
     'manufacturer': 'Завод',
     'country_code': 'KZ',
@@ -91,13 +91,103 @@ FakeReply _answer(RequestOptions r) {
       'gtin_optional': true,
       'attributes': [
         {'code': 'length_m', 'type': 'number', 'name_kk': 'Ұзындығы', 'name_ru': 'Длина бухты', 'required': true},
+        {
+          'code': 'laying',
+          'type': 'multi_enum',
+          'name_kk': 'Төсеу',
+          'name_ru': 'Прокладка',
+          'required': true,
+          'options': [
+            {'code': 'indoor', 'name_kk': 'Ішкі', 'name_ru': 'внутри'},
+            {'code': 'outdoor', 'name_kk': 'Сыртқы', 'name_ru': 'снаружи'},
+            {'code': 'ground', 'name_kk': 'Жерде', 'name_ru': 'в земле'},
+          ],
+        },
       ],
     };
   }
   return FakeReply(200, {'data': data});
 }
 
+Future<FakeAdapter> _open(WidgetTester tester, [Map<String, Object?> change = const {}]) async {
+  final adapter = FakeAdapter((r) {
+    final reply = _answer(r);
+    return r.path.endsWith('/catalog-requests/5')
+        ? FakeReply(200, {
+            'data': {..._request, ...change},
+          })
+        : reply;
+  });
+  final api = ApiClient(baseUrl: 'http://test/api/v1', session: memorySession(), locale: () => 'ru', adapter: adapter);
+  await pumpApp(
+    tester,
+    initial: '/edit',
+    routes: [
+      GoRoute(
+        path: '/',
+        builder: (_, _) => const Scaffold(),
+        routes: [GoRoute(path: 'edit', builder: (_, _) => const RequestFormScreen(id: 5))],
+      ),
+    ],
+    me: meWith(companies: [membership()], active: 10),
+    overrides: [
+      apiClientProvider.overrideWithValue(api),
+      lostPhotosProvider.overrideWithValue(() async => const []),
+      photoPickerProvider.overrideWithValue(
+        (source, left) async => [
+          Uint8List.fromList(const [1, 2, 3]),
+        ],
+      ),
+    ],
+  );
+  return adapter;
+}
+
 void main() {
+  // «GTIN нет» is kept only by its reason: the draft is saved with it and opens
+  // with the same choice; the server asks for the reason again on submission.
+  testWidgets('a draft without a GTIN opens as «GTIN нет» and is not saved without the reason', (tester) async {
+    final adapter = await _open(tester);
+    final list = find.byType(Scrollable).first;
+    final none = find.widgetWithText(SwitchListTile, ru.pfWithoutGtin);
+    await tester.scrollUntilVisible(none, 200, scrollable: list);
+    expect(tester.widget<SwitchListTile>(none).value, isTrue);
+    final reason = find.widgetWithText(TextFormField, ru.pfNoGtinReason);
+    expect(find.descendant(of: reason, matching: find.text('Навалом')), findsOneWidget);
+
+    await tester.enterText(reason, '  ');
+    await tester.scrollUntilVisible(find.text(ru.saveDraft), 300, scrollable: list);
+    await tester.ensureVisible(find.text(ru.saveDraft));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ru.saveDraft));
+    await tester.pumpAndSettle();
+    expect(adapter.requests.where((r) => r.method == 'PUT'), isEmpty);
+    await tester.scrollUntilVisible(none, -200, scrollable: list);
+    expect(find.descendant(of: reason, matching: find.text(ru.required)), findsOneWidget);
+
+    await tester.enterText(reason, 'Навалом, без упаковки');
+    await tester.scrollUntilVisible(find.text(ru.saveDraft), 300, scrollable: list);
+    await tester.ensureVisible(find.text(ru.saveDraft));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ru.saveDraft));
+    await tester.pumpAndSettle();
+    final sent = adapter.requests.singleWhere((r) => r.method == 'PUT').data as Map<String, Object?>;
+    expect(
+      (sent['gtin'], sent['gtin_source_kind'], sent['gtin_source'], sent['no_gtin_reason']),
+      (null, null, '', 'Навалом, без упаковки'),
+    );
+  });
+
+  testWidgets('a draft without a GTIN and without a reason opens as «GTIN есть»', (tester) async {
+    final adapter = await _open(tester, {'no_gtin_reason': ''});
+    final list = find.byType(Scrollable).first;
+    final none = find.widgetWithText(SwitchListTile, ru.pfWithoutGtin);
+    await tester.scrollUntilVisible(none, 200, scrollable: list);
+    expect(tester.widget<SwitchListTile>(none).value, isFalse);
+    expect(find.widgetWithText(TextFormField, ru.pfNoGtinReason), findsNothing);
+    expect(adapter.requests.where((r) => r.method == 'PUT'), isEmpty);
+  });
+
   testWidgets('a saved request opens with everything and is sent back whole', (tester) async {
     final adapter = FakeAdapter(_answer);
     final api = ApiClient(
@@ -141,6 +231,14 @@ void main() {
     await tester.tap(find.text(ru.pfPhotoMakeMain));
     await tester.pumpAndSettle();
 
+    // A list of several values: one check box per option, the saved one checked.
+    final laying = find.byKey(const ValueKey('laying-outdoor'));
+    await tester.scrollUntilVisible(laying, -200, scrollable: list);
+    expect(find.text(ru.pfSeveral), findsOneWidget);
+    expect(tester.widget<CheckboxListTile>(find.byKey(const ValueKey('laying-ground'))).value, isTrue);
+    await tester.tap(laying);
+    await tester.pumpAndSettle();
+
     // A wrong weight is named and nothing is sent.
     await tester.scrollUntilVisible(find.text(ru.pfNetWeight), 200, scrollable: list);
     final net = find.widgetWithText(TextFormField, ru.pfNetWeight);
@@ -157,7 +255,7 @@ void main() {
     await tester.pumpAndSettle();
     final sent = adapter.requests.singleWhere((r) => r.method == 'PUT').data as Map<String, Object?>;
     expect(sent['image_ids'], [8, 7]);
-    expect(sent['characteristics'], {'length_m': '100'});
+    expect(sent['characteristics'], {'length_m': '100', 'laying': 'outdoor,ground'}); // in the order of the options
     expect(sent['no_gtin_reason'], 'Навалом');
     expect((sent['details'] as Map)['net_weight_g'], 800);
     expect((sent['details'] as Map)['country_code'], 'KZ');

@@ -44,6 +44,9 @@ void main() {
       expect(adapter.requests[0].headers['X-Qurylys-Csrf'], isNull);
       expect(adapter.requests[1].headers['X-Qurylys-Csrf'], '1');
       expect(adapter.requests[0].headers['Accept-Language'], 'kk');
+      // An app without a template type gets 409 client_update_required instead of a form it cannot fill in.
+      expect(adapter.requests[0].headers['X-Qurylys-Features'], 'multi_enum');
+      expect(adapter.requests[0].headers['User-Agent'], startsWith('QURYLYS-Mobile/'));
     });
 
     test('stores the session from Set-Cookie and sends it back', () async {

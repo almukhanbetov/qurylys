@@ -48,7 +48,10 @@ class CharacteristicFields extends StatelessWidget {
     );
   }
 
-  Widget _field(BuildContext context, TemplateField f) {
+  Widget _field(BuildContext context, TemplateField f) =>
+      LayoutBuilder(builder: (context, c) => _input(context, f, c.maxWidth));
+
+  Widget _input(BuildContext context, TemplateField f, double width) {
     final l = context.l;
     final loc = context.locale;
     final value = values[f.code] ?? '';
@@ -57,23 +60,33 @@ class CharacteristicFields extends StatelessWidget {
         ? null
         : problemText(l, problem);
     final unit = pick(loc, f.unitKk, f.unitRu);
-    final label = '${pick(loc, f.nameKk, f.nameRu)}${f.required ? ' *' : ''}';
+    final name = pick(loc, f.nameKk, f.nameRu);
+    final label = '$name${f.required ? ' *' : ''}';
     final range = [
       if (f.min != null) l.pfFrom(f.min!.replaceAll('.', ',')),
       if (f.max != null) l.pfTo(f.max!.replaceAll('.', ',')),
     ].join(' ');
-    final decoration = InputDecoration(
-      labelText: label,
-      suffixText: unit.isEmpty ? null : unit,
-      helperText: range.isEmpty ? null : range,
-      errorText: error,
-      errorMaxLines: 3,
-    );
     final choices = switch (f.type) {
       'enum' => [for (final o in f.options) (o.code, pick(loc, o.nameKk, o.nameRu))],
       'boolean' => [('true', l.pfYes), ('false', l.pfNo)],
       _ => null,
     };
+    // UI-3: the label is one line; a long name is cut there, so it is shown in
+    // full under the field, and the mark of a required field stays visible.
+    final cut = _cut(
+      context,
+      name,
+      width - 32 - (choices != null ? 24 : 0) - (unit.isEmpty ? 0 : 16 + 9.0 * unit.length) - (f.required ? 16 : 0),
+    );
+    final helper = [if (cut) name, if (range.isNotEmpty) range].join('\n');
+    final decoration = InputDecoration(
+      label: _FieldLabel(name: name, required: f.required),
+      suffixText: unit.isEmpty ? null : unit,
+      helperText: helper.isEmpty ? null : helper,
+      helperMaxLines: 4,
+      errorText: error,
+      errorMaxLines: 3,
+    );
     if (choices != null) {
       return DropdownButtonFormField<String>(
         initialValue: choices.any((c) => c.$1 == value) ? value : '',
@@ -91,14 +104,56 @@ class CharacteristicFields extends StatelessWidget {
       );
     }
     if (f.type == 'groups') return _groups(context, f, label, unit, value, error);
+    if (f.type == 'multi_enum') return _several(context, f, label, value, error);
     return TextFormField(
       initialValue: value,
-      maxLength: 200,
+      maxLength: f.type == 'text' ? f.textLimit : 200,
       keyboardType: f.type == 'text'
           ? TextInputType.text
           : const TextInputType.numberWithOptions(decimal: true, signed: true),
       decoration: decoration.copyWith(counterText: ''),
       onChanged: (v) => onChanged(f.code, v),
+    );
+  }
+
+  /// Whether [name] needs more than [room] in the label of a field.
+  static bool _cut(BuildContext context, String name, double room) {
+    final p = TextPainter(
+      text: TextSpan(
+        text: name,
+        style: Theme.of(context).textTheme.bodyLarge,
+        locale: Localizations.maybeLocaleOf(context),
+      ),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+      textDirection: Directionality.of(context),
+    )..layout();
+    final cut = p.width > room;
+    p.dispose();
+    return cut;
+  }
+
+  /// A list of several values: a check box per option, the same as on the site.
+  Widget _several(BuildContext context, TemplateField f, String label, String value, String? error) {
+    final t = Theme.of(context).textTheme;
+    final on = chosen(f, value).toSet();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(label, style: t.labelLarge),
+        Text(context.l.pfSeveral, style: t.bodySmall?.copyWith(color: Neutral.c600)),
+        for (final o in f.options)
+          CheckboxListTile(
+            key: ValueKey('${f.code}-${o.code}'),
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            visualDensity: VisualDensity.compact,
+            value: on.contains(o.code),
+            onChanged: (v) => onChanged(f.code, toggle(f, value, o.code, v ?? false)),
+            title: Text(pick(context.locale, o.nameKk, o.nameRu)),
+          ),
+        if (error != null) Text(error, style: t.bodySmall?.copyWith(color: Danger.ink)),
+      ],
     );
   }
 
@@ -162,4 +217,22 @@ class CharacteristicFields extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The label of a field: the name, cut if it must be, and the required mark,
+/// which is never cut (UI-3).
+class _FieldLabel extends StatelessWidget {
+  const _FieldLabel({required this.name, required this.required});
+
+  final String name;
+  final bool required;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Flexible(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis)),
+      if (required) const Text(' *'),
+    ],
+  );
 }

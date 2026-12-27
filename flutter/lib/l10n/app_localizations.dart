@@ -560,6 +560,30 @@ abstract class AppLocalizations {
   /// **'Ұсыныс саны бойынша'**
   String get sortOffers;
 
+  /// No description provided for @sortShortNewest.
+  ///
+  /// In kk, this message translates to:
+  /// **'Жаңалары'**
+  String get sortShortNewest;
+
+  /// No description provided for @sortShortPriceAsc.
+  ///
+  /// In kk, this message translates to:
+  /// **'Арзанынан'**
+  String get sortShortPriceAsc;
+
+  /// No description provided for @sortShortPriceDesc.
+  ///
+  /// In kk, this message translates to:
+  /// **'Қымбатынан'**
+  String get sortShortPriceDesc;
+
+  /// No description provided for @sortShortOffers.
+  ///
+  /// In kk, this message translates to:
+  /// **'Ұсыныс саны'**
+  String get sortShortOffers;
+
   /// No description provided for @resetFilters.
   ///
   /// In kk, this message translates to:
@@ -629,7 +653,7 @@ abstract class AppLocalizations {
   /// No description provided for @characteristics.
   ///
   /// In kk, this message translates to:
-  /// **'Сипаттамалары'**
+  /// **'Сипаттамалар'**
   String get characteristics;
 
   /// No description provided for @description.
@@ -1889,7 +1913,7 @@ abstract class AppLocalizations {
   /// No description provided for @srcPackaging.
   ///
   /// In kk, this message translates to:
-  /// **'Қаптама'**
+  /// **'Ресми қаптама'**
   String get srcPackaging;
 
   /// No description provided for @srcOfficialCatalog.
@@ -2149,6 +2173,66 @@ abstract class AppLocalizations {
   /// In kk, this message translates to:
   /// **'Барлығын тазалау'**
   String get resetAll;
+
+  /// No description provided for @characteristicsMore.
+  ///
+  /// In kk, this message translates to:
+  /// **'Тағы сипаттамалар ({count})'**
+  String characteristicsMore(int count);
+
+  /// No description provided for @characteristicsLess.
+  ///
+  /// In kk, this message translates to:
+  /// **'Жасыру'**
+  String get characteristicsLess;
+
+  /// No description provided for @valuesMore.
+  ///
+  /// In kk, this message translates to:
+  /// **'Тағы {count} көрсету'**
+  String valuesMore(int count);
+
+  /// No description provided for @valuesLess.
+  ///
+  /// In kk, this message translates to:
+  /// **'Жасыру'**
+  String get valuesLess;
+
+  /// No description provided for @rangeMin.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бастап'**
+  String get rangeMin;
+
+  /// No description provided for @rangeMax.
+  ///
+  /// In kk, this message translates to:
+  /// **'Дейін'**
+  String get rangeMax;
+
+  /// No description provided for @rangeFrom.
+  ///
+  /// In kk, this message translates to:
+  /// **'{value} бастап'**
+  String rangeFrom(String value);
+
+  /// No description provided for @rangeTo.
+  ///
+  /// In kk, this message translates to:
+  /// **'{value} дейін'**
+  String rangeTo(String value);
+
+  /// No description provided for @rangeInvalid.
+  ///
+  /// In kk, this message translates to:
+  /// **'Сандарды енгізіңіз: төменгі мән жоғарғысынан аспауы керек.'**
+  String get rangeInvalid;
+
+  /// No description provided for @facetsNone.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бұл санат үшін сипаттамалар сүзгілері әзірге жоқ.'**
+  String get facetsNone;
 
   /// No description provided for @personalSection.
   ///
@@ -2666,6 +2750,12 @@ abstract class AppLocalizations {
   /// **'Алып тастау'**
   String get pfGroupRemove;
 
+  /// No description provided for @pfSeveral.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бірнешеуін таңдауға болады.'**
+  String get pfSeveral;
+
   /// No description provided for @pfWithoutGtin.
   ///
   /// In kk, this message translates to:
@@ -2815,6 +2905,12 @@ abstract class AppLocalizations {
   /// In kk, this message translates to:
   /// **'Сипаттамаларды тексеріңіз: белгіленген өрістер толтырылмаған немесе қате толтырылған.'**
   String get errCharacteristics;
+
+  /// No description provided for @errUpdateRequired.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бұл санаттағы тауарларды толтыру үшін қолданбаны жаңартыңыз.'**
+  String get errUpdateRequired;
 
   /// No description provided for @errManufacturer.
   ///

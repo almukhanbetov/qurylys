@@ -243,6 +243,18 @@ class AppLocalizationsKk extends AppLocalizations {
   String get sortOffers => 'Ұсыныс саны бойынша';
 
   @override
+  String get sortShortNewest => 'Жаңалары';
+
+  @override
+  String get sortShortPriceAsc => 'Арзанынан';
+
+  @override
+  String get sortShortPriceDesc => 'Қымбатынан';
+
+  @override
+  String get sortShortOffers => 'Ұсыныс саны';
+
+  @override
   String get resetFilters => 'Тазалау';
 
   @override
@@ -276,7 +288,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get gtinNotConfirmed => 'Расталмаған';
 
   @override
-  String get characteristics => 'Сипаттамалары';
+  String get characteristics => 'Сипаттамалар';
 
   @override
   String get description => 'Сипаттамасы';
@@ -912,7 +924,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get srcManufacturer => 'Өндіруші';
 
   @override
-  String get srcPackaging => 'Қаптама';
+  String get srcPackaging => 'Ресми қаптама';
 
   @override
   String get srcOfficialCatalog => 'Ресми каталог';
@@ -1083,6 +1095,44 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get resetAll => 'Барлығын тазалау';
+
+  @override
+  String characteristicsMore(int count) {
+    return 'Тағы сипаттамалар ($count)';
+  }
+
+  @override
+  String get characteristicsLess => 'Жасыру';
+
+  @override
+  String valuesMore(int count) {
+    return 'Тағы $count көрсету';
+  }
+
+  @override
+  String get valuesLess => 'Жасыру';
+
+  @override
+  String get rangeMin => 'Бастап';
+
+  @override
+  String get rangeMax => 'Дейін';
+
+  @override
+  String rangeFrom(String value) {
+    return '$value бастап';
+  }
+
+  @override
+  String rangeTo(String value) {
+    return '$value дейін';
+  }
+
+  @override
+  String get rangeInvalid => 'Сандарды енгізіңіз: төменгі мән жоғарғысынан аспауы керек.';
+
+  @override
+  String get facetsNone => 'Бұл санат үшін сипаттамалар сүзгілері әзірге жоқ.';
 
   @override
   String get personalSection => 'Жеке';
@@ -1375,6 +1425,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get pfGroupRemove => 'Алып тастау';
 
   @override
+  String get pfSeveral => 'Бірнешеуін таңдауға болады.';
+
+  @override
   String get pfWithoutGtin => 'GTIN жоқ';
 
   @override
@@ -1452,6 +1505,9 @@ class AppLocalizationsKk extends AppLocalizations {
   @override
   String get errCharacteristics =>
       'Сипаттамаларды тексеріңіз: белгіленген өрістер толтырылмаған немесе қате толтырылған.';
+
+  @override
+  String get errUpdateRequired => 'Бұл санаттағы тауарларды толтыру үшін қолданбаны жаңартыңыз.';
 
   @override
   String get errManufacturer => 'Өндірушіні көрсетіңіз (200 таңбаға дейін). Бренді бар тауар үшін бұл міндетті.';

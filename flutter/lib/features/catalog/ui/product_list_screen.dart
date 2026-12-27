@@ -12,6 +12,8 @@ import '../../../core/widgets/state_views.dart';
 import '../../../core/widgets/ui.dart';
 import '../data/catalog_models.dart';
 import '../data/catalog_repository.dart';
+import '../data/facets.dart';
+import 'characteristic_sheet.dart';
 import 'filter_sheet.dart';
 import 'product_card.dart';
 
@@ -31,7 +33,8 @@ final productListProvider = NotifierProvider.autoDispose
     .family<ProductListController, AsyncValue<PagedData<ProductListItem>>, ProductQuery>(ProductListController.new);
 
 /// Search and filtered list. Filters are exactly what `GET /products` accepts:
-/// text, category (with subcategories), brand and sort. The screen stays in the
+/// text, category (with subcategories), brand, sort and the characteristics of
+/// the category's template. The screen stays in the
 /// stack while a product is open, so the list keeps its scroll position.
 class ProductListScreen extends ConsumerStatefulWidget {
   const ProductListScreen({super.key, this.initial = const ProductQuery(), this.title, this.autofocus = false});
@@ -79,6 +82,11 @@ class _ProductListScreenState extends ConsumerState<ProductListScreen> {
     if (s != null && mounted) _set(_query.copyWith(sort: s));
   }
 
+  Future<void> _pickCharacteristics() async {
+    final attrs = await showCharacteristicSheet(context, _query);
+    if (attrs != null && mounted) _set(_query.copyWith(attrs: attrs));
+  }
+
   Future<void> _pickCategory() async {
     final c = await showCategorySheet(context, _query.category);
     if (c != null && mounted) _set(_query.copyWith(category: () => c.slug));
@@ -93,7 +101,21 @@ class _ProductListScreenState extends ConsumerState<ProductListScreen> {
     final tree = ref.watch(categoryTreeProvider).value ?? const [];
     final category = _query.category == null ? null : findCategory(tree, _query.category!);
     final brandFilter = !_brandFixed && _query.brandId != null;
-    final hasFilters = category != null || brandFilter || _query.q.trim().isNotEmpty;
+    // The characteristic filters of a category with a template (none otherwise).
+    final facets = _query.category == null ? null : ref.watch(facetsProvider(_query)).value;
+    final withCharacteristics = facets != null && facets.facets.isNotEmpty;
+    final attrChipList = facets == null
+        ? const <({String code, String label})>[]
+        : attrChips(
+            facets.facets,
+            _query.attrs,
+            kk: context.locale.languageCode == 'kk',
+            from: l.rangeFrom,
+            to: l.rangeTo,
+            yes: l.pfYes,
+            no: l.pfNo,
+          );
+    final hasFilters = category != null || brandFilter || _query.q.trim().isNotEmpty || _query.attrs.isNotEmpty;
 
     return Scaffold(
       appBar: AppBar(
@@ -127,16 +149,33 @@ class _ProductListScreenState extends ConsumerState<ProductListScreen> {
           Container(
             color: Colors.white,
             padding: const EdgeInsets.fromLTRB(Space.sm, Space.xs, Space.page, Space.xs),
-            child: Row(
-              children: [
-                _ToolbarButton(icon: Icons.swap_vert_rounded, label: sortLabel(l, _query.sort), onTap: _pickSort),
-                _ToolbarButton(
-                  icon: Icons.tune_rounded,
-                  label: l.category,
-                  active: category != null,
-                  onTap: _pickCategory,
-                ),
-              ],
+            // Three buttons do not fit a narrow phone with large text: the row scrolls.
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  _ToolbarButton(
+                    icon: Icons.swap_vert_rounded,
+                    label: sortButtonLabel(l, _query.sort),
+                    onTap: _pickSort,
+                  ),
+                  _ToolbarButton(
+                    icon: Icons.tune_rounded,
+                    label: l.category,
+                    active: category != null,
+                    onTap: _pickCategory,
+                  ),
+                  if (withCharacteristics || _query.attrs.isNotEmpty)
+                    _ToolbarButton(
+                      key: const ValueKey('characteristics'),
+                      icon: Icons.filter_list_rounded,
+                      label: l.characteristics,
+                      active: _query.attrs.isNotEmpty,
+                      count: activeCount(_query.attrs),
+                      onTap: _pickCharacteristics,
+                    ),
+                ],
+              ),
             ),
           ),
           const Divider(),
@@ -159,6 +198,11 @@ class _ProductListScreenState extends ConsumerState<ProductListScreen> {
                     _FilterChip(
                       label: pick(context.locale, category.nameKk, category.nameRu),
                       onRemove: () => _set(_query.copyWith(category: () => null)),
+                    ),
+                  for (final chip in attrChipList)
+                    _FilterChip(
+                      label: chip.label,
+                      onRemove: () => _set(_query.copyWith(attrs: clearAttr(_query.attrs, chip.code))),
                     ),
                   if (brandFilter)
                     _FilterChip(
@@ -199,12 +243,22 @@ class _ProductListScreenState extends ConsumerState<ProductListScreen> {
 }
 
 class _ToolbarButton extends StatelessWidget {
-  const _ToolbarButton({required this.icon, required this.label, required this.onTap, this.active = false});
+  const _ToolbarButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.active = false,
+    this.count = 0,
+  });
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
   final bool active;
+
+  /// The number on the badge; 0: a dot when active.
+  final int count;
 
   @override
   Widget build(BuildContext context) {
@@ -215,7 +269,12 @@ class _ToolbarButton extends StatelessWidget {
         textStyle: Theme.of(context).textTheme.labelMedium,
       ),
       onPressed: onTap,
-      icon: Badge(isLabelVisible: active, smallSize: 8, child: Icon(icon, size: 20)),
+      icon: Badge(
+        isLabelVisible: active,
+        smallSize: 8,
+        label: count > 0 ? Text('$count') : null,
+        child: Icon(icon, size: 20),
+      ),
       label: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 150),
         child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),

@@ -63,11 +63,17 @@ export type PackKind = "coil" | "reel" | "box" | "balloon" | "bucket" | "caniste
 
 export type TemplateField = {
   code: string;
-  type: "text" | "integer" | "number" | "boolean" | "enum" | "groups";
+  /** multi_enum: several options at once, codes joined by commas in the order of the options. */
+  type: "text" | "integer" | "number" | "boolean" | "enum" | "multi_enum" | "groups";
   name_kk: string;
   name_ru: string;
   unit_kk?: string;
   unit_ru?: string;
+  /** The unit of measure_units and its quantity (Catalog 2.0); unit_kk and unit_ru stay. */
+  unit_code?: string;
+  quantity?: string;
+  /** Most characters of a text; none: 200. */
+  max_length?: number;
   min?: string;
   max?: string;
   options?: { code: string; name_kk: string; name_ru: string }[];
@@ -76,6 +82,32 @@ export type TemplateField = {
 };
 
 /** The published characteristics template of a leaf category. */
+/** A filter of one characteristic with counts (GET /categories/:slug/facets, Catalog 2.0). */
+export type Facet = {
+  code: string;
+  name_kk: string;
+  name_ru: string;
+  type: TemplateField["type"];
+  kind: "options" | "values" | "boolean" | "number";
+  /** primary: shown at once; secondary: under "more". */
+  filter: "primary" | "secondary";
+  unit_code?: string;
+  unit_kk?: string;
+  unit_ru?: string;
+  quantity?: string;
+  options?: { code: string; name_kk: string; name_ru: string; count: number; selected: boolean }[];
+  values?: { value: string; count: number; selected: boolean }[];
+  true_count?: number;
+  false_count?: number;
+  /** Exact decimal text in the unit of the characteristic. */
+  min?: string;
+  max?: string;
+  count: number;
+  selected: boolean;
+};
+
+export type Facets = { category: string; total: number; facets: Facet[] };
+
 export type CategoryTemplate = {
   code: string;
   version: number;

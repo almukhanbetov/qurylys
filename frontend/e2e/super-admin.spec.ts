@@ -12,7 +12,7 @@ import { expect, test, type Browser, type BrowserContext, type Page } from "@pla
 const SA = "sa-test@visual.test";
 const TARGET = "sa-target@visual.test";
 const EMPLOYEE = "cabinet-employee@visual.test";
-const API = process.env.VISUAL_API_URL ?? "http://localhost:8193/api/v1";
+const API = process.env.VISUAL_API_URL ?? "http://localhost:8293/api/v1";
 
 type State = Awaited<ReturnType<BrowserContext["storageState"]>>;
 let saSession: State | undefined;
