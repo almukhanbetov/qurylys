@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "drill-bits",
   "pdf_no": 1,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бұрғы ұштары",
   "name_ru": "Свёрла и буры",
   "categories": ["drill-bits"],

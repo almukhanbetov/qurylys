@@ -1,15 +1,15 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "sound-insulation",
   "pdf_no": 83,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Дыбыс оқшаулағыштар",
   "name_ru": "Звукоизоляция",
   "categories": ["sound-insulation"],
   "units": ["m2", "m3", "pack"],
   "attributes": [
     {"attribute": "sound_insulation_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
-    {"attribute": "tolschina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
+    {"attribute": "thickness_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
     {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
     {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
     {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},

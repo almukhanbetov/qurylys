@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "ready-mix-concrete",
   "pdf_no": 97,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Дайын бетон",
   "name_ru": "Товарный бетон",
   "categories": ["ready-mix-concrete"],

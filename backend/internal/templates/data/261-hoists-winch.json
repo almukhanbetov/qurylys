@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "hoists-winch",
   "pdf_no": 261,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Көтергіштер және шығырлар",
   "name_ru": "Подъёмники и лебёдки",
   "categories": ["hoists-winch"],

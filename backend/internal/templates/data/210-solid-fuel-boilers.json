@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "solid-fuel-boilers",
   "pdf_no": 210,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қатты отын қазандықтары",
   "name_ru": "Твердотопливные котлы",
   "categories": ["solid-fuel-boilers"],

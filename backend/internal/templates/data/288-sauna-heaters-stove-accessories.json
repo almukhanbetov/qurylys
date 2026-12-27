@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "sauna-heaters-stove-accessories",
   "pdf_no": 288,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Каменка және пештерге арналған жиынтықтаушылар",
   "name_ru": "Каменки и комплектующие для печей",
   "categories": ["sauna-heaters-stove-accessories"],

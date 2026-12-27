@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "anti-corrosion-coatings",
   "pdf_no": 238,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Антикоррозиялық жабындар",
   "name_ru": "Антикоррозионные покрытия",
   "categories": ["anti-corrosion-coatings"],

@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "toilet-cisterns-parts",
   "pdf_no": 137,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Су ағызу бактары және бөлшектері",
   "name_ru": "Сливные бачки и комплектующие",
   "categories": ["toilet-cisterns-parts"],

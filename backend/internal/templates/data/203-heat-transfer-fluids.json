@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "heat-transfer-fluids",
   "pdf_no": 203,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Жылу тасымалдағыштар және химиялық құралдар",
   "name_ru": "Теплоносители и химические средства",
   "categories": ["heat-transfer-fluids"],

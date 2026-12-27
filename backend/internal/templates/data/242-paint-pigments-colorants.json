@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "paint-pigments-colorants",
   "pdf_no": 242,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бояуға арналған пигменттер мен колерлер",
   "name_ru": "Пигменты и колеры для краски",
   "categories": ["paint-pigments-colorants"],

@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "circuit-breakers-rcd",
   "pdf_no": 194,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Автоматты ажыратқыштар және қорғаныстық ажырату құрылғылары",
   "name_ru": "Автоматические выключатели и УЗО",
   "categories": ["circuit-breakers-rcd"],

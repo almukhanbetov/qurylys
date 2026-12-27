@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "water-leak-protection",
   "pdf_no": 158,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Су ағуынан қорғау жүйелері",
   "name_ru": "Системы защиты от протечек",
   "categories": ["water-leak-protection"],

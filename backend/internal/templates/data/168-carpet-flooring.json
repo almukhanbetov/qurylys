@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "carpet-flooring",
   "pdf_no": 168,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Кілем жабындары",
   "name_ru": "Ковровые покрытия",
   "categories": ["carpet-flooring"],

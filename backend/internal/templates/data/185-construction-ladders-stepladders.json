@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "construction-ladders-stepladders",
   "pdf_no": 185,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Құрылыс сатылары және жиналмалы сатылар",
   "name_ru": "Строительные лестницы и стремянки",
   "categories": ["construction-ladders-stepladders"],

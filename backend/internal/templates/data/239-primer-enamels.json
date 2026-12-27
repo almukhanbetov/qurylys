@@ -1,15 +1,15 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "primer-enamels",
   "pdf_no": 239,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Грунт-эмальдар",
   "name_ru": "Грунт-эмали",
   "categories": ["primer-enamels"],
   "units": ["litre", "kg"],
   "attributes": [
     {"attribute": "primer_enamels_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
-    {"attribute": "primer_enamels_tip_metalla", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип металла", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "metal_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип металла", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "obem_ili_massa_tary", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "объём/масса", "proposal": "фильтр по PDF снят: свободный текст"},
     {"attribute": "color", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "raskhod_g_m2", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "расход", "proposal": "единица предложена"},

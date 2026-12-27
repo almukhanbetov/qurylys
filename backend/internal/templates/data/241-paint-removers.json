@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "paint-removers",
   "pdf_no": 241,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бояу кетіргіштер",
   "name_ru": "Смывки для краски",
   "categories": ["paint-removers"],

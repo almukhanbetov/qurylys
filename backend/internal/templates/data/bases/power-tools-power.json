@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "code": "power-tools-power",
+  "category": "power-tools",
+  "name_kk": "Электр құралының қуат көзі",
+  "name_ru": "Питание электроинструмента",
+  "attributes": [
+    {"attribute": "power_source", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность/напряжение", "proposal": "поле PDF разделено; список значений предложен, в PDF его нет"},
+    {"attribute": "power_w", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["mains"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"},
+    {"attribute": "battery_voltage_v", "required": true, "filter": "secondary", "searchable": false, "variant": true, "show_if": {"attribute": "power_source", "in": ["battery"]}, "source": "мощность/напряжение", "proposal": "условие показа предложено; поле PDF разделено"}
+  ]
+}

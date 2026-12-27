@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "foam-sealant-guns",
   "pdf_no": 66,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Көбік пен герметикке арналған тапаншалар",
   "name_ru": "Пистолеты для пены и герметика",
   "categories": ["foam-sealant-guns"],

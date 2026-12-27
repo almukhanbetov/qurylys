@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "surveying-tools",
   "pdf_no": 12,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Нивелирлер және теодолиттер",
   "name_ru": "Нивелиры и теодолиты",
   "categories": ["surveying-tools"],

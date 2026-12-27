@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "sandblasting-machines",
   "pdf_no": 266,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Құммен тазалау аппараттары",
   "name_ru": "Пескоструйные аппараты",
   "categories": ["sandblasting-machines"],

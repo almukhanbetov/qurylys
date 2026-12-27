@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "roof-ventilation-accessories",
   "pdf_no": 271,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Шатыр желдеткіші және жиынтықтаушылар",
   "name_ru": "Кровельная вентиляция и комплектующие",
   "categories": ["roof-ventilation-accessories"],

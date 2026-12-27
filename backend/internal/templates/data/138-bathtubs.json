@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "bathtubs",
   "pdf_no": 138,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Ванналар",
   "name_ru": "Ванны",
   "categories": ["bathtubs"],

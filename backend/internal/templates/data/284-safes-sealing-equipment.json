@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "safes-sealing-equipment",
   "pdf_no": 284,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Сейфтер және пломбалау құралдары",
   "name_ru": "Сейфы и средства опломбирования",
   "categories": ["safes-sealing-equipment"],

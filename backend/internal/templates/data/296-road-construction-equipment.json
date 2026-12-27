@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "road-construction-equipment",
   "pdf_no": 296,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Жол құрылысына арналған жабдықтар",
   "name_ru": "Оборудование для дорожного строительства",
   "categories": ["road-construction-equipment"],

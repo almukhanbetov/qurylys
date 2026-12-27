@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "intercoms-accessories",
   "pdf_no": 281,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Домофондар және керек-жарақтар",
   "name_ru": "Домофоны и аксессуары",
   "categories": ["intercoms-accessories"],

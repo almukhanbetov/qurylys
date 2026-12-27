@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "plastering-stations",
   "pdf_no": 260,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Сылақ станциялары",
   "name_ru": "Штукатурные станции",
   "categories": ["plastering-stations"],

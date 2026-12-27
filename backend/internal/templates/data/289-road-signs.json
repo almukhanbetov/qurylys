@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "road-signs",
   "pdf_no": 289,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Жол белгілері",
   "name_ru": "Дорожные знаки",
   "categories": ["road-signs"],

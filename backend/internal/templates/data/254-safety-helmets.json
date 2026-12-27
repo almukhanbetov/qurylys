@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "safety-helmets",
   "pdf_no": 254,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қорғаныс каскалары және дулығалар",
   "name_ru": "Каски и шлемы",
   "categories": ["safety-helmets"],

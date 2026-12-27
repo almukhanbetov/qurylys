@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "water-underfloor-heating",
   "pdf_no": 213,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Сулы жылы еден",
   "name_ru": "Водяной тёплый пол",
   "categories": ["water-underfloor-heating"],

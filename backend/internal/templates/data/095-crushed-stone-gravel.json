@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "crushed-stone-gravel",
   "pdf_no": 95,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қиыршық тас және малтатас",
   "name_ru": "Щебень, гравий и отсев",
   "categories": ["crushed-stone-gravel"],

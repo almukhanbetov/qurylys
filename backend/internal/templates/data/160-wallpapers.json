@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "wallpapers",
   "pdf_no": 160,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Тұсқағаздар",
   "name_ru": "Обои",
   "categories": ["wallpapers"],

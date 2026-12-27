@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "testers-detectors",
   "pdf_no": 16,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Тестерлер және детекторлар",
   "name_ru": "Тестеры и детекторы",
   "categories": ["testers-detectors"],

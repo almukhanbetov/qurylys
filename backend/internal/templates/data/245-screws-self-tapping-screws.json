@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "screws-self-tapping-screws",
   "pdf_no": 245,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бұрандалар және өздігінен бұрап кіретін бұрандалар",
   "name_ru": "Шурупы и саморезы",
   "categories": ["screws-self-tapping-screws"],
@@ -10,8 +10,8 @@
   "attributes": [
     {"attribute": "screws_self_tapping_screws_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "diametr_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр, мм"},
-    {"attribute": "dlina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, мм"},
-    {"attribute": "screws_self_tapping_screws_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "length_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, мм"},
+    {"attribute": "fastener_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "screws_self_tapping_screws_tip_golovki", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип головки", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "screws_self_tapping_screws_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "shlits", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "шлиц"},

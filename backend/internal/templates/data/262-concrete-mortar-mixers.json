@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "concrete-mortar-mixers",
   "pdf_no": 262,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бетон араластырғыштар және ерітінді араластырғыштар",
   "name_ru": "Бетономешалки и растворосмесители",
   "categories": ["concrete-mortar-mixers"],

@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "masonry-mixes",
   "pdf_no": 75,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қалау қоспалары және желімдер",
   "name_ru": "Кладочные смеси и клеи",
   "categories": ["masonry-mixes"],

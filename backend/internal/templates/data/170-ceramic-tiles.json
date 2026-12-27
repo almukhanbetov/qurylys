@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "ceramic-tiles",
   "pdf_no": 170,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Керамикалық тақташалар",
   "name_ru": "Керамическая плитка",
   "categories": ["ceramic-tiles"],

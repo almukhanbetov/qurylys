@@ -10,10 +10,15 @@ review/units.md      units of sale changed from the PDF, units proposed for numb
 review/index.html    the same on one page with a search, opens without a network
 """
 import csv
+import sys
 import html
 import json
 from collections import defaultdict
 from pathlib import Path
+
+sys.dont_write_bytecode = True  # no __pycache__ in the repository
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import datafiles  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT.parents[2] / "backend/internal/templates/data"
@@ -24,10 +29,10 @@ def read(path):
     return json.loads(path.read_text(encoding="utf8"))
 
 
-attrs = {a["code"]: a for a in read(DATA / "attributes.json")["attributes"]}
-templates = sorted((read(p) for p in DATA.glob("[0-9]*.json")), key=lambda t: t["pdf_no"])
+attrs, templates, _ = datafiles.load(DATA)  # schema 2: units by code, base sets expanded
+templates = sorted(templates, key=lambda t: t["pdf_no"])
 gtin = {int(r["pdf_no"]): r["reason_ru"] for r in csv.DictReader(open(ROOT / "gtin-exceptions.tsv", encoding="utf8"), delimiter="\t")}
-TYPES = {"text": "текст", "integer": "целое число", "number": "число", "boolean": "да/нет", "enum": "список", "groups": "группы: число × значение"}
+TYPES = {"text": "текст", "integer": "целое число", "number": "число", "boolean": "да/нет", "enum": "список", "multi_enum": "список, несколько значений", "groups": "группы: число × значение"}
 UNITS = {"piece": "шт.", "set": "комплект", "kg": "кг", "tonne": "т", "bag": "мешок", "m": "м", "m2": "м²", "m3": "м³", "litre": "л",
          "pack": "упаковка", "roll": "рулон", "sheet": "лист", "pallet": "паллета"}
 
@@ -54,7 +59,7 @@ for ru, kk, unit_ru, unit_kk in names:
 
 value_rows = []
 for c, a in sorted(attrs.items(), key=lambda x: (x[1]["name_ru"], x[0])):
-    if c in used and a["type"] == "enum":
+    if c in used and a["type"] in ("enum", "multi_enum"):
         value_rows.append([a["name_ru"], "; ".join(o["name_ru"] if o["name_ru"] == o["name_kk"] else f"{o['name_ru']} → {o['name_kk']}" for o in a["options"]),
                            len(a["options"]), where(used[c]), c])
 

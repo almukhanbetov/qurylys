@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "bricks",
   "pdf_no": 101,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Кірпіш",
   "name_ru": "Кирпич",
   "categories": ["bricks"],

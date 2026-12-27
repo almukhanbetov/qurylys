@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "ceiling-moldings",
   "pdf_no": 174,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Төбе ернеуліктері",
   "name_ru": "Потолочные плинтусы",
   "categories": ["ceiling-moldings"],

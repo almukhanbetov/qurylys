@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "cables-wires",
   "pdf_no": 191,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Кабельдер және сымдар",
   "name_ru": "Кабели и провода",
   "categories": ["cables-wires"],

@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "contactors-relays",
   "pdf_no": 199,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Контакторлар және релелер",
   "name_ru": "Контакторы и реле",
   "categories": ["contactors-relays"],

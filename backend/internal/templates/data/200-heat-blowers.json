@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "heat-blowers",
   "pdf_no": 200,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Жылу зеңбіректері",
   "name_ru": "Тепловые пушки",
   "categories": ["heat-blowers"],

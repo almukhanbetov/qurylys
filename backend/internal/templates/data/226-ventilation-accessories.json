@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "ventilation-accessories",
   "pdf_no": 226,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Желдету жүйелерінің бөлшектері",
   "name_ru": "Комплектующие для вентиляции",
   "categories": ["ventilation-accessories"],
@@ -13,6 +13,6 @@
     {"attribute": "sovmestimaya_sistema", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимая система"},
     {"attribute": "ventilation_accessories_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "ventilation_accessories_soedinenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "соединение", "proposal": "список значений предложен, в PDF его нет"},
-    {"attribute": "ventilation_accessories_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"}
+    {"attribute": "metal_coating", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"}
   ]
 }

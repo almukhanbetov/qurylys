@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "angle-grinders",
   "pdf_no": 39,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бұрыштық тегістеуіштер",
   "name_ru": "Угловые шлифмашины",
   "categories": ["angle-grinders"],
@@ -15,6 +15,6 @@
     {"attribute": "no_load_speed_rpm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "обороты, об/мин"},
     {"attribute": "rezba_shpindelya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "резьба шпинделя"},
     {"attribute": "plavnyy_pusk", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "плавный пуск"},
-    {"attribute": "angle_grinders_regulirovka_oborotov", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка оборотов", "proposal": "список значений предложен, в PDF его нет"}
+    {"attribute": "rpm_control", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка оборотов", "proposal": "список значений предложен, в PDF его нет"}
   ]
 }

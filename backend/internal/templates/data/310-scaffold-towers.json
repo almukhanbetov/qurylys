@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "scaffold-towers",
   "pdf_no": 310,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Жылжымалы орма мұнаралары",
   "name_ru": "Вышки-туры",
   "categories": ["scaffold-towers"],

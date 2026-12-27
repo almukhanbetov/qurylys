@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "cable-trays-conduits",
   "pdf_no": 192,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Кабель арналары және құбырлары",
   "name_ru": "Кабель-каналы и трубы",
   "categories": ["cable-trays-conduits"],

@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "welding-torches-cables",
   "pdf_no": 32,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Дәнекерлеу жанарғылары және кабельдер",
   "name_ru": "Сварочные горелки и кабели",
   "categories": ["welding-torches-cables"],

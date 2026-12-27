@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "cement",
   "pdf_no": 96,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Цемент",
   "name_ru": "Цемент",
   "categories": ["cement"],

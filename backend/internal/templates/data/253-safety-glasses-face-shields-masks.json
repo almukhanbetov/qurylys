@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "safety-glasses-face-shields-masks",
   "pdf_no": 253,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "safety-glasses-face-shields-masks",
   "name_ru": "Очки, щитки и маски",
   "categories": ["safety-glasses-face-shields-masks"],

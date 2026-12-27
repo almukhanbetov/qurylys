@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "water-flow-meters",
   "pdf_no": 157,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Су есептегіштер және шығын өлшегіштер",
   "name_ru": "Счётчики воды и расходомеры",
   "categories": ["water-flow-meters"],

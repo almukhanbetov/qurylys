@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "kitchen-backsplashes-wall-boards",
   "pdf_no": 164,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Ас үй жапқыштары және қабырға тақталары",
   "name_ru": "Кухонные фартуки и стеновые плиты",
   "categories": ["kitchen-backsplashes-wall-boards"],
@@ -13,7 +13,7 @@
     {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
     {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
     {"attribute": "tsvet_ili_dekor", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "декор/цвет", "proposal": "фильтр по PDF снят: свободный текст"},
-    {"attribute": "tolschina_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина", "proposal": "единица предложена"},
+    {"attribute": "thickness_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "толщина", "proposal": "единица предложена"},
     {"attribute": "kitchen_backsplashes_wall_boards_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "kitchen_backsplashes_wall_boards_sposob_montazha", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "способ монтажа", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "termostoykost_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "термостойкость по паспорту"}

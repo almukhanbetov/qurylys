@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "compressors-air-fittings",
   "pdf_no": 36,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Компрессорлар және пневматикалық фитингтер",
   "name_ru": "Компрессоры и пневмофитинги",
   "categories": ["compressors-air-fittings"],

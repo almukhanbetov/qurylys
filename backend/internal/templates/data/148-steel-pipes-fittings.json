@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "steel-pipes-fittings",
   "pdf_no": 148,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Болат құбырлар және фитингтер",
   "name_ru": "Стальные трубы и фитинги",
   "categories": ["steel-pipes-fittings"],

@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "rotary-hammers",
   "pdf_no": 37,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Перфораторлар",
   "name_ru": "Перфораторы",
   "categories": ["rotary-hammers"],

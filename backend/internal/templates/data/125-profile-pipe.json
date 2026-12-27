@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "profile-pipe",
   "pdf_no": 125,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Профиль құбыр",
   "name_ru": "Профильная труба",
   "categories": ["profile-pipe"],

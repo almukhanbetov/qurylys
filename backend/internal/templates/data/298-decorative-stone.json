@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "decorative-stone",
   "pdf_no": 298,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Сәндік тас",
   "name_ru": "Декоративный камень",
   "categories": ["decorative-stone"],

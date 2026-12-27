@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "solvents-thinners",
   "pdf_no": 240,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Еріткіштер мен сұйылтқыштар",
   "name_ru": "Растворители и разбавители",
   "categories": ["solvents-thinners"],

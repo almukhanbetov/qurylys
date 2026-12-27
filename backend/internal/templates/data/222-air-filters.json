@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "air-filters",
   "pdf_no": 222,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Ауа сүзгілері",
   "name_ru": "Воздушные фильтры",
   "categories": ["air-filters"],

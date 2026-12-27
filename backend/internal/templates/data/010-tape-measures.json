@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "tape-measures",
   "pdf_no": 10,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Өлшеу таспалары",
   "name_ru": "Рулетки",
   "categories": ["tape-measures"],

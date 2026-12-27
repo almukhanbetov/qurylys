@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "roll-roofing-materials",
   "pdf_no": 269,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Орамалы шатыр материалдары",
   "name_ru": "Рулонная кровля",
   "categories": ["roll-roofing-materials"],

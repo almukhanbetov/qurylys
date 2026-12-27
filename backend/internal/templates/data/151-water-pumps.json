@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "water-pumps",
   "pdf_no": 151,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Су сорғылары",
   "name_ru": "Водяные насосы",
   "categories": ["water-pumps"],

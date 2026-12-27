@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "convectors",
   "pdf_no": 205,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Конвекторлар",
   "name_ru": "Конвекторы",
   "categories": ["convectors"],
@@ -10,7 +10,7 @@
   "attributes": [
     {"attribute": "convectors_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (водяной/электрический)"},
     {"attribute": "convectors_sposob_montazha", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "способ монтажа", "proposal": "список значений предложен, в PDF его нет"},
-    {"attribute": "moschnost_vt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, Вт"},
+    {"attribute": "power_w", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, Вт"},
     {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
     {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
     {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},

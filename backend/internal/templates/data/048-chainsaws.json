@@ -1,14 +1,14 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "chainsaws",
   "pdf_no": 48,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бензинді және электрлі аралар",
   "name_ru": "Бензопилы и электропилы",
   "categories": ["chainsaws"],
   "units": ["piece"],
   "attributes": [
-    {"attribute": "chainsaws_tip_pitaniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип питания", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "drive_power_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип питания", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "moschnost_kvt", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность/объём двигателя"},
     {"attribute": "dlina_shiny_sm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина шины, см"},
     {"attribute": "shag_tsepi", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "шаг цепи", "proposal": "список значений предложен, в PDF его нет"},

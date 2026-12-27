@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "adhesives-liquid-nails",
   "pdf_no": 64,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Желімдер және сұйық шегелер",
   "name_ru": "Клеи и жидкие гвозди",
   "categories": ["adhesives-liquid-nails"],

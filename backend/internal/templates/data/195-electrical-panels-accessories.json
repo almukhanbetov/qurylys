@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "electrical-panels-accessories",
   "pdf_no": 195,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Электр қалқандары және жиынтықтаушылары",
   "name_ru": "Электрощиты и комплектующие",
   "categories": ["electrical-panels-accessories"],

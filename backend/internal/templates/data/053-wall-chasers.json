@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "wall-chasers",
   "pdf_no": 53,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Ойық кескіштер",
   "name_ru": "Штроборезы",
   "categories": ["wall-chasers"],

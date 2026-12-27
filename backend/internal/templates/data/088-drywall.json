@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "drywall",
   "pdf_no": 88,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Гипсокартон",
   "name_ru": "Гипсокартон",
   "categories": ["drywall"],
@@ -14,7 +14,7 @@
     {"attribute": "thickness_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "длина, ширина и толщина, мм", "proposal": "поле PDF разделено"},
     {"attribute": "drywall_vid_kromki", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид кромки", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "massa_lista_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса листа", "proposal": "единица предложена"},
-    {"attribute": "drywall_vlagostoykost", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "влагостойкость", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "moisture_resistance", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "влагостойкость", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "ognestoykost_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "огнестойкость по паспорту"}
   ]
 }

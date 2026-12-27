@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "tile-adhesives-grouts",
   "pdf_no": 76,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Тақташа желімдері және жіктік толтырғыштар",
   "name_ru": "Плиточные клеи и затирки",
   "categories": ["tile-adhesives-grouts"],
@@ -10,7 +10,7 @@
   "packages": ["bucket"],
   "attributes": [
     {"attribute": "tile_adhesives_grouts_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип (клей/затирка)"},
-    {"attribute": "tile_adhesives_grouts_osnova", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "adhesive_base", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "massa_kg", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "масса, кг"},
     {"attribute": "tile_adhesives_grouts_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "klass_po_pasportu", "required": false, "filter": "none", "searchable": true, "variant": false, "source": "класс по паспорту"},

@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "calipers-micrometers",
   "pdf_no": 14,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Штангенциркульдер және микрометрлер",
   "name_ru": "Штангенциркули и микрометры",
   "categories": ["calipers-micrometers"],

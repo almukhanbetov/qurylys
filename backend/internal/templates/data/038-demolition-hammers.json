@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "demolition-hammers",
   "pdf_no": 38,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бұзу балғалары",
   "name_ru": "Отбойные молотки",
   "categories": ["demolition-hammers"],

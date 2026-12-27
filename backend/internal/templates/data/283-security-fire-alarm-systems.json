@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "security-fire-alarm-systems",
   "pdf_no": 283,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Күзет және өрт дабылы жүйелері",
   "name_ru": "Охранно-пожарная сигнализация",
   "categories": ["security-fire-alarm-systems"],

@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "formwork-ties-accessories",
   "pdf_no": 308,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қалып құлыптары, тартқыштары және бекіткіштері",
   "name_ru": "Замки, стяжки и крепления опалубки",
   "categories": ["formwork-ties-accessories"],
@@ -14,7 +14,7 @@
     {"attribute": "formwork_ties_accessories_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "sovmestimost", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "совместимость"},
     {"attribute": "nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "нагрузка по паспорту"},
-    {"attribute": "formwork_ties_accessories_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "metal_coating", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "komplektnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектность"}
   ]
 }

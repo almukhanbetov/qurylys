@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "distance-meters",
   "pdf_no": 13,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қашықтық өлшегіштер",
   "name_ru": "Дальномеры",
   "categories": ["distance-meters"],

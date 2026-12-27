@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "power-stations-generators",
   "pdf_no": 198,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Электр станциялары және генераторлар",
   "name_ru": "Электростанции и генераторы",
   "categories": ["power-stations-generators"],

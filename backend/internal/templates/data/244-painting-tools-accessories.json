@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "painting-tools-accessories",
   "pdf_no": 244,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бояу құралдары мен керек-жарақтары",
   "name_ru": "Инструменты и аксессуары для покраски",
   "categories": ["painting-tools-accessories"],

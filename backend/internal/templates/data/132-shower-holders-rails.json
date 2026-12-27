@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "shower-holders-rails",
   "pdf_no": 132,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Душ ұстағыштары және тіректері",
   "name_ru": "Держатели и стойки для душа",
   "categories": ["shower-holders-rails"],
