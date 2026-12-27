@@ -38,6 +38,9 @@ var (
 )
 
 func TestMain(m *testing.M) {
+	if dsn := os.Getenv("REHEARSAL_DATABASE_URL"); dsn != "" {
+		os.Exit(rehearsalMain(m, dsn)) // the production copy: rehearsal_integration_test.go
+	}
 	dsn := os.Getenv("TEST_DATABASE_URL")
 	if dsn == "" {
 		os.Exit(m.Run()) // integration tests call requireDB and skip
@@ -93,6 +96,9 @@ func requireDB(t *testing.T) {
 	t.Helper()
 	if testDB == nil {
 		t.Skip("TEST_DATABASE_URL is not set")
+	}
+	if rehearsal && !strings.HasPrefix(t.Name(), "TestRehearsal") {
+		t.Skip("the production copy: only TestRehearsal* run on it")
 	}
 }
 

@@ -19,7 +19,7 @@ type Fields = Record<string, string>;
 /** Invented values; `cores` are rows of the "count × section" field. */
 const PRODUCTS: { slug: string; unit: string; units: string[]; fill: Fields; cores?: [string, string][]; edit: Fields; hidden?: string }[] = [
   { slug: "drill-bits", unit: "piece", units: ["piece", "set"], hidden: "set_pieces",
-    fill: { drill_supply_form: "single", drill_purpose: "concrete", drill_diameter_mm: "10", working_length_mm: "100", shank_type: "sds_plus" }, edit: { total_length_mm: "160", drill_material: "carbide" } },
+    fill: { drill_supply_form: "single", drill_purpose: "concrete,metal", drill_diameter_mm: "10", working_length_mm: "100", shank_type: "sds_plus" }, edit: { total_length_mm: "160", drill_material: "carbide" } },
   { slug: "screwdrivers", unit: "piece", units: ["piece"], hidden: "power_w",
     fill: { power_source: "battery", battery_voltage_v: "18", torque_nm: "60", chuck_type: "keyless" }, edit: { battery_capacity_ah: "2,5" } },
   { slug: "mounting-foams", unit: "piece", units: ["piece"], fill: { foam_type: "professional", volume_ml: "750", foam_yield_l: "65", season: "winter" }, edit: { application_temp_min_c: "-10" } },
@@ -105,12 +105,26 @@ async function choose(page: Page, slug: string) {
   await expect(page.locator("[data-attribute]").first()).toBeVisible();
 }
 
+/** A list of several values (multi_enum) is a check box per option; its value is codes joined by commas. */
+const several = async (page: Page, code: string) => (await control(page, code).first().getAttribute("type")) === "checkbox";
+
 async function fill(page: Page, values: Fields) {
   for (const [code, v] of Object.entries(values)) {
     const c = control(page, code);
-    if ((await c.evaluate((e) => e.tagName)) === "SELECT") await c.selectOption(v);
+    if (await several(page, code)) {
+      for (const one of v.split(",")) await c.and(page.locator(`[value="${one}"]`)).check();
+    } else if ((await c.evaluate((e) => e.tagName)) === "SELECT") await c.selectOption(v);
     else await c.fill(v);
   }
+}
+
+async function hasValue(page: Page, code: string, v: string) {
+  if (await several(page, code)) {
+    const on = await control(page, code).evaluateAll((boxes) => boxes.filter((b) => (b as HTMLInputElement).checked).map((b) => (b as HTMLInputElement).value));
+    expect(on.join(",")).toBe(v);
+    return;
+  }
+  await expect(control(page, code)).toHaveValue(v.includes(",") ? new RegExp(`^${v.replace(",", "[.,]")}$`) : v); // a draft keeps what was typed
 }
 
 async function fillCores(page: Page, rows: [string, string][]) {
@@ -198,7 +212,7 @@ test.beforeAll(async ({ browser }) => {
   mrx = await signIn(browser, "mrx-test@visual.test");
   owner = await signIn(browser, "cabinet-owner@visual.test");
   const page = await open(sa, "/account/admin/products/new");
-  const res = await page.request.get(`${process.env.VISUAL_API_URL ?? "http://localhost:8193/api/v1"}/categories/tree`);
+  const res = await page.request.get(`${process.env.VISUAL_API_URL ?? "http://localhost:8293/api/v1"}/categories/tree`);
   type Node = { id: number; slug: string; children: Node[] };
   const walk = (nodes: Node[], above: number[]) => nodes.forEach((n) => { paths[n.slug] = [...above, n.id]; walk(n.children, paths[n.slug]!); });
   walk(((await res.json()) as { data: Node[] }).data, []);
@@ -229,7 +243,7 @@ async function fillProduct(page: Page, p: (typeof PRODUCTS)[number]) {
 
 async function savedValues(page: Page, p: (typeof PRODUCTS)[number]) {
   await commonSaved(page);
-  for (const [code, v] of Object.entries({ ...p.fill, ...p.edit })) await expect(control(page, code)).toHaveValue(v.includes(",") ? new RegExp(`^${v.replace(",", "[.,]")}$`) : v); // a draft keeps what was typed
+  for (const [code, v] of Object.entries({ ...p.fill, ...p.edit })) await hasValue(page, code, v);
   if (p.cores) await expect(page.locator('[data-attribute="core_groups"] input')).toHaveCount(p.cores.length * 2);
   await expect(page.locator("select[name=unit]")).toHaveValue(p.unit);
 }
@@ -248,7 +262,7 @@ for (const [n, p] of PRODUCTS.entries()) {
       const url = page.url();
 
       // Edit, save, open again.
-      await expect(control(page, Object.keys(p.fill)[0]!)).toHaveValue(Object.values(p.fill)[0]!);
+      await hasValue(page, Object.keys(p.fill)[0]!, Object.values(p.fill)[0]!);
       await fill(page, p.edit);
       await page.locator("main form textarea[required]").first().fill("ТЕСТ: уточнение характеристик");
       await page.locator("main form button[type=submit]").first().click();
@@ -309,7 +323,7 @@ test("смена категории, набор, ошибки, телефон", 
   // Back: the values are there again.
   await choose(page, "drill-bits");
   await expect(control(page, "set_pieces")).toHaveValue("10");
-  await expect(control(page, "drill_purpose")).toHaveValue("metal");
+  await hasValue(page, "drill_purpose", "metal");
   // Missing and wrong values are named under their fields, nothing is sent.
   await fill(page, { set_pieces: "1" });
   await names(page, "ошибки");
@@ -361,7 +375,7 @@ test("заявка поставщика без GTIN до карточки", asyn
   await page.waitForURL(/\/catalog-requests\/\d+$/);
   const id = page.url().split("/").at(-1)!;
   await page.reload({ waitUntil: "networkidle" });
-  for (const [code, v] of Object.entries(sand.fill)) await expect(control(page, code)).toHaveValue(v);
+  for (const [code, v] of Object.entries(sand.fill)) await hasValue(page, code, v);
   await expect(page.locator("textarea[name=no_gtin_reason]")).toHaveValue(/навалом/);
   await page.getByRole("button", { name: "Отправить на модерацию" }).click();
   await expect(page.locator("main form")).toHaveCount(0);

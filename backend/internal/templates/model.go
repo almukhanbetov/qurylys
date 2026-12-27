@@ -15,7 +15,21 @@ const (
 	TypeBoolean = "boolean"
 	TypeEnum    = "enum"
 	TypeGroups  = "groups" // repeated "count × number": cable cores 3×25+1×16
+	// TypeMultiEnum is a list with several values at once: option codes joined
+	// by commas in the order of the options. Never a variant, never a condition.
+	TypeMultiEnum = "multi_enum"
 )
+
+// Unit is an entry of measure_units (migration 00026, data/units.json): a value
+// in the unit times ToBase is the value in the base unit of its quantity.
+type Unit struct {
+	Code     string `json:"code"`
+	Quantity string `json:"quantity"`
+	SymbolKK string `json:"symbol_kk"`
+	SymbolRU string `json:"symbol_ru"`
+	ToBase   string `json:"to_base"`
+	Base     bool   `json:"base,omitempty"`
+}
 
 type Option struct {
 	Code   string `json:"code"`
@@ -26,15 +40,23 @@ type Option struct {
 // Attribute is an entry of the shared dictionary. Min and Max are decimal
 // strings, like every quantity in the API.
 type Attribute struct {
-	Code    string   `json:"code"`
-	Type    string   `json:"type"`
-	NameKK  string   `json:"name_kk"`
-	NameRU  string   `json:"name_ru"`
-	UnitKK  string   `json:"unit_kk,omitempty"`
-	UnitRU  string   `json:"unit_ru,omitempty"`
-	Min     string   `json:"min,omitempty"`
-	Max     string   `json:"max,omitempty"`
-	Options []Option `json:"options,omitempty"`
+	Code   string `json:"code"`
+	Type   string `json:"type"`
+	NameKK string `json:"name_kk"`
+	NameRU string `json:"name_ru"`
+	UnitKK string `json:"unit_kk,omitempty"`
+	UnitRU string `json:"unit_ru,omitempty"`
+	// UnitCode is the unit of measure_units; UnitKK and UnitRU are its symbols,
+	// kept for the clients that know only them.
+	UnitCode string `json:"unit_code,omitempty"`
+	// Quantity of the unit (length, mass…): values of one quantity compare in
+	// the base unit whatever the unit of the attribute.
+	Quantity string `json:"quantity,omitempty"`
+	// MaxLength limits a text value; 0: the common limit of 200 characters.
+	MaxLength int      `json:"max_length,omitempty"`
+	Min       string   `json:"min,omitempty"`
+	Max       string   `json:"max,omitempty"`
+	Options   []Option `json:"options,omitempty"`
 }
 
 // Condition shows a field only when a list field of the same template has one

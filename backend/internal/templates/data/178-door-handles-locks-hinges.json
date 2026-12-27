@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "door-handles-locks-hinges",
   "pdf_no": 178,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Есік тұтқалары, құлыптары және топсалары",
   "name_ru": "Дверные ручки, замки и петли",
   "categories": ["door-handles-locks-hinges"],
@@ -13,7 +13,7 @@
     {"attribute": "ustanovochnye_razmery", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "установочные размеры, мм", "proposal": "фильтр по PDF снят: свободный текст"},
     {"attribute": "door_handles_locks_hinges_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "door_handles_locks_hinges_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
-    {"attribute": "door_handles_locks_hinges_storona_otkryvaniya", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "сторона", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "opening_side", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "сторона", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "mezhosevoe_rasstoyanie_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "межосевое расстояние", "proposal": "единица предложена"},
     {"attribute": "nagruzka_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "нагрузка по паспорту"}
   ]

@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "flexible-air-ducts",
   "pdf_no": 220,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Икемді ауа өткізгіштер",
   "name_ru": "Гибкие воздуховоды",
   "categories": ["flexible-air-ducts"],

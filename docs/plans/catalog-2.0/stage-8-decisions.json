@@ -1,0 +1,278 @@
+{
+  "schema": 2,
+  "note": "Решения заказчика по замечаниям этапа 8 (26.12.2026, docs/plans/catalog-2.0/stage-8.md). convert.py применяет их после преобразования, compare.py разрешает ровно эти отличия, audit.py не повторяет решённое. Номер decision — пункт решения: 1–7 первого круга, 8–10 второго. Казахские названия новых характеристик утверждены заказчиком 26.12.2026 при закрытии этапа 8.",
+  "new_attributes": [
+    {
+      "code": "enclosure_height_mm",
+      "like": "vysota_mm",
+      "name_ru": "Высота ограждения",
+      "name_kk": "Қоршау биіктігі",
+      "decision": "1"
+    },
+    {
+      "code": "razmery_mm",
+      "like": "razmery",
+      "name_ru": "Размеры, мм",
+      "name_kk": "Өлшемдері, мм",
+      "decision": "8"
+    },
+    {
+      "code": "konfiguratsii_i_ogranicheniya_po_pasportu",
+      "attribute": {
+        "code": "konfiguratsii_i_ogranicheniya_po_pasportu",
+        "type": "text",
+        "name_kk": "Паспорт бойынша конфигурациялар мен шектеулер",
+        "name_ru": "Конфигурации и ограничения по паспорту"
+      },
+      "decision": "10"
+    }
+  ],
+  "replace": [
+    {
+      "template": "shower-trays-enclosures",
+      "from": "vysota_mm",
+      "to": "enclosure_height_mm",
+      "decision": "1"
+    },
+    {
+      "template": "engineering-polymers",
+      "from": "razmery",
+      "to": "razmery_mm",
+      "decision": "8"
+    },
+    {
+      "template": "non-ferrous-metals",
+      "from": "razmery",
+      "to": "razmery_mm",
+      "decision": "8"
+    },
+    {
+      "template": "tile-accessories",
+      "from": "razmery",
+      "to": "razmery_mm",
+      "decision": "8"
+    }
+  ],
+  "names": [
+    {
+      "attribute": "razmer",
+      "lang": "ru",
+      "from": "Размер",
+      "to": "Размер, мм",
+      "decision": "3"
+    },
+    {
+      "attribute": "razmer_podoshvy_ili_diska",
+      "lang": "ru",
+      "from": "Размер подошвы или диска",
+      "to": "Размер подошвы или диска, мм",
+      "decision": "3"
+    },
+    {
+      "attribute": "razmer_secheniya",
+      "lang": "ru",
+      "from": "Размер сечения",
+      "to": "Размер сечения, мм",
+      "decision": "3"
+    },
+    {
+      "attribute": "diametr_vkhoda_i_vykhoda",
+      "lang": "ru",
+      "from": "Диаметр входа и выхода",
+      "to": "Диаметр входа и выхода, мм",
+      "decision": "3"
+    },
+    {
+      "attribute": "tolschina_podlozhki_ili_sechenie_plintusa",
+      "lang": "ru",
+      "from": "Толщина подложки или сечение плинтуса",
+      "to": "Толщина подложки или сечение плинтуса, мм",
+      "decision": "3"
+    },
+    {
+      "attribute": "ustanovochnye_razmery",
+      "lang": "ru",
+      "from": "Установочные размеры",
+      "to": "Установочные размеры, мм",
+      "decision": "3"
+    },
+    {
+      "attribute": "moschnost",
+      "lang": "ru",
+      "from": "Мощность",
+      "to": "Мощность, Вт или Вт/м²",
+      "decision": "3"
+    },
+    {
+      "attribute": "razmer_podklyucheniya_2",
+      "lang": "ru",
+      "from": "Размер подключения",
+      "to": "Размер подключения, мм",
+      "decision": "3"
+    },
+    {
+      "attribute": "fraktsiya_ili_razmer",
+      "lang": "ru",
+      "from": "Фракция или размер",
+      "to": "Фракция или размер, мм",
+      "decision": "3"
+    },
+    {
+      "attribute": "vlazhnost",
+      "lang": "kk",
+      "from": "Ылғалдылығы (мәтін)",
+      "to": "Ылғалдылығы",
+      "decision": "3"
+    },
+    {
+      "attribute": "tolschina_sloev",
+      "lang": "kk",
+      "from": "Қабаттар қалыңдығы, мм",
+      "to": "Қабаттар қалыңдығы",
+      "decision": "3"
+    },
+    {
+      "attribute": "tolschina_plitki",
+      "lang": "kk",
+      "from": "Тақта қалыңдығы, мм",
+      "to": "Тақта қалыңдығы",
+      "decision": "3"
+    },
+    {
+      "attribute": "razmer_vyreza",
+      "lang": "kk",
+      "from": "Ойық өлшемі, мм",
+      "to": "Ойық өлшемі",
+      "decision": "3"
+    },
+    {
+      "attribute": "gabarity",
+      "lang": "kk",
+      "from": "Габариттері, мм",
+      "to": "Габариттері",
+      "decision": "3"
+    },
+    {
+      "attribute": "razmer_plity_ili_bulavy",
+      "lang": "kk",
+      "from": "Плита немесе булава өлшемі, мм",
+      "to": "Плита немесе булава өлшемі",
+      "decision": "3"
+    },
+    {
+      "attribute": "gabarity_ili_razmer_plomby",
+      "lang": "kk",
+      "from": "Габариттері немесе пломба өлшемі, мм",
+      "to": "Габариттері немесе пломба өлшемі",
+      "decision": "3"
+    },
+    {
+      "attribute": "shum_db_db",
+      "lang": "ru",
+      "from": "Шум, дБ",
+      "to": "Уровень шума",
+      "decision": "4"
+    },
+    {
+      "attribute": "air_grinders_tip_mashiny",
+      "option": "orbitalnaya",
+      "lang": "kk",
+      "from": "орбитальная",
+      "to": "орбиталық",
+      "decision": "5"
+    },
+    {
+      "attribute": "construction_ladders_stepladders_material",
+      "option": "stekloplastik",
+      "lang": "kk",
+      "from": "стеклопластик",
+      "to": "шыныпластик",
+      "decision": "6"
+    },
+    {
+      "attribute": "safety_helmets_material",
+      "option": "stekloplastik",
+      "lang": "kk",
+      "from": "стеклопластик",
+      "to": "шыныпластик",
+      "decision": "6"
+    },
+    {
+      "attribute": "brick_purpose",
+      "option": "paving",
+      "lang": "kk",
+      "from": "жол төсейтін",
+      "to": "тротуарлық",
+      "decision": "6"
+    },
+    {
+      "attribute": "razmery",
+      "lang": "kk",
+      "from": "Өлшемдері, мм",
+      "to": "Өлшемдері",
+      "decision": "8"
+    },
+    {
+      "attribute": "vysota_sistemy_po_pasportu_m",
+      "lang": "ru",
+      "from": "Высота системы по паспорту",
+      "to": "Максимальная высота системы по паспорту",
+      "decision": "10"
+    },
+    {
+      "attribute": "vysota_sistemy_po_pasportu_m",
+      "lang": "kk",
+      "from": "Жүйе биіктігі (паспорт бойынша)",
+      "to": "Жүйенің паспорт бойынша максималды биіктігі",
+      "decision": "10"
+    }
+  ],
+  "kept_apart": [
+    {
+      "codes": [
+        "ugol_gradusy",
+        "ugol"
+      ],
+      "reason": "решение заказчика 26.12.2026 (этап 8, п. 2): оставить раздельными, границы 0–360 без обоснования не расширять",
+      "decision": "2"
+    }
+  ],
+  "accepted": [
+    {
+      "attribute": "vysota_sistemy_po_pasportu_m",
+      "template": "scaffolding",
+      "reason": "решение заказчика 26.12.2026 (этап 8, п. 7 и 10): максимальная высота — число в метрах ради фильтра; конфигурации и ограничения — текстом в отдельном поле",
+      "decision": "7"
+    },
+    {
+      "attribute": "nominalnoe_davlenie_pn",
+      "template": "flanges-connectors",
+      "reason": "решение заказчика 26.12.2026 (этап 8, п. 9): PN — условное обозначение, целое без единицы; с рабочим давлением в барах не приравнивается",
+      "decision": "9"
+    }
+  ],
+  "add_fields": [
+    {
+      "template": "scaffolding",
+      "after": "vysota_sistemy_po_pasportu_m",
+      "field": {
+        "attribute": "konfiguratsii_i_ogranicheniya_po_pasportu",
+        "required": false,
+        "filter": "none",
+        "searchable": false,
+        "variant": false,
+        "source": "высота системы по паспорту",
+        "decision": "решение заказчика 26.12.2026 (этап 8): конфигурации, диапазоны и ограничения высоты из паспорта производителя — текстом, без пересчёта"
+      },
+      "decision": "10"
+    }
+  ],
+  "limits": [
+    {
+      "attribute": "konfiguratsii_i_ogranicheniya_po_pasportu",
+      "template": "scaffolding",
+      "note": "текст до 200 знаков — общий предел текстовых значений (templates.maxText); не меняется до отдельного решения. Паспортные данные (максимальная высота, конфигурации и ограничения) проверяет модератор при модерации карточки",
+      "decision": "11"
+    }
+  ]
+}

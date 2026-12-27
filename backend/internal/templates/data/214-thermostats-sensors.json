@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "thermostats-sensors",
   "pdf_no": 214,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Термореттегіштер және датчиктер",
   "name_ru": "Терморегуляторы и датчики",
   "categories": ["thermostats-sensors"],

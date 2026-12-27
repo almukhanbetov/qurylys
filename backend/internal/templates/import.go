@@ -197,9 +197,9 @@ func (im *importer) attribute(ctx context.Context, a Attribute) error {
 	if !exists {
 		var id int64
 		if err := im.tx.QueryRowContext(ctx, `
-			INSERT INTO attributes (code, value_type, name_kk, name_ru, unit_kk, unit_ru, min_value, max_value, managed)
-			VALUES ($1, $2, $3, $4, NULLIF($5, ''), NULLIF($6, ''), NULLIF($7, '')::numeric, NULLIF($8, '')::numeric, 'import')
-			RETURNING id`, a.Code, a.Type, a.NameKK, a.NameRU, a.UnitKK, a.UnitRU, a.Min, a.Max).Scan(&id); err != nil {
+			INSERT INTO attributes (code, value_type, name_kk, name_ru, unit_kk, unit_ru, min_value, max_value, managed, unit_code, max_length)
+			VALUES ($1, $2, $3, $4, NULLIF($5, ''), NULLIF($6, ''), NULLIF($7, '')::numeric, NULLIF($8, '')::numeric, 'import', NULLIF($9, ''), NULLIF($10, 0))
+			RETURNING id`, a.Code, a.Type, a.NameKK, a.NameRU, a.UnitKK, a.UnitRU, a.Min, a.Max, a.UnitCode, a.MaxLength).Scan(&id); err != nil {
 			return err
 		}
 		im.attrs[a.Code] = storedAttribute{Attribute: a, id: id, managed: "import"}
@@ -220,8 +220,8 @@ func (im *importer) attribute(ctx context.Context, a Attribute) error {
 	case same(kept, a):
 		im.rep.Unchanged++
 		return nil
-	case old.Type != a.Type || old.UnitRU != a.UnitRU:
-		im.problem("attribute %s: the type or unit differs from the database; a different meaning needs a new code", a.Code)
+	case old.Type != a.Type || old.UnitRU != a.UnitRU || old.UnitCode != a.UnitCode || old.MaxLength != a.MaxLength:
+		im.problem("attribute %s: the type, unit or length limit differs from the database; a different meaning needs a new code", a.Code)
 		return nil
 	case old.managed != "import":
 		im.rep.Conflicts = append(im.rep.Conflicts, "attribute "+a.Code)
@@ -251,7 +251,7 @@ func (im *importer) options(ctx context.Context, attributeID int64, options []Op
 
 func (im *importer) template(ctx context.Context, t fileTemplate) error {
 	categories := im.categories(ctx, t)
-	if categories == nil {
+	if categories == nil || !im.basesFit(ctx, t, categories) {
 		return nil
 	}
 	var id int64
@@ -341,6 +341,27 @@ func (im *importer) categories(ctx context.Context, t fileTemplate) []category {
 		out = append(out, c)
 	}
 	return out
+}
+
+// basesFit: a base set is included only by templates of categories under the
+// category of the set.
+func (im *importer) basesFit(ctx context.Context, t fileTemplate, categories []category) bool {
+	ok := true
+	for _, code := range t.Bases {
+		for _, c := range categories {
+			var under bool
+			if err := im.tx.QueryRowContext(ctx, `
+				WITH RECURSIVE up AS (
+					SELECT parent_id FROM categories WHERE id = $1
+					UNION ALL SELECT c.parent_id FROM categories c JOIN up ON c.id = up.parent_id)
+				SELECT EXISTS (SELECT 1 FROM up JOIN categories c ON c.id = up.parent_id WHERE c.slug = $2)`,
+				c.id, im.set.bases[code].Category).Scan(&under); err != nil || !under {
+				im.problem("template %s: category %s is not under %s, the category of base set %s", t.Code, c.slug, im.set.bases[code].Category, code)
+				ok = false
+			}
+		}
+	}
+	return ok
 }
 
 // publish writes a version as a draft, fills it in and swaps it with the active one.

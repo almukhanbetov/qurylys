@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "kitchen-sinks",
   "pdf_no": 142,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Ас үй жуғыштары",
   "name_ru": "Кухонные мойки",
   "categories": ["kitchen-sinks"],

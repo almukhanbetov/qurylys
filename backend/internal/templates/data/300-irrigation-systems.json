@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "irrigation-systems",
   "pdf_no": 300,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Суару жүйелері",
   "name_ru": "Системы полива",
   "categories": ["irrigation-systems"],

@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "rebar",
   "pdf_no": 124,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Арматура",
   "name_ru": "Арматура",
   "categories": ["rebar"],

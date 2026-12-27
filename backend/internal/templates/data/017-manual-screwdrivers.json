@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "manual-screwdrivers",
   "pdf_no": 17,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бұрауыштар",
   "name_ru": "Отвёртки",
   "categories": ["manual-screwdrivers"],

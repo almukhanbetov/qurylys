@@ -13,6 +13,10 @@ import 'session_store.dart';
 /// - state-changing requests carry `X-Qurylys-Csrf: 1` (the API's CSRF rule);
 /// - the session cookie is attached by hand from [SessionStore] and replaced
 ///   from `Set-Cookie`; nothing about it, nor request bodies, is logged.
+/// What the app can fill in beyond the first version (`templates.FeaturesHeader`).
+const clientFeaturesHeader = 'X-Qurylys-Features';
+const clientFeatures = ['multi_enum'];
+
 class ApiClient {
   ApiClient({
     required String baseUrl,
@@ -29,7 +33,13 @@ class ApiClient {
            responseType: ResponseType.json,
            // Statuses are turned into ApiException below, with the error body.
            validateStatus: (_) => true,
-           headers: {'Accept': 'application/json', 'User-Agent': 'QURYLYS-Mobile/1.0'},
+           headers: {
+             'Accept': 'application/json',
+             'User-Agent': 'QURYLYS-Mobile/1.1',
+             // The template types this app can fill in (`templates.Template.Missing`);
+             // without one the server answers 409 client_update_required.
+             clientFeaturesHeader: clientFeatures.join(','),
+           },
          ),
        ) {
     if (adapter != null) _dio.httpClientAdapter = adapter;

@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "plasma-cutters",
   "pdf_no": 30,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Плазмалық кесу аппараттары",
   "name_ru": "Аппараты плазменной резки",
   "categories": ["plasma-cutters"],

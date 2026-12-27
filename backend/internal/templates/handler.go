@@ -37,5 +37,11 @@ func (h *Handler) forCategory(c *gin.Context) {
 		httpx.Error(c, http.StatusNotFound, "category_not_found", "Category not found")
 		return
 	}
+	// An app that does not know a type would show the field wrong (Catalog 2.0, README 7.3).
+	if need := t.Missing(c.Request.UserAgent(), c.GetHeader(FeaturesHeader)); need != "" {
+		h.log.Info("template refused to an old app", "category_id", id, "feature", need)
+		httpx.Error(c, http.StatusConflict, "client_update_required", "Update the app to fill in products of this category")
+		return
+	}
 	c.JSON(http.StatusOK, gin.H{"data": t})
 }

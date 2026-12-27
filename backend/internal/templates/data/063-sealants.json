@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "sealants",
   "pdf_no": 63,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Герметиктер",
   "name_ru": "Герметики",
   "categories": ["sealants"],

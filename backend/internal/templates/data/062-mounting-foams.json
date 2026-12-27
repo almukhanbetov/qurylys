@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "mounting-foams",
   "pdf_no": 62,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Монтаж көбіктері",
   "name_ru": "Монтажные пены",
   "categories": ["mounting-foams"],

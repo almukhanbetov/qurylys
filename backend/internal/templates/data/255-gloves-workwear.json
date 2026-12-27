@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "gloves-workwear",
   "pdf_no": 255,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қолғаптар және арнайы жұмыс киімі",
   "name_ru": "Перчатки и спецодежда",
   "categories": ["gloves-workwear"],

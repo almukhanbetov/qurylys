@@ -82,6 +82,8 @@ String errorText(AppLocalizations l, Object error) {
       return l.errUnitNotAllowed;
     case 'invalid_characteristics':
       return l.errCharacteristics;
+    case 'client_update_required':
+      return l.errUpdateRequired;
     case 'invalid_manufacturer':
       return l.errManufacturer;
     case 'invalid_description_kk':

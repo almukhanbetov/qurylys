@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "construction-meshes",
   "pdf_no": 121,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Құрылыс торлары",
   "name_ru": "Строительные сетки",
   "categories": ["construction-meshes"],
@@ -13,7 +13,7 @@
     {"attribute": "diametr_provoloki_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр проволоки, мм"},
     {"attribute": "dlina_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры полотна", "proposal": "поле PDF разделено; единица предложена"},
     {"attribute": "shirina_m", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры полотна", "proposal": "поле PDF разделено; единица предложена"},
-    {"attribute": "construction_meshes_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "metal_coating", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "construction_meshes_tip_soedineniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип соединения", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "massa_kg_m2", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
   ],

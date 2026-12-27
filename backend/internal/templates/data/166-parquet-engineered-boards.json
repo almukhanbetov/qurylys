@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "parquet-engineered-boards",
   "pdf_no": 166,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Паркет және инженерлік тақтайлар",
   "name_ru": "Паркет и инженерная доска",
   "categories": ["parquet-engineered-boards"],

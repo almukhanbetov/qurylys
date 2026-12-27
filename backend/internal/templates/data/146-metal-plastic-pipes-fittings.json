@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "metal-plastic-pipes-fittings",
   "pdf_no": 146,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Металл-пластик құбырлар және фитингтер",
   "name_ru": "Металлопластиковые трубы и фитинги",
   "categories": ["metal-plastic-pipes-fittings"],

@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "garden-fencing",
   "pdf_no": 302,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бақша қоршаулары",
   "name_ru": "Садовые ограждения",
   "categories": ["garden-fencing"],
@@ -13,7 +13,7 @@
     {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "высота и ширина, мм", "proposal": "поле PDF разделено"},
     {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "высота и ширина, мм", "proposal": "поле PDF разделено"},
     {"attribute": "color", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
-    {"attribute": "garden_fencing_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "metal_coating", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "garden_fencing_montazh", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "монтаж", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "komplektnost", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектность"}
   ],

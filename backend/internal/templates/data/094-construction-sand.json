@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "construction-sand",
   "pdf_no": 94,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Құрылыс құмы",
   "name_ru": "Строительный песок",
   "categories": ["construction-sand"],

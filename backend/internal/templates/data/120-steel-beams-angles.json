@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "steel-beams-angles",
   "pdf_no": 120,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Швеллерлер, қоставрлар және бұрыштар",
   "name_ru": "Швеллеры, двутавры и уголки",
   "categories": ["steel-beams-angles"],

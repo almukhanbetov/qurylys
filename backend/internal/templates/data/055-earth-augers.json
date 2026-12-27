@@ -1,14 +1,14 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "earth-augers",
   "pdf_no": 55,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Жер бұрғылары",
   "name_ru": "Мотобуры и электробуры",
   "categories": ["earth-augers"],
   "units": ["piece"],
   "attributes": [
-    {"attribute": "earth_augers_tip_pitaniya", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип питания", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "drive_power_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип питания", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "moschnost_kvt", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "мощность/объём двигателя"},
     {"attribute": "diametr_shneka_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "диаметр шнека, мм"},
     {"attribute": "glubina_bureniya_m", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "глубина бурения", "proposal": "единица предложена"},

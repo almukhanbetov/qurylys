@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "roof-windows",
   "pdf_no": 181,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Мансардалық терезелер",
   "name_ru": "Мансардные окна",
   "categories": ["roof-windows"],

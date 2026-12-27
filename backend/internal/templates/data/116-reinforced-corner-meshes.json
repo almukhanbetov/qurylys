@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "reinforced-corner-meshes",
   "pdf_no": 116,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Арматуралық бұрыштық торлар",
   "name_ru": "Армирующие угловые сетки",
   "categories": ["reinforced-corner-meshes"],

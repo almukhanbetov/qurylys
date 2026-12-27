@@ -11,6 +11,9 @@ class TemplateField {
       nameRu = str(j, 'name_ru'),
       unitKk = str(j, 'unit_kk'),
       unitRu = str(j, 'unit_ru'),
+      unitCode = str(j, 'unit_code'),
+      quantity = str(j, 'quantity'),
+      maxLength = intOrNull(j, 'max_length'),
       min = strOrNull(j, 'min'),
       max = strOrNull(j, 'max'),
       options = [
@@ -24,12 +27,22 @@ class TemplateField {
 
   final String code;
 
-  /// `text`, `integer`, `number`, `boolean`, `enum`, `groups`.
+  /// `text`, `integer`, `number`, `boolean`, `enum`, `multi_enum`, `groups`.
   final String type;
   final String nameKk;
   final String nameRu;
   final String unitKk;
   final String unitRu;
+
+  /// Code of the unit in the units list (`measure_units`) and its quantity; empty without a unit.
+  final String unitCode;
+  final String quantity;
+
+  /// Most characters of a text field; null: the common limit.
+  final int? maxLength;
+
+  /// Most characters of a text field, as `templates.Attribute.TextLimit`.
+  int get textLimit => maxLength ?? 200;
   final String? min;
   final String? max;
   final List<({String code, String nameKk, String nameRu})> options;
@@ -51,7 +64,19 @@ class CategoryTemplate {
   final List<TemplateField> attributes;
 }
 
-enum FieldProblem { required, notANumber, notAnInteger, outOfRange, tooLong, invalidGroups }
+enum FieldProblem {
+  required('required'),
+  notANumber('not_a_number'),
+  notAnInteger('not_an_integer'),
+  outOfRange('out_of_range'),
+  tooLong('invalid_text'),
+  invalidGroups('invalid_groups');
+
+  const FieldProblem(this.reason);
+
+  /// The reason the server gives for the same value (`templates.Problem`).
+  final String reason;
+}
 
 final _number = RegExp(r'^-?\d{1,12}(?:[.,]\d{1,6})?$');
 final _group = RegExp(r'^(\d{1,5})\s*[×xXхХ*]\s*(\d{1,12}(?:[.,]\d{1,6})?)$');
@@ -78,9 +103,18 @@ Map<String, String> applicable(CategoryTemplate? t, Map<String, String> values) 
     var v = (values[f.code] ?? '').trim();
     if (f.type == 'groups') v = v.split('+').where((p) => p != '×').join('+');
     if (f.type == 'enum' && !f.options.any((o) => o.code == v)) v = '';
+    if (f.type == 'multi_enum') v = chosen(f, v).join(',');
     if (v.isNotEmpty) out[f.code] = v;
   }
   return out;
+}
+
+/// The hints for the values sent, by field code (as `problems` in
+/// `frontend/src/lib/characteristics.ts`).
+Map<String, FieldProblem> problems(CategoryTemplate? t, Map<String, String> values) {
+  if (t == null) return {};
+  final sent = applicable(t, values);
+  return {for (final f in visibleFields(t, values)) f.code: ?fieldProblem(f, sent[f.code] ?? '')};
 }
 
 FieldProblem? fieldProblem(TemplateField f, String raw) {
@@ -106,11 +140,34 @@ FieldProblem? fieldProblem(TemplateField f, String raw) {
       }
       if (parts.length > 10) return FieldProblem.invalidGroups;
       return sizes.any(outside) ? FieldProblem.outOfRange : null;
+    case 'multi_enum':
+      return chosen(f, v).isEmpty && f.required ? FieldProblem.required : null;
     case 'text':
-      return v.length > 200 ? FieldProblem.tooLong : null;
+      // Characters, not UTF-16 units: the server counts runes.
+      return v.runes.length > f.textLimit ? FieldProblem.tooLong : null;
     default:
       return null;
   }
+}
+
+/// The known options of a list of several values, in the order of the options
+/// (`templates.Check` joins them the same way).
+List<String> chosen(TemplateField f, String v) {
+  final codes = v.split(',').map((c) => c.trim()).toSet();
+  return [
+    for (final o in f.options)
+      if (codes.contains(o.code)) o.code,
+  ];
+}
+
+/// The value with one option checked or unchecked.
+String toggle(TemplateField f, String v, String code, bool on) {
+  final codes = chosen(f, v).toSet();
+  on ? codes.add(code) : codes.remove(code);
+  return [
+    for (final o in f.options)
+      if (codes.contains(o.code)) o.code,
+  ].join(',');
 }
 
 /// Rows of a "count × number" field (cable cores 3×25+1×16); always one to fill in.

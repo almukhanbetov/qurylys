@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { allowedUnit, applicable, attributeText, groupRows, joinRows, leftOver, problems, shownValue, visibleFields } from "./characteristics.ts";
+import { allowedUnit, applicable, attributeText, chosen, groupRows, joinRows, leftOver, problems, shownValue, toggle, visibleFields } from "./characteristics.ts";
 import type { CategoryTemplate, TemplateField } from "../types/api";
 
 const field = (code: string, type: TemplateField["type"], extra: Partial<TemplateField> = {}): TemplateField =>
@@ -77,4 +77,28 @@ test("value as people read it", () => {
   assert.equal(shownValue("ru", field("t", "text"), "М150.1", words), "М150.1");
   const o = { code: "x", name_kk: "қызыл", name_ru: "красный" };
   assert.equal(shownValue("kk", { ...field("e", "enum"), options: [o] }, "x", words), "қызыл");
+});
+
+test("a list of several values: codes in the order of the options, unknown ones dropped (templates.Check)", () => {
+  const uses = field("uses", "multi_enum", { required: true, options: [option("wall"), option("floor"), option("steps")] });
+  const tiles: CategoryTemplate = { ...drills, attributes: [uses] };
+  assert.deepEqual(applicable(tiles, { uses: "steps, wall,wall,gone" }), { uses: "wall,steps" });
+  assert.deepEqual(problems(tiles, { uses: "gone" }), { uses: "required" });
+  assert.deepEqual(problems(tiles, { uses: "floor" }), {});
+  assert.deepEqual(chosen(uses, "steps,floor"), ["floor", "steps"]);
+  assert.equal(toggle(uses, "", "steps", true), "steps");
+  assert.equal(toggle(uses, "steps", "wall", true), "wall,steps");
+  assert.equal(toggle(uses, "wall,steps", "wall", false), "steps");
+  const words = { yes: "да", no: "нет" };
+  const named = { ...uses, options: [{ code: "wall", name_kk: "қабырға", name_ru: "стена" }, { code: "floor", name_kk: "еден", name_ru: "пол" }] };
+  assert.equal(shownValue("ru", named, "floor,wall", words), "стена, пол");
+  assert.equal(shownValue("kk", named, "wall", words), "қабырға");
+});
+
+test("a text limit of the attribute, counted in characters", () => {
+  const mark: CategoryTemplate = { ...drills, attributes: [field("mark", "text", { max_length: 4 })] };
+  assert.deepEqual(problems(mark, { mark: "М150" }), {});
+  assert.deepEqual(problems(mark, { mark: "М1500" }), { mark: "invalid_text" });
+  assert.deepEqual(problems(cable, { cores: "3×25", mark: "я".repeat(200) }), {});
+  assert.deepEqual(problems(cable, { cores: "3×25", mark: "я".repeat(201) }), { mark: "invalid_text" });
 });

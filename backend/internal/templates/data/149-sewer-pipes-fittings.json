@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "sewer-pipes-fittings",
   "pdf_no": 149,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Кәріз құбырлары және фитингтері",
   "name_ru": "Канализационные трубы и фитинги",
   "categories": ["sewer-pipes-fittings"],

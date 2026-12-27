@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "access-panels-pipe-clamps",
   "pdf_no": 159,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Тексеру люктері және сантехникалық қамыттар",
   "name_ru": "Ревизионные люки и сантехнические хомуты",
   "categories": ["access-panels-pipe-clamps"],
@@ -16,6 +16,6 @@
     {"attribute": "access_panels_pipe_clamps_tip_krepleniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип крепления", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "nagruzka_kg", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "нагрузка", "proposal": "единица предложена"},
-    {"attribute": "access_panels_pipe_clamps_regulirovka", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"}
+    {"attribute": "has_adjustment", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "регулировка", "proposal": "список значений предложен, в PDF его нет"}
   ]
 }

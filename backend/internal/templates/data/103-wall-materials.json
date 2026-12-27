@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "wall-materials",
   "pdf_no": 103,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қабырға материалдары",
   "name_ru": "Стеновые материалы",
   "categories": ["wall-materials"],

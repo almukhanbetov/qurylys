@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "outdoor-improvement-elements",
   "pdf_no": 304,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Сыртқы абаттандыру элементтері",
   "name_ru": "Элементы благоустройства",
   "categories": ["outdoor-improvement-elements"],
@@ -13,7 +13,7 @@
     {"attribute": "gabarity", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "габариты", "proposal": "фильтр по PDF снят: свободный текст"},
     {"attribute": "outdoor_improvement_elements_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
-    {"attribute": "outdoor_improvement_elements_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "metal_coating", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "outdoor_improvement_elements_kreplenie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "крепление", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "massa_kg", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "масса", "proposal": "единица предложена"}
   ]

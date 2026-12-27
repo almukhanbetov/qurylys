@@ -1,15 +1,15 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "outdoor-lighting",
   "pdf_no": 301,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Сыртқы жарықтандыру",
   "name_ru": "Наружное освещение",
   "categories": ["outdoor-lighting"],
   "units": ["piece"],
   "attributes": [
     {"attribute": "outdoor_lighting_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
-    {"attribute": "moschnost_vt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, Вт"},
+    {"attribute": "power_w", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, Вт"},
     {"attribute": "svetovoy_potok_lm", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "световой поток, лм"},
     {"attribute": "outdoor_lighting_pitanie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "питание", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "tsvetovaya_temperatura_k", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цветовая температура, К"},

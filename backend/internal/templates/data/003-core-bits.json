@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "core-bits",
   "pdf_no": 3,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Коронкалар және алмазды коронкалар",
   "name_ru": "Коронки и алмазные коронки",
   "categories": ["core-bits"],

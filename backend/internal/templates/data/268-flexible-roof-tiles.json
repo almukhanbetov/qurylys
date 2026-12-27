@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "flexible-roof-tiles",
   "pdf_no": 268,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Икемді жабынқыш",
   "name_ru": "Гибкая черепица",
   "categories": ["flexible-roof-tiles"],

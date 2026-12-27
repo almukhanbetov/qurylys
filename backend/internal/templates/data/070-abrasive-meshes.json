@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "abrasive-meshes",
   "pdf_no": 70,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Абразивті торлар",
   "name_ru": "Абразивные сетки",
   "categories": ["abrasive-meshes"],
@@ -12,7 +12,7 @@
     {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размер, мм", "proposal": "поле PDF разделено"},
     {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размер, мм", "proposal": "поле PDF разделено"},
     {"attribute": "abrasive_meshes_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
-    {"attribute": "abrasive_meshes_material_abraziva", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал абразива", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "abrasive_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал абразива", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "abrasive_meshes_tip_krepleniya", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "тип крепления", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "chislo_listov_sht", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "число листов"}
   ]

@@ -1,0 +1,54 @@
+код	величина	ru	kk	в базовой единице	базовая	характеристик сейчас	заметки
+um	length	мкм	мкм	0.000001		1	
+mm	length	мм	мм	0.001		145	
+cm	length	см	см	0.01		2	
+m	length	м	м	1	да	18	
+mm2	area	мм²	мм²	0.000001		3	
+cm2	area	см²	см²	0.0001		1	
+m2	area	м²	м²	1	да	3	
+ml	volume	мл	мл	0.000001		3	
+l	volume	л	л	0.001		12	
+m3	volume	м³	м³	1	да	0	
+g	mass	г	г	0.001		2	
+kg	mass	кг	кг	1	да	9	
+w	power	Вт	Вт	1	да	3	
+kw	power	кВт	кВт	1000		3	
+v	voltage	В	В	1	да	4	
+ma	current	мА	мА	0.001		1	
+a	current	А	А	1	да	10	
+ah	charge	А·ч	А·сағ	1	да	1	
+j	energy	Дж	Дж	1	да	1	
+nm	torque	Н·м	Н·м	1	да	1	
+pa	pressure	Па	Па	1	да	2	
+bar	pressure	бар	бар	100000		2	
+c	temperature	°C	°C	1	да	9	
+k	color_temperature	К	К	1	да	1	
+deg	angle	°	°	1	да	6	текст «градусы» → «°» (1 характеристика)
+s	time	с	с	1	да	0	
+min	time	мин	мин	60		3	
+h	time	ч	сағ	3600		4	
+month	months	мес.	ай	1	да	1	
+percent	ratio	%	%	1	да	4	
+db	sound_level	дБ	дБ	1	да	2	
+lm	luminous_flux	лм	лм	1	да	1	
+l_h	flow	л/ч	л/сағ	0.001		2	
+l_min	flow	л/мин	л/мин	0.06		4	
+m3_h	flow	м³/ч	м³/сағ	1	да	5	
+kg_h	mass_flow	кг/ч	кг/сағ	1	да	3	
+m2_h	area_rate	м²/ч	м²/сағ	1	да	1	
+m_min	linear_speed	м/мин	м/мин	1	да	2	
+rpm	rotation_speed	об/мин	айн/мин	1	да	2	
+strokes_min	stroke_rate	ход/мин	жүріс/мин	1	да	2	
+impacts_min	impact_rate	уд/мин	соққы/мин	1	да	1	
+osc_min	oscillation_rate	кол/мин	тербеліс/мин	1	да	1	
+g_m2	surface_density	г/м²	г/м²	0.001		4	
+kg_m2	surface_density	кг/м²	кг/м²	1	да	2	
+l_m2	volume_per_area	л/м²	л/м²	1	да	1	
+kg_m3	density	кг/м³	кг/м³	1	да	2	
+kg_m	linear_density	кг/м	кг/м	1	да	1	
+kn_m	load_per_length	кН/м	кН/м	1	да	1	
+w_mk	thermal_conductivity	Вт/(м·К)	Вт/(м·К)	1	да	1	
+mm_m	slope	мм/м	мм/м	1	да	1	
+pcs	count	шт.	дана	1	да	7	
+times	magnification	×	×	1	да	1	
+va	apparent_power	ВА	ВА	1	да	0	полная мощность; решение 25.12.2026: moschnost_vt_va делится на active_power_w (Вт) и apparent_power_va (ВА), без пересчёта

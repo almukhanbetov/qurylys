@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "air-ducts",
   "pdf_no": 219,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Ауа өткізгіштер",
   "name_ru": "Воздуховоды",
   "categories": ["air-ducts"],

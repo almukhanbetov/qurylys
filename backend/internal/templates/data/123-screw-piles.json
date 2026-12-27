@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "screw-piles",
   "pdf_no": 123,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бұрандалы қадалар",
   "name_ru": "Винтовые сваи",
   "categories": ["screw-piles"],

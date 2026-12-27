@@ -17,7 +17,7 @@ export default defineConfig({
     toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: "disabled", caret: "hide" },
   },
   use: {
-    baseURL: process.env.VISUAL_BASE_URL ?? "http://localhost:3193",
+    baseURL: process.env.VISUAL_BASE_URL ?? "http://localhost:3293",
     browserName: "chromium",
     launchOptions: process.env.PLAYWRIGHT_CHROMIUM_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } : {},
   },

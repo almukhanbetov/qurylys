@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "video-surveillance-systems",
   "pdf_no": 280,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бейнебақылау жүйелері",
   "name_ru": "Системы видеонаблюдения",
   "categories": ["video-surveillance-systems"],

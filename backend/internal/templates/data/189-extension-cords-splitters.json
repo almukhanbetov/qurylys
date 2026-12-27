@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "extension-cords-splitters",
   "pdf_no": 189,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Ұзартқыштар және жалғастырғыштар",
   "name_ru": "Удлинители и разветвители",
   "categories": ["extension-cords-splitters"],

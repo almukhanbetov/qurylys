@@ -11,7 +11,7 @@ import { binChecksum } from "../src/lib/registration";
  * and never printed. FLOW_SHOTS: a folder for the report screenshots.
  */
 const SA = "sa-test@visual.test";
-const API = process.env.VISUAL_API_URL ?? "http://localhost:8193/api/v1";
+const API = process.env.VISUAL_API_URL ?? "http://localhost:8293/api/v1";
 const CSRF = { "X-Qurylys-Csrf": "1" };
 const RUN = Date.now().toString(36);
 const NEW_PASSWORD = `flow-${RUN}-Pass1`;

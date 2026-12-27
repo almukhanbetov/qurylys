@@ -4,6 +4,7 @@ import { useState } from "react";
 import { api, ApiError, catalogRequestApi } from "@/lib/api";
 import { problems } from "@/lib/characteristics";
 import { detailsText, parseDetails, type DetailsText } from "@/lib/details";
+import { gtinFields, noGtinChosen } from "@/lib/gtin";
 import { useI18n } from "@/lib/i18n/client";
 import { format } from "@/lib/i18n";
 import { useApiQuery } from "@/hooks/useApiQuery";
@@ -50,7 +51,7 @@ export function RequestForm({
   const [offer, setOffer] = useState(() => offerText(initialOffer ?? emptyOffer));
   const [uploading, setUploading] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [noGtin, setNoGtin] = useState(initial.no_gtin_reason !== "");
+  const [noGtin, setNoGtin] = useState(noGtinChosen(initial));
   const [checked, setChecked] = useState(false);
   const form = useProductForm(f.category_id, f.unit, f.characteristics);
   const wrong = problems(form.template, f.characteristics);
@@ -60,13 +61,16 @@ export function RequestForm({
   const input = (): CatalogRequestInput => {
     const details = parseDetails(f.details);
     if (details.wrong) throw new ApiError(400, `invalid_${details.wrong}`, "");
+    // «GTIN нет» is kept only by its reason: a draft is saved with it too (lib/gtin.ts).
+    const g = gtinFields(f, withoutGtin);
+    if ("error" in g) throw new ApiError(400, g.error, "");
     return {
       ...f,
       details: details.value,
       offer: withOffer ? offerInput({ ...offer, packKind: offer.packKind && packages.includes(offer.packKind) ? offer.packKind : "" }) : null,
       unit: form.unit,
       characteristics: form.values,
-      ...(withoutGtin ? { gtin: null, gtin_source_kind: null, gtin_source: "" } : { no_gtin_reason: "" }),
+      ...g,
     };
   };
   const set = (patch: Partial<FormFields>) => {
@@ -155,10 +159,7 @@ export function RequestForm({
                 setChecked(true);
                 if (Object.keys(wrong).length > 0) return;
                 if (!window.confirm(c.confirmSubmit)) return;
-                void run(async () => {
-                  if (withoutGtin && !f.no_gtin_reason.trim()) throw new ApiError(400, "invalid_no_gtin_reason", "");
-                  await onSubmit(input());
-                });
+                void run(async () => onSubmit(input()));
               }}
             >
               {c.submit}

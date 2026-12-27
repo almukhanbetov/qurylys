@@ -13,6 +13,10 @@ import csv, json, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # no __pycache__ in the repository
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import datafiles  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT.parents[2] / "backend/internal/templates/data"
 PREPARE, PLAN = ROOT / "prepare", ROOT / "templates-plan.md"
@@ -65,9 +69,11 @@ for c in NEW_CATEGORIES:
     cats[c["slug"]] = {**c, "leaf": "t", "is_active": "t", "planned": "t"}
     pdf[int(c["pdf_no"])]["category"] = {"id": None, "slug": c["slug"], "name_kk": c["name_kk"],
                                          "path_ru": cats[c["parent_slug"]]["name_ru"] + " > " + c["name_ru"]}
-dictionary = read(DATA / "attributes.json")
-attrs = {a["code"]: a for a in dictionary["attributes"]}
-ready = {read(p)["pdf_no"]: (p, read(p)) for p in sorted(DATA.glob("[0-9]*.json"))}
+dictionary = read(DATA / "attributes.json")  # as written: schema 2, units by code
+written = {a["code"]: a for a in dictionary["attributes"]}
+attrs, expanded, _ = datafiles.load(DATA)  # with unit symbols, base sets expanded
+ready = {t["pdf_no"]: (DATA / f"{t['pdf_no']:03d}-{t['code']}.json", t) for t in expanded}
+unit_codes = {u["symbol_ru"].lower(): u["code"] for u in read(DATA / "units.json")["units"]}
 # The same wording as in a finished template: numbers and yes/no keep their meaning, lists do not.
 known = defaultdict(set)
 for _, t in ready.values():
@@ -212,7 +218,9 @@ def scaffold(no):
         code = code[:60].rstrip("_")
         n = {"code": code, "type": TYPES.get(a["type"], ""), "name_kk": words.get(a["name_ru"].lower(), ""), "name_ru": a["name_ru"][:1].upper() + a["name_ru"][1:]}
         if a["unit"]:
-            n |= {"unit_kk": words.get(a["unit"].lower(), ""), "unit_ru": a["unit"]}
+            n["unit"] = unit_codes.get(a["unit"].lower(), "")
+            if not n["unit"]:
+                todo.append(f"«{a['source']}»: единицы «{a['unit']}» нет в units.json")
         if n["type"] == "number":
             n["min"] = "0.001"
         if n["type"] == "enum":
@@ -230,7 +238,7 @@ def scaffold(no):
     clash = [c for c, k in Counter(f["attribute"] for f in fields).items() if k > 1]
     todo += [f"характеристика {c} повторяется" for c in clash]
     doc = {"todo": todo, "new_attributes": new, "template": {
-        "schema": 1, "code": slug, "pdf_no": no, "status": "draft", "name_kk": t["category"]["name_kk"], "name_ru": t["name_ru"],
+        "schema": 2, "code": slug, "pdf_no": no, "status": "draft", "name_kk": t["category"]["name_kk"], "name_ru": t["name_ru"],
         "categories": [slug] + [pdf[x]["category"]["slug"] for x, y in SHARED.items() if y == no], "units": units,
         **({"packages": packages} if packages else {}), "attributes": fields}}
     PREPARE.mkdir(exist_ok=True)
@@ -251,14 +259,14 @@ def accept(no):
     doc = read(path)
     new, t = doc["new_attributes"], doc["template"]
     bad = [f"todo: {x}" for x in doc["todo"]] + ["empty " + e for e in empty({"new_attributes": [a for a in new if a], "template": t}) if e != ".new_attributes"]
-    bad += [f"{a['code']} already exists with another content" for a in new if a["code"] in attrs and attrs[a["code"]] != a]
+    bad += [f"{a['code']} already exists with another content" for a in new if a["code"] in written and written[a["code"]] != a]
     codes = attrs.keys() | {a["code"] for a in new}
     bad += [f"{f['attribute']} is not in the dictionary" for f in t["attributes"] if f["attribute"] not in codes]
     if bad:
         sys.exit("\n".join([f"{path.name} is not finished:"] + bad))
     for a in new:
-        if a["code"] not in attrs:
-            attrs[a["code"]] = a
+        if a["code"] not in written:
+            written[a["code"]] = a
             dictionary["attributes"].append(a)
     (DATA / "attributes.json").write_text(dump(dictionary, "attributes"), encoding="utf8")
     (DATA / f"{no:03d}-{t['code']}.json").write_text(dump(t, "attributes"), encoding="utf8")

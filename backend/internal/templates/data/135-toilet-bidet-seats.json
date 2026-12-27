@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "toilet-bidet-seats",
   "pdf_no": 135,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Унитаз және биде орындықтары",
   "name_ru": "Сиденья для унитазов и биде",
   "categories": ["toilet-bidet-seats"],

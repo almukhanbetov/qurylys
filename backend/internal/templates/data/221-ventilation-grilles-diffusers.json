@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "ventilation-grilles-diffusers",
   "pdf_no": 221,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Желдету торлары мен диффузорлар",
   "name_ru": "Вентиляционные решётки и диффузоры",
   "categories": ["ventilation-grilles-diffusers"],

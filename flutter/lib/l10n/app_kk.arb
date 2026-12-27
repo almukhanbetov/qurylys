@@ -78,6 +78,10 @@
   "sortPriceAsc": "Арзанынан",
   "sortPriceDesc": "Қымбатынан",
   "sortOffers": "Ұсыныс саны бойынша",
+  "sortShortNewest": "Жаңалары",
+  "sortShortPriceAsc": "Арзанынан",
+  "sortShortPriceDesc": "Қымбатынан",
+  "sortShortOffers": "Ұсыныс саны",
   "resetFilters": "Тазалау",
   "showResults": "Көрсету",
   "nothingFound": "Ештеңе табылмады",
@@ -299,7 +303,7 @@
   "gtinHelp": "Қаптамадағы 8, 12, 13 немесе 14 сан",
   "gtinRule": "GTIN 8, 12, 13 немесе 14 саннан тұрады",
   "srcManufacturer": "Өндіруші",
-  "srcPackaging": "Қаптама",
+  "srcPackaging": "Ресми қаптама",
   "srcOfficialCatalog": "Ресми каталог",
   "requestFormNote": "Өтінім жоба ретінде сақталады. Модерацияға жіберу үшін GTIN және оның көзі қажет; модератор GTIN-ді растайды.",
   "saveDraft": "Жобаны сақтау",
@@ -486,6 +490,45 @@
   "stay": "Қалу",
   "leaveWithoutSaving": "Сақтамай шығу",
   "resetAll": "Барлығын тазалау",
+  "characteristics": "Сипаттамалар",
+  "characteristicsMore": "Тағы сипаттамалар ({count})",
+  "@characteristicsMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "characteristicsLess": "Жасыру",
+  "valuesMore": "Тағы {count} көрсету",
+  "@valuesMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "valuesLess": "Жасыру",
+  "rangeMin": "Бастап",
+  "rangeMax": "Дейін",
+  "rangeFrom": "{value} бастап",
+  "@rangeFrom": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeTo": "{value} дейін",
+  "@rangeTo": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeInvalid": "Сандарды енгізіңіз: төменгі мән жоғарғысынан аспауы керек.",
+  "facetsNone": "Бұл санат үшін сипаттамалар сүзгілері әзірге жоқ.",
   "personalSection": "Жеке",
   "switchCompany": "Ауыстыру",
   "verifNextNone": "Ұсыныстарды жариялау үшін компанияны тексеруге жіберіңіз.",
@@ -628,6 +671,7 @@
   "pfGroupSize": "Қимасы",
   "pfGroupAdd": "Топ қосу",
   "pfGroupRemove": "Алып тастау",
+  "pfSeveral": "Бірнешеуін таңдауға болады.",
   "pfWithoutGtin": "GTIN жоқ",
   "pfNoGtinReason": "Тауарда неге GTIN жоқ",
   "pfNoGtinHint": "Мысалы, тауар қаптамасыз, үйіп сатылады. Себебін модератор тексереді. Кодты ойдан шығаруға болмайды.",
@@ -653,6 +697,7 @@
   "errCategoryNotLeaf": "Ішкі санаттары жоқ санатты таңдаңыз.",
   "errUnitNotAllowed": "Осы санатта қолданылатын өлшем бірлігін таңдаңыз.",
   "errCharacteristics": "Сипаттамаларды тексеріңіз: белгіленген өрістер толтырылмаған немесе қате толтырылған.",
+  "errUpdateRequired": "Бұл санаттағы тауарларды толтыру үшін қолданбаны жаңартыңыз.",
   "errManufacturer": "Өндірушіні көрсетіңіз (200 таңбаға дейін). Бренді бар тауар үшін бұл міндетті.",
   "errDescriptionKk": "Қазақша сипаттамасын толтырыңыз (2000 таңбаға дейін).",
   "errDescriptionRu": "Орысша сипаттамасын толтырыңыз (2000 таңбаға дейін).",

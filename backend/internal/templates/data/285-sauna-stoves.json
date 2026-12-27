@@ -1,14 +1,14 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "sauna-stoves",
   "pdf_no": 285,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Монша пештері",
   "name_ru": "Банные печи",
   "categories": ["sauna-stoves"],
   "units": ["piece"],
   "attributes": [
-    {"attribute": "sauna_stoves_vid_topliva", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид топлива", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "fuel_type", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "вид топлива", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "moschnost_kvt", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "мощность, кВт"},
     {"attribute": "rekomenduemyy_obem_parnoy_po_pasportu", "required": true, "filter": "none", "searchable": false, "variant": false, "source": "рекомендуемый объём парной по паспорту"},
     {"attribute": "sauna_stoves_material", "required": false, "filter": "secondary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},

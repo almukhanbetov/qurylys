@@ -102,6 +102,8 @@ adb -s <id> install -r build/app/outputs/flutter-apk/app-release.apk
 
 **Установка на телефон по шагам** (сборка для стенда приёмки — `make stand-apk` в `chore/dev-automation`, файл в `flutter/release/stand/<дата-время>-<коммит>/`, вне git):
 
+Короткий путь: телефон подключён кабелем (шаги 2–3), затем `make stand-phone` — шаги 4–6 и запуск приложения одной командой; после переподключения кабеля — `scripts/stand-phone.sh reverse`. Интеграционные тесты приложения с настоящим backend локально — `make test-flutter-integration`.
+
 1. На компьютере запущен стенд (`scripts/acceptance.sh up`), API отвечает на `http://localhost:8193/api/v1/health`.
 2. На телефоне: «Настройки → О телефоне» — семь нажатий на «Номер сборки»; затем «Для разработчиков → Отладка по USB» (на MIUI ещё «Установка через USB»).
 3. Подключить кабелем, подтвердить на телефоне доступ компьютера; `adb devices` показывает телефон как `device`.
@@ -156,6 +158,7 @@ flutter test test/integration/api_smoke_test.dart
 
 - Сессия — cookie API (`qurylys_session`, в production `__Host-qurylys_session`). Приложение хранит только её значение во `flutter_secure_storage` (Keystore / Keychain), удаляет при выходе и при ответе `401 unauthorized`. Резервное копирование Android выключено (`allowBackup="false"`), чтобы зашифрованная запись не попала на другое устройство.
 - Изменяющие запросы несут `X-Qurylys-Csrf: 1`, как требует API.
+- Каждый запрос несёт `X-Qurylys-Features` (`clientFeatures` в `api_client.dart`: типы характеристик, которые приложение умеет заполнять, сейчас `multi_enum`). Приложению без нужной возможности сервер отдаёт шаблон категории с 409 `client_update_required`, и оно просит обновиться ([docs/catalog.md](../docs/catalog.md)).
 - Пароли, коды и cookie не пишутся в журнал. Логирующего перехватчика Dio нет.
 - Диагностика входа включается только при сборке с `--dart-define=AUTH_TRACE=true`: в журнал (`adb logcat -s flutter`, тег `QURYLYS-AUTH`) попадают шаги входа, HTTP-статусы `/auth` и `/me`, имя cookie и результат записи в хранилище — без паролей, контактов, тел запросов и значений cookie. Обычные сборки этих строк не содержат.
 - Роли и права проверяет сервер; приложение только скрывает недоступные разделы.

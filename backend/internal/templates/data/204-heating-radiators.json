@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "heating-radiators",
   "pdf_no": 204,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Жылыту радиаторлары",
   "name_ru": "Радиаторы отопления",
   "categories": ["heating-radiators"],

@@ -1,4 +1,5 @@
 import type {
+  Facets,
   AdminCard,
   AdminCardItem,
   AdminCategory,
@@ -79,6 +80,7 @@ import type {
 } from "@/types/api";
 
 import { supplierQueryString, type SupplierQuery } from "@/lib/suppliers";
+import { appendAttrs } from "@/lib/facets";
 
 /** Thrown for any failed API call. status 0 means a network error. */
 export class ApiError extends Error {
@@ -163,6 +165,8 @@ export type ProductQuery = {
   sort?: ProductSort;
   page?: number;
   pageSize?: number;
+  /** Characteristic filters as sent: f.<code>, b.<code>, min.<code>, max.<code> (lib/facets.ts); only with a category. */
+  attrs?: Record<string, string>;
 };
 
 export function productQueryString(q: ProductQuery): string {
@@ -178,6 +182,7 @@ export function productQueryString(q: ProductQuery): string {
   if (q.sort) p.set("sort", q.sort);
   if (q.page && q.page > 1) p.set("page", String(q.page));
   if (q.pageSize) p.set("page_size", String(q.pageSize));
+  if (q.category) appendAttrs(p, q.attrs);
   const s = p.toString();
   return s ? `?${s}` : "";
 }
@@ -187,6 +192,14 @@ export const api = {
   /** null: the category has no characteristics template yet. */
   categoryTemplate: (id: number, signal?: AbortSignal) => request<CategoryTemplate | null>(`/categories/${id}/template`, { signal }),
   countries: (signal?: AbortSignal) => request<Country[]>("/countries", { signal }),
+  /** The characteristic filters of a category for the same query; none without a template. */
+  facets: (q: ProductQuery & { category: string }, signal?: AbortSignal) => {
+    // The same query as the products; the category goes in the path.
+    const p = new URLSearchParams(productQueryString({ ...q, sort: undefined, page: undefined, pageSize: undefined }));
+    p.delete("category");
+    const s = p.toString();
+    return request<Facets>(`/categories/${encodeURIComponent(q.category)}/facets${s ? `?${s}` : ""}`, { signal });
+  },
   products: (q: ProductQuery, signal?: AbortSignal) =>
     request<ProductPage>("/products" + productQueryString(q), { signal }),
   product: (id: number) => request<ProductDetail>(`/products/${id}`),

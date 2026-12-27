@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "shovels-hand-inventory",
   "pdf_no": 256,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Күректер және қол құралдары",
   "name_ru": "Лопаты и ручной инвентарь",
   "categories": ["shovels-hand-inventory"],

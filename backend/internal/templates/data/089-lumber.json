@@ -1,15 +1,15 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "lumber",
   "pdf_no": 89,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Кесілген ағаш материалдары",
   "name_ru": "Пиломатериалы",
   "categories": ["lumber"],
   "units": ["piece", "m3", "m"],
   "gtin_optional": true,
   "attributes": [
-    {"attribute": "lumber_poroda", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "порода", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "wood_species", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "порода", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "lumber_sort", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "сорт", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "shirina_secheniya_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "сечение, мм", "proposal": "поле PDF разделено"},
     {"attribute": "vysota_secheniya_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "сечение, мм", "proposal": "поле PDF разделено"},

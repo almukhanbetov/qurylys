@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "fences-railings",
   "pdf_no": 276,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қоршаулар және шарбақтар",
   "name_ru": "Ограждения и заборы",
   "categories": ["fences-railings"],
@@ -12,7 +12,7 @@
     {"attribute": "fences_railings_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "высота и ширина, мм", "proposal": "поле PDF разделено"},
     {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "высота и ширина, мм", "proposal": "поле PDF разделено"},
-    {"attribute": "fences_railings_pokrytie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "metal_coating", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "color", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "цвет", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "shag_stoek_mm", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "шаг стоек", "proposal": "единица предложена"},
     {"attribute": "komplekt_krepezha", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплект крепежа"}

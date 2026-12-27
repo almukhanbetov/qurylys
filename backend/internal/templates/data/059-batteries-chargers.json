@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "batteries-chargers",
   "pdf_no": 59,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Аккумуляторлар және қуаттау құрылғылары",
   "name_ru": "Аккумуляторы и зарядные устройства",
   "categories": ["batteries-chargers"],

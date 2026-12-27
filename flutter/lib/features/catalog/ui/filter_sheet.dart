@@ -16,6 +16,15 @@ String sortLabel(AppLocalizations l, ProductSort s) => switch (s) {
   ProductSort.offers => l.sortOffers,
 };
 
+/// The short name of the order on the toolbar button (one line of at most
+/// 150 px even with large text); the sheet lists the full names (UI-1).
+String sortButtonLabel(AppLocalizations l, ProductSort s) => switch (s) {
+  ProductSort.newest => l.sortShortNewest,
+  ProductSort.priceAsc => l.sortShortPriceAsc,
+  ProductSort.priceDesc => l.sortShortPriceDesc,
+  ProductSort.offers => l.sortShortOffers,
+};
+
 /// Sort order, the four orders `GET /products` accepts.
 Future<ProductSort?> showSortSheet(BuildContext context, ProductSort current) {
   final l = context.l;

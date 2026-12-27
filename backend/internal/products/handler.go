@@ -21,12 +21,41 @@ func (h *Handler) Register(rg *gin.RouterGroup) {
 	// no-store: a hidden offer or a blocked card leaves the catalogue at once (C8, R6).
 	rg.GET("/products", httpx.NoStore, h.list)
 	rg.GET("/products/:id", httpx.NoStore, h.get)
+	// The segment is the category slug, as ?category= of /products; gin needs
+	// the name :id of /categories/:id/template at this place.
+	rg.GET("/categories/:id/facets", httpx.NoStore, h.facets)
 }
 
 func (h *Handler) list(c *gin.Context) {
-	f, err := ParseListParams(RawListParams{
+	f, err := h.params(c, c.Query("category"))
+	if h.handleError(c, err) {
+		return
+	}
+	page, err := h.svc.List(c.Request.Context(), f)
+	if h.handleError(c, err) {
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"data": page})
+}
+
+// facets: the characteristic filters of a category with counts for the same
+// query as GET /products (docs/catalog.md).
+func (h *Handler) facets(c *gin.Context) {
+	f, err := h.params(c, c.Param("id"))
+	if h.handleError(c, err) {
+		return
+	}
+	out, err := h.svc.Facets(c.Request.Context(), f)
+	if h.handleError(c, err) {
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"data": out})
+}
+
+func (h *Handler) params(c *gin.Context, category string) (ListFilter, error) {
+	return ParseListParams(RawListParams{
 		Q:        c.Query("q"),
-		Category: c.Query("category"),
+		Category: category,
 		Brand:    c.Query("brand"),
 		Supplier: c.Query("supplier"),
 		GTIN:     c.Query("gtin"),
@@ -36,15 +65,8 @@ func (h *Handler) list(c *gin.Context) {
 		Sort:     c.Query("sort"),
 		Page:     c.Query("page"),
 		PageSize: c.Query("page_size"),
+		Query:    c.Request.URL.Query(),
 	})
-	if h.handleError(c, err) {
-		return
-	}
-	page, err := h.svc.List(c.Request.Context(), f)
-	if h.handleError(c, err) {
-		return
-	}
-	c.JSON(http.StatusOK, gin.H{"data": page})
 }
 
 func (h *Handler) get(c *gin.Context) {

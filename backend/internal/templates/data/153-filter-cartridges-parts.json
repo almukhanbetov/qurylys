@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "filter-cartridges-parts",
   "pdf_no": 153,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Сүзгі картридждері және бөлшектері",
   "name_ru": "Картриджи и комплектующие для фильтров",
   "categories": ["filter-cartridges-parts"],

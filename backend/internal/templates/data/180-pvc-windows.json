@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "pvc-windows",
   "pdf_no": 180,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Пластик терезелер",
   "name_ru": "Пластиковые окна",
   "categories": ["pvc-windows"],

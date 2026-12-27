@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "air-impact-wrenches",
   "pdf_no": 33,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Пневматикалық сомын бұрағыштар",
   "name_ru": "Пневмогайковёрты",
   "categories": ["air-impact-wrenches"],

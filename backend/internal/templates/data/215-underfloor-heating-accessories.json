@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "underfloor-heating-accessories",
   "pdf_no": 215,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Жылы еден бөлшектері",
   "name_ru": "Комплектующие для тёплого пола",
   "categories": ["underfloor-heating-accessories"],

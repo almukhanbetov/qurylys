@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "vapor-barriers",
   "pdf_no": 82,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бу оқшаулағыштар",
   "name_ru": "Пароизоляция",
   "categories": ["vapor-barriers"],

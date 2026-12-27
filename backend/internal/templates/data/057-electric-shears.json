@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "electric-shears",
   "pdf_no": 57,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Электр қайшылар",
   "name_ru": "Электроножницы",
   "categories": ["electric-shears"],

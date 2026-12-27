@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "scaffolding",
   "pdf_no": 309,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Құрылыс ормалары",
   "name_ru": "Строительные леса",
   "categories": ["scaffolding"],
@@ -14,6 +14,7 @@
     {"attribute": "shirina_prokhoda_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры секции", "proposal": "поле PDF разделено; единица предложена"},
     {"attribute": "scaffolding_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "vysota_sistemy_po_pasportu_m", "required": true, "filter": "none", "searchable": false, "variant": true, "source": "высота системы по паспорту"},
+    {"attribute": "konfiguratsii_i_ogranicheniya_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "высота системы по паспорту", "decision": "решение заказчика 26.12.2026 (этап 8): конфигурации, диапазоны и ограничения высоты из паспорта производителя — текстом, без пересчёта"},
     {"attribute": "nagruzka_po_dokumentu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "нагрузка по документу"},
     {"attribute": "nastil", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "настил"},
     {"attribute": "ograzhdeniya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "ограждения"},

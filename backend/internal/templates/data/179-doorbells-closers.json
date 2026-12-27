@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "doorbells-closers",
   "pdf_no": 179,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Есік қоңыраулары және жапқыштары",
   "name_ru": "Дверные звонки и доводчики",
   "categories": ["doorbells-closers"],

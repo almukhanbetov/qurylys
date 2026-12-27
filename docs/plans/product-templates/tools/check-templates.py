@@ -11,6 +11,10 @@ purpose, "required" agrees with the PDF, the category is the right leaf.
 import csv, json, sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # no __pycache__ in the repository
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import datafiles  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT.parents[2] / "backend/internal/templates/data"
 REVIEW = ROOT / "templates-review.md"
@@ -31,9 +35,26 @@ for c in NEW_CATEGORIES:
     cats[c["slug"]] = {**c, "leaf": "t", "is_active": "t", "planned": "t"}
     pdf[int(c["pdf_no"])]["category"] = {"id": None, "slug": c["slug"], "name_kk": c["name_kk"],
                                          "path_ru": cats[c["parent_slug"]]["name_ru"] + " > " + c["name_ru"]}
-attrs = {a["code"]: a for a in read(DATA / "attributes.json")["attributes"]}
-templates = [read(p) for p in sorted(DATA.glob("[0-9]*.json"))]
+# Schema 2: units by code, base sets expanded; the checks see what the import writes.
+attrs, templates, bases = datafiles.load(DATA)
 err = []
+# A base set is included only under its category (as the import checks in the database).
+by_id = {c["id"]: c["slug"] for c in cats.values() if c.get("id")}
+parent = {slug: c.get("parent_slug") or by_id.get(c.get("parent_id", "")) for slug, c in cats.items()}
+
+
+def under(slug, top):
+    while (slug := parent.get(slug)):
+        if slug == top:
+            return True
+    return False
+
+
+for t in templates:
+    for code in t.get("bases", []):
+        for slug in t["categories"]:
+            if not under(slug, bases[code]["category"]):
+                err.append(f"template {t['code']}: category {slug} is not under {bases[code]['category']}, the category of base set {code}")
 for t in templates:
     w, src = f"template {t['code']}", pdf.get(t["pdf_no"])
     if not src:
@@ -51,6 +72,12 @@ for t in templates:
     for f in t["attributes"]:
         for s in [f["source"], *f.get("source_also", [])]:
             have.setdefault(s, []).append(f["required"])
+    # An optional supplement of a required PDF field (Catalog 2.0 stage 8, e.g.
+    # the passport configurations of scaffolding) is allowed only by a
+    # customer's decision and while a required field still covers the PDF field.
+    for f in t["attributes"]:
+        if f.get("decision") and not f["required"] and want.get(f["source"]) and have[f["source"]].count(True):
+            have[f["source"]].remove(False)
     omitted = {o["source"] for o in t.get("omitted", [])}
     err += [f"{w}: «{s}» is not in the PDF" for s in (have.keys() | omitted) - want.keys()]
     for s, required in want.items():
@@ -61,7 +88,7 @@ for t in templates:
         elif s in have and any(r != required for r in have[s]):
             err.append(f"{w}: «{s}» must be {'required' if required else 'optional'}, as in the PDF")
 
-TYPES = {"text": "текст", "integer": "целое число", "number": "число", "boolean": "да/нет", "enum": "список", "groups": "группы: число × значение"}
+TYPES = {"text": "текст", "integer": "целое число", "number": "число", "boolean": "да/нет", "enum": "список", "multi_enum": "список, несколько значений", "groups": "группы: число × значение"}
 STATUS = {"draft": "ждёт утверждения", "approved": "утверждён"}
 UNITS = {"piece": "шт.", "set": "комплект (набор)", "kg": "кг", "tonne": "т", "bag": "мешок", "m": "м", "m2": "м²", "m3": "м³", "litre": "л", "pack": "упаковка", "roll": "рулон", "sheet": "лист", "pallet": "паллета"}
 PACKAGES = {"coil": "бухта", "reel": "катушка", "box": "коробка", "balloon": "баллон", "bucket": "ведро", "canister": "канистра", "pallet": "паллета", "bag": "мешок"}

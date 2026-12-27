@@ -2,7 +2,7 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { categoryPath, categorySteps } from "@/lib/categories";
-import { groupRows, joinRows, visibleFields, type Problems, type Values } from "@/lib/characteristics";
+import { chosen, groupRows, joinRows, textLimit, toggle, visibleFields, type Problems, type Values } from "@/lib/characteristics";
 import { useI18n } from "@/lib/i18n/client";
 import { format, pick } from "@/lib/i18n";
 import { UNITS, type CategoryNode, type TemplateField, type Unit } from "@/types/api";
@@ -161,6 +161,9 @@ function Attribute({ field: f, value, error, disabled, onChange }: {
     className: `${controlClass} ${error ? "border-red-600" : ""}`,
   };
   let control: ReactNode;
+  if (f.type === "multi_enum") {
+    return <Several field={f} label={label} value={value} error={error} disabled={disabled} onChange={onChange} />;
+  }
   if (f.type === "groups") {
     control = <GroupRows id={id} label={label} value={value} disabled={disabled} invalid={!!error} unit={unit} onChange={onChange} />;
   } else if (f.type === "enum" || f.type === "boolean") {
@@ -179,7 +182,7 @@ function Attribute({ field: f, value, error, disabled, onChange }: {
         {...common}
         name={f.code}
         value={value}
-        maxLength={f.type === "text" ? 200 : 20}
+        maxLength={f.type === "text" ? textLimit(f) : 20}
         inputMode={f.type === "number" ? "decimal" : f.type === "integer" ? "numeric" : undefined}
         onChange={(e) => onChange(e.target.value)}
       />
@@ -194,6 +197,46 @@ function Attribute({ field: f, value, error, disabled, onChange }: {
       {control}
       {error ? <p id={`${id}-error`} role="alert" className="mt-1 text-xs text-red-700">{error}</p> : null}
     </div>
+  );
+}
+
+/** A list of several values: a check box per option, as the GTIN choice above. */
+function Several({ field: f, label, value, error, disabled, onChange }: {
+  field: TemplateField;
+  label: string;
+  value: string;
+  error?: string;
+  disabled: boolean;
+  onChange: (v: string) => void;
+}) {
+  const { t, locale } = useI18n();
+  const id = useId();
+  const on = chosen(f, value);
+  return (
+    <fieldset className="min-w-0 sm:col-span-2" data-attribute={f.code} aria-describedby={error ? `${id}-error` : `${id}-hint`} aria-invalid={error ? true : undefined}>
+      <legend className="block text-sm font-medium text-ink-900">
+        {label}
+        {f.required ? <span className="text-red-700" aria-hidden="true"> *</span> : null}
+      </legend>
+      <p id={`${id}-hint`} className="text-xs text-ink-500">{t.productForm.several}</p>
+      <div className="flex flex-wrap gap-x-6">
+        {(f.options ?? []).map((o) => (
+          <label key={o.code} className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
+            <input
+              type="checkbox"
+              name={f.code}
+              value={o.code}
+              checked={on.includes(o.code)}
+              disabled={disabled}
+              onChange={(e) => onChange(toggle(f, value, o.code, e.target.checked))}
+              className="h-5 w-5 accent-brand-700"
+            />
+            {pick(locale, o.name_kk, o.name_ru)}
+          </label>
+        ))}
+      </div>
+      {error ? <p id={`${id}-error`} role="alert" className="mt-1 text-xs text-red-700">{error}</p> : null}
+    </fieldset>
   );
 }
 

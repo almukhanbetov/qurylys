@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -125,6 +127,114 @@ void main() {
     final f = await _pump(tester, initial: [1, 2, 3, 4, 5], lost: () async => [_photo]);
     expect(_uploads(f.adapter), 0);
     expect(find.text(ru.pfPhotoRestored), findsNothing);
+  });
+
+  // F-5 (27.12): the form is a lazy list. Right after a restart the field may be
+  // built, start the restore and leave the built part of the list (the form
+  // grows when categories load) before the upload answers; the shot must still
+  // reach the form and the message must still be shown.
+  testWidgets('a kept shot reaches the form when the field leaves the list during the upload', (tester) async {
+    final kept = Completer<List<Uint8List>>();
+    var calls = 0;
+    var next = 20;
+    final adapter = FakeAdapter(
+      (r) => FakeReply(201, {
+        'data': {'id': next++, 'width': 10, 'height': 10},
+      }),
+    );
+    final api = ApiClient(
+      baseUrl: 'http://test/api/v1',
+      session: memorySession(),
+      locale: () => 'ru',
+      adapter: adapter,
+    );
+    var ids = <int>[];
+    final scroll = ScrollController();
+    await pumpApp(
+      tester,
+      child: Scaffold(
+        body: StatefulBuilder(
+          builder: (context, setState) => ListView(
+            controller: scroll,
+            children: [
+              const SizedBox(height: 3000),
+              PhotoField(initial: ids, onChanged: (v) => setState(() => ids = v), onBusy: (_) {}),
+              const SizedBox(height: 5000),
+            ],
+          ),
+        ),
+      ),
+      overrides: [
+        apiClientProvider.overrideWithValue(api),
+        photoPickerProvider.overrideWithValue((_, _) async => const <Uint8List>[]),
+        // Android gives a kept shot once.
+        lostPhotosProvider.overrideWithValue(() => calls++ == 0 ? kept.future : Future.value(const <Uint8List>[])),
+      ],
+    );
+    expect(calls, 0); // not built yet
+    scroll.jumpTo(2900); // the field is built and starts the restore
+    await tester.pump();
+    await tester.pump();
+    expect(calls, 1);
+    scroll.jumpTo(7000); // and leaves the visible part of the list
+    await tester.pump();
+    kept.complete([_photo]);
+    await tester.pumpAndSettle();
+    expect(_uploads(adapter), 1);
+    expect(ids, [20]);
+    expect(find.text(ru.pfPhotoRestored), findsOneWidget);
+    scroll.jumpTo(2900);
+    await tester.pumpAndSettle();
+    expect(find.text(ru.pfPhotoMain), findsOneWidget);
+    expect(_uploads(adapter), 1);
+  });
+
+  testWidgets('a kept shot reaches the form even if the field is gone before the upload answers', (tester) async {
+    final kept = Completer<List<Uint8List>>();
+    var next = 20;
+    final adapter = FakeAdapter(
+      (r) => FakeReply(201, {
+        'data': {'id': next++, 'width': 10, 'height': 10},
+      }),
+    );
+    final api = ApiClient(
+      baseUrl: 'http://test/api/v1',
+      session: memorySession(),
+      locale: () => 'ru',
+      adapter: adapter,
+    );
+    var ids = <int>[];
+    var shown = false;
+    late StateSetter rebuild;
+    await pumpApp(
+      tester,
+      child: Scaffold(
+        body: StatefulBuilder(
+          builder: (context, setState) {
+            rebuild = setState;
+            return shown
+                ? PhotoField(initial: ids, onChanged: (v) => setState(() => ids = v), onBusy: (_) {})
+                : const SizedBox();
+          },
+        ),
+      ),
+      overrides: [
+        apiClientProvider.overrideWithValue(api),
+        photoPickerProvider.overrideWithValue((_, _) async => const <Uint8List>[]),
+        lostPhotosProvider.overrideWithValue(() => kept.future),
+      ],
+    );
+    rebuild(() => shown = true);
+    await tester.pump();
+    await tester.pump();
+    rebuild(() => shown = false); // the field is removed while the shot is on its way
+    await tester.pump();
+    expect(find.byType(PhotoField), findsNothing);
+    kept.complete([_photo]);
+    await tester.pumpAndSettle();
+    expect(_uploads(adapter), 1);
+    expect(ids, [20]);
+    expect(find.text(ru.pfPhotoRestored), findsOneWidget);
   });
 
   test('phone errors map to the reasons shown', () {

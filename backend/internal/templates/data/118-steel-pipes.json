@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "steel-pipes",
   "pdf_no": 118,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Болат құбырлар",
   "name_ru": "Стальные трубы",
   "categories": ["steel-pipes"],

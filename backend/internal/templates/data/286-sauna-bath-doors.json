@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "sauna-bath-doors",
   "pdf_no": 286,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Монша және сауна есіктері",
   "name_ru": "Двери для бани и сауны",
   "categories": ["sauna-bath-doors"],

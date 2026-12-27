@@ -107,18 +107,21 @@ func escapeLike(s string) string {
 	return r.Replace(s)
 }
 
-// buildWhere returns the CTE prefix (for category subtree), the WHERE clause and args.
-func buildWhere(f ListFilter) (cte string, where string, b *queryBuilder) {
+// buildWhere returns the WHERE clause and its args. The category subtree comes
+// resolved (f.categoryIDs): with the ids themselves the planner uses the
+// category index instead of guessing the size of a recursive CTE.
+func buildWhere(f ListFilter) (where string, b *queryBuilder) {
 	b = &queryBuilder{}
 	conds := []string{PublicCardSQL}
 
+	// in: the search below looks only inside the category, so a common word
+	// does not collect the cards of the whole catalogue first.
+	in := func(string) string { return "" }
 	if f.CategorySlug != "" {
-		cte = `WITH RECURSIVE subtree AS (
-			SELECT id FROM categories WHERE slug = ` + b.arg(f.CategorySlug) + ` AND is_active
-			UNION ALL
-			SELECT c.id FROM categories c JOIN subtree t ON c.parent_id = t.id WHERE c.is_active
-		) `
-		conds = append(conds, "p.category_id IN (SELECT id FROM subtree)")
+		// nil ids (not resolved) match nothing: never every card.
+		ids := b.arg(f.categoryIDs) + "::bigint[]"
+		conds = append(conds, "p.category_id = ANY ("+ids+")")
+		in = func(alias string) string { return " AND " + alias + "category_id = ANY (" + ids + ")" }
 	}
 
 	if f.BrandID > 0 {
@@ -148,20 +151,53 @@ func buildWhere(f ListFilter) (cte string, where string, b *queryBuilder) {
 		}
 	}
 
-	// Seller articles are searched only among public offers: a hidden offer
-	// changes neither the result nor the total (C3).
-	for _, term := range f.Terms {
-		ph := b.arg("%" + escapeLike(term) + "%")
-		gtin := ""
-		if g := gtinTerm(term); g != "" {
-			gtin = " OR p.gtin = " + b.arg(g)
-		}
-		conds = append(conds, fmt.Sprintf(
-			"(p.name_kk ILIKE %[1]s OR p.name_ru ILIKE %[1]s OR p.brand ILIKE %[1]s OR p.catalog_no ILIKE %[1]s OR p.mpn ILIKE %[1]s"+
-				" OR EXISTS (SELECT 1 FROM "+offers.PublicView+" so WHERE so.product_id = p.id AND so.seller_sku ILIKE %[1]s)%[2]s)", ph, gtin))
+	for _, a := range f.Attrs {
+		conds = append(conds, attrCondition(a, b))
 	}
 
-	return cte, "WHERE " + strings.Join(conds, " AND "), b
+	// Seller articles are searched only among public offers: a hidden offer
+	// changes neither the result nor the total (C3). Characteristics are
+	// searched when the card's template version marks them searchable: the
+	// typed text, or the name of a chosen value in either language. Each part
+	// is its own set of card ids, so every one can use its trigram index
+	// (migration 00027); the card itself is still checked by the conditions above.
+	for i, term := range f.Terms {
+		ph := b.arg("%" + escapeLike(term) + "%")
+		var options []int64 // nil (not resolved) matches no value
+		if i < len(f.termOptions) {
+			options = f.termOptions[i]
+		}
+		gtin := ""
+		if g := gtinTerm(term); g != "" {
+			gtin = " OR %[3]sgtin = " + b.arg(g)
+		}
+		offer := ""
+		if f.CategorySlug != "" {
+			offer = " JOIN products sp3 ON sp3.id = so.product_id" + in("sp3.")
+		}
+		own := "(%[3]sname_kk ILIKE %[1]s OR %[3]sname_ru ILIKE %[1]s OR %[3]sbrand ILIKE %[1]s OR %[3]scatalog_no ILIKE %[1]s OR %[3]smpn ILIKE %[1]s" + gtin + ")"
+		linked := "SELECT so.product_id FROM " + offers.PublicView + " so" + offer + " WHERE so.seller_sku ILIKE %[1]s" +
+			" UNION SELECT sv.product_id FROM product_attribute_values sv JOIN products sp ON sp.id = sv.product_id" + in("sp.") +
+			" JOIN template_attributes sta ON sta.version_id = sp.template_version_id AND sta.attribute_id = sv.attribute_id AND sta.searchable" +
+			" WHERE sv.value ILIKE %[1]s" +
+			" UNION SELECT spo.product_id FROM product_attribute_options spo" +
+			" JOIN products sp2 ON sp2.id = spo.product_id" + in("sp2.") +
+			" JOIN template_attributes sta2 ON sta2.version_id = sp2.template_version_id AND sta2.attribute_id = spo.attribute_id AND sta2.searchable" +
+			" WHERE spo.option_id = ANY (%[2]s::bigint[])"
+		// Inside a category the card's own fields are checked on its cards
+		// (the cost follows the category, not how often the word occurs in
+		// the whole catalogue); in the whole catalogue they are one more
+		// indexed set. Measured: docs/plans/catalog-2.0/performance.md.
+		form := "p.id IN (SELECT id FROM products WHERE " + own + " UNION " + linked + ")"
+		alias := ""
+		if f.CategorySlug != "" {
+			form = "(" + own + " OR p.id IN (" + linked + "))"
+			alias = "p."
+		}
+		conds = append(conds, fmt.Sprintf(form, ph, b.arg(options), alias))
+	}
+
+	return "WHERE " + strings.Join(conds, " AND "), b
 }
 
 func (r *Repository) List(ctx context.Context, f ListFilter) ([]ListItem, int, error) {
@@ -170,17 +206,14 @@ func (r *Repository) List(ctx context.Context, f ListFilter) ([]ListItem, int, e
 		return nil, 0, fmt.Errorf("unsupported sort %q", f.Sort)
 	}
 
-	cte, where, b := buildWhere(f)
-
-	countSQL := cte + `SELECT COUNT(*) FROM products p
-		JOIN categories cat ON cat.id = p.category_id ` + where
-	var total int
-	if err := r.db.QueryRowContext(ctx, countSQL, b.args...).Scan(&total); err != nil {
-		return nil, 0, fmt.Errorf("count products: %w", err)
+	total, err := r.Count(ctx, f)
+	if err != nil {
+		return nil, 0, err
 	}
 	if total == 0 {
 		return []ListItem{}, 0, nil
 	}
+	where, b := buildWhere(f)
 
 	supplier := ""
 	if f.SupplierID > 0 {
@@ -188,7 +221,7 @@ func (r *Repository) List(ctx context.Context, f ListFilter) ([]ListItem, int, e
 	}
 	limit := b.arg(f.PageSize)
 	offset := b.arg((f.Page - 1) * f.PageSize)
-	listSQL := cte + `SELECT p.id, p.slug, p.catalog_no, p.gtin, p.name_kk, p.name_ru, p.brand, ` + publicBrandIDSQL + `, p.unit, p.is_demo,
+	listSQL := `SELECT p.id, p.slug, p.catalog_no, p.gtin, p.name_kk, p.name_ru, p.brand, ` + publicBrandIDSQL + `, p.unit, p.is_demo,
 			cat.id, cat.slug, cat.name_kk, cat.name_ru,
 			` + statsColumns + `
 		FROM products p
@@ -222,6 +255,211 @@ func (r *Repository) List(ctx context.Context, f ListFilter) ([]ListItem, int, e
 	return items, total, rows.Err()
 }
 
+// Count is the number of cards matching the query.
+func (r *Repository) Count(ctx context.Context, f ListFilter) (int, error) {
+	where, b := buildWhere(f)
+	var total int
+	if err := r.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM products p
+		JOIN categories cat ON cat.id = p.category_id `+where, b.args...).Scan(&total); err != nil {
+		return 0, fmt.Errorf("count products: %w", err)
+	}
+	return total, nil
+}
+
+// FilterFields are the characteristics with filter ≠ none of the active
+// template version of the category, in the order of the template; none when
+// the category has no published template.
+func (r *Repository) FilterFields(ctx context.Context, slug string) ([]filterField, error) {
+	rows, err := r.db.QueryContext(ctx, `
+		SELECT a.id, a.code, a.value_type, ta.filter, a.name_kk, a.name_ru,
+			COALESCE(a.unit_code, ''), COALESCE(a.unit_kk, ''), COALESCE(a.unit_ru, ''), COALESCE(u.quantity, ''), COALESCE(u.to_base::text, '')
+		FROM categories c
+		JOIN category_templates ct ON ct.category_id = c.id
+		JOIN attribute_template_versions tv ON tv.template_id = ct.template_id AND tv.status = 'active'
+		JOIN template_attributes ta ON ta.version_id = tv.id AND ta.filter <> 'none'
+		JOIN attributes a ON a.id = ta.attribute_id AND a.value_type = ANY ($2)
+		LEFT JOIN measure_units u ON u.code = a.unit_code
+		WHERE c.slug = $1 AND c.is_active
+		ORDER BY ta.position`, slug, FilterKinds())
+	if err != nil {
+		return nil, fmt.Errorf("filter fields: %w", err)
+	}
+	defer rows.Close()
+	fields := []filterField{}
+	byID := map[int64]int{}
+	var ids []int64
+	for rows.Next() {
+		var f filterField
+		if err := rows.Scan(&f.ID, &f.Code, &f.Type, &f.Level, &f.NameKK, &f.NameRU, &f.UnitCode, &f.UnitKK, &f.UnitRU, &f.Quantity, &f.ToBase); err != nil {
+			return nil, fmt.Errorf("scan filter field: %w", err)
+		}
+		byID[f.ID] = len(fields)
+		ids = append(ids, f.ID)
+		fields = append(fields, f)
+	}
+	if err := rows.Err(); err != nil || len(ids) == 0 {
+		return fields, err
+	}
+	opts, err := r.db.QueryContext(ctx, `
+		SELECT attribute_id, id, code, name_kk, name_ru, is_active FROM attribute_options
+		WHERE attribute_id = ANY ($1::bigint[]) ORDER BY attribute_id, position`, ids)
+	if err != nil {
+		return nil, fmt.Errorf("filter options: %w", err)
+	}
+	defer opts.Close()
+	for opts.Next() {
+		var attr int64
+		var o facetOptionRow
+		if err := opts.Scan(&attr, &o.ID, &o.Code, &o.NameKK, &o.NameRU, &o.Active); err != nil {
+			return nil, fmt.Errorf("scan filter option: %w", err)
+		}
+		fields[byID[attr]].Options = append(fields[byID[attr]].Options, o)
+	}
+	return fields, opts.Err()
+}
+
+// UnitFactor is to_base of a unit of the quantity, "" when there is no such unit.
+func (r *Repository) UnitFactor(ctx context.Context, code, quantity string) (string, error) {
+	var f string
+	err := r.db.QueryRowContext(ctx, `SELECT to_base::text FROM measure_units WHERE code = $1 AND quantity = $2`, code, quantity).Scan(&f)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", nil
+	}
+	if err != nil {
+		return "", fmt.Errorf("unit factor: %w", err)
+	}
+	return f, nil
+}
+
+// Facets counts the cards of the query by the values of the given
+// characteristics, all under the same filter f: one query per kind of count
+// (chosen options; number of cards, yes/no, min/max; groups values) instead of
+// one or two per characteristic. The facets come in the order of fields.
+func (r *Repository) Facets(ctx context.Context, f ListFilter, fields []filterField) ([]Facet, error) {
+	out := make([]Facet, len(fields))
+	at := map[int64]int{}
+	var all, opts, groups []int64
+	for i, fd := range fields {
+		out[i] = Facet{Code: fd.Code, NameKK: fd.NameKK, NameRU: fd.NameRU, Type: fd.Type, Kind: filterKinds[fd.Type], Level: fd.Level,
+			UnitCode: fd.UnitCode, UnitKK: fd.UnitKK, UnitRU: fd.UnitRU, Quantity: fd.Quantity}
+		at[fd.ID] = i
+		switch out[i].Kind {
+		case FacetOptions:
+			opts = append(opts, fd.ID)
+			all = append(all, fd.ID)
+		case FacetValues:
+			groups = append(groups, fd.ID)
+			out[i].Values = []FacetValue{}
+		case FacetBoolean:
+			out[i].True, out[i].False = new(int), new(int)
+			all = append(all, fd.ID)
+		default:
+			all = append(all, fd.ID)
+		}
+	}
+	// query runs one grouped count; join gets the placeholder of the attribute ids.
+	query := func(ids []int64, sel string, join func(attrs string) string, tail string, scan func(*sql.Rows) error) error {
+		if len(ids) == 0 {
+			return nil
+		}
+		where, b := buildWhere(f)
+		attrs := b.arg(ids)
+		rows, err := r.db.QueryContext(ctx, `SELECT `+sel+` FROM products p JOIN categories cat ON cat.id = p.category_id `+
+			join(attrs)+` `+where+` `+tail, b.args...)
+		if err != nil {
+			return fmt.Errorf("facets: %w", err)
+		}
+		defer rows.Close()
+		for rows.Next() {
+			if err := scan(rows); err != nil {
+				return fmt.Errorf("scan facets: %w", err)
+			}
+		}
+		return rows.Err()
+	}
+
+	counts := map[int64]map[int64]int{}
+	if err := query(opts, `po.attribute_id, po.option_id, COUNT(*)`,
+		func(a string) string {
+			return `JOIN product_attribute_options po ON po.product_id = p.id AND po.attribute_id = ANY (` + a + `::bigint[])`
+		}, `GROUP BY po.attribute_id, po.option_id`,
+		func(rows *sql.Rows) error {
+			var attr, opt int64
+			var n int
+			if err := rows.Scan(&attr, &opt, &n); err != nil {
+				return err
+			}
+			if counts[attr] == nil {
+				counts[attr] = map[int64]int{}
+			}
+			counts[attr][opt] = n
+			return nil
+		}); err != nil {
+		return nil, err
+	}
+	for _, fd := range fields {
+		facet := &out[at[fd.ID]]
+		if facet.Kind != FacetOptions {
+			continue
+		}
+		facet.Options = []FacetOption{}
+		for _, o := range fd.Options {
+			// A value no longer offered is shown only while cards have it.
+			if n := counts[fd.ID][o.ID]; o.Active || n > 0 {
+				facet.Options = append(facet.Options, FacetOption{Code: o.Code, NameKK: o.NameKK, NameRU: o.NameRU, Count: n})
+			}
+		}
+	}
+
+	values := func(a string) string {
+		return `JOIN product_attribute_values v ON v.product_id = p.id AND v.attribute_id = ANY (` + a + `::bigint[])`
+	}
+	if err := query(all, `v.attribute_id, COUNT(*), COUNT(*) FILTER (WHERE v.value = 'true'), COUNT(*) FILTER (WHERE v.value = 'false'),
+			MIN(v.value_number)::text, MAX(v.value_number)::text`, values, `GROUP BY v.attribute_id`,
+		func(rows *sql.Rows) error {
+			var attr int64
+			var n, yes, no int
+			var lo, hi sql.NullString
+			if err := rows.Scan(&attr, &n, &yes, &no, &lo, &hi); err != nil {
+				return err
+			}
+			facet := &out[at[attr]]
+			switch facet.Kind {
+			case FacetBoolean:
+				*facet.True, *facet.False, facet.Count = yes, no, yes+no
+			case FacetNumber:
+				facet.Count = n
+				if lo.Valid {
+					facet.Min, facet.Max = &lo.String, &hi.String
+				}
+			default:
+				facet.Count = n
+			}
+			return nil
+		}); err != nil {
+		return nil, err
+	}
+
+	// Groups values: the MaxFilterValues most frequent of each characteristic.
+	if err := query(groups, `x.attribute_id, x.value, x.n FROM (SELECT v.attribute_id, v.value, COUNT(*) AS n,
+			row_number() OVER (PARTITION BY v.attribute_id ORDER BY COUNT(*) DESC, v.value) AS rn`, values,
+		`GROUP BY v.attribute_id, v.value) x WHERE x.rn <= `+strconv.Itoa(MaxFilterValues)+` ORDER BY x.attribute_id, x.rn`,
+		func(rows *sql.Rows) error {
+			var attr int64
+			var v FacetValue
+			if err := rows.Scan(&attr, &v.Value, &v.Count); err != nil {
+				return err
+			}
+			facet := &out[at[attr]]
+			facet.Values = append(facet.Values, v)
+			facet.Count += v.Count
+			return nil
+		}); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SupplierPublic reports whether the supplier is shown publicly
 // (suppliers.PublicSupplierSQL).
 func (r *Repository) SupplierPublic(ctx context.Context, id int64) (bool, error) {
@@ -234,15 +472,48 @@ func (r *Repository) SupplierPublic(ctx context.Context, id int64) (bool, error)
 	return ok, nil
 }
 
-// CategoryExists reports whether an active category with the slug exists.
-func (r *Repository) CategoryExists(ctx context.Context, slug string) (bool, error) {
-	var ok bool
-	err := r.db.QueryRowContext(ctx,
-		`SELECT EXISTS (SELECT 1 FROM categories WHERE slug = $1 AND is_active)`, slug).Scan(&ok)
+// OptionIDs are the values of lists whose Kazakh or Russian name contains the
+// search term (as buildWhere matches it), active or not.
+func (r *Repository) OptionIDs(ctx context.Context, term string) ([]int64, error) {
+	rows, err := r.db.QueryContext(ctx, `SELECT id FROM attribute_options WHERE name_kk ILIKE $1 OR name_ru ILIKE $1 ORDER BY id`,
+		"%"+escapeLike(term)+"%")
 	if err != nil {
-		return false, fmt.Errorf("check category: %w", err)
+		return nil, fmt.Errorf("search options: %w", err)
 	}
-	return ok, nil
+	defer rows.Close()
+	ids := []int64{}
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, fmt.Errorf("scan option: %w", err)
+		}
+		ids = append(ids, id)
+	}
+	return ids, rows.Err()
+}
+
+// CategoryIDs is the active category with the slug and its active subtree;
+// none when there is no such active category.
+func (r *Repository) CategoryIDs(ctx context.Context, slug string) ([]int64, error) {
+	rows, err := r.db.QueryContext(ctx, `
+		WITH RECURSIVE subtree AS (
+			SELECT id FROM categories WHERE slug = $1 AND is_active
+			UNION ALL
+			SELECT c.id FROM categories c JOIN subtree t ON c.parent_id = t.id WHERE c.is_active
+		) SELECT id FROM subtree ORDER BY id`, slug)
+	if err != nil {
+		return nil, fmt.Errorf("category subtree: %w", err)
+	}
+	defer rows.Close()
+	var ids []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, fmt.Errorf("scan category: %w", err)
+		}
+		ids = append(ids, id)
+	}
+	return ids, rows.Err()
 }
 
 func (r *Repository) Get(ctx context.Context, id int64) (*Detail, error) {

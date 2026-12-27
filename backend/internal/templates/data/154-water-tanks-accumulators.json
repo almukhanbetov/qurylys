@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "water-tanks-accumulators",
   "pdf_no": 154,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бактар және гидроаккумуляторлар",
   "name_ru": "Баки и гидроаккумуляторы",
   "categories": ["water-tanks-accumulators"],

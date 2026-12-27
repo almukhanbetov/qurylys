@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "landscaping-materials",
   "pdf_no": 299,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Көгалдандыру материалдары",
   "name_ru": "Материалы для озеленения",
   "categories": ["landscaping-materials"],

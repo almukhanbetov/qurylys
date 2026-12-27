@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "screwdrivers",
   "pdf_no": 60,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Сомын бұрағыштар",
   "name_ru": "Шуруповёрты",
   "categories": ["screwdrivers"],

@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "hand-saws",
   "pdf_no": 22,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қол аралары",
   "name_ru": "Ручные пилы",
   "categories": ["hand-saws"],

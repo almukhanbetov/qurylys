@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "construction-scales-crushers",
   "pdf_no": 267,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Құрылыс таразылары және ұсатқыштар",
   "name_ru": "Строительные весы и дробилки",
   "categories": ["construction-scales-crushers"],

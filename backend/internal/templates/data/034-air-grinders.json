@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "air-grinders",
   "pdf_no": 34,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Пневматикалық тегістеуіштер",
   "name_ru": "Пневмошлифмашины",
   "categories": ["air-grinders"],

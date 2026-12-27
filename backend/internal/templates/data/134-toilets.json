@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "toilets",
   "pdf_no": 134,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Унитаздар",
   "name_ru": "Унитазы",
   "categories": ["toilets"],

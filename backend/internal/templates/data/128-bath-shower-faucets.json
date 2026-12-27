@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "bath-shower-faucets",
   "pdf_no": 128,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Ванна және душ араластырғыштары",
   "name_ru": "Смесители для ванны и душа",
   "categories": ["bath-shower-faucets"],
@@ -10,7 +10,7 @@
   "attributes": [
     {"attribute": "bath_shower_faucets_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "bath_shower_faucets_tip_montazha", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип монтажа", "proposal": "список значений предложен, в PDF его нет"},
-    {"attribute": "bath_shower_faucets_material_korpusa", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал корпуса", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "faucet_body_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал корпуса", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "dlina_izliva_mm", "required": false, "filter": "secondary", "searchable": false, "variant": true, "source": "длина излива", "proposal": "единица предложена"},
     {"attribute": "pereklyuchatel_dusha", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "переключатель душа"},
     {"attribute": "termostat", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "термостат"},

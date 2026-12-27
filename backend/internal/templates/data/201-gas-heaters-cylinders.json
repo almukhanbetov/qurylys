@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "gas-heaters-cylinders",
   "pdf_no": 201,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Газ жылытқыштары және баллондары",
   "name_ru": "Газовые обогреватели и баллоны",
   "categories": ["gas-heaters-cylinders"],

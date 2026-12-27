@@ -1,15 +1,15 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "construction-tapes",
   "pdf_no": 67,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Құрылыс таспалары және скотчтар",
   "name_ru": "Строительные ленты и скотчи",
   "categories": ["construction-tapes"],
   "units": ["roll", "m"],
   "attributes": [
     {"attribute": "construction_tapes_tip", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "тип", "proposal": "список значений предложен, в PDF его нет"},
-    {"attribute": "shirina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина, мм"},
+    {"attribute": "width_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "ширина, мм"},
     {"attribute": "dlina_m", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "длина, м"},
     {"attribute": "construction_tapes_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "construction_tapes_osnova", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "основа", "proposal": "список значений предложен, в PDF его нет"},

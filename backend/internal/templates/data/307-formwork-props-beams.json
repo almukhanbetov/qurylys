@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "formwork-props-beams",
   "pdf_no": 307,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Тіреулер, арқалықтар және үшаяқтар",
   "name_ru": "Стойки, балки и треноги",
   "categories": ["formwork-props-beams"],

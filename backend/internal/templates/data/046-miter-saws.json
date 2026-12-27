@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "miter-saws",
   "pdf_no": 46,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Бұрыштап кесетін аралар",
   "name_ru": "Торцовочные пилы",
   "categories": ["miter-saws"],

@@ -19,6 +19,8 @@ import { CategoryFilter } from "./CategoryFilter";
 import { CatalogIcon, categoryIcons, type CatalogIconName } from "./icons";
 import { Pagination } from "./Pagination";
 import { ProductFilters, ProductSearch } from "./ProductFilters";
+import { CharacteristicFilters } from "./CharacteristicFilters";
+import { attrChips, clearAttr, readAttrs } from "@/lib/facets";
 
 /** Four full rows of five cards on a wide screen. */
 const PAGE_SIZE = 20;
@@ -50,6 +52,8 @@ function readQuery(sp: URLSearchParams): ProductQuery {
     sort: PRODUCT_SORTS.includes(sort as ProductSort) ? (sort as ProductSort) : undefined,
     page: positive(sp.get("page")) ?? 1,
     pageSize: PAGE_SIZE,
+    // Characteristic filters belong to the category's template.
+    attrs: sp.get("category") ? readAttrs(sp) : undefined,
   };
 }
 
@@ -79,6 +83,10 @@ export function CatalogView({ categories }: { categories: CategoryNode[] }) {
   const key = productQueryString(query);
 
   const result = useApiQuery(key, (signal) => api.products(query, signal));
+  // The counts depend on the filters, not on the page or the sort.
+  const facets = useApiQuery(`facets:${productQueryString({ ...query, page: undefined, sort: undefined })}`, (signal) =>
+    query.category ? api.facets({ ...query, category: query.category }, signal) : Promise.resolve(null),
+  );
   const brands = useApiQuery("catalog-brands", (signal) => api.catalogBrands(signal));
   // The supplier's name for the filter; a supplier that is not public has none.
   const supplier = useApiQuery(`catalog-supplier:${query.supplier ?? ""}`, (signal) =>
@@ -97,6 +105,8 @@ export function CatalogView({ categories }: { categories: CategoryNode[] }) {
 
   function update(patch: Partial<ProductQuery>) {
     const next = { ...query, ...patch };
+    // Another category has another template: its filters do not apply.
+    if ("category" in patch && patch.category !== query.category) next.attrs = undefined;
     // Changing filters returns to the first page.
     if (!("page" in patch)) next.page = 1;
     const qs = productQueryString({ ...next, pageSize: undefined });
@@ -111,7 +121,7 @@ export function CatalogView({ categories }: { categories: CategoryNode[] }) {
   const gone =
     result.status === "error" &&
     result.error instanceof ApiError &&
-    (result.error.code === "category_not_found" || result.error.code === "supplier_not_found");
+    (result.error.code === "category_not_found" || result.error.code === "supplier_not_found" || result.error.code === "invalid_filter");
 
   const money = (tiyn: number) => formatMoney({ amount_tiyn: tiyn, currency: "KZT" });
   const chips: { label: string; clear: Partial<ProductQuery> }[] = [];
@@ -125,6 +135,12 @@ export function CatalogView({ categories }: { categories: CategoryNode[] }) {
   if (query.priceMin) chips.push({ label: format(c.priceFilterFrom, { price: money(query.priceMin) }), clear: { priceMin: undefined } });
   if (query.priceMax) chips.push({ label: format(c.priceFilterTo, { price: money(query.priceMax) }), clear: { priceMax: undefined } });
   if (query.inStock) chips.push({ label: c.inStock, clear: { inStock: undefined } });
+  if (query.attrs && facets.data) {
+    const words = { from: c.rangeFrom, to: c.rangeTo, yes: c.yes, no: c.no };
+    for (const chip of attrChips(facets.data.facets, query.attrs, locale, words)) {
+      chips.push({ label: chip.label, clear: { attrs: clearAttr(query.attrs, chip.code) } });
+    }
+  }
 
   return (
     <div className="grid gap-6 lg:grid-cols-[270px_minmax(0,1fr)]">
@@ -159,6 +175,7 @@ export function CatalogView({ categories }: { categories: CategoryNode[] }) {
           <div className="mt-4 space-y-3">
             <ProductSearch query={query} update={update} />
             <ProductFilters query={query} brands={brands.data ?? []} supplierName={supplierName} update={update} />
+            {query.category ? <CharacteristicFilters facets={facets} attrs={query.attrs ?? {}} onChange={(attrs) => update({ attrs })} /> : null}
             {query.priceMin || query.priceMax || query.inStock ? <p className="text-xs text-ink-500">{c.realOnly}</p> : null}
           </div>
 

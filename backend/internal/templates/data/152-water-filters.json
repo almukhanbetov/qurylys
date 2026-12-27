@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "water-filters",
   "pdf_no": 152,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Су сүзгілері",
   "name_ru": "Фильтры для воды",
   "categories": ["water-filters"],

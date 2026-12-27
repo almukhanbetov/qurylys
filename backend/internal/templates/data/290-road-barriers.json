@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "road-barriers",
   "pdf_no": 290,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Жол қоршаулары",
   "name_ru": "Дорожные ограждения",
   "categories": ["road-barriers"],
@@ -14,7 +14,7 @@
     {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
     {"attribute": "road_barriers_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "road_barriers_naznachenie", "required": true, "filter": "primary", "searchable": false, "variant": false, "source": "назначение", "proposal": "список значений предложен, в PDF его нет"},
-    {"attribute": "road_barriers_pokrytie", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
+    {"attribute": "metal_coating", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "покрытие", "proposal": "список значений предложен, в PDF его нет"},
     {"attribute": "komplektatsiya", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "комплектация"},
     {"attribute": "kharakteristiki_uderzhaniya_po_dokumentu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "характеристики удержания по документу"}
   ],

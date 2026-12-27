@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "access-control-systems",
   "pdf_no": 282,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қолжетімділікті бақылау және басқару жүйелері",
   "name_ru": "Системы контроля и управления доступом",
   "categories": ["access-control-systems"],

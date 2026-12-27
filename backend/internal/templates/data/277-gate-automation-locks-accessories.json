@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "gate-automation-locks-accessories",
   "pdf_no": 277,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қақпа автоматикасы, құлыптар және жиынтықтаушылар",
   "name_ru": "Автоматика, замки и комплектующие ворот",
   "categories": ["gate-automation-locks-accessories"],

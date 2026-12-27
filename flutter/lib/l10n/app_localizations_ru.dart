@@ -243,6 +243,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sortOffers => 'По числу предложений';
 
   @override
+  String get sortShortNewest => 'Сначала новые';
+
+  @override
+  String get sortShortPriceAsc => 'Сначала дешёвые';
+
+  @override
+  String get sortShortPriceDesc => 'Сначала дорогие';
+
+  @override
+  String get sortShortOffers => 'По предложениям';
+
+  @override
   String get resetFilters => 'Сбросить';
 
   @override
@@ -909,10 +921,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gtinRule => 'GTIN состоит из 8, 12, 13 или 14 цифр';
 
   @override
-  String get srcManufacturer => 'Производитель';
+  String get srcManufacturer => 'Изготовитель';
 
   @override
-  String get srcPackaging => 'Упаковка';
+  String get srcPackaging => 'Официальная упаковка';
 
   @override
   String get srcOfficialCatalog => 'Официальный каталог';
@@ -1104,6 +1116,44 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get resetAll => 'Сбросить всё';
+
+  @override
+  String characteristicsMore(int count) {
+    return 'Ещё характеристики ($count)';
+  }
+
+  @override
+  String get characteristicsLess => 'Свернуть';
+
+  @override
+  String valuesMore(int count) {
+    return 'Показать ещё $count';
+  }
+
+  @override
+  String get valuesLess => 'Свернуть';
+
+  @override
+  String get rangeMin => 'От';
+
+  @override
+  String get rangeMax => 'До';
+
+  @override
+  String rangeFrom(String value) {
+    return 'от $value';
+  }
+
+  @override
+  String rangeTo(String value) {
+    return 'до $value';
+  }
+
+  @override
+  String get rangeInvalid => 'Укажите числа: «от» не больше «до».';
+
+  @override
+  String get facetsNone => 'Фильтров по характеристикам для этой категории пока нет.';
 
   @override
   String get personalSection => 'Личное';
@@ -1396,6 +1446,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pfGroupRemove => 'Убрать';
 
   @override
+  String get pfSeveral => 'Можно выбрать несколько.';
+
+  @override
   String get pfWithoutGtin => 'GTIN нет';
 
   @override
@@ -1473,6 +1526,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get errCharacteristics => 'Проверьте характеристики: отмеченные поля не заполнены или заполнены неверно.';
+
+  @override
+  String get errUpdateRequired => 'Обновите приложение, чтобы заполнять товары этой категории.';
 
   @override
   String get errManufacturer => 'Укажите производителя (до 200 символов). Для товара с брендом это обязательно.';

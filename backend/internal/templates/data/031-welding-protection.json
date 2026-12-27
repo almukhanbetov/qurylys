@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "welding-protection",
   "pdf_no": 31,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Дәнекерлеу маскалары және қорғаныс құралдары",
   "name_ru": "Сварочные маски и защита",
   "categories": ["welding-protection"],

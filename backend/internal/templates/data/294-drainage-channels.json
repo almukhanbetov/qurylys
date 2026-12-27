@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "drainage-channels",
   "pdf_no": 294,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Су ағызу науалары",
   "name_ru": "Водоотводные лотки",
   "categories": ["drainage-channels"],

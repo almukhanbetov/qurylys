@@ -38,6 +38,7 @@ export function applicable(t: CategoryTemplate | null, values: Values): Values {
     let v = (values[f.code] ?? "").trim();
     if (f.type === "groups") v = v.split("+").filter((part) => part !== "×").join("+");
     if (f.type === "enum" && !f.options?.some((o) => o.code === v)) v = "";
+    if (f.type === "multi_enum") v = chosen(f, v).join(",");
     if (v) out[f.code] = v;
   }
   return out;
@@ -78,10 +79,27 @@ function problem(f: TemplateField, v: string): Reason | null {
       return sizes.some(outside) ? "out_of_range" : null;
     }
     case "text":
-      return v.length > 200 ? "invalid_text" : null;
+      return [...v].length > textLimit(f) ? "invalid_text" : null;
     default:
       return null;
   }
+}
+
+/** Most characters of a text field, as templates.Attribute.TextLimit. */
+export const textLimit = (f: TemplateField) => f.max_length || 200;
+
+/** The known options of a multi_enum value, in the order of the options (templates.Check). */
+export function chosen(f: TemplateField, v: string): string[] {
+  const codes = new Set(v.split(",").map((c) => c.trim()));
+  return (f.options ?? []).filter((o) => codes.has(o.code)).map((o) => o.code);
+}
+
+/** The value with one option checked or unchecked. */
+export function toggle(f: TemplateField, v: string, code: string, on: boolean): string {
+  const codes = new Set(chosen(f, v));
+  if (on) codes.add(code);
+  else codes.delete(code);
+  return (f.options ?? []).filter((o) => codes.has(o.code)).map((o) => o.code).join(",");
 }
 
 /** Rows of a "count × number" field; there is always one to fill in. */
@@ -117,6 +135,10 @@ export function shownValue(locale: Locale, f: TemplateField, v: string, words: {
     case "enum": {
       const o = f.options?.find((x) => x.code === v);
       return o ? (locale === "kk" ? o.name_kk : o.name_ru) : v;
+    }
+    case "multi_enum": {
+      const names = (f.options ?? []).filter((o) => chosen(f, v).includes(o.code)).map((o) => (locale === "kk" ? o.name_kk : o.name_ru));
+      return names.length ? names.join(", ") : v;
     }
     case "text":
       return v;

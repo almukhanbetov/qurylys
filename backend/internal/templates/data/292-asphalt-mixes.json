@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "asphalt-mixes",
   "pdf_no": 292,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Асфальт және асфальт қоспалары",
   "name_ru": "Асфальт и асфальтобетонные смеси",
   "categories": ["asphalt-mixes"],
@@ -16,6 +16,6 @@
     {"attribute": "marka_po_pasportu", "required": true, "filter": "none", "searchable": true, "variant": false, "source": "марка по паспорту"},
     {"attribute": "temperaturnyy_rezhim_postavki_po_pasportu", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "температурный режим поставки по паспорту"},
     {"attribute": "svyazuyuschee", "required": false, "filter": "none", "searchable": false, "variant": false, "source": "связующее"},
-    {"attribute": "asphalt_mixes_forma_postavki", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма поставки", "proposal": "список значений предложен, в PDF его нет"}
+    {"attribute": "bulk_delivery_form", "required": false, "filter": "secondary", "searchable": false, "variant": false, "source": "форма поставки", "proposal": "список значений предложен, в PDF его нет"}
   ]
 }

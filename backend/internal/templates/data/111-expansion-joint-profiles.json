@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "expansion-joint-profiles",
   "pdf_no": 111,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Деформациялық профильдер",
   "name_ru": "Деформационные профили",
   "categories": ["expansion-joint-profiles"],

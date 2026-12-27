@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "mosquito-screens",
   "pdf_no": 184,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Маса торлары",
   "name_ru": "Москитные сетки",
   "categories": ["mosquito-screens"],

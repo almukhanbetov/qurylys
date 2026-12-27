@@ -2,6 +2,8 @@ package products
 
 import (
 	"errors"
+	"fmt"
+	"net/url"
 	"reflect"
 	"strings"
 	"testing"
@@ -81,13 +83,13 @@ func TestEscapeLike(t *testing.T) {
 
 func TestBuildWhereIsParameterised(t *testing.T) {
 	f := ListFilter{Terms: []string{"x'; DROP TABLE products; --"}, CategorySlug: "cement"}
-	cte, where, b := buildWhere(f)
-	sql := cte + where
+	f.categoryIDs = []int64{7}
+	sql, b := buildWhere(f)
 	if strings.Contains(sql, "DROP") || strings.Contains(sql, "cement") {
 		t.Fatalf("user input leaked into SQL text: %s", sql)
 	}
-	if len(b.args) != 2 {
-		t.Fatalf("got %d args, want 2", len(b.args))
+	if len(b.args) != 3 { // category ids, the term, the values named like it
+		t.Fatalf("got %d args, want 3", len(b.args))
 	}
 	if b.args[1] != `%x'; DROP TABLE products; --%` {
 		t.Errorf("search arg: got %q", b.args[1])
@@ -99,5 +101,56 @@ func TestEverySortHasClause(t *testing.T) {
 		if _, ok := sortClauses[s]; !ok {
 			t.Errorf("sort %q has no ORDER BY clause", s)
 		}
+	}
+}
+
+func TestParseAttrFilters(t *testing.T) {
+	v := url.Values{
+		"f.drill_purpose":       {"metal, wood", "metal"},
+		"min.drill_diameter_mm": {"6,5"},
+		"max.drill_diameter_mm": {"12"},
+		"u.drill_diameter_mm":   {"cm"},
+		"b.rectified":           {"true"},
+		"f.empty":               {""},
+		"page":                  {"2"},
+	}
+	got, err := ParseAttrFilters(v)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []AttrFilter{
+		{Code: "drill_diameter_mm", Min: "6.5", Max: "12", Unit: "cm"},
+		{Code: "drill_purpose", Values: []string{"metal", "wood"}},
+		{Code: "rectified", Bool: "true"},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("got %+v\nwant %+v", got, want)
+	}
+	many := url.Values{}
+	for i := range MaxAttrFilters + 1 {
+		many.Set(fmt.Sprintf("f.code_%d", i), "a")
+	}
+	var codes []string
+	for i := range MaxFilterValues + 1 {
+		codes = append(codes, fmt.Sprintf("v%d", i))
+	}
+	values := url.Values{"f.code": {strings.Join(codes, ",")}}
+	for name, bad := range map[string]url.Values{
+		"code":            {"f.Code": {"a"}},
+		"bool":            {"b.code": {"yes"}},
+		"number":          {"min.code": {"1e3"}},
+		"long number":     {"max.code": {"1.1234567"}},
+		"unit alone":      {"u.code": {"cm"}},
+		"too many":        many,
+		"too many values": values,
+	} {
+		var ve *ValidationError
+		if _, err := ParseAttrFilters(bad); !errors.As(err, &ve) || ve.Field != "filter" {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+	// Without a category characteristic filters are refused.
+	if _, err := ParseListParams(RawListParams{Query: url.Values{"f.code": {"a"}}}); err == nil {
+		t.Error("a filter without a category is accepted")
 	}
 }

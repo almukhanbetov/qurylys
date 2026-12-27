@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "geogrids-geomaterials",
   "pdf_no": 295,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Геоторлар және геоматериалдар",
   "name_ru": "Геосетки и геоматериалы",
   "categories": ["geogrids-geomaterials"],

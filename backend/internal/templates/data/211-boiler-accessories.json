@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "boiler-accessories",
   "pdf_no": 211,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қазандық бөлшектері",
   "name_ru": "Комплектующие для котлов",
   "categories": ["boiler-accessories"],

@@ -152,11 +152,27 @@ func (c *Checked) Save(ctx context.Context, q database.Querier, productID int64)
 	if _, err := q.ExecContext(ctx, `DELETE FROM product_attribute_values WHERE product_id = $1`, productID); err != nil {
 		return err
 	}
+	// value_base: the number in the base unit of its quantity, for filters across units.
 	if _, err := q.ExecContext(ctx, `
-		INSERT INTO product_attribute_values (product_id, attribute_id, value, value_number)
-		SELECT $1, a.id, v.value, CASE WHEN a.value_type IN ('integer', 'number') THEN v.value::numeric END
-		FROM jsonb_each_text($2::jsonb) AS v(code, value) JOIN attributes a ON a.code = v.code`, productID, c.Values); err != nil {
+		INSERT INTO product_attribute_values (product_id, attribute_id, value, value_number, value_base)
+		SELECT $1, a.id, v.value, n.number, n.number * u.to_base
+		FROM jsonb_each_text($2::jsonb) AS v(code, value) JOIN attributes a ON a.code = v.code
+		LEFT JOIN measure_units u ON u.code = a.unit_code
+		CROSS JOIN LATERAL (SELECT CASE WHEN a.value_type = ANY ($3) THEN v.value::numeric END) AS n(number)`,
+		productID, c.Values, typesWhere(func(k Kind) bool { return k.Number })); err != nil {
 		return fmt.Errorf("card characteristics: %w", err)
+	}
+	// The chosen options as rows; a list value is option codes joined by commas
+	// (one code for enum), and codes have no commas.
+	if _, err := q.ExecContext(ctx, `
+		INSERT INTO product_attribute_options (product_id, attribute_id, option_id)
+		SELECT $1, a.id, o.id
+		FROM jsonb_each_text($2::jsonb) AS v(code, value)
+		JOIN attributes a ON a.code = v.code AND a.value_type = ANY ($3)
+		CROSS JOIN LATERAL unnest(string_to_array(v.value, ',')) AS c(code)
+		JOIN attribute_options o ON o.attribute_id = a.id AND o.code = c.code`,
+		productID, c.Values, typesWhere(func(k Kind) bool { return k.Options })); err != nil {
+		return fmt.Errorf("card options: %w", err)
 	}
 	return nil
 }
@@ -205,6 +221,16 @@ func Show(t Template, values Values) []Shown {
 				if o.Code == v {
 					kk, ru = o.NameKK, o.NameRU
 				}
+			}
+		case TypeMultiEnum:
+			var names [2][]string
+			for _, o := range f.Options {
+				if slices.Contains(strings.Split(v, ","), o.Code) {
+					names[0], names[1] = append(names[0], o.NameKK), append(names[1], o.NameRU)
+				}
+			}
+			if len(names[0]) > 0 { // a draft may hold what no longer fits: shown as typed
+				kk, ru = strings.Join(names[0], ", "), strings.Join(names[1], ", ")
 			}
 		}
 		out = append(out, Shown{f.Code, f.NameKK, f.NameRU, ru, kk, ru})

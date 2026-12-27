@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "formwork-panel-modular",
   "pdf_no": 305,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Щитті және модульді қалып",
   "name_ru": "Щитовая и модульная опалубка",
   "categories": ["formwork-panel-modular"],

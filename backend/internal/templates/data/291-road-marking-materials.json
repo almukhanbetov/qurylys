@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "road-marking-materials",
   "pdf_no": 291,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Жол таңбалау материалдары",
   "name_ru": "Материалы для дорожной разметки",
   "categories": ["road-marking-materials"],

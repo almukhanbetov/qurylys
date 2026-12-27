@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "decking-boards",
   "pdf_no": 92,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Террасалық тақтайлар",
   "name_ru": "Террасные доски",
   "categories": ["decking-boards"],

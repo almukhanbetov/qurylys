@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -428,8 +430,12 @@ class _SupplierStrip extends StatelessWidget {
   }
 }
 
-/// Two centred lines; a single word wider than the tile ("Металлопрокат") is
-/// scaled down a little instead of being broken in the middle.
+/// Two centred lines; a single word wider than the tile ("Металлопрокат",
+/// "Лакокрасочные") is scaled down instead of being broken in the middle. It is
+/// measured as it is drawn (the style of the screen, the language of the text)
+/// with 5 % to spare, and never drawn smaller than the smallest size of normal
+/// text, 0.7 of the tile font (UI-2: with large system text the factor may go
+/// lower, the size does not).
 class _TileLabel extends StatelessWidget {
   const _TileLabel({required this.label, required this.style});
 
@@ -441,10 +447,11 @@ class _TileLabel extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, c) {
         final scaler = MediaQuery.textScalerOf(context);
+        final drawn = DefaultTextStyle.of(context).style.merge(style);
         var longest = 0.0;
         for (final word in label.split(RegExp(r'\s+'))) {
           final p = TextPainter(
-            text: TextSpan(text: word, style: style),
+            text: TextSpan(text: word, style: drawn, locale: Localizations.maybeLocaleOf(context)),
             textScaler: scaler,
             maxLines: 1,
             textDirection: Directionality.of(context),
@@ -452,7 +459,9 @@ class _TileLabel extends StatelessWidget {
           if (p.width > longest) longest = p.width;
           p.dispose();
         }
-        final fit = longest > c.maxWidth && longest > 0 ? (c.maxWidth / longest * 0.95).clamp(0.7, 1.0) : 1.0;
+        final room = c.maxWidth * 0.95;
+        final smallest = math.min(0.7, 0.7 / scaler.scale(1));
+        final fit = longest > room ? (room / longest).clamp(smallest, 1.0) : 1.0;
         return Text(
           label,
           maxLines: 2,

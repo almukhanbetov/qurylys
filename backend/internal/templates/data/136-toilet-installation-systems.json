@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "toilet-installation-systems",
   "pdf_no": 136,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Инсталляциялар",
   "name_ru": "Инсталляции",
   "categories": ["toilet-installation-systems"],

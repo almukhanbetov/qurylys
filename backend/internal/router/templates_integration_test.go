@@ -70,7 +70,7 @@ func pilotFiles() fstest.MapFS {
 		must(err)
 		var t struct {
 			Code       string
-			Attributes []struct{ Attribute string }
+			Attributes []struct{ Attribute, Include string }
 		}
 		must(json.Unmarshal(b, &t))
 		if !slices.Contains(pilotSlugs, t.Code) {
@@ -78,6 +78,18 @@ func pilotFiles() fstest.MapFS {
 		}
 		for _, a := range t.Attributes {
 			used[a.Attribute] = true
+			if a.Include == "" {
+				continue
+			}
+			name := "bases/" + a.Include + ".json"
+			base, err := fs.ReadFile(templates.Files(), name)
+			must(err)
+			out[name] = &fstest.MapFile{Data: base}
+			var set struct{ Attributes []struct{ Attribute string } }
+			must(json.Unmarshal(base, &set))
+			for _, f := range set.Attributes {
+				used[f.Attribute] = true
+			}
 		}
 		out[n] = &fstest.MapFile{Data: bytes.Replace(b, []byte(`"status": "approved"`), []byte(`"status": "draft"`), 1)}
 	}
@@ -95,11 +107,31 @@ func pilotFiles() fstest.MapFS {
 		}
 	}
 	out["attributes.json"] = &fstest.MapFile{Data: b}
+	units, err := fs.ReadFile(templates.Files(), "units.json")
+	must(err)
+	out["units.json"] = &fstest.MapFile{Data: units}
+	// Merged codes point to attributes the pilot may not have.
+	out["merges.json"] = &fstest.MapFile{Data: []byte(`{"schema": 2, "note": "", "renamed": []}`)}
+	return out
+}
+
+// singleLists turns every list of several values into a plain list: the
+// templates as before Catalog 2.0, for tests that roll back below 00026, which
+// refuses while such a list exists.
+func singleLists(files fstest.MapFS) fstest.MapFS {
+	out := fstest.MapFS{}
+	for n, f := range files {
+		b := f.Data
+		if n == "attributes.json" {
+			b = bytes.ReplaceAll(b, []byte(`"type": "multi_enum"`), []byte(`"type": "enum"`))
+		}
+		out[n] = &fstest.MapFile{Data: b}
+	}
 	return out
 }
 
 // edited copies the embedded files with one replacement.
-func edited(t *testing.T, name, old, new string) fs.FS {
+func edited(t *testing.T, name, old, new string) fstest.MapFS {
 	t.Helper()
 	out := fstest.MapFS{}
 	pilot := pilotFiles()
@@ -340,8 +372,12 @@ func TestTemplateVersionsImmutable(t *testing.T) {
 func TestTemplateMigrationKeepsData(t *testing.T) {
 	clearDetails(t)
 	pilotCategories(t)
-	// Without the unit "set": 00024 refuses to go down while a template uses it.
-	importTemplates(t, edited(t, "001-drill-bits.json", `["piece", "set"]`, `["piece"]`), templates.Options{Apply: true, AllowDraft: true})
+	// Without the unit "set": 00024 refuses to go down while a template uses it;
+	// without lists of several values: so does 00026.
+	importTemplates(t, singleLists(edited(t, "001-drill-bits.json", `["piece", "set"]`, `["piece"]`)), templates.Options{Apply: true, AllowDraft: true})
+	if n := count("attribute_templates"); n != len(pilotSlugs) {
+		t.Fatalf("%d templates", n)
+	}
 	before := catalogSum()
 	ctx := context.Background()
 	goose.SetBaseFS(migrations.FS)
@@ -376,16 +412,7 @@ func TestTemplateImportAll(t *testing.T) {
 	pilotCategories(t)
 	names, err := fs.Glob(templates.Files(), "[0-9]*.json")
 	must(err)
-	for _, n := range names {
-		b, err := fs.ReadFile(templates.Files(), n)
-		must(err)
-		var f struct{ Categories []string }
-		must(json.Unmarshal(b, &f))
-		for _, slug := range f.Categories {
-			_, err := testDB.Exec(`INSERT INTO categories (slug, name_kk, name_ru) VALUES ($1, 'ТЕСТ шаблоны', 'ТЕСТ шаблоны') ON CONFLICT (slug) DO NOTHING`, slug)
-			must(err)
-		}
-	}
+	templateCategories(t, templateFiles(t))
 	siteTree(t)
 	all := templates.Options{Apply: true, AllowDraft: true}
 	importTemplates(t, templates.Files(), all)

@@ -1,15 +1,15 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "thermal-insulation",
   "pdf_no": 80,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Жылу оқшаулағыштар",
   "name_ru": "Теплоизоляция",
   "categories": ["thermal-insulation"],
   "units": ["m2", "m3", "pack"],
   "attributes": [
     {"attribute": "thermal_insulation_material", "required": true, "filter": "primary", "searchable": true, "variant": false, "source": "материал", "proposal": "список значений предложен, в PDF его нет"},
-    {"attribute": "tolschina_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
+    {"attribute": "thickness_mm", "required": true, "filter": "primary", "searchable": false, "variant": true, "source": "толщина, мм"},
     {"attribute": "length_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
     {"attribute": "width_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},
     {"attribute": "height_mm", "required": true, "filter": "secondary", "searchable": false, "variant": true, "source": "размеры, мм", "proposal": "поле PDF разделено"},

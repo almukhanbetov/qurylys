@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "radiator-accessories",
   "pdf_no": 206,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Радиатор бөлшектері",
   "name_ru": "Комплектующие для радиаторов",
   "categories": ["radiator-accessories"],

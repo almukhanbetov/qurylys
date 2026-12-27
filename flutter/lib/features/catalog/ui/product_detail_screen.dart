@@ -187,7 +187,7 @@ class _Body extends ConsumerWidget {
               icon: categoryIcon(category.slug),
               title: pick(loc, category.nameKk, category.nameRu),
               subtitle: l.category,
-              onTap: () => context.push('/catalog/products?category=${Uri.encodeComponent(category.slug)}'),
+              onTap: () => openCategory(context, category.slug),
             ),
           ],
         ),
@@ -306,6 +306,23 @@ class _PhotosState extends State<_Photos> {
   }
 }
 
+/// Opens the products of a category from the card. The card is a page of the
+/// root navigator, above the tabs, and go_router shows an empty page when a
+/// list of the «Каталог» tab is pushed on top of it. So the card is closed and
+/// the list opened in its place: «Назад» returns to the screen the card was
+/// opened from, with its search and filters. A card opened with nothing under
+/// it (a link) opens the tab with the list instead.
+void openCategory(BuildContext context, String slug) {
+  final to = '/catalog/products?category=${Uri.encodeComponent(slug)}';
+  final router = GoRouter.of(context);
+  if (router.canPop()) {
+    router.pop();
+    router.push(to);
+  } else {
+    router.go(to);
+  }
+}
+
 class _Breadcrumbs extends StatelessWidget {
   const _Breadcrumbs({required this.path});
 
@@ -321,7 +338,7 @@ class _Breadcrumbs extends StatelessWidget {
           if (i > 0) const Icon(Icons.chevron_right_rounded, size: 16, color: Neutral.c400),
           InkWell(
             borderRadius: BorderRadius.circular(Radii.xs),
-            onTap: () => context.push('/catalog/products?category=${Uri.encodeComponent(path[i].slug)}'),
+            onTap: () => openCategory(context, path[i].slug),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: minTap),
               child: Padding(

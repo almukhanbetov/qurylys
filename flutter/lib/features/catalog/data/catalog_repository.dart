@@ -19,6 +19,13 @@ class CatalogRepository {
   Future<ProductPage> products(ProductQuery q, {int page = 1, int pageSize = 24}) =>
       _api.get('/products', query: q.toQuery(page, pageSize), parse: ProductPage.fromJson);
 
+  /// The characteristic filters of the query's category; none without a template.
+  Future<Facets> facets(ProductQuery q) => _api.get(
+    '/categories/${Uri.encodeComponent(q.category!)}/facets',
+    query: q.filterQuery(),
+    parse: Facets.fromJson,
+  );
+
   Future<ProductDetail> product(int id) => _api.get('/products/$id', parse: (d) => ProductDetail.fromJson(asJson(d)));
 
   Future<List<PublicOffer>> offers(int productId) =>
@@ -54,6 +61,11 @@ final catalogRepositoryProvider = Provider((ref) => CatalogRepository(ref.watch(
 
 final categoryTreeProvider = FutureProvider<List<CategoryNode>>(
   (ref) => ref.watch(catalogRepositoryProvider).categoryTree(),
+);
+
+/// The filters of a category for a query, recounted as the query changes.
+final facetsProvider = FutureProvider.autoDispose.family<Facets, ProductQuery>(
+  (ref, q) => ref.watch(catalogRepositoryProvider).facets(q),
 );
 
 final productProvider = FutureProvider.autoDispose.family<ProductDetail, int>(

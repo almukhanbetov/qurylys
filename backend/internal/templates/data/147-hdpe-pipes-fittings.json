@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "hdpe-pipes-fittings",
   "pdf_no": 147,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Төмен қысымды полиэтилен құбырлары және фитингтері",
   "name_ru": "ПНД трубы и фитинги",
   "categories": ["hdpe-pipes-fittings"],

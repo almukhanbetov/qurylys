@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "formwork-slab",
   "pdf_no": 306,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Аражабын қалыбы",
   "name_ru": "Опалубка перекрытий",
   "categories": ["formwork-slab"],

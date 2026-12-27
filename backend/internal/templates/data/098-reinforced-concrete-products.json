@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "reinforced-concrete-products",
   "pdf_no": 98,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Темірбетон бұйымдары",
   "name_ru": "Железобетонные изделия",
   "categories": ["reinforced-concrete-products"],

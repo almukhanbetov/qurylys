@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "stair-components",
   "pdf_no": 186,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Баспалдақ элементтері",
   "name_ru": "Элементы лестниц",
   "categories": ["stair-components"],

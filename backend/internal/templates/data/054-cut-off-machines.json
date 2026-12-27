@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "cut-off-machines",
   "pdf_no": 54,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Кесу машиналары",
   "name_ru": "Отрезные машины",
   "categories": ["cut-off-machines"],

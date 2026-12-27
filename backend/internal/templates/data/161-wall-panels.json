@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "code": "wall-panels",
   "pdf_no": 161,
-  "status": "draft",
+  "status": "approved",
   "name_kk": "Қабырға панельдері",
   "name_ru": "Стеновые панели",
   "categories": ["wall-panels"],

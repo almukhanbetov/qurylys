@@ -119,10 +119,19 @@ type ListFilter struct {
 	// without real offers in stock, demo cards included, never match (R7).
 	PriceMin, PriceMax int64
 	// InStock: only cards with a real public offer whose retail level is in stock.
-	InStock  bool
+	InStock bool
+	// Attrs: filters by the characteristics of the category template; only
+	// with CategorySlug (filters.go).
+	Attrs    []AttrFilter
 	Sort     Sort
 	Page     int
 	PageSize int
+	// categoryIDs: CategorySlug and its active subtree, resolved by the
+	// service (Repository.CategoryIDs) before any query.
+	categoryIDs []int64
+	// termOptions: per search term, the values of lists (attribute_options)
+	// whose kk or ru name contains it; resolved by the service.
+	termOptions [][]int64
 }
 
 type Page struct {
