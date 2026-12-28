@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { catalogRequestApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n/client";
+import { format } from "@/lib/i18n";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import type { CatalogRequestInput, CompanyCatalogRequest } from "@/types/api";
 import { ButtonLink } from "@/components/ui/Button";
@@ -12,7 +13,7 @@ import { Alert, Card } from "@/components/ui/Field";
 import { NoCompany } from "@/features/account/CompanyView";
 import { useActiveCompany } from "@/features/account/MeContext";
 import { QueryState } from "@/features/account/QueryState";
-import { GtinBadge, RequestBadge, RequestDetails, RequestEvents } from "./parts";
+import { GtinBadge, KindBadge, RequestBadge, RequestDetails, RequestEvents } from "./parts";
 import { emptyFields, RequestForm } from "./RequestForm";
 
 function BackLink() {
@@ -24,7 +25,8 @@ function BackLink() {
   );
 }
 
-export function NewRequestView() {
+/** `gtin`: typed on «Добавить товар» where no card was found. */
+export function NewRequestView({ gtin = null }: { gtin?: string | null }) {
   const { t } = useI18n();
   const router = useRouter();
   const active = useActiveCompany();
@@ -50,7 +52,7 @@ export function NewRequestView() {
       <Card>
         <RequestForm
           companyId={active.id}
-          initial={emptyFields}
+          initial={gtin ? { ...emptyFields, gtin } : emptyFields}
           initialOffer={null}
           onSave={async (f) => router.replace(`/account/catalog-requests/${await save(f)}`)}
           onSubmit={async (f) => {
@@ -84,12 +86,17 @@ function Loaded({ companyId, id, canEdit }: { companyId: number; id: number; can
       {(r: CompanyCatalogRequest) => (
         <>
           <h1 className="text-2xl font-bold wrap-anywhere">{r.name_ru || r.name_kk || c.edit}</h1>
+          {r.kind === "change" && r.catalog_no ? <p className="text-sm text-ink-500">{format(c.changeTitle, { no: r.catalog_no })}</p> : null}
           <Card>
             <p className="flex flex-wrap gap-2">
               <RequestBadge status={r.status} />
+              <KindBadge value={r} />
               {r.gtin || r.no_gtin_reason ? <GtinBadge value={r} /> : null}
             </p>
             <p className="mt-3 text-sm text-ink-600">{c.hint[r.status]}</p>
+            {r.card_changed && r.status !== "approved" && r.status !== "rejected" ? (
+              <div className="mt-4"><Alert>{c.cardChangedSupplier}</Alert></div>
+            ) : null}
             {r.comment ? (
               <div className="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200">
                 <p className="font-semibold">{c.comment}</p>
@@ -113,6 +120,8 @@ function Loaded({ companyId, id, canEdit }: { companyId: number; id: number; can
             {canEdit && (r.status === "draft" || r.status === "needs_changes") ? (
               <RequestForm
                 companyId={companyId}
+                requestId={id}
+                target={r.kind === "change" ? r.target : undefined}
                 initial={{
                   category_id: r.category_id, name_kk: r.name_kk, name_ru: r.name_ru, brand: r.brand, brand_id: r.brand_id, unit: r.unit,
                   description_kk: r.description_kk, description_ru: r.description_ru, gtin: r.gtin,

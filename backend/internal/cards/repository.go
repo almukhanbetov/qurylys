@@ -18,6 +18,7 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/database"
 	"github.com/qurylys/qurylys/backend/internal/details"
 	"github.com/qurylys/qurylys/backend/internal/images"
+	"github.com/qurylys/qurylys/backend/internal/offers"
 	"github.com/qurylys/qurylys/backend/internal/templates"
 )
 
@@ -116,7 +117,7 @@ func (r *Repository) list(ctx context.Context, f Filter) (Page, error) {
 
 var cardColumns = itemColumns + `, p.description_kk, p.description_ru, p.attributes, p.gtin_source_kind, p.gtin_source,
 	p.gtin_confirmed_at, p.blocked_at, p.block_reason, p.version, p.updated_at, p.no_gtin_reason,
-	(SELECT min(id) FROM catalog_requests r WHERE r.product_id = p.id), ` + details.Columns("p") + `, ` + images.OfProduct.SQL("p.id")
+	(SELECT min(id) FROM catalog_requests r WHERE r.product_id = p.id AND r.kind = 'new'), ` + details.Columns("p") + `, ` + images.OfProduct.SQL("p.id")
 
 func scanCard(row *sql.Row) (*Card, error) {
 	var c Card
@@ -155,6 +156,9 @@ func (r *Repository) get(ctx context.Context, p auth.Principal, id int64) (*Card
 	if c.Characteristics, err = templates.ProductValues(ctx, r.db, id); err != nil {
 		return nil, err
 	}
+	if err := r.related(ctx, c); err != nil {
+		return nil, err
+	}
 	rows, err := r.db.QueryContext(ctx, `
 		SELECT id, action, actor_name, comment, details, created_at FROM catalog_events
 		WHERE product_id = $1 ORDER BY id DESC LIMIT 100`, id)
@@ -173,6 +177,55 @@ func (r *Repository) get(ctx context.Context, p auth.Principal, id int64) (*Card
 		c.Events = append(c.Events, e)
 	}
 	return c, rows.Err()
+}
+
+// related reads the company of the creating request, the suppliers and the
+// open change requests of card c.
+func (r *Repository) related(ctx context.Context, c *Card) error {
+	if c.RequestID != nil {
+		if err := r.db.QueryRowContext(ctx, `
+			SELECT co.name FROM catalog_requests r JOIN companies co ON co.id = r.company_id WHERE r.id = $1`, *c.RequestID).Scan(&c.RequestCompany); err != nil {
+			return err
+		}
+	}
+	rows, err := r.db.QueryContext(ctx, `
+		SELECT o.id, c.id, c.name, o.owner_state, EXISTS (SELECT 1 FROM `+offers.PublicView+` po WHERE po.id = o.id), o.updated_at
+		FROM offers o
+		JOIN companies c ON c.id = o.supplier_company_id
+		WHERE o.product_id = $1 AND NOT o.is_demo
+		ORDER BY c.name, o.id LIMIT 200`, c.ID)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	c.Suppliers = []Supplier{}
+	for rows.Next() {
+		var s Supplier
+		if err := rows.Scan(&s.OfferID, &s.CompanyID, &s.CompanyName, &s.OwnerState, &s.Public, &s.UpdatedAt); err != nil {
+			return err
+		}
+		c.Suppliers = append(c.Suppliers, s)
+	}
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	rows, err = r.db.QueryContext(ctx, `
+		SELECT r.id, r.status, co.name, r.submitted_at FROM catalog_requests r JOIN companies co ON co.id = r.company_id
+		WHERE r.kind = 'change' AND r.target_product_id = $1 AND r.status IN ('in_review', 'needs_changes')
+		ORDER BY r.id`, c.ID)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	c.Changes = []ChangeRequest{}
+	for rows.Next() {
+		var x ChangeRequest
+		if err := rows.Scan(&x.ID, &x.Status, &x.CompanyName, &x.SubmittedAt); err != nil {
+			return err
+		}
+		c.Changes = append(c.Changes, x)
+	}
+	return rows.Err()
 }
 
 // editor re-checks the permission inside the transaction (a revocation takes
@@ -305,7 +358,7 @@ func (r *Repository) create(ctx context.Context, p auth.Principal, f Fields, g G
 }
 
 func saveDetails(ctx context.Context, tx *sql.Tx, id int64, d details.Details) error {
-	_, err := tx.ExecContext(ctx, `UPDATE products SET (`+details.Names+`) = ROW($2, $3, $4, $5::bigint, $6::bigint, $7::integer, $8::integer, $9::integer) WHERE id = $1`,
+	_, err := tx.ExecContext(ctx, `UPDATE products SET (`+details.Names+`) = ROW($2, $3, $4, $5::bigint, $6::bigint, $7::integer, $8::integer, $9::integer, $10) WHERE id = $1`,
 		append([]any{id}, d.Args()...)...)
 	return err
 }
@@ -354,6 +407,101 @@ func changedValues(before, after templates.Values, old, new map[string]any) (onl
 	return onlyFilled
 }
 
+// edit is a planned change of a card: what changes, as old and new values, and
+// the checked characteristics. Nothing is written until apply.
+type edit struct {
+	f        Fields
+	old, new map[string]any
+	checked  *templates.Checked
+	photos   bool
+	kind     string // correction, or cosmetic while the card has supplier offers
+}
+
+// planEdit applies N3 and the template of the category to f against card c.
+// It is the single rule for an editor's change and a supplier's change request.
+func planEdit(ctx context.Context, tx *sql.Tx, c *locked, f Fields) (*edit, error) {
+	e := &edit{f: f}
+	e.old, e.new = changes(c, f)
+	// Characteristics are checked when they or the category change; other
+	// edits of a card that an older template or none describes stay possible.
+	_, moved := e.new["category_id"]
+	_, unit := e.new["unit"]
+	if _, brand := e.new["brand_id"]; c.linked && (moved || unit || (brand && c.BrandID != nil)) {
+		return nil, errLocked
+	}
+	if e.f.Characteristics == nil {
+		e.f.Characteristics = c.Characteristics
+	}
+	var err error
+	if moved || !maps.Equal(e.f.Characteristics, c.Characteristics) {
+		if e.checked, err = templates.CheckProduct(ctx, tx, templates.Product{CategoryID: f.CategoryID, Unit: f.Unit,
+			Values: e.f.Characteristics, NoGTIN: c.NoGTINReason != nil}); err != nil {
+			return nil, err
+		}
+		filled := changedValues(c.Characteristics, e.checked.Values, e.old, e.new)
+		if c.linked && !filled {
+			return nil, errLocked
+		}
+	} else if unit {
+		if err := templates.CheckUnit(ctx, tx, f.CategoryID, f.Unit); err != nil {
+			return nil, err
+		}
+	}
+	if f.Details != nil {
+		if filled := details.Changes(c.Details, *f.Details, e.old, e.new); c.linked && !filled {
+			return nil, errLocked
+		}
+	}
+	// A photo describes the product and is not its identity: it may be
+	// replaced on a card with offers too, the history keeps the numbers.
+	e.photos = f.ImageIDs != nil && !slices.Equal(f.ImageIDs, c.ImageIDs)
+	if e.photos {
+		e.old["image_ids"], e.new["image_ids"] = c.ImageIDs, f.ImageIDs
+	}
+	if len(e.new) == 0 {
+		return nil, errNoChange
+	}
+	e.kind = "correction"
+	if c.linked {
+		e.kind = "cosmetic"
+		if !sameNumbers(c.NameKK, f.NameKK) || !sameNumbers(c.NameRU, f.NameRU) {
+			return nil, errIdentity
+		}
+	}
+	if err := checkRefs(ctx, tx, f); err != nil {
+		return nil, err
+	}
+	if _, ok := e.old["brand_id"]; ok && c.Brand != nil {
+		e.old["brand"] = *c.Brand // the text shown before, also for unlinked cards
+	}
+	return e, nil
+}
+
+// apply writes a planned edit; setImages links the new photos.
+func (e *edit) apply(ctx context.Context, tx *sql.Tx, id int64, setImages func() error) error {
+	f := e.f
+	if _, err := tx.ExecContext(ctx, `
+		UPDATE products SET category_id = $2, name_kk = $3, name_ru = $4, description_kk = $5, description_ru = $6,
+			brand_id = $7, brand = CASE WHEN $7::bigint IS NULL AND brand_id IS NOT NULL THEN NULL ELSE brand END, unit = $8
+		WHERE id = $1`, id, f.CategoryID, f.NameKK, f.NameRU, f.DescriptionKK, f.DescriptionRU, f.BrandID, f.Unit); err != nil {
+		return err
+	}
+	if e.checked != nil {
+		if err := e.checked.Save(ctx, tx, id); err != nil {
+			return err
+		}
+	}
+	if f.Details != nil {
+		if err := saveDetails(ctx, tx, id, *f.Details); err != nil {
+			return err
+		}
+	}
+	if e.photos {
+		return setImages()
+	}
+	return nil
+}
+
 // update applies N3: with supplier offers only cosmetic changes are allowed.
 func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, version int, f Fields, reason string) error {
 	return database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
@@ -361,82 +509,78 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, id int64, ver
 		if err != nil {
 			return err
 		}
-		old, new := changes(c, f)
-		// Characteristics are checked when they or the category change; other
-		// edits of a card that an older template or none describes stay possible.
-		_, moved := new["category_id"]
-		_, unit := new["unit"]
-		if _, brand := new["brand_id"]; c.linked && (moved || unit || (brand && c.BrandID != nil)) {
-			return errLocked
-		}
-		if f.Characteristics == nil {
-			f.Characteristics = c.Characteristics
-		}
-		var checked *templates.Checked
-		if moved || !maps.Equal(f.Characteristics, c.Characteristics) {
-			if checked, err = templates.CheckProduct(ctx, tx, templates.Product{CategoryID: f.CategoryID, Unit: f.Unit,
-				Values: f.Characteristics, NoGTIN: c.NoGTINReason != nil}); err != nil {
-				return err
-			}
-			filled := changedValues(c.Characteristics, checked.Values, old, new)
-			if c.linked && !filled {
-				return errLocked
-			}
-		} else if unit {
-			if err := templates.CheckUnit(ctx, tx, f.CategoryID, f.Unit); err != nil {
-				return err
-			}
-		}
 		if f.Details != nil {
-			if filled := details.Changes(c.Details, *f.Details, old, new); c.linked && !filled {
-				return errLocked
-			}
+			f.Details.KeepModel(c.Details)
 		}
-		// A photo describes the product and is not its identity: it may be
-		// replaced on a card with offers too, the history keeps the numbers.
-		photos := f.ImageIDs != nil && !slices.Equal(f.ImageIDs, c.ImageIDs)
-		if photos {
-			old["image_ids"], new["image_ids"] = c.ImageIDs, f.ImageIDs
-		}
-		if len(new) == 0 {
-			return errNoChange
-		}
-		kind := "correction"
-		if c.linked {
-			kind = "cosmetic"
-			if !sameNumbers(c.NameKK, f.NameKK) || !sameNumbers(c.NameRU, f.NameRU) {
-				return errIdentity
-			}
-		}
-		if err := checkRefs(ctx, tx, f); err != nil {
+		e, err := planEdit(ctx, tx, c, f)
+		if err != nil {
 			return err
 		}
-		if _, err := tx.ExecContext(ctx, `
-			UPDATE products SET category_id = $2, name_kk = $3, name_ru = $4, description_kk = $5, description_ru = $6,
-				brand_id = $7, brand = CASE WHEN $7::bigint IS NULL AND brand_id IS NOT NULL THEN NULL ELSE brand END, unit = $8
-			WHERE id = $1`, id, f.CategoryID, f.NameKK, f.NameRU, f.DescriptionKK, f.DescriptionRU, f.BrandID, f.Unit); err != nil {
+		if err := e.apply(ctx, tx, id, func() error { return images.OfProduct.Set(ctx, tx, p.UserID, id, f.ImageIDs) }); err != nil {
 			return err
 		}
-		if checked != nil {
-			if err := checked.Save(ctx, tx, id); err != nil {
-				return err
-			}
-		}
-		if f.Details != nil {
-			if err := saveDetails(ctx, tx, id, *f.Details); err != nil {
-				return err
-			}
-		}
-		if photos {
-			if err := images.OfProduct.Set(ctx, tx, p.UserID, id, f.ImageIDs); err != nil {
-				return err
-			}
-		}
-		if _, ok := old["brand_id"]; ok && c.Brand != nil {
-			old["brand"] = *c.Brand // the text shown before, also for unlinked cards
-		}
-		return writeEvent(ctx, tx, p, id, "card_edited", reason, map[string]any{"kind": kind, "old": old, "new": new})
+		return writeEvent(ctx, tx, p, id, "card_edited", reason, map[string]any{"kind": e.kind, "old": e.old, "new": e.new})
 	})
+}
+
+// Change is a supplier's change request as the card sees it.
+type Change struct {
+	RequestID int64
+	Company   string
+	// Version is the version of the card the request was written against.
+	Version int
+	Fields  Fields
+}
+
+// CheckChange tells a supplier, on submission, whether the moderator could
+// apply the change: the same rules as ApplyChange, without the moderator's
+// permission and without writing anything.
+func CheckChange(ctx context.Context, tx *sql.Tx, productID int64, ch Change) error {
+	f, err := ch.Fields.clean()
+	if err != nil {
+		return err
+	}
+	c, err := scanCard(tx.QueryRowContext(ctx, `SELECT `+cardColumns+itemFrom+`WHERE p.id = $1`, productID))
+	if err != nil {
+		return err
+	}
+	switch {
+	case c.IsDemo:
+		return errDemo
+	case c.Version != ch.Version:
+		return ErrCardChanged
+	}
+	if c.Characteristics, err = templates.ProductValues(ctx, tx, productID); err != nil {
+		return err
+	}
+	_, err = planEdit(ctx, tx, &locked{Card: *c, linked: c.Offers > 0}, f)
+	return err
+}
+
+// ApplyChange applies an approved change request to its card by the rules of
+// an editor's change (N3); the moderator's permission and conflict of interest
+// are checked as for update. The photos of the request replace the card's.
+func ApplyChange(ctx context.Context, tx *sql.Tx, p auth.Principal, productID int64, ch Change, reason string) error {
+	f, err := ch.Fields.clean()
+	if err != nil {
+		return err
+	}
+	c, err := lockCard(ctx, tx, p, productID, ch.Version)
+	if errors.Is(err, errStale) {
+		return ErrCardChanged
+	}
+	if err != nil {
+		return err
+	}
+	e, err := planEdit(ctx, tx, c, f)
+	if err != nil {
+		return err
+	}
+	if err := e.apply(ctx, tx, productID, func() error { return images.ReplaceFromRequest(ctx, tx, ch.RequestID, productID) }); err != nil {
+		return err
+	}
+	return writeEvent(ctx, tx, p, productID, "card_edited", reason, map[string]any{"kind": e.kind, "old": e.old, "new": e.new,
+		"request_id": ch.RequestID, "company": ch.Company})
 }
 
 // confirmGTIN records a checked GTIN with its source and marks the card

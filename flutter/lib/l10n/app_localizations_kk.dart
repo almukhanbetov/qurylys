@@ -714,7 +714,7 @@ class AppLocalizationsKk extends AppLocalizations {
   String get offer => 'Ұсыныс';
 
   @override
-  String get newOffer => 'Жаңа ұсыныс';
+  String get newOffer => 'Тауар қосу';
 
   @override
   String get editOffer => 'Ұсынысты өзгерту';
@@ -1313,6 +1313,12 @@ class AppLocalizationsKk extends AppLocalizations {
       'Қаптамадағы немесе өндіруші каталогындағы модель коды. Өз артикулыңызды ұсыныста көрсетесіз.';
 
   @override
+  String get pfModel => 'Модель';
+
+  @override
+  String get pfModelHint => 'Өндірушідегі модель атауы, мысалы «ПК 300». Толтырмауға болады.';
+
+  @override
   String get pfNetWeight => 'Нетто салмағы';
 
   @override
@@ -1605,4 +1611,102 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get errPackageSide => 'Миллиметрмен бүтін сан енгізіңіз.';
+
+  @override
+  String get kindChange => 'Өзгерту';
+
+  @override
+  String changeTitle(String catalogNo) {
+    return '$catalogNo карточкасын өзгерту';
+  }
+
+  @override
+  String get changeIntro =>
+      'Сіз жалпы каталог карточкасын өзгертуді ұсынасыз. Модератор мақұлдағаннан кейін өзгерістерді барлық жеткізушілер көреді.';
+
+  @override
+  String get changeLinked =>
+      'Карточкада жеткізушілердің ұсыныстары бар: санат, бірлік, бренд және толтырылған мәндер өзгермейді, атаудағы сандар да өзгермейді. Бос өрістерді толтыруға болады.';
+
+  @override
+  String changeGtin(String gtin) {
+    return 'Карточканың GTIN-і: $gtin. Оны тек модератор өзгертеді.';
+  }
+
+  @override
+  String get changeGtinNone => 'Карточкада GTIN жоқ. Оны тек модератор растайды.';
+
+  @override
+  String get cardChangedSupplier =>
+      'Өтінім жазылғаннан кейін карточка өзгерді. Бұл өтінім енді қолданылмайды: жаңа өзгерту өтінімін жасаңыз.';
+
+  @override
+  String gtinCardFound(String catalogNo, String name) {
+    return 'Осы GTIN-мен карточка бар: $catalogNo · $name.';
+  }
+
+  @override
+  String gtinCardHidden(String catalogNo) {
+    return 'Осы GTIN-мен карточка бар ($catalogNo), бірақ қазір оған ұсыныс жасау мүмкін емес.';
+  }
+
+  @override
+  String gtinOwnRequest(int id, String status) {
+    return 'Сізде осы GTIN-мен №$id өтінім бар ($status).';
+  }
+
+  @override
+  String get gtinFree => 'Осы GTIN-мен карточка жоқ.';
+
+  @override
+  String get openRequest => 'Өтінімді ашу';
+
+  @override
+  String get proposeChange => 'Өзгертуді ұсыну';
+
+  @override
+  String changeRequestN(int id) {
+    return '№$id өзгерту өтінімі';
+  }
+
+  @override
+  String get createCard => 'Жаңа тауар жасау';
+
+  @override
+  String pfLeftOverNames(String names) {
+    return 'Жаңа санатта мына сипаттамалар жоқ: $names. Олардың мәндері сақталмайды. Сақтағанға дейін бұрынғы санатқа қайтсаңыз, олар қайта шығады.';
+  }
+
+  @override
+  String get errGtinInOwnRequest => 'Сізде осы GTIN-мен аяқталмаған өтінім бар. Соны аяқтаңыз.';
+
+  @override
+  String get errChangeNotAllowed =>
+      'Бұл карточканы өзгертуді тек оған ұсынысы бар немесе бренді рұқсат етілген жеткізуші ұсына алады.';
+
+  @override
+  String get errChangeRequestOpen => 'Бұл карточкаға аяқталмаған өзгерту өтініміңіз бар.';
+
+  @override
+  String get errCardChanged => 'Өтінім жазылғаннан кейін карточка өзгерді. Жаңа өзгерту өтінімін жасаңыз.';
+
+  @override
+  String get errCardLocked =>
+      'Карточкада жеткізушілердің ұсыныстары бар: санат, бірлік, GTIN, бренд және толтырылған сипаттамалар өзгермейді.';
+
+  @override
+  String get errCardIdentity => 'Ұсыныстары бар карточканың атауындағы сандар өзгермейді.';
+
+  @override
+  String get errCardUnchanged => 'Ештеңе өзгермеді.';
+
+  @override
+  String pfCounter(int total, int required, int filled) {
+    return 'Сипаттамалар: $total, міндетті: $required, толтырылған міндетті: $required ішінен $filled';
+  }
+
+  @override
+  String pfCounterMissing(int count) {
+    return 'Толтырылмаған міндетті: $count';
+  }
 }

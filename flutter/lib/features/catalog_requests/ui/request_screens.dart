@@ -23,6 +23,7 @@ import '../../product_form/ui/photo_field.dart';
 import '../../seller_offers/ui/offer_fields.dart';
 import '../data/catalog_request_models.dart';
 import '../data/catalog_request_repository.dart';
+import 'gtin_notice.dart';
 
 class RequestsScreen extends ConsumerWidget {
   const RequestsScreen({super.key});
@@ -60,7 +61,11 @@ class RequestsScreen extends ConsumerWidget {
                   child: ListTile(
                     title: Text(name.isEmpty ? l.untitled : name, style: Theme.of(context).textTheme.titleMedium),
                     subtitle: Text(
-                      '${requestStatusLabel(l, r.status)} · ${formatDateTime(r.updatedAt, context.locale.languageCode)}',
+                      [
+                        if (r.isChange) l.kindChange,
+                        requestStatusLabel(l, r.status),
+                        formatDateTime(r.updatedAt, context.locale.languageCode),
+                      ].join(' · '),
                     ),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => context.push('/account/requests/${r.id}'),
@@ -125,12 +130,23 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
               padding: const EdgeInsets.all(Space.page),
               children: [
                 Text(pick(context.locale, r.nameKk, r.nameRu), style: t.headlineSmall),
+                if (r.isChange && r.target != null) ...[
+                  const SizedBox(height: Space.xs),
+                  Text(l.changeTitle(r.target!.catalogNo), style: t.bodyMedium?.copyWith(color: Neutral.c600)),
+                ],
                 const SizedBox(height: Space.sm),
-                Row(
+                Wrap(
+                  spacing: Space.sm,
+                  runSpacing: Space.sm,
                   children: [
                     Pill(label: requestStatusLabel(l, r.status), background: Brand.c50, foreground: Brand.c800),
+                    if (r.isChange) Pill(label: l.kindChange, background: Neutral.c100, foreground: Neutral.c700),
                   ],
                 ),
+                if (r.cardChanged) ...[
+                  const SizedBox(height: Space.lg),
+                  WarnNote(children: [Text(l.cardChangedSupplier)]),
+                ],
                 if (r.comment.isNotEmpty) ...[
                   const SizedBox(height: Space.lg),
                   Panel(
@@ -199,17 +215,20 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                           value: pick(context.locale, a.valueKk, a.valueRu),
                         ),
                       if (r.noGtinReason.isNotEmpty) InfoRow(label: l.pfNoGtinReason, value: r.noGtinReason),
-                      InfoRow(
-                        label: l.gtin,
-                        value: '${r.gtin ?? '—'}${r.gtinConfirmed ? ' · ${l.gtinConfirmed}' : ''}',
-                      ),
-                      InfoRow(
-                        label: l.gtinSource,
-                        value: [
-                          if (r.gtinSourceKind != null) gtinSourceLabel(l, r.gtinSourceKind!),
-                          r.gtinSource,
-                        ].where((s) => s.isNotEmpty).join(': '),
-                      ),
+                      // A change request keeps the GTIN of the card.
+                      if (!r.isChange) ...[
+                        InfoRow(
+                          label: l.gtin,
+                          value: '${r.gtin ?? '—'}${r.gtinConfirmed ? ' · ${l.gtinConfirmed}' : ''}',
+                        ),
+                        InfoRow(
+                          label: l.gtinSource,
+                          value: [
+                            if (r.gtinSourceKind != null) gtinSourceLabel(l, r.gtinSourceKind!),
+                            r.gtinSource,
+                          ].where((s) => s.isNotEmpty).join(': '),
+                        ),
+                      ],
                       InfoRow(label: l.descriptionKk, value: r.descriptionKk),
                       InfoRow(label: l.descriptionRu, value: r.descriptionRu),
                     ],
@@ -279,9 +298,12 @@ String gtinSourceLabel(AppLocalizations l, String kind) => switch (kind) {
 /// Draft or fix a request. Saving keeps it a draft; submitting sends it to a
 /// moderator, who confirms the GTIN from a source before approving.
 class RequestFormScreen extends ConsumerStatefulWidget {
-  const RequestFormScreen({super.key, this.id});
+  const RequestFormScreen({super.key, this.id, this.gtin});
 
   final int? id;
+
+  /// A GTIN «Добавить товар» found no card for (a new request only).
+  final String? gtin;
 
   @override
   ConsumerState<RequestFormScreen> createState() => _RequestFormScreenState();
@@ -312,6 +334,18 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
   bool _withOffer = false;
   bool _filled = false;
   bool _busy = false;
+  // A change request of an existing card (K2A) and the card as it is now.
+  bool _change = false;
+  ChangeTarget? _target;
+  // Names of characteristics seen in loaded templates, for the warning on a
+  // change of category.
+  final Map<String, String> _names = {};
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.id == null && widget.gtin != null) _gtin.text = widget.gtin!;
+  }
 
   @override
   void dispose() {
@@ -326,6 +360,8 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
   void _fill(CatalogRequest r) {
     if (_filled) return;
     _filled = true;
+    _change = r.isChange;
+    _target = r.target;
     _categoryId = r.categoryId;
     _nameKk.text = r.nameKk;
     _nameRu.text = r.nameRu;
@@ -357,7 +393,8 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
   Future<void> _save(CategoryTemplate? template) async {
     final l = context.l;
     if (!_form.currentState!.validate()) return;
-    final noGtin = _noGtin && (template?.gtinOptional ?? false);
+    // A change request keeps the GTIN of the card and has no offer.
+    final noGtin = !_change && _noGtin && (template?.gtinOptional ?? false);
     final fields = CatalogRequestFields(
       categoryId: _categoryId,
       nameKk: _nameKk.text.trim(),
@@ -367,14 +404,14 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
       unit: allowedUnit(template, _unit),
       descriptionKk: _descKk.text.trim(),
       descriptionRu: _descRu.text.trim(),
-      gtin: noGtin || _gtin.text.trim().isEmpty ? null : _gtin.text.trim(),
-      gtinSourceKind: noGtin ? null : _sourceKind,
-      gtinSource: noGtin ? '' : _source.text.trim(),
+      gtin: _change || noGtin || _gtin.text.trim().isEmpty ? null : _gtin.text.trim(),
+      gtinSourceKind: _change || noGtin ? null : _sourceKind,
+      gtinSource: _change || noGtin ? '' : _source.text.trim(),
       noGtinReason: noGtin ? _noGtinReason.text.trim() : '',
       characteristics: applicable(template, _values),
       details: _details.value(),
       imageIds: _images,
-      offer: _withOffer ? _offer.input(packages: template?.packages ?? const []) : null,
+      offer: !_change && _withOffer ? _offer.input(packages: template?.packages ?? const []) : null,
     );
     setState(() => _busy = true);
     final repo = ref.read(catalogRequestRepositoryProvider);
@@ -433,6 +470,8 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
   /// selectable, so other fields can be changed (the server keeps it).
   Widget _brandField(BuildContext context) {
     final l = context.l;
+    // A card with offers keeps its brand (N3).
+    final fixed = _target?.linked == true && _target?.brandId != null;
     final allowed = ref.watch(allowedBrandsProvider);
     return Padding(
       padding: const EdgeInsets.only(bottom: Space.md),
@@ -466,19 +505,21 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
                   child: Text(b.name, overflow: TextOverflow.ellipsis),
                 ),
             ],
-            onChanged: (v) => setState(() {
-              if (v == null || v.isEmpty) {
-                _brandId = null;
-                _brand = '';
-              } else if (v == 'saved') {
-                _brandId = saved?.id;
-                _brand = saved?.name ?? '';
-              } else {
-                final b = value.firstWhere((b) => '${b.id}' == v);
-                _brandId = b.id;
-                _brand = b.name;
-              }
-            }),
+            onChanged: fixed
+                ? null
+                : (v) => setState(() {
+                    if (v == null || v.isEmpty) {
+                      _brandId = null;
+                      _brand = '';
+                    } else if (v == 'saved') {
+                      _brandId = saved?.id;
+                      _brand = saved?.name ?? '';
+                    } else {
+                      final b = value.firstWhere((b) => '${b.id}' == v);
+                      _brandId = b.id;
+                      _brand = b.name;
+                    }
+                  }),
           );
         }(),
         AsyncError(:final error) => ErrorView(
@@ -498,6 +539,21 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
     final template = loaded.value;
     final unit = allowedUnit(template, _unit);
     final choices = template?.units ?? units;
+    final target = _target;
+    final linked = target?.linked == true;
+    final lockedCodes = linked
+        ? {
+            for (final e in target!.characteristics.entries)
+              if (e.value.isNotEmpty) e.key,
+          }
+        : const <String>{};
+    final lockedDetails = linked ? DetailsEditor.filled(target!.details) : const <String>{};
+    if (template != null) {
+      for (final f in template.attributes) {
+        _names[f.code] = pick(context.locale, f.nameKk, f.nameRu);
+      }
+    }
+    final leftOver = template == null ? const <String>[] : leftOverCodes(template, _values);
     Widget heading(String text) => Padding(
       padding: const EdgeInsets.only(top: Space.lg, bottom: Space.md),
       child: Text(text, style: Theme.of(context).textTheme.titleMedium),
@@ -520,7 +576,13 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
       child: ListView(
         padding: const EdgeInsets.all(Space.page),
         children: [
-          Text(l.requestFormNote, style: Theme.of(context).textTheme.bodyMedium),
+          if (_change && target != null) ...[
+            Text(l.changeTitle(target.catalogNo), style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: Space.sm),
+            SoonNote(text: l.changeIntro),
+            if (linked) ...[const SizedBox(height: Space.sm), SoonNote(text: l.changeLinked)],
+          ] else
+            Text(l.requestFormNote, style: Theme.of(context).textTheme.bodyMedium),
           const SizedBox(height: Space.lg),
           switch (tree) {
             AsyncData(:final value) => DropdownButtonFormField<int>(
@@ -541,7 +603,7 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
                       ),
                     ),
               ],
-              onChanged: (v) => setState(() => _categoryId = v),
+              onChanged: linked ? null : (v) => setState(() => _categoryId = v),
             ),
             AsyncError(:final error) => ErrorView(
               error: error,
@@ -558,21 +620,30 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
             isExpanded: true,
             decoration: InputDecoration(labelText: l.unit),
             items: [for (final u in choices) DropdownMenuItem(value: u, child: Text(unitLabel(l, u)))],
-            onChanged: (v) => setState(() => _unit = v ?? ''),
+            onChanged: linked ? null : (v) => setState(() => _unit = v ?? ''),
           ),
           heading(l.pfSectionName),
           text(_nameKk, l.nameKk, required: true),
           text(_nameRu, l.nameRu, required: true),
           heading(l.pfSectionBrand),
           _brandField(context),
-          OriginFields(editor: _details, onCountry: (v) => setState(() => _details.countryCode = v)),
+          OriginFields(
+            editor: _details,
+            locked: lockedDetails,
+            onCountry: (v) => setState(() => _details.countryCode = v),
+          ),
           heading(l.pfSectionCharacteristics),
+          if (leftOver.isNotEmpty) ...[
+            WarnNote(children: [Text(l.pfLeftOverNames(leftOver.map((c) => _names[c] ?? c).join(', ')))]),
+            const SizedBox(height: Space.md),
+          ],
           switch (loaded) {
             AsyncData(value: final t?) => CharacteristicFields(
               key: ValueKey('characteristics-$_categoryId'),
               template: t,
               values: _values,
               showRequired: widget.id != null,
+              locked: lockedCodes,
               onChanged: (code, v) => setState(() => _values = {..._values, code: v}),
             ),
             AsyncData() => Text(_categoryId == null ? l.pfChooseCategory : l.pfNoTemplate),
@@ -598,14 +669,24 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
           text(_descKk, l.descriptionKk, lines: 3, max: 2000),
           text(_descRu, l.descriptionRu, lines: 3, max: 2000),
           heading(l.gtin),
-          if (template?.gtinOptional ?? false)
+          if (_change)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Space.md),
+              child: Text(
+                target?.gtin == null ? l.changeGtinNone : l.changeGtin(target!.gtin!),
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            )
+          else if (template?.gtinOptional ?? false)
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(l.pfWithoutGtin),
               value: _noGtin,
               onChanged: (v) => setState(() => _noGtin = v),
             ),
-          if (_noGtin && (template?.gtinOptional ?? false)) ...[
+          if (_change)
+            const SizedBox.shrink()
+          else if (_noGtin && (template?.gtinOptional ?? false)) ...[
             text(_noGtinReason, l.pfNoGtinReason, lines: 2, max: 500, required: true),
             Text(l.pfNoGtinHint, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Neutral.c600)),
           ] else ...[
@@ -620,8 +701,14 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
                   final s = (v ?? '').trim();
                   return s.isEmpty || const {8, 12, 13, 14}.contains(s.length) ? null : l.gtinRule;
                 },
+                onChanged: (_) => setState(() {}),
               ),
             ),
+            if (gtinOf(_gtin.text) != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: Space.md),
+                child: GtinNotice(raw: _gtin.text, self: widget.id),
+              ),
             DropdownButtonFormField<String>(
               initialValue: _sourceKind,
               isExpanded: true,
@@ -636,24 +723,26 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
             text(_source, l.gtinSource, max: 500),
           ],
           heading(l.pfSectionSize),
-          SizeFields(editor: _details),
-          heading(l.pfSectionOffer),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.pfOfferNow),
-            subtitle: Text(_withOffer ? l.pfOfferNowText : l.pfOfferLater),
-            value: _withOffer,
-            onChanged: (v) => setState(() => _withOffer = v),
-          ),
-          if (_withOffer && unit.isEmpty)
-            Text(l.pfOfferUnit)
-          else if (_withOffer)
-            OfferFields(
-              editor: _offer,
-              unit: unitLabel(l, unit),
-              packages: template?.packages ?? const [],
-              onChanged: () => setState(() {}),
+          SizeFields(editor: _details, locked: lockedDetails),
+          if (!_change) ...[
+            heading(l.pfSectionOffer),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.pfOfferNow),
+              subtitle: Text(_withOffer ? l.pfOfferNowText : l.pfOfferLater),
+              value: _withOffer,
+              onChanged: (v) => setState(() => _withOffer = v),
             ),
+            if (_withOffer && unit.isEmpty)
+              Text(l.pfOfferUnit)
+            else if (_withOffer)
+              OfferFields(
+                editor: _offer,
+                unit: unitLabel(l, unit),
+                packages: template?.packages ?? const [],
+                onChanged: () => setState(() {}),
+              ),
+          ],
           const SizedBox(height: Space.lg),
           BusyButton(
             label: l.saveDraft,

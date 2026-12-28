@@ -3,6 +3,9 @@ package gtin
 
 import "strings"
 
+// SourceKinds are the accepted sources of a GTIN confirmation (S4.4).
+var SourceKinds = []string{"manufacturer", "packaging", "official_catalog"}
+
 // Normalize accepts GTIN-8, -12, -13 and -14 with a correct check digit and
 // returns the 14-digit form. It proves only that the number is well formed; the
 // source of the number is checked by a moderator.

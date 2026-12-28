@@ -20,6 +20,9 @@ const (
 	StatusApproved     = "approved"
 	StatusRejected     = "rejected"
 
+	KindNew    = "new"
+	KindChange = "change" // a supplier's change of an existing card (K2A.3)
+
 	maxOpen    = 50 // unfinished requests per company
 	maxComment = 2000
 	pageSize   = 20
@@ -36,6 +39,11 @@ var (
 	errUnconfirmed = httpx.NewError(http.StatusConflict, "gtin_unconfirmed", "Confirm the GTIN first")
 	errGTINChoice  = httpx.Invalid("no_gtin_reason", "a product has either a GTIN or a reason why it has none")
 	errCategory    = httpx.Invalid("category", "unknown category")
+	// errOwnGTIN: another unfinished request of the company has the GTIN (K2A.2).
+	errOwnGTIN       = httpx.NewError(http.StatusConflict, "gtin_in_own_request", "Another unfinished request of the company has this GTIN")
+	errChangeDenied  = httpx.NewError(http.StatusForbidden, "change_not_allowed", "The company neither offers this card nor may sell its brand")
+	errChangeOpen    = httpx.NewError(http.StatusConflict, "change_request_open", "The company already has an unfinished change request of this card")
+	errChangeNoOffer = httpx.Invalid("offer", "a change request has no offer")
 )
 
 // Fields are filled in by the supplier.
@@ -67,6 +75,9 @@ type Fields struct {
 // Input is a request with the offer the supplier drafts together with it.
 type Input struct {
 	Fields
+	// TargetProductID on creation starts a change request of that card: the
+	// server fills it in from the card and ignores the other fields.
+	TargetProductID *int64 `json:"target_product_id"`
 	// Offer: absent — unchanged, null — removed, otherwise the body of
 	// POST /companies/:id/offers without product_id.
 	Offer json.RawMessage `json:"offer"`
@@ -76,6 +87,9 @@ type Request struct {
 	ID           int64  `json:"id"`
 	Status       string `json:"status"`
 	SubmissionNo int    `json:"submission_no"`
+	// Kind is new or change; TargetProductID is the card a change request changes.
+	Kind            string `json:"kind"`
+	TargetProductID *int64 `json:"target_product_id"`
 	Fields
 	CategoryKK    string `json:"category_kk"`
 	CategoryRU    string `json:"category_ru"`
@@ -95,6 +109,8 @@ type Request struct {
 	companyName string
 	authorID    int64
 	version     *int64 // template version since the last submission
+	// targetVersion: the version of the card a change request was written against.
+	targetVersion *int
 }
 
 type Event struct {
@@ -113,6 +129,9 @@ type CompanyRequest struct {
 	// OfferID: the company's offer of the approved card.
 	OfferID *int64  `json:"offer_id"`
 	Events  []Event `json:"events"`
+	// Target and CardChanged: as in Review, for a change request.
+	Target      *Target `json:"target,omitempty"`
+	CardChanged bool    `json:"card_changed"`
 }
 
 type ListItem struct {
@@ -148,4 +167,56 @@ type Review struct {
 	// SameGTINRequests counts other requests under review with the same GTIN.
 	SameGTINRequests int     `json:"same_gtin_requests"`
 	Events           []Event `json:"events"`
+	// Target is the card as it is now, for a change request: the moderator
+	// compares it with the proposed fields. CardChanged: it changed after the
+	// request was written, so it cannot be applied as it is.
+	Target      *Target `json:"target,omitempty"`
+	CardChanged bool    `json:"card_changed"`
+}
+
+// Target is the current state of the card of a change request.
+type Target struct {
+	ID              int64             `json:"id"`
+	CatalogNo       string            `json:"catalog_no"`
+	CategoryID      int64             `json:"category_id"`
+	CategoryKK      string            `json:"category_kk"`
+	CategoryRU      string            `json:"category_ru"`
+	NameKK          string            `json:"name_kk"`
+	NameRU          string            `json:"name_ru"`
+	Brand           *string           `json:"brand"`
+	BrandID         *int64            `json:"brand_id"`
+	Unit            string            `json:"unit"`
+	DescriptionKK   string            `json:"description_kk"`
+	DescriptionRU   string            `json:"description_ru"`
+	GTIN            *string           `json:"gtin"`
+	Characteristics templates.Values  `json:"characteristics"`
+	Attributes      []templates.Shown `json:"attributes"`
+	Details         details.Details   `json:"details"`
+	ImageIDs        images.IDs        `json:"image_ids"`
+	Version         int               `json:"version"`
+	Offers          int               `json:"offer_count"`
+}
+
+// GTINCheck tells a supplier, before submitting, where a GTIN already is (K2A.2).
+type GTINCheck struct {
+	GTIN string `json:"gtin"`
+	// Card with this GTIN; Usable: it can take an offer now. Other cards are
+	// named only by their catalogue number.
+	Card *GTINCard `json:"card"`
+	// Request: an unfinished request of the company itself.
+	Request *GTINRequest `json:"request"`
+}
+
+type GTINCard struct {
+	ID        int64   `json:"id"`
+	CatalogNo string  `json:"catalog_no"`
+	NameKK    *string `json:"name_kk"`
+	NameRU    *string `json:"name_ru"`
+	Usable    bool    `json:"usable"`
+	HasOffer  bool    `json:"has_offer"`
+}
+
+type GTINRequest struct {
+	ID     int64  `json:"id"`
+	Status string `json:"status"`
 }

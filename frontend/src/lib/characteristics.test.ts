@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { allowedUnit, applicable, attributeText, chosen, groupRows, joinRows, leftOver, problems, shownValue, toggle, visibleFields } from "./characteristics.ts";
+import { allowedUnit, applicable, attributeText, chosen, fieldCounts, groupRows, joinRows, leftOver, leftOverCodes, problems, shownValue, toggle, visibleFields } from "./characteristics.ts";
 import type { CategoryTemplate, TemplateField } from "../types/api";
 
 const field = (code: string, type: TemplateField["type"], extra: Partial<TemplateField> = {}): TemplateField =>
@@ -26,10 +26,24 @@ test("fields follow their condition", () => {
   assert.equal(codes({ form: "set" }), "form,pieces");
 });
 
+test("the counter: hidden fields are neither counted nor missing", () => {
+  assert.deepEqual(fieldCounts(null, {}), { total: 0, required: 0, filled: 0 });
+  assert.deepEqual(fieldCounts(drills, {}), { total: 1, required: 1, filled: 0 });
+  assert.deepEqual(fieldCounts(drills, { form: "single" }), { total: 2, required: 2, filled: 1 });
+  assert.deepEqual(fieldCounts(drills, { form: "single", diameter: "8" }), { total: 2, required: 2, filled: 2 });
+  // The diameter of a single drill stays in the form but is not counted for a set.
+  assert.deepEqual(fieldCounts(drills, { form: "set", diameter: "8" }), { total: 2, required: 1, filled: 1 });
+  // A value that would not be sent is not filled in.
+  assert.deepEqual(fieldCounts(drills, { form: "other" }), { total: 1, required: 1, filled: 0 });
+  assert.deepEqual(fieldCounts(cable, { cores: "×", mark: "ВВГ" }), { total: 2, required: 1, filled: 0 });
+});
+
 test("only visible values of the category are sent, the rest stays in the form", () => {
   const typed = { form: "set", diameter: "10", pieces: " 5 ", brick: "red" };
   assert.deepEqual(applicable(drills, typed), { form: "set", pieces: "5" });
   assert.equal(leftOver(drills, typed), 1);
+  assert.deepEqual(leftOverCodes(drills, typed), ["brick"]);
+  assert.deepEqual(leftOverCodes(drills, { ...typed, brick: " " }), []);
   assert.deepEqual(applicable(null, typed), {});
   assert.equal(leftOver(null, typed), 4);
   assert.deepEqual(applicable(drills, { form: "gone" }), {});

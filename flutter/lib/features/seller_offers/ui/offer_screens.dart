@@ -13,6 +13,9 @@ import '../../../core/widgets/state_views.dart';
 import '../../../core/widgets/ui.dart';
 import '../../account/data/session_controller.dart';
 import '../../account/ui/guards.dart';
+import '../../catalog_requests/data/catalog_request_models.dart';
+import '../../catalog_requests/data/catalog_request_repository.dart';
+import '../../catalog_requests/ui/gtin_notice.dart';
 import '../data/seller_offer_models.dart';
 import '../data/seller_offer_repository.dart';
 import 'offer_fields.dart';
@@ -667,6 +670,16 @@ class _OfferFormScreenState extends ConsumerState<OfferFormScreen> {
                         ),
                       ),
                     ),
+                    // No such product in the catalogue: a new one, through a request (K2A.1).
+                    if (!_isEdit && _card == null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: Space.sm),
+                        child: OutlinedButton.icon(
+                          onPressed: () => context.push('/account/requests/new'),
+                          icon: const Icon(Icons.post_add_outlined),
+                          label: Text(l.createCard),
+                        ),
+                      ),
                   ],
                 ),
                 OfferFields(
@@ -709,12 +722,17 @@ class _CardPicker extends ConsumerStatefulWidget {
 
 class _CardPickerState extends ConsumerState<_CardPicker> {
   String _q = '';
+  String _searched = '';
   Future<List<OfferCard>>? _future;
+  int? _changing;
 
   void _search() {
     final companyId = ref.read(activeCompanyIdProvider);
     if (companyId == null) return;
-    setState(() => _future = ref.read(sellerOfferRepositoryProvider).cards(companyId, _q));
+    setState(() {
+      _searched = _q.trim();
+      _future = ref.read(sellerOfferRepositoryProvider).cards(companyId, _q);
+    });
   }
 
   @override
@@ -723,9 +741,37 @@ class _CardPickerState extends ConsumerState<_CardPicker> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _search());
   }
 
+  /// Closes the sheet and opens a cabinet screen.
+  void _open(String path) {
+    final router = GoRouter.of(context);
+    Navigator.of(context).pop();
+    router.push(path);
+  }
+
+  /// K2A: the server fills in a change request from the card as it is now.
+  Future<void> _proposeChange(OfferCard c) async {
+    setState(() => _changing = c.id);
+    try {
+      final id = await ref.read(catalogRequestRepositoryProvider).change(ref.read(activeCompanyIdProvider)!, c.id);
+      ref.invalidate(catalogRequestsProvider);
+      if (mounted) _open('/account/requests/$id');
+    } catch (e) {
+      if (mounted) showError(context, e);
+    } finally {
+      if (mounted) setState(() => _changing = null);
+    }
+  }
+
+  /// A new card is created only through a request; a typed GTIN is carried over.
+  void _createCard() {
+    final gtin = gtinOf(_searched);
+    _open(gtin == null ? '/account/requests/new' : '/account/requests/new?gtin=$gtin');
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    final gtin = gtinOf(_searched);
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.85,
@@ -742,6 +788,23 @@ class _CardPickerState extends ConsumerState<_CardPicker> {
               onSubmitted: (_) => _search(),
             ),
           ),
+          if (gtin != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.page, Space.sm, Space.page, 0),
+              child: GtinNotice(raw: gtin, onOpenRequest: (id) => _open('/account/requests/$id')),
+            ),
+          // Both ways at once (K2A.1): an existing card below, or a new product.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.page, Space.sm, Space.page, 0),
+            child: SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: _createCard,
+                icon: const Icon(Icons.post_add_outlined),
+                label: Text(l.createCard),
+              ),
+            ),
+          ),
           const SizedBox(height: Space.sm),
           Expanded(
             child: FutureBuilder<List<OfferCard>>(
@@ -750,21 +813,53 @@ class _CardPickerState extends ConsumerState<_CardPicker> {
                 if (snap.hasError) return ErrorView(error: snap.error!, onRetry: _search);
                 if (!snap.hasData) return const LoadingView();
                 final list = snap.data!;
-                if (list.isEmpty) return EmptyView(title: l.nothingFound, body: l.cardMissingHint);
+                if (list.isEmpty) {
+                  return ListView(
+                    controller: scroll,
+                    children: [EmptyView(title: l.nothingFound, body: l.cardMissingHint)],
+                  );
+                }
                 return ListView.builder(
                   controller: scroll,
                   itemCount: list.length,
                   itemBuilder: (context, i) {
                     final c = list[i];
-                    return ListTile(
-                      enabled: !c.hasOffer,
-                      title: Text(pick(context.locale, c.nameKk, c.nameRu)),
-                      subtitle: Text(
-                        c.hasOffer
-                            ? '${c.catalogNo} · ${l.alreadyHasOffer}'
-                            : '${c.catalogNo} · ${unitLabel(l, c.unit)}',
-                      ),
-                      onTap: () => Navigator.of(context).pop(c),
+                    final change = c.changeRequestId != null
+                        ? TextButton(
+                            onPressed: () => _open('/account/requests/${c.changeRequestId}'),
+                            child: Text(l.changeRequestN(c.changeRequestId!)),
+                          )
+                        : c.canChange
+                        ? TextButton(
+                            onPressed: _changing == null ? () => _proposeChange(c) : null,
+                            child: _changing == c.id
+                                ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                                : Text(l.proposeChange),
+                          )
+                        : null;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ListTile(
+                          title: Text(
+                            pick(context.locale, c.nameKk, c.nameRu),
+                            style: c.hasOffer ? const TextStyle(color: Neutral.c500) : null,
+                          ),
+                          subtitle: Text(
+                            c.hasOffer
+                                ? '${c.catalogNo} · ${l.alreadyHasOffer}'
+                                : '${c.catalogNo} · ${unitLabel(l, c.unit)}',
+                          ),
+                          // A card already offered is not chosen again, but a
+                          // change of it can still be proposed below.
+                          onTap: c.hasOffer ? null : () => Navigator.of(context).pop(c),
+                        ),
+                        if (change != null)
+                          Padding(
+                            padding: const EdgeInsets.only(left: Space.sm),
+                            child: change,
+                          ),
+                      ],
                     );
                   },
                 );

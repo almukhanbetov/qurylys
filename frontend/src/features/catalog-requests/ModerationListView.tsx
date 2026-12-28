@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/StateMessage";
 import { Pagination } from "@/features/catalog/Pagination";
 import { QueryState } from "@/features/account/QueryState";
-import { GtinBadge, RequestBadge } from "./parts";
+import { GtinBadge, KindBadge, RequestBadge } from "./parts";
 
 /** `base`: the route this list lives under (the cabinet or the administration). */
 export function ModerationListView({ base = "/account/catalog-moderation" }: { base?: string }) {
@@ -63,7 +63,8 @@ export function ModerationListView({ base = "/account/catalog-moderation" }: { b
                       </p>
                       <p className="mt-2 flex flex-wrap gap-2">
                         <RequestBadge status={r.status} />
-                        <GtinBadge value={r} />
+                        <KindBadge value={r} />
+                        {r.kind === "change" ? null : <GtinBadge value={r} />}
                         {r.conflict ? <Badge tone="muted">{t.verification.conflict}</Badge> : null}
                       </p>
                     </div>

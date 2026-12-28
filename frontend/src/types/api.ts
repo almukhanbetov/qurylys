@@ -130,6 +130,8 @@ export type ProductDetails = {
   package_length_mm: number | null;
   package_width_mm: number | null;
   package_height_mm: number | null;
+  /** The manufacturer's model, as on the package (K2A). */
+  model: string;
 };
 
 export type Country = { code: string; name_kk: string; name_ru: string };
@@ -293,12 +295,53 @@ export type CatalogRequestFields = {
   image_ids: number[];
 };
 
-/** offer: absent — unchanged, null — removed. */
-export type CatalogRequestInput = CatalogRequestFields & { offer?: SellerOfferInput | null };
+/**
+ * offer: absent — unchanged, null — removed. target_product_id on creation
+ * starts a change request of that card; the server fills it in from the card.
+ */
+export type CatalogRequestInput = CatalogRequestFields & { offer?: SellerOfferInput | null; target_product_id?: number };
+
+/** new: a request for a new card; change: a supplier's change of an existing one (K2A). */
+export type CatalogRequestKind = "new" | "change";
+
+/** The card of a change request as it is now. */
+export type ChangeTarget = {
+  id: number;
+  catalog_no: string;
+  category_id: number;
+  category_kk: string;
+  category_ru: string;
+  name_kk: string;
+  name_ru: string;
+  brand: string | null;
+  brand_id: number | null;
+  unit: Unit;
+  description_kk: string;
+  description_ru: string;
+  gtin: string | null;
+  characteristics: Record<string, string>;
+  attributes: ProductAttribute[];
+  details: ProductDetails;
+  image_ids: number[];
+  version: number;
+  /** Real offers of all suppliers: with any, only cosmetic changes (N3). */
+  offer_count: number;
+};
+
+/** Where a GTIN already is, before a request is submitted (K2A.2). */
+export type GtinCheck = {
+  gtin: string;
+  /** Named only when a supplier can offer it. */
+  card: { id: number; catalog_no: string; name_kk: string | null; name_ru: string | null; usable: boolean; has_offer: boolean } | null;
+  /** An unfinished request of the company itself. */
+  request: { id: number; status: CatalogRequestStatus } | null;
+};
 
 export type CatalogRequest = CatalogRequestFields & {
   id: number;
   status: CatalogRequestStatus;
+  kind: CatalogRequestKind;
+  target_product_id: number | null;
   submission_no: number;
   category_kk: string;
   category_ru: string;
@@ -328,6 +371,9 @@ export type CompanyCatalogRequest = CatalogRequest & {
   offer: SellerOfferInput | null;
   offer_id: number | null;
   events: CatalogEvent[];
+  target?: ChangeTarget;
+  /** The card changed after the change request was written. */
+  card_changed: boolean;
 };
 
 export type ModerationItem = CatalogRequest & { company_name: string; conflict: boolean };
@@ -349,6 +395,8 @@ export type ModerationReview = CatalogRequest & {
   }[];
   same_gtin_requests: number;
   events: CatalogEvent[];
+  target?: ChangeTarget;
+  card_changed: boolean;
 };
 
 export type OfferState = "draft" | "published" | "hidden";
@@ -378,6 +426,10 @@ export type OfferCard = {
   gtin: string;
   has_offer: boolean;
   packages: PackKind[];
+  /** The company offers it or may sell its brand: it may propose a change. */
+  can_change: boolean;
+  /** Its unfinished change request of this card. */
+  change_request_id: number | null;
 };
 
 export type VatStatus = "" | "with_vat" | "without_vat";
@@ -846,7 +898,7 @@ export type CardEvent = {
   action: string;
   actor: string;
   comment: string;
-  details: { kind?: string; old?: Record<string, unknown>; new?: Record<string, unknown> } | null;
+  details: { kind?: string; old?: Record<string, unknown>; new?: Record<string, unknown>; request_id?: number; company?: string } | null;
   created_at: string;
 };
 
@@ -867,9 +919,18 @@ export type AdminCard = AdminCardItem & {
   updated_at: string;
   offer_stats: { total: number; draft: number; published: number; hidden: number; demo: number };
   request_id: number | null;
+  /** The company of the request that created the card. */
+  request_company: string | null;
   conflict: boolean;
   events: CardEvent[];
+  /** Without prices, stock, articles or reasons (K2A.5). */
+  suppliers: CardSupplier[];
+  /** Change requests not decided yet. */
+  change_requests: CardChangeRequest[];
 };
+
+export type CardSupplier = { offer_id: number; company_id: number; company_name: string; owner_state: OfferState; public: boolean; updated_at: string };
+export type CardChangeRequest = { id: number; status: CatalogRequestStatus; company_name: string; submitted_at: string | null };
 
 export const SYSTEM_ROLE_CODES = ["MP", "SL", "MRX", "GD", "BD", "ACC", "WH", "DR", "SR", "OP", "SV", "LG", "PR", "CA", "AU", "HR", "TS", "CC", "SA"] as const;
 export type SystemRoleCode = (typeof SYSTEM_ROLE_CODES)[number];

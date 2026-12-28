@@ -18,10 +18,12 @@ import (
 const pageSize = 20
 
 var (
-	errNotFound    = httpx.NewError(http.StatusNotFound, "not_found", "Not found")
-	errForbidden   = httpx.NewError(http.StatusForbidden, "forbidden", "Not allowed")
-	errConflict    = httpx.NewError(http.StatusForbidden, "conflict_of_interest", "You are or were a member of a company linked to this card")
-	errStale       = httpx.NewError(http.StatusConflict, "card_conflict", "The card has changed, reload it")
+	errNotFound  = httpx.NewError(http.StatusNotFound, "not_found", "Not found")
+	errForbidden = httpx.NewError(http.StatusForbidden, "forbidden", "Not allowed")
+	errConflict  = httpx.NewError(http.StatusForbidden, "conflict_of_interest", "You are or were a member of a company linked to this card")
+	errStale     = httpx.NewError(http.StatusConflict, "card_conflict", "The card has changed, reload it")
+	// ErrCardChanged: the card changed after a supplier wrote a change request against it.
+	ErrCardChanged = httpx.NewError(http.StatusConflict, "card_changed", "The card has changed since the change request was written")
 	errDemo        = httpx.NewError(http.StatusConflict, "card_demo", "Demo cards are maintained by the seed only")
 	errLocked      = httpx.NewError(http.StatusConflict, "card_locked", "The card has supplier offers: unit, GTIN, category, brand and filled-in characteristics cannot change. Create a new card for another product")
 	errIdentity    = httpx.NewError(http.StatusConflict, "card_identity_change", "Numbers in the name cannot change while the card has supplier offers. Create a new card for another product")
@@ -136,4 +138,30 @@ type Card struct {
 	// look but not act (R5, plan section 2).
 	Conflict bool    `json:"conflict"`
 	Events   []Event `json:"events"`
+	// RequestCompany: the company whose request created the card (K2A.7).
+	RequestCompany *string `json:"request_company"`
+	// Suppliers are the real offers of the card without prices, stock or terms
+	// (K2A.4, K2A.5): a moderator sees who offers the card and why an offer is
+	// not shown, not the commercial conditions.
+	Suppliers []Supplier `json:"suppliers"`
+	// Changes are suppliers' change requests that are not decided yet.
+	Changes []ChangeRequest `json:"change_requests"`
+}
+
+type Supplier struct {
+	OfferID     int64  `json:"offer_id"`
+	CompanyID   int64  `json:"company_id"`
+	CompanyName string `json:"company_name"`
+	OwnerState  string `json:"owner_state"`
+	// Public: the offer is shown in the catalogue (public_offers). The
+	// supplier's terms, articles and reasons stay in its own cabinet.
+	Public    bool      `json:"public"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+type ChangeRequest struct {
+	ID          int64      `json:"id"`
+	Status      string     `json:"status"`
+	CompanyName string     `json:"company_name"`
+	SubmittedAt *time.Time `json:"submitted_at"`
 }

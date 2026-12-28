@@ -96,6 +96,21 @@ List<TemplateField> visibleFields(CategoryTemplate t, Map<String, String> values
 
 /// What is sent: filled-in visible fields. The form keeps everything typed, so
 /// returning to a category brings the values back.
+/// The counter of the form (as in KASPIGOODS): visible fields, the required
+/// ones among them and those of them filled in as they would be sent. Fields
+/// hidden by their condition are not counted, so they are never missing.
+({int total, int required, int filled}) fieldCounts(CategoryTemplate? t, Map<String, String> values) {
+  if (t == null) return (total: 0, required: 0, filled: 0);
+  final shown = visibleFields(t, values);
+  final sent = applicable(t, values);
+  final required = shown.where((f) => f.required).toList();
+  return (
+    total: shown.length,
+    required: required.length,
+    filled: required.where((f) => sent.containsKey(f.code)).length,
+  );
+}
+
 Map<String, String> applicable(CategoryTemplate? t, Map<String, String> values) {
   if (t == null) return {};
   final out = <String, String>{};
@@ -183,6 +198,15 @@ String joinRows(List<({String count, String size})> rows) {
   String clean(String s) => s.replaceAll(RegExp(r'[^\d.,]'), '');
   final text = rows.map((r) => '${clean(r.count)}×${clean(r.size)}').join('+');
   return text == '×' ? '' : text;
+}
+
+/// Filled-in values another category does not use: they will not be saved (K2A.6).
+List<String> leftOverCodes(CategoryTemplate? t, Map<String, String> values) {
+  final known = {for (final f in t?.attributes ?? const <TemplateField>[]) f.code};
+  return [
+    for (final e in values.entries)
+      if (e.value.trim().isNotEmpty && !known.contains(e.key)) e.key,
+  ];
 }
 
 /// The chosen unit when the category uses it; the only possible one at once.

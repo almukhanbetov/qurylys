@@ -67,6 +67,10 @@ type Card struct {
 	HasOffer  bool   `json:"has_offer"`
 	// Packages are the kinds of packs the category uses.
 	Packages []string `json:"packages"`
+	// CanChange: the company may propose a change of the card (ChangeAllowedSQL);
+	// ChangeRequestID is its unfinished change request of the card, if any.
+	CanChange       bool   `json:"can_change"`
+	ChangeRequestID *int64 `json:"change_request_id"`
 }
 
 // LevelView adds calculated amounts (half up, tiyn) and stock availability.

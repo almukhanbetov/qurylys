@@ -69,6 +69,7 @@ FakeReply _answer(RequestOptions r) {
   if (r.path.endsWith('/catalog-requests/5')) data = _request;
   if (r.path == '/product-images') data = {'id': 8};
   if (r.path.endsWith('/brands')) data = [];
+  if (r.path.endsWith('/gtin-check')) data = {'gtin': r.queryParameters['gtin'], 'card': null, 'request': null};
   if (r.path == '/countries') {
     data = [
       {'code': 'KZ', 'name_kk': 'Қазақстан', 'name_ru': 'Казахстан'},
@@ -143,6 +144,19 @@ Future<FakeAdapter> _open(WidgetTester tester, [Map<String, Object?> change = co
   return adapter;
 }
 
+/// Scrolls [list] by [step] until [f] is built. Small steps without a drag:
+/// the form builds only what is on the screen, and a drag from its middle may
+/// start on a multiline field, whose own scrolling takes the gesture.
+Future<void> _reveal(WidgetTester tester, Finder list, Finder f, double step) async {
+  final position = tester.state<ScrollableState>(list).position;
+  for (var i = 0; i < 200 && f.evaluate().isEmpty; i++) {
+    position.jumpTo((position.pixels + step).clamp(position.minScrollExtent, position.maxScrollExtent));
+    await tester.pump();
+  }
+  await tester.ensureVisible(f);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   // «GTIN нет» is kept only by its reason: the draft is saved with it and opens
   // with the same choice; the server asks for the reason again on submission.
@@ -153,6 +167,7 @@ void main() {
     await tester.scrollUntilVisible(none, 200, scrollable: list);
     expect(tester.widget<SwitchListTile>(none).value, isTrue);
     final reason = find.widgetWithText(TextFormField, ru.pfNoGtinReason);
+    await _reveal(tester, list, reason, 50);
     expect(find.descendant(of: reason, matching: find.text('Навалом')), findsOneWidget);
 
     await tester.enterText(reason, '  ');
@@ -162,7 +177,7 @@ void main() {
     await tester.tap(find.text(ru.saveDraft));
     await tester.pumpAndSettle();
     expect(adapter.requests.where((r) => r.method == 'PUT'), isEmpty);
-    await tester.scrollUntilVisible(none, -200, scrollable: list);
+    await _reveal(tester, list, reason, -50);
     expect(find.descendant(of: reason, matching: find.text(ru.required)), findsOneWidget);
 
     await tester.enterText(reason, 'Навалом, без упаковки');
@@ -234,6 +249,11 @@ void main() {
     // A list of several values: one check box per option, the saved one checked.
     final laying = find.byKey(const ValueKey('laying-outdoor'));
     await tester.scrollUntilVisible(laying, -200, scrollable: list);
+    // The counter: both required fields are filled in, nothing is missing.
+    await _reveal(tester, list, find.byKey(const ValueKey('characteristics-counter')), -50);
+    expect(find.text(ru.pfCounter(2, 2, 2)), findsOneWidget);
+    expect(find.text(ru.pfCounterMissing(1)), findsNothing);
+    await tester.scrollUntilVisible(laying, 200, scrollable: list);
     expect(find.text(ru.pfSeveral), findsOneWidget);
     expect(tester.widget<CheckboxListTile>(find.byKey(const ValueKey('laying-ground'))).value, isTrue);
     await tester.tap(laying);
@@ -264,5 +284,69 @@ void main() {
       (offer['pack_kind'], offer['pack_gtin'], (offer['retail'] as Map)['price_tiyn']),
       ('coil', '4870000000012', 125050),
     );
+  });
+
+  // K2A: a change request of a card with offers keeps its GTIN, category,
+  // unit and filled-in fields; it has no offer.
+  testWidgets('a change request of a card with offers sends no GTIN and no offer', (tester) async {
+    final adapter = await _open(tester, {
+      'kind': 'change',
+      'target_product_id': 40,
+      'gtin': null,
+      'no_gtin_reason': '',
+      'offer': null,
+      'target': {
+        'id': 40,
+        'catalog_no': 'Q-000040',
+        'gtin': '4870000000012',
+        'brand_id': null,
+        'offer_count': 2,
+        'characteristics': {'length_m': '100'},
+        'details': {'manufacturer': 'Завод', 'mpn': ''},
+      },
+    });
+    expect(find.text(ru.changeTitle('Q-000040')), findsOneWidget);
+    expect(find.text(ru.changeLinked), findsOneWidget);
+    final category = find.byType(DropdownButtonFormField<int>);
+    expect(
+      tester
+          .widget<DropdownButton<int>>(find.descendant(of: category, matching: find.byType(DropdownButton<int>)))
+          .onChanged,
+      isNull,
+    );
+    final manufacturer = find.widgetWithText(TextFormField, ru.pfManufacturer);
+    await _reveal(tester, find.byType(Scrollable).first, find.widgetWithText(TextFormField, ru.pfMpn), 50);
+    expect(
+      tester.widget<TextField>(find.descendant(of: manufacturer, matching: find.byType(TextField))).enabled,
+      isFalse,
+    );
+    final mpn = find.widgetWithText(TextFormField, ru.pfMpn);
+    expect(
+      tester.widget<TextField>(find.descendant(of: mpn, matching: find.byType(TextField))).enabled,
+      isNot(isFalse),
+    );
+
+    final list = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(find.text(ru.changeGtin('4870000000012')), 200, scrollable: list);
+    expect(find.widgetWithText(TextFormField, ru.gtin), findsNothing);
+    await tester.scrollUntilVisible(find.text(ru.saveDraft), 300, scrollable: list);
+    expect(find.text(ru.pfOfferNow), findsNothing);
+    await tester.tap(find.text(ru.saveDraft));
+    await tester.pumpAndSettle();
+    final sent = adapter.requests.singleWhere((r) => r.method == 'PUT').data as Map<String, Object?>;
+    expect((sent['gtin'], sent['gtin_source_kind'], sent['offer']), (null, null, null));
+    expect(sent['characteristics'], {'length_m': '100', 'laying': 'ground'});
+  });
+
+  testWidgets('a whole GTIN typed in a new request is checked at once', (tester) async {
+    final adapter = await _open(tester, {'no_gtin_reason': ''});
+    adapter.requests.clear();
+    final list = find.byType(Scrollable).first;
+    final field = find.widgetWithText(TextFormField, ru.gtin);
+    await tester.scrollUntilVisible(field, 200, scrollable: list);
+    await tester.enterText(field, '4870000000012');
+    await tester.pumpAndSettle();
+    expect(adapter.requests.where((r) => r.path.endsWith('/gtin-check')), hasLength(1));
+    expect(find.text(ru.gtinFree), findsOneWidget);
   });
 }

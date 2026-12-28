@@ -11,7 +11,6 @@ import (
 	"unicode/utf8"
 
 	"github.com/qurylys/qurylys/backend/internal/auth"
-	"github.com/qurylys/qurylys/backend/internal/catalog"
 	"github.com/qurylys/qurylys/backend/internal/details"
 	"github.com/qurylys/qurylys/backend/internal/gtin"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
@@ -87,7 +86,7 @@ func (g GTIN) clean() (GTIN, error) {
 		return g, errGTINUnknown
 	}
 	g.GTIN = v
-	if !slices.Contains(catalog.SourceKinds, g.SourceKind) {
+	if !slices.Contains(gtin.SourceKinds, g.SourceKind) {
 		return g, httpx.Invalid("gtin_source", "unknown source")
 	}
 	var err error

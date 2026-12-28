@@ -17,6 +17,12 @@ export function RequestBadge({ status }: { status: CatalogRequestStatus }) {
   return <Badge tone={tones[status]}>{t.catalogRequests.status[status]}</Badge>;
 }
 
+/** A change of an existing card; a request for a new card has no mark. */
+export function KindBadge({ value }: { value: Pick<CatalogRequest, "kind"> }) {
+  const { t } = useI18n();
+  return value.kind === "change" ? <Badge tone="muted">{t.catalogRequests.kindChange}</Badge> : null;
+}
+
 export function GtinBadge({ value: r }: { value: Pick<CatalogRequest, "gtin_confirmed" | "no_gtin_reason" | "no_gtin_confirmed"> }) {
   const { t } = useI18n();
   if (r.no_gtin_reason) {
@@ -45,7 +51,10 @@ export function RequestDetails({ value: r }: { value: CatalogRequest }) {
     [c.nameRu, r.name_ru],
     [c.brand, r.brand],
     ...detailRows(r.details, countryName(countries.data, r.details.country_code, locale), t.productForm),
-    ...(r.no_gtin_reason
+    // A change request keeps the card's GTIN: it has none of its own.
+    ...(r.kind === "change"
+      ? []
+      : r.no_gtin_reason
       ? ([[t.productForm.noGtinReason, r.no_gtin_reason]] as [string, string][])
       : ([
           [c.gtin, r.gtin ?? ""],

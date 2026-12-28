@@ -26,8 +26,9 @@ func NewService(repo *Repository, limit *ratelimit.Limiter) *Service {
 	return &Service{repo: repo, limit: limit}
 }
 
-// SourceKinds are the accepted sources of a GTIN confirmation (S4.4).
-var SourceKinds = []string{"manufacturer", "packaging", "official_catalog"}
+// SourceKinds are the accepted sources of a GTIN confirmation (S4.4); the list
+// itself is gtin.SourceKinds, which cards uses too.
+var SourceKinds = gtin.SourceKinds
 
 // text allows an empty value (drafts); multiline keeps line breaks.
 func text(field, raw string, max int, multiline bool) (string, error) {
@@ -102,8 +103,9 @@ func clean(f Fields) (Fields, error) {
 	return f, err
 }
 
-// complete lists what a moderator needs. The GTIN is declared, not yet confirmed.
-func (f Fields) complete() error {
+// complete lists what a moderator needs. The GTIN is declared, not yet confirmed;
+// a change request keeps the card's GTIN and has none of its own.
+func (f Fields) complete(change bool) error {
 	switch {
 	case f.CategoryID == nil:
 		return errCategory
@@ -113,7 +115,7 @@ func (f Fields) complete() error {
 		return httpx.Invalid("name_ru", "is required")
 	case f.Unit == "":
 		return httpx.Invalid("unit", "is required")
-	case f.noGTIN() != "":
+	case change || f.noGTIN() != "":
 		return nil
 	case f.GTIN == nil:
 		return httpx.Invalid("gtin", "is required")
@@ -159,6 +161,14 @@ func (s *Service) Update(ctx context.Context, p auth.Principal, companyID, id in
 		return err
 	}
 	return s.repo.update(ctx, p, companyID, id, f)
+}
+
+func (s *Service) GTINCheck(ctx context.Context, p auth.Principal, companyID int64, raw string) (*GTINCheck, error) {
+	v, ok := gtin.Normalize(raw)
+	if !ok {
+		return nil, httpx.Invalid("gtin", "must be a GTIN with a correct check digit")
+	}
+	return s.repo.gtinCheck(ctx, p, companyID, v)
 }
 
 func (s *Service) ConfirmGTIN(ctx context.Context, p auth.Principal, id int64, submissionNo int, kind, source string) error {

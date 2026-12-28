@@ -12,6 +12,7 @@ class ProductDetails {
     this.lengthMm,
     this.widthMm,
     this.heightMm,
+    this.model = '',
   });
 
   ProductDetails.fromJson(Json j)
@@ -22,7 +23,8 @@ class ProductDetails {
       grossWeightG = intOrNull(j, 'gross_weight_g'),
       lengthMm = intOrNull(j, 'package_length_mm'),
       widthMm = intOrNull(j, 'package_width_mm'),
-      heightMm = intOrNull(j, 'package_height_mm');
+      heightMm = intOrNull(j, 'package_height_mm'),
+      model = str(j, 'model');
 
   final String manufacturer;
   final String? countryCode;
@@ -35,6 +37,9 @@ class ProductDetails {
   final int? widthMm;
   final int? heightMm;
 
+  /// The manufacturer's model, as on the package (K2A).
+  final String model;
+
   Json toJson() => {
     'manufacturer': manufacturer,
     'country_code': countryCode,
@@ -44,6 +49,7 @@ class ProductDetails {
     'package_length_mm': lengthMm,
     'package_width_mm': widthMm,
     'package_height_mm': heightMm,
+    'model': model,
   };
 }
 

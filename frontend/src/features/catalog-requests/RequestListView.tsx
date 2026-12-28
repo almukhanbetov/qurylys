@@ -15,7 +15,7 @@ import { useActiveCompany } from "@/features/account/MeContext";
 import { QueryState } from "@/features/account/QueryState";
 import { FilterTabs } from "@/features/supplier/FilterTabs";
 import type { CatalogRequestStatus } from "@/types/api";
-import { GtinBadge, RequestBadge } from "./parts";
+import { GtinBadge, KindBadge, RequestBadge } from "./parts";
 
 const STATUSES: CatalogRequestStatus[] = ["draft", "in_review", "needs_changes", "approved", "rejected"];
 
@@ -79,6 +79,7 @@ function List({ id }: { id: number }) {
                       </p>
                       <p className="mt-2 flex flex-wrap gap-2">
                         <RequestBadge status={r.status} />
+                        <KindBadge value={r} />
                         {r.gtin || r.no_gtin_reason ? <GtinBadge value={r} /> : null}
                       </p>
                     </Link>

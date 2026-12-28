@@ -8,11 +8,12 @@
 # "emulator-" is refused.
 #
 #   scripts/stand-phone.sh [APK]     default: the newest flutter/release/stand/*/qurylys-stand-*.apk
+#   STAND_NAME=k2a …                 the «QURYLYS K2A» app (flutter/release/stand-k2a/)
 #   ADB_SERIAL=<id> …                when several devices are connected
 #   scripts/stand-phone.sh reverse   only `adb reverse` again (after replugging the cable)
 source "$(dirname "$0")/lib.sh"
 
-PKG=kz.qurylys.qurylys_mobile.stand
+NAME=${STAND_NAME:-}
 command -v adb >/dev/null || die "adb is not installed"
 mapfile -t devices < <(adb devices | awk 'NR > 1 && $2 == "device" {print $1}')
 SERIAL=${ADB_SERIAL:-}
@@ -35,9 +36,12 @@ reverse() {
 
 if [[ ${1:-} == reverse ]]; then reverse "${2:-8193}"; exit; fi
 
-apk=${1:-$(ls -t "$ROOT"/flutter/release/stand/*/qurylys-stand-*.apk 2>/dev/null | head -1)}
+apk=${1:-$(ls -t "$ROOT"/flutter/release/stand${NAME:+-$NAME}/*/qurylys-stand-*.apk 2>/dev/null | head -1)}
 [[ -f $apk ]] || die "no APK: make stand-apk"
 ( cd "$(dirname "$apk")" && sha256sum -c --quiet "$(basename "$apk").sha256" ) || die "checksum mismatch: $apk"
+# The package is the one the APK was built as (BUILD-INFO.txt).
+PKG=$(sed -n 's#^app:.*(\(kz\.qurylys\.qurylys_mobile\.stand[a-z0-9.]*\)).*#\1#p' "$(dirname "$apk")/BUILD-INFO.txt")
+[[ -n $PKG ]] || die "no stand package in BUILD-INFO.txt"
 port=$(sed -n 's#^api: *http://localhost:\([0-9]*\)/.*#\1#p' "$(dirname "$apk")/BUILD-INFO.txt")
 [[ $port =~ ^[0-9]+$ ]] || die "no API port in BUILD-INFO.txt"
 log "APK $(basename "$(dirname "$apk")") for the stand API :$port"
@@ -51,4 +55,4 @@ log "installed: $PKG $(a shell dumpsys package "$PKG" | sed -n 's/^ *versionName
 reverse "$port"
 a shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
 a shell dumpsys window | grep -q 'isKeyguardShowing=true' && log "the phone is locked: unlock it to see the app"
-log "started «QURYLYS Стенд»; sign-in codes: scripts/acceptance.sh code <email>"
+log "started $PKG; sign-in codes: ${NAME:+STAND=$NAME }scripts/acceptance.sh code <email>"

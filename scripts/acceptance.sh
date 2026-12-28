@@ -24,9 +24,16 @@
 #   scripts/acceptance.sh accounts   who signs in where (no passwords)
 #   scripts/acceptance.sh password   the stand password, for your own terminal
 #   scripts/acceptance.sh code EMAIL the last one-time code sent to EMAIL, for your own terminal
+#
+# STAND=k2a: the same for the second acceptance stand of scripts/stand.sh
+# (site :3393, API :8393, database :55617), the acceptance stand is not touched.
 source "$(dirname "$0")/lib.sh"
-S=$WORK/accept N=qurylys-accept-pg17
-export STAND=accept
+case ${STAND:-accept} in
+  accept) S=$WORK/accept N=qurylys-accept-pg17 WEB_PORT=3193 PG_PORT=55517 ;;
+  k2a) S=$WORK/k2a N=qurylys-k2a-pg17 WEB_PORT=3393 PG_PORT=55617 ;;
+  *) die "STAND is accept or k2a" ;;
+esac
+export STAND=${STAND:-accept}
 stand() { "$SCRIPTS_DIR/stand.sh" "$@"; }
 backup() {
   mkdir -p "$S/backups" && chmod 700 "$S/backups"
@@ -36,8 +43,8 @@ backup() {
 }
 
 accounts() {
+  echo "Stand: http://localhost:$WEB_PORT — one password for all (STAND=$STAND scripts/acceptance.sh password)"
   cat <<'EOF'
-Stand: http://localhost:3193 — one password for all (scripts/acceptance.sh password)
   SA        sa-test@visual.test          role code SA, then the one-time code (scripts/acceptance.sh code sa-test@visual.test)
   MRX       mrx-test@visual.test         moderator with catalog.moderate
   supplier  supplier-accept@visual.test  owner of the verified «ТЕСТ Поставщик приёмки»
@@ -89,7 +96,7 @@ print(",".join(sorted(json.load(open(f))["code"] for f in glob.glob("[0-9]*.json
 open_stand() {
   # shellcheck disable=SC1091
   source "$S/env"
-  [[ $DATABASE_URL == *@127.0.0.1:55517/qurylys_visual\?* ]] || die "not the acceptance stand database"
+  [[ $DATABASE_URL == *@127.0.0.1:$PG_PORT/qurylys_visual\?* ]] || die "not the $STAND stand database"
   [[ $(psql -XAt "$DATABASE_URL" -c 'SELECT current_database()') == qurylys_visual ]] || die "not the stand database"
 }
 

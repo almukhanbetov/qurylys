@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { catalogRequestApi, sellerOfferApi } from "@/lib/api";
 import { useI18n } from "@/lib/i18n/client";
+import { format } from "@/lib/i18n";
+import { useSubmit } from "@/hooks/useSubmit";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import type { OfferCard } from "@/types/api";
 import { Badge } from "@/components/ui/Badge";
@@ -14,6 +16,7 @@ import { EmptyState } from "@/components/ui/StateMessage";
 import { NoCompany } from "@/features/account/CompanyView";
 import { useActiveCompany } from "@/features/account/MeContext";
 import { QueryState } from "@/features/account/QueryState";
+import { GtinNotice, gtinOf, useGtinCheck } from "@/features/catalog-requests/GtinNotice";
 import { emptyOffer, OfferForm } from "./OfferForm";
 import { CardLine } from "./parts";
 
@@ -66,12 +69,33 @@ export function NewOfferView({ search, request }: { search: string; request: num
   );
 }
 
+/**
+ * «Добавить товар» (K2A.1): find the card and make an offer, propose a change
+ * of a card, or request a new card when there is none. A typed GTIN is also
+ * checked against the company's own requests (K2A.2).
+ */
 function CardPicker({ companyId, search, onPick }: { companyId: number; search: string; onPick: (c: OfferCard) => void }) {
   const { t } = useI18n();
+  const router = useRouter();
   const [input, setInput] = useState(search);
   const [q, setQ] = useState(search);
   const result = useApiQuery(`offer-cards:${companyId}:${q}`, (signal) => sellerOfferApi.cards(companyId, q, signal));
+  const gtin = gtinOf(q);
+  const check = useGtinCheck(companyId, q);
+  const { pending, error, run } = useSubmit();
+  const newCard = `/account/catalog-requests/new${gtin ? `?gtin=${gtin}` : ""}`;
+  const propose = (card: OfferCard) =>
+    void run(async () => {
+      const created = await catalogRequestApi.change(companyId, card.id);
+      router.push(`/account/catalog-requests/${created.id}`);
+    });
   return (
+    <>
+    {/* Both ways at once (K2A.1): an existing card, or a new product through a request. */}
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <p className="min-w-0 flex-1 basis-80 text-sm text-ink-600">{t.offers.addIntro}</p>
+      <ButtonLink href={newCard}>{t.offers.createCard}</ButtonLink>
+    </div>
     <Card title={t.offers.chooseCard}>
       <form
         className="flex flex-wrap items-end gap-3"
@@ -85,29 +109,43 @@ function CardPicker({ companyId, search, onPick }: { companyId: number; search: 
         </div>
         <Button type="submit" className="h-11">{t.header.searchButton}</Button>
       </form>
+      {gtin && check.status === "success" ? <div className="mt-4"><GtinNotice check={check.data} /></div> : null}
+      {error ? <div className="mt-4"><Alert>{error}</Alert></div> : null}
       <div className="mt-4">
         <QueryState result={result}>
           {(cards) =>
             cards.length === 0 ? (
               <EmptyState
                 title={t.offers.noCards}
-                action={<ButtonLink href="/account/catalog-requests" variant="secondary">{t.catalogRequests.title}</ButtonLink>}
+                action={<ButtonLink href={newCard} variant="secondary">{t.offers.createCard}</ButtonLink>}
               />
             ) : (
-              <ul className="divide-y divide-ink-100">
-                {cards.map((c) => (
-                  <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-                    <CardLine card={c} />
-                    {c.has_offer ? <Badge tone="muted">{t.offers.hasOffer}</Badge> : (
-                      <Button variant="secondary" onClick={() => onPick(c)}>{t.offers.select}</Button>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              <>
+                <ul className="divide-y divide-ink-100">
+                  {cards.map((c) => (
+                    <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                      <CardLine card={c} />
+                      <div className="flex flex-wrap items-center gap-2">
+                        {c.has_offer ? <Badge tone="muted">{t.offers.hasOffer}</Badge> : (
+                          <Button variant="secondary" onClick={() => onPick(c)}>{t.offers.select}</Button>
+                        )}
+                        {c.change_request_id ? (
+                          <Link href={`/account/catalog-requests/${c.change_request_id}`} className="text-sm font-semibold text-brand-700 hover:underline">
+                            {format(t.offers.changeRequest, { id: c.change_request_id })}
+                          </Link>
+                        ) : c.can_change ? (
+                          <Button variant="secondary" disabled={pending} onClick={() => propose(c)}>{t.offers.proposeChange}</Button>
+                        ) : null}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </>
             )
           }
         </QueryState>
       </div>
     </Card>
+    </>
   );
 }

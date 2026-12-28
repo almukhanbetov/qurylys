@@ -144,7 +144,7 @@ check: check-backend check-frontend test ## Everything above
 # to .work/ (not in git); `make report` summarises them.
 .PHONY: check-fast check-all test-backend test-frontend test-flutter test-flutter-integration test-sa test-visual visual-compare \
 	test-flow test-migrations stand-up stand-down stand-status pg-up pg-down shots report clean-work \
-	acceptance-up acceptance-down acceptance-status acceptance-backup acceptance-templates stand-apk stand-phone perf-load perf-bench perf-ab perf-down prod-diagnose prod-rehearsal prod-rehearsal-selftest prod-rollback-check
+	acceptance-up acceptance-down acceptance-status acceptance-backup acceptance-templates stand-apk stand-phone k2a-up k2a-down k2a-status k2a-apk k2a-phone perf-load perf-bench perf-ab perf-down prod-diagnose prod-rehearsal prod-rehearsal-selftest prod-rollback-check
 PG ?= 17
 check-fast: ## Fast level: only what changed against origin/main (Go, frontend, Flutter)
 	scripts/check-fast.sh
@@ -213,6 +213,21 @@ stand-apk: ## Android test app "QURYLYS Стенд" for the acceptance stand (PO
 
 stand-phone: ## Install the stand app on the phone connected by USB and connect it to the acceptance stand (APK=…: another build)
 	scripts/stand-phone.sh $(APK)
+
+k2a-up: ## Second acceptance stand for K2A (:3393, API :8393, own database :55617); the acceptance stand is not touched
+	STAND=k2a scripts/acceptance.sh up
+
+k2a-down: ## Stop its API and site (the database keeps running)
+	STAND=k2a scripts/acceptance.sh down
+
+k2a-status: ## Its container and processes
+	STAND=k2a scripts/acceptance.sh status
+
+k2a-apk: ## Android test app "QURYLYS K2A" (…stand.k2a) for it, beside the regular and the stand app
+	STAND_NAME=k2a scripts/stand-apk.sh 8393
+
+k2a-phone: ## Install "QURYLYS K2A" on the phone by USB and connect it to the K2A stand
+	STAND_NAME=k2a scripts/stand-phone.sh $(APK)
 
 stand-up: ## Start the automatic visual stand :3293 (FRESH=1: rebuild its database)
 	scripts/stand.sh up $(if $(FRESH),--fresh)

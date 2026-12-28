@@ -40,6 +40,7 @@ export function detailsText(d?: ProductDetails): DetailsText {
     manufacturer: d?.manufacturer ?? "", country_code: d?.country_code ?? "", mpn: d?.mpn ?? "",
     net_weight_g: n("net_weight_g"), gross_weight_g: n("gross_weight_g"),
     package_length_mm: n("package_length_mm"), package_width_mm: n("package_width_mm"), package_height_mm: n("package_height_mm"),
+    model: d?.model ?? "",
   };
 }
 
@@ -56,13 +57,14 @@ export function parseDetails(t: DetailsText): { value: ProductDetails; wrong: De
     manufacturer: t.manufacturer, country_code: t.country_code || null, mpn: t.mpn,
     net_weight_g: n("net_weight_g"), gross_weight_g: n("gross_weight_g"),
     package_length_mm: n("package_length_mm"), package_width_mm: n("package_width_mm"), package_height_mm: n("package_height_mm"),
+    model: t.model,
   };
   return { value, wrong };
 }
 
 /** Texts used to show the details, in the order of the form. */
 export type DetailLabels = {
-  manufacturer: string; country: string; mpn: string; netWeight: string; grossWeight: string; size: string; kg: string; mm: string;
+  manufacturer: string; country: string; mpn: string; model: string; netWeight: string; grossWeight: string; size: string; kg: string; mm: string;
 };
 
 /** Filled-in details as people read them. */
@@ -73,6 +75,7 @@ export function detailRows(d: ProductDetails, country: string, l: DetailLabels):
     [l.manufacturer, d.manufacturer],
     [l.country, country],
     [l.mpn, d.mpn],
+    [l.model, d.model ?? ""],
     [l.netWeight, weight(d.net_weight_g)],
     [l.grossWeight, weight(d.gross_weight_g)],
     [l.size, sides.some((s) => s !== null) ? `${sides.map((s) => s ?? "—").join(" × ")} ${l.mm}` : ""],

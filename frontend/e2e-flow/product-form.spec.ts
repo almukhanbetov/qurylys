@@ -318,7 +318,7 @@ test("смена категории, набор, ошибки, телефон", 
   await expect(control(page, "cable_mark")).toBeVisible();
   await expect(control(page, "drill_purpose")).toHaveCount(0);
   await expect(page.locator("select[name=unit]")).toHaveValue("m");
-  await expect(page.getByText(/Характеристики другой категории не сохранятся: \d/)).toBeVisible();
+  await expect(page.getByText(/В новой категории нет характеристик: .+\. Их значения не сохранятся/)).toBeVisible();
   await shot(page, "10-category-switched-ru");
   // Back: the values are there again.
   await choose(page, "drill-bits");

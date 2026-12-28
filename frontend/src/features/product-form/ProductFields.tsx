@@ -2,10 +2,11 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { categoryPath, categorySteps } from "@/lib/categories";
-import { chosen, groupRows, joinRows, textLimit, toggle, visibleFields, type Problems, type Values } from "@/lib/characteristics";
+import { chosen, fieldCounts, groupRows, joinRows, textLimit, toggle, visibleFields, type Problems, type Values } from "@/lib/characteristics";
 import { useI18n } from "@/lib/i18n/client";
 import { format, pick } from "@/lib/i18n";
 import { UNITS, type CategoryNode, type TemplateField, type Unit } from "@/types/api";
+import { Badge } from "@/components/ui/Badge";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/StateMessage";
 import { controlClass } from "@/features/catalog-requests/parts";
@@ -93,7 +94,7 @@ export function AttributeFields({ form, chosen, values, problems, locked = [], o
   locked?: string[];
   onChange: (v: Values) => void;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const p = t.productForm;
   if (!chosen) return <p className="text-sm text-ink-500">{p.chooseCategory}</p>;
   if (form.query.status === "error") return <ErrorState onRetry={form.query.retry} />;
@@ -109,10 +110,13 @@ export function AttributeFields({ form, chosen, values, problems, locked = [], o
   return (
     <div className="space-y-4">
       {form.leftOver > 0 ? (
-        <p role="status" className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">{format(p.leftOver, { count: form.leftOver })}</p>
+        <p role="status" className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">{form.leftOverNames
+          ? format(p.leftOverNames, { names: form.leftOverNames.map((n) => pick(locale, n.name_kk, n.name_ru)).join(", ") })
+          : format(p.leftOver, { count: form.leftOver })}</p>
       ) : null}
       {form.template ? (
         <>
+          <Counter counts={fieldCounts(form.template, values)} />
           <p className="text-xs text-ink-500">{p.requiredNote}</p>
           <div className="grid gap-4 sm:grid-cols-2">
             {visibleFields(form.template, values).map((f) => (
@@ -131,6 +135,18 @@ export function AttributeFields({ form, chosen, values, problems, locked = [], o
         <p className="text-sm text-ink-500">{p.noTemplate}</p>
       )}
     </div>
+  );
+}
+
+/** How many characteristics, required and filled in; only visible fields count. */
+function Counter({ counts }: { counts: { total: number; required: number; filled: number } }) {
+  const p = useI18n().t.productForm;
+  const missing = counts.required - counts.filled;
+  return (
+    <p role="status" data-counter className="flex flex-wrap items-center gap-2 text-sm text-ink-600">
+      <span>{format(p.counter, counts)}</span>
+      {missing > 0 ? <Badge tone="attention">{format(p.counterMissing, { count: missing })}</Badge> : null}
+    </p>
   );
 }
 

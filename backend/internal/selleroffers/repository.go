@@ -39,6 +39,15 @@ const reasonsSQL = `array_to_string(ARRAY[
 	CASE WHEN o.seller_sku IS NULL THEN 'seller_sku_missing' END,
 	CASE WHEN o.vat_status IS NULL THEN 'vat_missing' END], ',')`
 
+// UsableCardSQL: card p (with its category cat) can take an offer (gtin-check).
+const UsableCardSQL = "(" + usableCard + ")"
+
+// ChangeAllowedSQL: company $1 may propose a change of card p (K2A.3): it
+// offers the card (a real offer in any state) or may sell the card's brand.
+const ChangeAllowedSQL = `(NOT p.is_demo AND p.blocked_at IS NULL AND (
+	EXISTS (SELECT 1 FROM offers co WHERE co.product_id = p.id AND co.supplier_company_id = $1 AND NOT co.is_demo)
+	OR EXISTS (SELECT 1 FROM company_brands cb WHERE cb.company_id = $1 AND cb.brand_id = p.brand_id)))`
+
 // packagesSQL: kinds of packs of the card's category, comma separated.
 const packagesSQL = `COALESCE((SELECT array_to_string(v.packages, ',') FROM category_templates ct
 	JOIN attribute_template_versions v ON v.template_id = ct.template_id AND v.status = 'active'
@@ -192,7 +201,9 @@ func (r *Repository) cards(ctx context.Context, p auth.Principal, companyID int6
 	}
 	rows, err := r.db.QueryContext(ctx, `
 		SELECT p.id, p.catalog_no, p.name_kk, p.name_ru, p.unit, COALESCE(p.gtin, ''), `+packagesSQL+`,
-			EXISTS (SELECT 1 FROM offers o WHERE o.product_id = p.id AND o.supplier_company_id = $1)
+			EXISTS (SELECT 1 FROM offers o WHERE o.product_id = p.id AND o.supplier_company_id = $1), `+ChangeAllowedSQL+`,
+			(SELECT r.id FROM catalog_requests r WHERE r.company_id = $1 AND r.kind = 'change' AND r.target_product_id = p.id
+				AND r.status IN ('draft', 'in_review', 'needs_changes'))
 		FROM products p JOIN categories cat ON cat.id = p.category_id
 		WHERE `+usableCard+` AND ($2 = '' OR p.name_kk ILIKE $3 OR p.name_ru ILIKE $3 OR p.brand ILIKE $3
 			OR p.catalog_no ILIKE $3 OR p.mpn ILIKE $3 OR p.gtin = lpad($2, 14, '0'))
@@ -205,7 +216,7 @@ func (r *Repository) cards(ctx context.Context, p auth.Principal, companyID int6
 	for rows.Next() {
 		var c Card
 		var packs string
-		if err := rows.Scan(&c.ID, &c.CatalogNo, &c.NameKK, &c.NameRU, &c.Unit, &c.GTIN, &packs, &c.HasOffer); err != nil {
+		if err := rows.Scan(&c.ID, &c.CatalogNo, &c.NameKK, &c.NameRU, &c.Unit, &c.GTIN, &packs, &c.HasOffer, &c.CanChange, &c.ChangeRequestID); err != nil {
 			return nil, err
 		}
 		c.Packages = packages(packs)

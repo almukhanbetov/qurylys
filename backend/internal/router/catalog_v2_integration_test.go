@@ -163,9 +163,13 @@ func TestCatalogV2CardValues(t *testing.T) {
 		t.Errorf("%d option rows for %d chosen options", rowsN, codes)
 	}
 
-	cards, old, derived := catalogSum(), v2Old(), v2Derived()
+	// Migrations above 00026 go down first (they hold nothing here), so that
+	// the sums compare the same schema; later tests need them back.
 	ctx := context.Background()
 	goose.SetBaseFS(migrations.FS)
+	must(goose.DownToContext(ctx, testDB, ".", 26))
+	t.Cleanup(func() { must(goose.UpContext(ctx, testDB, ".")) })
+	cards, old, derived := catalogSum(), v2Old(), v2Derived()
 	if err := goose.DownToContext(ctx, testDB, ".", 25); err == nil || !strings.Contains(err.Error(), "00026 cannot be rolled back") {
 		t.Fatalf("down with multi_enum: %v", err)
 	}
@@ -321,8 +325,10 @@ func TestCatalogV2Constraints(t *testing.T) {
 	// Down refuses while a multi_enum attribute exists.
 	ctx := context.Background()
 	goose.SetBaseFS(migrations.FS)
-	if err := goose.DownToContext(ctx, testDB, ".", 25); err == nil {
-		must(goose.UpContext(ctx, testDB, "."))
+	err = goose.DownToContext(ctx, testDB, ".", 25)
+	// Migrations above 00026 went down before it refused; later tests need them.
+	must(goose.UpContext(ctx, testDB, "."))
+	if err == nil {
 		t.Fatal("down with a multi_enum attribute")
 	}
 }

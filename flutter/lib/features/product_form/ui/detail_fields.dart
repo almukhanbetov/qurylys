@@ -12,6 +12,7 @@ import '../data/product_form_repository.dart';
 class DetailsEditor {
   final manufacturer = TextEditingController();
   final mpn = TextEditingController();
+  final model = TextEditingController();
   final net = TextEditingController();
   final gross = TextEditingController();
   final length = TextEditingController();
@@ -23,6 +24,7 @@ class DetailsEditor {
     String weight(int? g) => g == null ? '' : kilograms(g);
     manufacturer.text = d.manufacturer;
     mpn.text = d.mpn;
+    model.text = d.model;
     countryCode = d.countryCode;
     net.text = weight(d.netWeightG);
     gross.text = weight(d.grossWeightG);
@@ -41,21 +43,38 @@ class DetailsEditor {
     lengthMm: millimetres(length.text),
     widthMm: millimetres(width.text),
     heightMm: millimetres(height.text),
+    model: model.text.trim(),
   );
 
+  /// Details a card with offers already has: they are not changed (N3).
+  static Set<String> filled(ProductDetails d) => {
+    if (d.manufacturer.isNotEmpty) 'manufacturer',
+    if (d.countryCode != null) 'country_code',
+    if (d.mpn.isNotEmpty) 'mpn',
+    if (d.model.isNotEmpty) 'model',
+    if (d.netWeightG != null) 'net_weight_g',
+    if (d.grossWeightG != null) 'gross_weight_g',
+    if (d.lengthMm != null) 'package_length_mm',
+    if (d.widthMm != null) 'package_width_mm',
+    if (d.heightMm != null) 'package_height_mm',
+  };
+
   void dispose() {
-    for (final c in [manufacturer, mpn, net, gross, length, width, height]) {
+    for (final c in [manufacturer, mpn, model, net, gross, length, width, height]) {
       c.dispose();
     }
   }
 }
 
-/// Manufacturer, country and the manufacturer's article.
+/// Manufacturer, country, the manufacturer's article and model.
 class OriginFields extends ConsumerWidget {
-  const OriginFields({super.key, required this.editor, required this.onCountry});
+  const OriginFields({super.key, required this.editor, required this.onCountry, this.locked = const {}});
 
   final DetailsEditor editor;
   final ValueChanged<String?> onCountry;
+
+  /// Keys of [DetailsEditor.filled] that may not be changed.
+  final Set<String> locked;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -66,6 +85,7 @@ class OriginFields extends ConsumerWidget {
       children: [
         TextFormField(
           controller: editor.manufacturer,
+          enabled: !locked.contains('manufacturer'),
           maxLength: 200,
           decoration: InputDecoration(
             labelText: l.pfManufacturer,
@@ -89,7 +109,7 @@ class OriginFields extends ConsumerWidget {
                   child: Text(pick(context.locale, c.nameKk, c.nameRu), overflow: TextOverflow.ellipsis),
                 ),
             ],
-            onChanged: (v) => onCountry(v == null || v.isEmpty ? null : v),
+            onChanged: locked.contains('country_code') ? null : (v) => onCountry(v == null || v.isEmpty ? null : v),
           ),
           AsyncError(:final error) => ErrorView(
             error: error,
@@ -101,8 +121,21 @@ class OriginFields extends ConsumerWidget {
         const SizedBox(height: Space.md),
         TextFormField(
           controller: editor.mpn,
+          enabled: !locked.contains('mpn'),
           maxLength: 64,
           decoration: InputDecoration(labelText: l.pfMpn, helperText: l.pfMpnHint, helperMaxLines: 3, counterText: ''),
+        ),
+        const SizedBox(height: Space.md),
+        TextFormField(
+          controller: editor.model,
+          enabled: !locked.contains('model'),
+          maxLength: 100,
+          decoration: InputDecoration(
+            labelText: l.pfModel,
+            helperText: l.pfModelHint,
+            helperMaxLines: 3,
+            counterText: '',
+          ),
         ),
       ],
     );
@@ -111,32 +144,42 @@ class OriginFields extends ConsumerWidget {
 
 /// Weights in kilograms and sides of the package in millimetres.
 class SizeFields extends StatelessWidget {
-  const SizeFields({super.key, required this.editor});
+  const SizeFields({super.key, required this.editor, this.locked = const {}});
 
   final DetailsEditor editor;
+
+  /// Keys of [DetailsEditor.filled] that may not be changed.
+  final Set<String> locked;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    Widget number(TextEditingController c, String label, String unit, int? Function(String) parse, String error) =>
-        Padding(
-          padding: const EdgeInsets.only(top: Space.md),
-          child: TextFormField(
-            controller: c,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(labelText: label, suffixText: unit, errorMaxLines: 3),
-            validator: (v) => (v ?? '').trim().isEmpty || parse(v!) != null ? null : error,
-          ),
-        );
+    Widget number(
+      TextEditingController c,
+      String label,
+      String unit,
+      int? Function(String) parse,
+      String error,
+      String key,
+    ) => Padding(
+      padding: const EdgeInsets.only(top: Space.md),
+      child: TextFormField(
+        controller: c,
+        enabled: !locked.contains(key),
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        decoration: InputDecoration(labelText: label, suffixText: unit, errorMaxLines: 3),
+        validator: (v) => (v ?? '').trim().isEmpty || parse(v!) != null ? null : error,
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(l.pfSizeHint, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Neutral.c600)),
-        number(editor.net, l.pfNetWeight, l.pfKg, grams, l.errNetWeight),
-        number(editor.gross, l.pfGrossWeight, l.pfKg, grams, l.errGrossWeight),
-        number(editor.length, l.pfLength, l.pfMm, millimetres, l.errPackageSide),
-        number(editor.width, l.pfWidth, l.pfMm, millimetres, l.errPackageSide),
-        number(editor.height, l.pfHeight, l.pfMm, millimetres, l.errPackageSide),
+        number(editor.net, l.pfNetWeight, l.pfKg, grams, l.errNetWeight, 'net_weight_g'),
+        number(editor.gross, l.pfGrossWeight, l.pfKg, grams, l.errGrossWeight, 'gross_weight_g'),
+        number(editor.length, l.pfLength, l.pfMm, millimetres, l.errPackageSide, 'package_length_mm'),
+        number(editor.width, l.pfWidth, l.pfMm, millimetres, l.errPackageSide, 'package_width_mm'),
+        number(editor.height, l.pfHeight, l.pfMm, millimetres, l.errPackageSide, 'package_height_mm'),
       ],
     );
   }
@@ -150,6 +193,7 @@ List<(String, String)> detailRows(AppLocalizations l, ProductDetails d, String c
     (l.pfManufacturer, d.manufacturer),
     (l.pfCountry, country),
     (l.pfMpn, d.mpn),
+    (l.pfModel, d.model),
     (l.pfNetWeight, weight(d.netWeightG)),
     (l.pfGrossWeight, weight(d.grossWeightG)),
     (l.pfSize, sides.any((s) => s != null) ? '${sides.map((s) => s ?? '—').join(' × ')} ${l.pfMm}' : ''),

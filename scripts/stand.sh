@@ -15,6 +15,10 @@
 #       :8193 (the stand APK), site :3193 (its own copy of the Next.js server),
 #       files in WORK/accept. A rebuild needs ACCEPT_REBUILD=yes and first
 #       dumps the database to WORK/accept/backups.
+#   STAND=k2a  a second manual-acceptance stand built the same way, for one
+#       stage under review while the acceptance stand keeps its data: container
+#       qurylys-k2a-pg17 on the volume qurylys-k2a-pg17-data (127.0.0.1:55617),
+#       API :8393 (the K2A test app), site :3393, files in WORK/k2a.
 #
 #   scripts/stand.sh up [--fresh]   build if needed and start (--fresh: new database)
 #   scripts/stand.sh down           stop API and web (the database stays)
@@ -34,7 +38,10 @@ case $KIND in
   accept) S=$WORK/accept API_PORT=8193 WEB_PORT=3193 PG_PORT=55517
     LABEL='qurylys-acceptance-stand: manual acceptance only'
     ACC_N=qurylys-accept-pg17 ACC_VOL=qurylys-accept-pg17-data ;;
-  *) die "STAND is visual or accept" ;;
+  k2a) S=$WORK/k2a API_PORT=8393 WEB_PORT=3393 PG_PORT=55617
+    LABEL='qurylys-k2a-stand: manual acceptance of K2A only'
+    ACC_N=qurylys-k2a-pg17 ACC_VOL=qurylys-k2a-pg17-data ;;
+  *) die "STAND is visual, accept or k2a" ;;
 esac
 mkdir -p "$S" && chmod 700 "$S"
 
@@ -75,7 +82,7 @@ db_exists() {
 
 # Before the acceptance stand is rebuilt: an explicit yes and a dump of it.
 guard_rebuild() {
-  [[ $KIND == accept ]] && db_exists || return 0
+  [[ $KIND != visual ]] && db_exists || return 0
   [[ ${ACCEPT_REBUILD:-} == yes ]] || die "the acceptance stand exists: rebuild only with ACCEPT_REBUILD=yes (scripts/acceptance.sh rebuild)"
   mkdir -p "$S/backups" && chmod 700 "$S/backups"
   local f; f=$S/backups/qurylys_visual-$(date +%Y%m%d-%H%M%S-%N).dump
@@ -174,7 +181,7 @@ start() {
       setsid nohup "$S/api" >"$S/api.log" 2>&1 </dev/null & echo $! >"$S/api.pid"
   fi
   if ! alive web; then
-    if [[ $KIND == accept ]]; then
+    if [[ $KIND != visual ]]; then
       API_INTERNAL_URL=http://127.0.0.1:$API_PORT/api/v1 PORT=$WEB_PORT HOSTNAME=127.0.0.1 \
         setsid nohup bash -c "cd '$S/web' && exec node server.js" >"$S/web.log" 2>&1 </dev/null &
     else
@@ -211,7 +218,7 @@ case ${1:-} in
       log "note: the database was built at another commit; use --fresh after migration or fixture changes"
     fi
     web_build
-    if [[ $KIND == accept ]]; then web_copy; fi
+    if [[ $KIND != visual ]]; then web_copy; fi
     start ;;
   down) stop; log "stand stopped" ;;
   status)

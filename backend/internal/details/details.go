@@ -1,6 +1,6 @@
 // Package details holds the product fields the PDF asks for besides the name
 // and the characteristics: manufacturer, country of origin, manufacturer's
-// article (MPN), weight and size of the package. Cards and suppliers' requests
+// article (MPN), model, weight and size of the package. Cards and suppliers' requests
 // share them (migration 00025).
 package details
 
@@ -33,10 +33,38 @@ type Details struct {
 	LengthMM     *int64 `json:"package_length_mm"`
 	WidthMM      *int64 `json:"package_width_mm"`
 	HeightMM     *int64 `json:"package_height_mm"`
+	// Model is the manufacturer's model name (migration 00028), e.g. "GSB 13 RE".
+	Model string `json:"model"`
+	// modelSent: the request named the model. Clients released before 00028
+	// send the details without it; their save must not clear it (KeepModel).
+	modelSent bool
+}
+
+func (d *Details) UnmarshalJSON(b []byte) error {
+	type plain Details
+	var p plain
+	if err := json.Unmarshal(b, &p); err != nil {
+		return err
+	}
+	var keys map[string]json.RawMessage
+	if err := json.Unmarshal(b, &keys); err != nil {
+		return err
+	}
+	_, sent := keys["model"]
+	*d = Details(p)
+	d.modelSent = sent
+	return nil
+}
+
+// KeepModel keeps the saved model when the client did not send one.
+func (d *Details) KeepModel(saved Details) {
+	if !d.modelSent {
+		d.Model = saved.Model
+	}
 }
 
 // Names are the columns of products and catalog_requests, in the order of Args and Dest.
-const Names = `manufacturer, country_code, mpn, net_weight_g, gross_weight_g, package_length_mm, package_width_mm, package_height_mm`
+const Names = `manufacturer, country_code, mpn, net_weight_g, gross_weight_g, package_length_mm, package_width_mm, package_height_mm, model`
 
 // Columns lists the columns of a table alias; alias is a constant of the code.
 func Columns(alias string) string {
@@ -44,11 +72,11 @@ func Columns(alias string) string {
 }
 
 func (d *Details) Dest() []any {
-	return []any{&d.Manufacturer, &d.Country, &d.MPN, &d.NetWeightG, &d.GrossWeightG, &d.LengthMM, &d.WidthMM, &d.HeightMM}
+	return []any{&d.Manufacturer, &d.Country, &d.MPN, &d.NetWeightG, &d.GrossWeightG, &d.LengthMM, &d.WidthMM, &d.HeightMM, &d.Model}
 }
 
 func (d Details) Args() []any {
-	return []any{d.Manufacturer, d.Country, d.MPN, d.NetWeightG, d.GrossWeightG, d.LengthMM, d.WidthMM, d.HeightMM}
+	return []any{d.Manufacturer, d.Country, d.MPN, d.NetWeightG, d.GrossWeightG, d.LengthMM, d.WidthMM, d.HeightMM, d.Model}
 }
 
 func line(field, raw string, max int) (string, error) {
@@ -66,6 +94,9 @@ func (d Details) Clean() (Details, error) {
 		return d, err
 	}
 	if d.MPN, err = line("mpn", d.MPN, 64); err != nil {
+		return d, err
+	}
+	if d.Model, err = line("model", d.Model, 100); err != nil {
 		return d, err
 	}
 	if d.Country != nil && *d.Country == "" {
@@ -111,7 +142,7 @@ func (d Details) values() []any {
 		}
 		return v
 	}
-	return []any{s(d.Manufacturer), country, s(d.MPN), n(d.NetWeightG), n(d.GrossWeightG), n(d.LengthMM), n(d.WidthMM), n(d.HeightMM)}
+	return []any{s(d.Manufacturer), country, s(d.MPN), n(d.NetWeightG), n(d.GrossWeightG), n(d.LengthMM), n(d.WidthMM), n(d.HeightMM), s(d.Model)}
 }
 
 // Changes adds the changed fields to old and new. onlyFilled: nothing that was

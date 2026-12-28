@@ -16,6 +16,7 @@ import type {
   AdminUserDetail,
   AdminUserItem,
   AllowedBrand,
+  GtinCheck,
   AuditAction,
   AuditEntry,
   AuditFilter,
@@ -337,6 +338,12 @@ export const catalogRequestApi = {
   submit: (companyId: number, id: number) => post(`/companies/${companyId}/catalog-requests/${id}/submit`),
   /** Brands the company may choose in a request. */
   brands: (companyId: number, signal?: AbortSignal) => request<AllowedBrand[]>(`/companies/${companyId}/brands`, { signal }),
+  /** Starts a change request of an existing card (K2A). */
+  change: (companyId: number, productId: number) =>
+    post<{ id: number }>(`/companies/${companyId}/catalog-requests`, { target_product_id: productId }),
+  /** Where the GTIN already is: a card, or the company's own unfinished request. */
+  gtinCheck: (companyId: number, gtin: string, signal?: AbortSignal) =>
+    request<GtinCheck>(`/companies/${companyId}/gtin-check?gtin=${encodeURIComponent(gtin)}`, { signal }),
 };
 
 export const moderationApi = {

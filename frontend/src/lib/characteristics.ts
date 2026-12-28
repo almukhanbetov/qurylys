@@ -44,10 +44,28 @@ export function applicable(t: CategoryTemplate | null, values: Values): Values {
   return out;
 }
 
+/**
+ * The counter of the form (as in KASPIGOODS): visible fields, the required
+ * ones among them and those of them filled in as they would be sent. Fields
+ * hidden by their condition are not counted, so they are never missing.
+ */
+export function fieldCounts(t: CategoryTemplate | null, values: Values): { total: number; required: number; filled: number } {
+  if (!t) return { total: 0, required: 0, filled: 0 };
+  const shown = visibleFields(t, values);
+  const sent = applicable(t, values);
+  const required = shown.filter((f) => f.required);
+  return { total: shown.length, required: required.length, filled: required.filter((f) => f.code in sent).length };
+}
+
 /** Filled-in values that belong to another category and will not be saved. */
 export function leftOver(t: CategoryTemplate | null, values: Values): number {
+  return leftOverCodes(t, values).length;
+}
+
+/** The codes of those values, in the order they were filled in (K2A.6). */
+export function leftOverCodes(t: CategoryTemplate | null, values: Values): string[] {
   const known = new Set(t?.attributes.map((f) => f.code));
-  return Object.entries(values).filter(([code, v]) => v.trim() !== "" && !known.has(code)).length;
+  return Object.entries(values).filter(([code, v]) => v.trim() !== "" && !known.has(code)).map(([code]) => code);
 }
 
 export function problems(t: CategoryTemplate | null, values: Values): Problems {

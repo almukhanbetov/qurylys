@@ -27,6 +27,7 @@ func (h *Handler) Register(rg *gin.RouterGroup, requireUser, requireModerator gi
 	g.PUT("/:requestId", h.update)
 	g.POST("/:requestId/submit", h.submit)
 	rg.GET("/companies/:id/brands", httpx.NoStore, requireUser, h.allowedBrands)
+	rg.GET("/companies/:id/gtin-check", httpx.NoStore, requireUser, h.gtinCheck)
 
 	m := rg.Group("/catalog/moderation/requests", httpx.NoStore, requireUser, requireModerator)
 	m.GET("", h.list)
@@ -157,6 +158,13 @@ func (h *Handler) decide(c *gin.Context) {
 func (h *Handler) allowedBrands(c *gin.Context) {
 	if id, ok := httpx.PathID(c, "id"); ok {
 		v, err := h.svc.repo.allowedBrands(c.Request.Context(), auth.Current(c), id)
+		h.respond(c, http.StatusOK, v, err)
+	}
+}
+
+func (h *Handler) gtinCheck(c *gin.Context) {
+	if id, ok := httpx.PathID(c, "id"); ok {
+		v, err := h.svc.GTINCheck(c.Request.Context(), auth.Current(c), id, c.Query("gtin"))
 		h.respond(c, http.StatusOK, v, err)
 	}
 }

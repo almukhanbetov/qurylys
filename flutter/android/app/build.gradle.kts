@@ -16,6 +16,11 @@ val keyProperties = Properties().apply {
 }
 val hasUploadKey = listOf("storeFile", "storePassword", "keyAlias", "keyPassword").all { !keyProperties.getProperty(it).isNullOrBlank() }
 val standBuild = project.findProperty("qurylysStand") == "true"
+// Another stand app beside «QURYLYS Стенд» (scripts/stand-apk.sh, STAND_NAME): its own id and name.
+val standName = (project.findProperty("qurylysStandName") as String?)?.takeIf { it.isNotEmpty() }
+if (standName != null && !Regex("^[a-z][a-z0-9]{0,15}$").matches(standName)) {
+    throw GradleException("qurylysStandName: lower-case letters and digits, starting with a letter")
+}
 
 android {
     namespace = "kz.qurylys.qurylys_mobile"
@@ -42,8 +47,8 @@ android {
     // A separate test app for a local stand: `-PqurylysStand=true` (see README).
     // Another applicationId keeps the regular app, its data and its session.
     if (standBuild) {
-        defaultConfig.applicationIdSuffix = ".stand"
-        defaultConfig.manifestPlaceholders["appLabel"] = "QURYLYS Стенд"
+        defaultConfig.applicationIdSuffix = if (standName == null) ".stand" else ".stand.$standName"
+        defaultConfig.manifestPlaceholders["appLabel"] = if (standName == null) "QURYLYS Стенд" else "QURYLYS ${standName.uppercase()}"
     }
 
     signingConfigs {

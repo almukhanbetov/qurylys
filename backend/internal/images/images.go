@@ -103,6 +103,24 @@ func CopyToProduct(ctx context.Context, tx *sql.Tx, requestID, productID int64) 
 	return err
 }
 
+// ReplaceFromRequest makes the photos of an approved change request the
+// photos of its card (K2A.3).
+func ReplaceFromRequest(ctx context.Context, tx *sql.Tx, requestID, productID int64) error {
+	if _, err := tx.ExecContext(ctx, `DELETE FROM product_image_links WHERE product_id = $1`, productID); err != nil {
+		return err
+	}
+	return CopyToProduct(ctx, tx, requestID, productID)
+}
+
+// CopyToRequest starts a change request with the photos of its card; the
+// supplier may then keep, reorder or replace them.
+func CopyToRequest(ctx context.Context, tx *sql.Tx, productID, requestID int64) error {
+	_, err := tx.ExecContext(ctx, `
+		INSERT INTO catalog_request_images (request_id, image_id, position)
+		SELECT $2, image_id, position FROM product_image_links WHERE product_id = $1`, productID, requestID)
+	return err
+}
+
 type Handler struct {
 	db    *sql.DB
 	limit *ratelimit.Limiter

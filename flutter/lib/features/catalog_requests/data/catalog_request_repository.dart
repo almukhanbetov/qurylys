@@ -28,6 +28,17 @@ class CatalogRequestRepository {
 
   Future<void> submit(int companyId, int id) => _api.post('/companies/$companyId/catalog-requests/$id/submit');
 
+  /// Starts a change request of an existing card (K2A): the server fills it in.
+  Future<int> change(int companyId, int productId) => _api.post(
+    '/companies/$companyId/catalog-requests',
+    body: {'target_product_id': productId},
+    parse: (d) => integer(asJson(d), 'id'),
+  );
+
+  /// Where the GTIN already is: a card, or the company's own unfinished request.
+  Future<GtinCheck> gtinCheck(int companyId, String gtin) =>
+      _api.get('/companies/$companyId/gtin-check', query: {'gtin': gtin}, parse: (d) => GtinCheck.fromJson(asJson(d)));
+
   /// Brands the company may choose in a request.
   Future<List<AllowedBrand>> allowedBrands(int companyId) =>
       _api.get('/companies/$companyId/brands', parse: (d) => asJsonList(d).map(AllowedBrand.fromJson).toList());
@@ -45,6 +56,13 @@ final catalogRequestProvider = FutureProvider.autoDispose.family<CatalogRequest,
   final companyId = ref.watch(activeCompanyIdProvider);
   if (companyId == null) throw StateError('no active company');
   return ref.watch(catalogRequestRepositoryProvider).get(companyId, id);
+});
+
+/// The check of a whole GTIN typed in the form or on «Добавить товар».
+final gtinCheckProvider = FutureProvider.autoDispose.family<GtinCheck, String>((ref, gtin) {
+  final companyId = ref.watch(activeCompanyIdProvider);
+  if (companyId == null) throw StateError('no active company');
+  return ref.watch(catalogRequestRepositoryProvider).gtinCheck(companyId, gtin);
 });
 
 final allowedBrandsProvider = FutureProvider.autoDispose<List<AllowedBrand>>((ref) {

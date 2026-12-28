@@ -11,6 +11,7 @@ import { formatDate } from "@/lib/format";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import { useSubmit } from "@/hooks/useSubmit";
 import type { AdminCard, CardEvent, CardFields, GtinConfirmation, ProductDetails } from "@/types/api";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Alert, Card, Field } from "@/components/ui/Field";
 import { QueryState } from "@/features/account/QueryState";
@@ -48,8 +49,15 @@ export function CardView({ id }: { id: number }) {
               <Card title={a.card.offers}>
                 <p className="text-sm">{format(a.card.offerStats, c.offer_stats)}</p>
                 <p className="mt-1 text-xs text-ink-500">{a.card.offerNote}</p>
-                {c.request_id ? <p className="mt-1 text-xs text-ink-500">{format(a.card.fromRequest, { id: c.request_id })}</p> : null}
+                {c.request_id ? (
+                  <p className="mt-1 text-xs text-ink-500">
+                    {c.request_company ? format(a.card.fromRequestCompany, { id: c.request_id, company: c.request_company }) : format(a.card.fromRequest, { id: c.request_id })}
+                  </p>
+                ) : null}
               </Card>
+              <Identifiers card={c} />
+              <Suppliers card={c} />
+              <ChangeRequests card={c} />
               {/* Keyed by version: after any change the form starts from the saved card. */}
               <EditCard key={`edit:${c.version}`} card={c} readOnly={readOnly} onSaved={result.retry} />
               <GtinCard key={`gtin:${c.version}`} card={c} readOnly={readOnly} onSaved={result.retry} />
@@ -263,6 +271,85 @@ function BlockCard({ card: c, readOnly, onSaved }: Props) {
   );
 }
 
+/** K2A.4: the codes of the card in one place, read only. */
+function Identifiers({ card: c }: { card: AdminCard }) {
+  const { t, locale } = useI18n();
+  const a = t.admin.card;
+  const rows: [string, string][] = [
+    [a.catalogNo, c.catalog_no],
+    ["GTIN", c.gtin ? [c.gtin, c.gtin_source, c.gtin_confirmed_at ? formatDate(c.gtin_confirmed_at, locale) : ""].filter(Boolean).join(" · ") : ""],
+    ...(c.no_gtin_reason ? ([[t.productForm.noGtinReason, c.no_gtin_reason]] as [string, string][]) : []),
+    [t.productForm.mpn, c.details.mpn],
+    [t.productForm.model, c.details.model ?? ""],
+  ];
+  return (
+    <Card title={a.identifiers}>
+      <dl className="grid gap-3 text-sm sm:grid-cols-2">
+        {rows.map(([label, value]) => (
+          <div key={label} className="min-w-0">
+            <dt className="text-ink-500">{label}</dt>
+            <dd className="font-medium wrap-anywhere">{value || t.account.notSet}</dd>
+          </div>
+        ))}
+      </dl>
+    </Card>
+  );
+}
+
+/** K2A.5: who offers the card; prices, stock, articles and reasons stay with the supplier. */
+function Suppliers({ card: c }: { card: AdminCard }) {
+  const { t, locale } = useI18n();
+  const a = t.admin.card;
+  return (
+    <Card title={a.suppliers}>
+      {c.suppliers.length === 0 ? <p className="text-sm text-ink-500">{a.suppliersNone}</p> : (
+        <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          <table className="w-full text-left text-sm">
+            <thead className="text-ink-500">
+              <tr>
+                <th className="py-2 pr-3 font-medium">{a.supplierCompany}</th>
+                <th className="py-2 pr-3 font-medium">{a.supplierState}</th>
+                <th className="py-2 pr-3 font-medium">{a.supplierPublic}</th>
+                <th className="hidden py-2 font-medium sm:table-cell">{a.supplierUpdated}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-ink-100">
+              {c.suppliers.map((x) => (
+                <tr key={x.offer_id}>
+                  <td className="py-2 pr-3 wrap-anywhere">{x.company_name}</td>
+                  <td className="py-2 pr-3">{t.offers.state[x.owner_state]}</td>
+                  <td className="py-2 pr-3"><Badge tone={x.public ? "brand" : "muted"}>{x.public ? a.yes : a.no}</Badge></td>
+                  <td className="hidden py-2 sm:table-cell">{formatDate(x.updated_at, locale)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </Card>
+  );
+}
+
+/** Suppliers' change requests of the card waiting for a decision (K2A.3). */
+function ChangeRequests({ card: c }: { card: AdminCard }) {
+  const { t, locale } = useI18n();
+  if (c.change_requests.length === 0) return null;
+  return (
+    <Card title={t.admin.card.changeRequests}>
+      <ul className="divide-y divide-ink-100">
+        {c.change_requests.map((x) => (
+          <li key={x.id} className="py-2 text-sm">
+            <Link href={`/account/admin/catalog-moderation/${x.id}`} className="font-semibold text-brand-700 hover:underline">
+              №{x.id}
+            </Link>
+            <span className="wrap-anywhere"> · {x.company_name} · {t.catalogRequests.status[x.status]}{x.submitted_at ? ` · ${formatDate(x.submitted_at, locale)}` : ""}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
 function show(v: unknown): string {
   if (v === null || v === undefined || v === "" || v === 0) return "—";
   return typeof v === "string" ? v : JSON.stringify(v);
@@ -287,6 +374,13 @@ function Events({ events }: { events: CardEvent[] }) {
             <p className="text-ink-500">
               {formatDate(e.created_at, locale)} · {e.actor}
             </p>
+            {d.request_id ? (
+              <p className="text-ink-500 wrap-anywhere">
+                <Link href={`/account/admin/catalog-moderation/${d.request_id}`} className="text-brand-700 hover:underline">
+                  {format(a.byRequest, { id: d.request_id, company: d.company ?? "" })}
+                </Link>
+              </p>
+            ) : null}
             {e.comment ? <p className="mt-1 whitespace-pre-line wrap-anywhere">{e.comment}</p> : null}
             {e.action === "card_edited" || e.action === "card_gtin_confirmed" ? (
               <ul className="mt-1 space-y-0.5 text-xs text-ink-600">

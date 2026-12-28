@@ -24,6 +24,11 @@ final _rootKey = GlobalKey<NavigatorState>();
 
 int? _id(GoRouterState s, [String name = 'id']) => int.tryParse(s.pathParameters[name] ?? '');
 
+String? _gtinParam(GoRouterState s) {
+  final g = s.uri.queryParameters['gtin'] ?? '';
+  return RegExp(r'^\d{8,14}$').hasMatch(g) ? g : null;
+}
+
 Widget _badId(BuildContext context) => Scaffold(
   appBar: AppBar(),
   body: Center(child: Text(context.l.notFoundTitle)),
@@ -132,7 +137,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'requests',
                     builder: (_, _) => const RequestsScreen(),
                     routes: [
-                      GoRoute(path: 'new', builder: (_, _) => const RequestFormScreen()),
+                      GoRoute(
+                        path: 'new',
+                        // «Добавить товар» carries over a GTIN that found no card.
+                        builder: (_, s) => RequestFormScreen(gtin: _gtinParam(s)),
+                      ),
                       GoRoute(
                         path: ':id',
                         builder: (c, s) => _id(s) == null ? _badId(c) : RequestDetailScreen(id: _id(s)!),

@@ -233,7 +233,7 @@
   "evVerificationLost": "Тексеру белгісі алынды",
   "evGtinConfirmed": "GTIN расталды",
   "offer": "Ұсыныс",
-  "newOffer": "Жаңа ұсыныс",
+  "newOffer": "Тауар қосу",
   "editOffer": "Ұсынысты өзгерту",
   "noOffersYet": "Ұсыныстар әзірге жоқ",
   "noOffersYetBody": "Ортақ каталогтан тауарды таңдап, баға мен қалдықты көрсетіңіз.",
@@ -637,6 +637,8 @@
   "pfCountry": "Өндірілген елі",
   "pfMpn": "Өндірушінің артикулы",
   "pfMpnHint": "Қаптамадағы немесе өндіруші каталогындағы модель коды. Өз артикулыңызды ұсыныста көрсетесіз.",
+  "pfModel": "Модель",
+  "pfModelHint": "Өндірушідегі модель атауы, мысалы «ПК 300». Толтырмауға болады.",
   "pfNetWeight": "Нетто салмағы",
   "pfGrossWeight": "Брутто салмағы",
   "pfLength": "Ұзындығы",
@@ -729,5 +731,87 @@
   "packKind": "Қаптама түрі",
   "packGtin": "Қаптама штрихкоды",
   "packGtinHint": "Қораптағы немесе паллеттегі код, егер болса. Бұл тауардың өз штрихкоды емес.",
-  "errPackageSide": "Миллиметрмен бүтін сан енгізіңіз."
+  "errPackageSide": "Миллиметрмен бүтін сан енгізіңіз.",
+  "kindChange": "Өзгерту",
+  "changeTitle": "{catalogNo} карточкасын өзгерту",
+  "@changeTitle": {
+    "placeholders": {
+      "catalogNo": {
+        "type": "String"
+      }
+    }
+  },
+  "changeIntro": "Сіз жалпы каталог карточкасын өзгертуді ұсынасыз. Модератор мақұлдағаннан кейін өзгерістерді барлық жеткізушілер көреді.",
+  "changeLinked": "Карточкада жеткізушілердің ұсыныстары бар: санат, бірлік, бренд және толтырылған мәндер өзгермейді, атаудағы сандар да өзгермейді. Бос өрістерді толтыруға болады.",
+  "changeGtin": "Карточканың GTIN-і: {gtin}. Оны тек модератор өзгертеді.",
+  "@changeGtin": {
+    "placeholders": {
+      "gtin": {
+        "type": "String"
+      }
+    }
+  },
+  "changeGtinNone": "Карточкада GTIN жоқ. Оны тек модератор растайды.",
+  "cardChangedSupplier": "Өтінім жазылғаннан кейін карточка өзгерді. Бұл өтінім енді қолданылмайды: жаңа өзгерту өтінімін жасаңыз.",
+  "gtinCardFound": "Осы GTIN-мен карточка бар: {catalogNo} · {name}.",
+  "@gtinCardFound": {
+    "placeholders": {
+      "catalogNo": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gtinCardHidden": "Осы GTIN-мен карточка бар ({catalogNo}), бірақ қазір оған ұсыныс жасау мүмкін емес.",
+  "@gtinCardHidden": {
+    "placeholders": {
+      "catalogNo": {
+        "type": "String"
+      }
+    }
+  },
+  "gtinOwnRequest": "Сізде осы GTIN-мен №{id} өтінім бар ({status}).",
+  "@gtinOwnRequest": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "gtinFree": "Осы GTIN-мен карточка жоқ.",
+  "openRequest": "Өтінімді ашу",
+  "proposeChange": "Өзгертуді ұсыну",
+  "changeRequestN": "№{id} өзгерту өтінімі",
+  "@changeRequestN": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "createCard": "Жаңа тауар жасау",
+  "pfLeftOverNames": "Жаңа санатта мына сипаттамалар жоқ: {names}. Олардың мәндері сақталмайды. Сақтағанға дейін бұрынғы санатқа қайтсаңыз, олар қайта шығады.",
+  "@pfLeftOverNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "errGtinInOwnRequest": "Сізде осы GTIN-мен аяқталмаған өтінім бар. Соны аяқтаңыз.",
+  "errChangeNotAllowed": "Бұл карточканы өзгертуді тек оған ұсынысы бар немесе бренді рұқсат етілген жеткізуші ұсына алады.",
+  "errChangeRequestOpen": "Бұл карточкаға аяқталмаған өзгерту өтініміңіз бар.",
+  "errCardChanged": "Өтінім жазылғаннан кейін карточка өзгерді. Жаңа өзгерту өтінімін жасаңыз.",
+  "errCardLocked": "Карточкада жеткізушілердің ұсыныстары бар: санат, бірлік, GTIN, бренд және толтырылған сипаттамалар өзгермейді.",
+  "errCardIdentity": "Ұсыныстары бар карточканың атауындағы сандар өзгермейді.",
+  "errCardUnchanged": "Ештеңе өзгермеді.",
+  "pfCounter": "Сипаттамалар: {total}, міндетті: {required}, толтырылған міндетті: {required} ішінен {filled}",
+  "@pfCounter": {"placeholders": {"total": {"type": "int"}, "required": {"type": "int"}, "filled": {"type": "int"}}},
+  "pfCounterMissing": "Толтырылмаған міндетті: {count}",
+  "@pfCounterMissing": {"placeholders": {"count": {"type": "int"}}}
 }

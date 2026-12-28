@@ -65,7 +65,9 @@ class OfferCard {
       unit = str(j, 'unit'),
       gtin = str(j, 'gtin'),
       packages = strings(j, 'packages'),
-      hasOffer = flag(j, 'has_offer');
+      hasOffer = flag(j, 'has_offer'),
+      canChange = flag(j, 'can_change'),
+      changeRequestId = intOrNull(j, 'change_request_id');
 
   final int id;
   final String catalogNo;
@@ -77,6 +79,12 @@ class OfferCard {
   /// Kinds of packs of the category.
   final List<String> packages;
   final bool hasOffer;
+
+  /// The company offers it or may sell its brand: it may propose a change.
+  final bool canChange;
+
+  /// Its unfinished change request of this card.
+  final int? changeRequestId;
 }
 
 class SellerOfferInput {

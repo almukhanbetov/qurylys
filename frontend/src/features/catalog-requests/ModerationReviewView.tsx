@@ -7,12 +7,13 @@ import { useI18n } from "@/lib/i18n/client";
 import { format, pick } from "@/lib/i18n";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import { useSubmit } from "@/hooks/useSubmit";
-import { GTIN_SOURCE_KINDS, type GtinSourceKind, type ModerationReview, type ReviewDecision } from "@/types/api";
+import { GTIN_SOURCE_KINDS, type ChangeTarget, type GtinSourceKind, type ModerationReview, type ReviewDecision } from "@/types/api";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Alert, Card, Field } from "@/components/ui/Field";
 import { QueryState } from "@/features/account/QueryState";
-import { controlClass, GtinBadge, RequestBadge, RequestDetails, RequestEvents } from "./parts";
+import { ChangeTable } from "./ChangeTable";
+import { controlClass, GtinBadge, KindBadge, RequestBadge, RequestDetails, RequestEvents } from "./parts";
 
 export function ModerationReviewView({ id, base = "/account/catalog-moderation" }: { id: number; base?: string }) {
   const { t, locale } = useI18n();
@@ -25,7 +26,7 @@ export function ModerationReviewView({ id, base = "/account/catalog-moderation" 
         {t.verification.backToList}
       </Link>
       <QueryState result={result}>
-        {(r) => (
+        {(r) => r.kind === "change" && r.target ? <ChangeReview review={r} target={r.target} onDone={result.retry} /> : (
           <>
             <h1 className="text-2xl font-bold wrap-anywhere">{pick(locale, r.name_kk, r.name_ru)}</h1>
             <p className="flex flex-wrap items-center gap-2 text-sm text-ink-500">
@@ -89,6 +90,40 @@ export function ModerationReviewView({ id, base = "/account/catalog-moderation" 
   );
 }
 
+/**
+ * A change of an existing card (K2A.3): the card's GTIN stays, so there is
+ * nothing to confirm; the moderator compares and decides.
+ */
+function ChangeReview({ review: r, target, onDone }: { review: ModerationReview; target: ChangeTarget; onDone: () => void }) {
+  const { t, locale } = useI18n();
+  const c = t.catalogRequests;
+  return (
+    <>
+      <h1 className="text-2xl font-bold wrap-anywhere">{pick(locale, r.name_kk, r.name_ru)}</h1>
+      <p className="flex flex-wrap items-center gap-2 text-sm text-ink-500">
+        <RequestBadge status={r.status} />
+        <KindBadge value={r} />
+        {/* Separate flex items: adjacent text would run together. */}
+        <span>{format(c.changeTitle, { no: target.catalog_no })}</span>
+        <span>{format(t.verification.submission, { n: r.submission_no })}</span>
+        <span className="wrap-anywhere">{c.company}: {r.company_name}</span>
+      </p>
+      {r.card_changed && r.status === "in_review" ? <Alert>{c.cardChanged}</Alert> : null}
+      <Card title={c.changesTitle}>
+        <ChangeTable request={r} target={target} />
+      </Card>
+      {r.status === "in_review" ? (
+        <DecisionForm key={`d${r.submission_no}`} review={r} blocked={r.card_changed} onDone={onDone} />
+      ) : (
+        <Card title={t.verification.decision}>
+          <p className="text-sm text-ink-600">{t.verification.decided}</p>
+        </Card>
+      )}
+      <Card title={t.verification.history}><RequestEvents events={r.events} /></Card>
+    </>
+  );
+}
+
 function ConfirmForm({ review, onDone }: { review: ModerationReview; onDone: () => void }) {
   const { t } = useI18n();
   const c = t.catalogRequests;
@@ -145,12 +180,13 @@ function ConfirmNoGtin({ review, onDone }: { review: ModerationReview; onDone: (
   );
 }
 
-function DecisionForm({ review, onDone }: { review: ModerationReview; onDone: () => void }) {
+/** blocked: a change request whose card changed can only go back or be rejected. */
+function DecisionForm({ review, blocked = false, onDone }: { review: ModerationReview; blocked?: boolean; onDone: () => void }) {
   const { t } = useI18n();
   const { pending, error, run } = useSubmit();
   const [comment, setComment] = useState("");
   const missing = comment.trim() === "";
-  const confirmed = review.gtin_confirmed || review.no_gtin_confirmed;
+  const confirmed = review.kind === "change" || review.gtin_confirmed || review.no_gtin_confirmed;
   const decide = (decision: ReviewDecision) => {
     const question = decision === "approve" ? t.catalogRequests.confirmApprove : t.verification.confirm[decision];
     if (!window.confirm(question)) return;
@@ -167,7 +203,7 @@ function DecisionForm({ review, onDone }: { review: ModerationReview; onDone: ()
         {confirmed ? null : <Alert tone="info">{review.no_gtin_reason ? t.productForm.noGtinFirst : t.errors.gtin_unconfirmed}</Alert>}
         {error ? <Alert>{error}</Alert> : null}
         <div className="flex flex-wrap gap-3">
-          <Button disabled={pending || !confirmed} onClick={() => decide("approve")}>{t.verification.approve}</Button>
+          <Button disabled={pending || !confirmed || blocked} onClick={() => decide("approve")}>{t.verification.approve}</Button>
           <Button variant="secondary" disabled={pending || missing} onClick={() => decide("request_changes")}>
             {t.verification.requestChanges}
           </Button>

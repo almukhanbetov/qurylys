@@ -56,6 +56,20 @@ String errorText(AppLocalizations l, Object error) {
       return l.errRequestNotEditable;
     case 'gtin_exists':
       return l.errGtinExists;
+    case 'gtin_in_own_request':
+      return l.errGtinInOwnRequest;
+    case 'change_not_allowed':
+      return l.errChangeNotAllowed;
+    case 'change_request_open':
+      return l.errChangeRequestOpen;
+    case 'card_changed':
+      return l.errCardChanged;
+    case 'card_locked':
+      return l.errCardLocked;
+    case 'card_identity_change':
+      return l.errCardIdentity;
+    case 'card_unchanged':
+      return l.errCardUnchanged;
     case 'not_supplier':
       return l.errNotSupplier;
     case 'brand_not_allowed':

@@ -91,10 +91,38 @@ class CatalogEvent {
   final DateTime createdAt;
 }
 
+/// The card of a change request as it is now (K2A).
+class ChangeTarget {
+  ChangeTarget.fromJson(Json j)
+    : id = integer(j, 'id'),
+      catalogNo = str(j, 'catalog_no'),
+      gtin = strOrNull(j, 'gtin'),
+      brandId = intOrNull(j, 'brand_id'),
+      offerCount = intOrNull(j, 'offer_count') ?? 0,
+      characteristics = (j['characteristics'] as Map? ?? const {}).cast<String, String>(),
+      details = j['details'] == null ? const ProductDetails() : ProductDetails.fromJson(asJson(j['details']));
+
+  final int id;
+  final String catalogNo;
+  final String? gtin;
+  final int? brandId;
+  final Map<String, String> characteristics;
+  final ProductDetails details;
+
+  /// Real offers of all suppliers: with any, only cosmetic changes (N3).
+  final int offerCount;
+
+  bool get linked => offerCount > 0;
+}
+
 class CatalogRequest extends CatalogRequestFields {
   CatalogRequest.fromJson(Json j)
     : id = integer(j, 'id'),
       status = str(j, 'status'),
+      kind = str(j, 'kind').isEmpty ? 'new' : str(j, 'kind'),
+      targetProductId = intOrNull(j, 'target_product_id'),
+      target = j['target'] == null ? null : ChangeTarget.fromJson(asJson(j['target'])),
+      cardChanged = flag(j, 'card_changed'),
       submissionNo = integer(j, 'submission_no'),
       categoryKk = str(j, 'category_kk'),
       categoryRu = str(j, 'category_ru'),
@@ -127,6 +155,14 @@ class CatalogRequest extends CatalogRequestFields {
 
   final int id;
   final String status;
+
+  /// `new`: a request for a new card; `change`: a change of an existing one.
+  final String kind;
+  final int? targetProductId;
+  final ChangeTarget? target;
+
+  /// The card changed after the change request was written.
+  final bool cardChanged;
   final int submissionNo;
   final String categoryKk;
   final String categoryRu;
@@ -150,6 +186,46 @@ class CatalogRequest extends CatalogRequestFields {
   final List<CatalogEvent> events;
 
   bool get editable => editableRequestStatuses.contains(status);
+  bool get isChange => kind == 'change';
+}
+
+/// Where a GTIN already is, before a request is submitted (K2A.2).
+class GtinCheck {
+  GtinCheck.fromJson(Json j)
+    : gtin = str(j, 'gtin'),
+      cardId = j['card'] == null ? null : integer(asJson(j['card']), 'id'),
+      cardNo = j['card'] == null ? '' : str(asJson(j['card']), 'catalog_no'),
+      cardNameKk = j['card'] == null ? '' : str(asJson(j['card']), 'name_kk'),
+      cardNameRu = j['card'] == null ? '' : str(asJson(j['card']), 'name_ru'),
+      cardUsable = j['card'] != null && flag(asJson(j['card']), 'usable'),
+      cardHasOffer = j['card'] != null && flag(asJson(j['card']), 'has_offer'),
+      requestId = j['request'] == null ? null : integer(asJson(j['request']), 'id'),
+      requestStatus = j['request'] == null ? '' : str(asJson(j['request']), 'status');
+
+  final String gtin;
+  final int? cardId;
+  final String cardNo;
+
+  /// Named only when a supplier can offer the card.
+  final String cardNameKk;
+  final String cardNameRu;
+  final bool cardUsable;
+  final bool cardHasOffer;
+
+  /// An unfinished request of the company itself.
+  final int? requestId;
+  final String requestStatus;
+}
+
+/// The GTIN of 8, 12, 13 or 14 digits with a correct GS1 check digit, or null.
+String? gtinOf(String raw) {
+  final d = raw.replaceAll(RegExp(r'[\s-]'), '');
+  if (!RegExp(r'^(\d{8}|\d{12}|\d{13}|\d{14})$').hasMatch(d)) return null;
+  var sum = 0;
+  for (var i = 0; i < d.length - 1; i++) {
+    sum += int.parse(d[d.length - 2 - i]) * (i.isEven ? 3 : 1);
+  }
+  return (10 - sum % 10) % 10 == int.parse(d[d.length - 1]) ? d : null;
 }
 
 /// A brand the supplier may choose in a request (GET /companies/:id/brands).

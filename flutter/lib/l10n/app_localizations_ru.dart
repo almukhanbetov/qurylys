@@ -714,7 +714,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get offer => 'Предложение';
 
   @override
-  String get newOffer => 'Новое предложение';
+  String get newOffer => 'Добавить товар';
 
   @override
   String get editOffer => 'Изменение предложения';
@@ -1334,6 +1334,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Код модели с упаковки или из каталога производителя. Ваш собственный артикул указывают в предложении.';
 
   @override
+  String get pfModel => 'Модель';
+
+  @override
+  String get pfModelHint => 'Название модели у производителя, например «ПК 300». Можно не заполнять.';
+
+  @override
   String get pfNetWeight => 'Вес нетто';
 
   @override
@@ -1626,4 +1632,102 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get errPackageSide => 'Введите целое число миллиметров.';
+
+  @override
+  String get kindChange => 'Изменение';
+
+  @override
+  String changeTitle(String catalogNo) {
+    return 'Изменение карточки $catalogNo';
+  }
+
+  @override
+  String get changeIntro =>
+      'Вы предлагаете изменить карточку общего каталога. После одобрения модератором изменения увидят все поставщики.';
+
+  @override
+  String get changeLinked =>
+      'У карточки есть предложения поставщиков: категория, единица, бренд и заполненные значения не меняются, числа в названии тоже. Пустые поля можно заполнить.';
+
+  @override
+  String changeGtin(String gtin) {
+    return 'GTIN карточки: $gtin. Его меняет только модератор.';
+  }
+
+  @override
+  String get changeGtinNone => 'У карточки нет GTIN. Его подтверждает только модератор.';
+
+  @override
+  String get cardChangedSupplier =>
+      'Карточка изменилась после создания заявки. Эту заявку уже нельзя применить: создайте новую заявку на изменение.';
+
+  @override
+  String gtinCardFound(String catalogNo, String name) {
+    return 'Карточка с этим GTIN уже есть: $catalogNo · $name.';
+  }
+
+  @override
+  String gtinCardHidden(String catalogNo) {
+    return 'Карточка с этим GTIN уже есть ($catalogNo), но сейчас сделать к ней предложение нельзя.';
+  }
+
+  @override
+  String gtinOwnRequest(int id, String status) {
+    return 'У вас уже есть заявка №$id с этим GTIN ($status).';
+  }
+
+  @override
+  String get gtinFree => 'Карточки с этим GTIN нет.';
+
+  @override
+  String get openRequest => 'Открыть заявку';
+
+  @override
+  String get proposeChange => 'Предложить изменение';
+
+  @override
+  String changeRequestN(int id) {
+    return 'Заявка на изменение №$id';
+  }
+
+  @override
+  String get createCard => 'Создать новый товар';
+
+  @override
+  String pfLeftOverNames(String names) {
+    return 'В новой категории нет характеристик: $names. Их значения не сохранятся. Если вернуться к прежней категории до сохранения, они появятся снова.';
+  }
+
+  @override
+  String get errGtinInOwnRequest => 'У вас уже есть незавершённая заявка с этим GTIN. Завершите её.';
+
+  @override
+  String get errChangeNotAllowed =>
+      'Предложить изменение карточки может только поставщик, у которого есть предложение на неё или разрешён её бренд.';
+
+  @override
+  String get errChangeRequestOpen => 'У вас уже есть незавершённая заявка на изменение этой карточки.';
+
+  @override
+  String get errCardChanged => 'Карточка изменилась после создания заявки. Создайте новую заявку на изменение.';
+
+  @override
+  String get errCardLocked =>
+      'У карточки есть предложения поставщиков: категория, единица, GTIN, бренд и заполненные характеристики не меняются.';
+
+  @override
+  String get errCardIdentity => 'У карточки с предложениями числа в названии не меняются.';
+
+  @override
+  String get errCardUnchanged => 'Ничего не изменилось.';
+
+  @override
+  String pfCounter(int total, int required, int filled) {
+    return 'Характеристик: $total, обязательных: $required, заполнено обязательных: $filled из $required';
+  }
+
+  @override
+  String pfCounterMissing(int count) {
+    return 'Не заполнено обязательных: $count';
+  }
 }

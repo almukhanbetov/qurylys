@@ -13,6 +13,7 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/audit"
 	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/brands"
+	"github.com/qurylys/qurylys/backend/internal/cards"
 	"github.com/qurylys/qurylys/backend/internal/companies"
 	"github.com/qurylys/qurylys/backend/internal/database"
 	"github.com/qurylys/qurylys/backend/internal/details"
@@ -30,12 +31,13 @@ var columns = `r.id, r.status, r.submission_no, r.category_id, r.name_kk, r.name
 	r.description_kk, r.description_ru, r.gtin, r.gtin_source_kind, r.gtin_source,
 	COALESCE(cat.name_kk, ''), COALESCE(cat.name_ru, ''), r.gtin_confirmed_at IS NOT NULL, r.comment,
 	r.product_id, p.catalog_no, r.submitted_at, r.decided_at, r.updated_at, r.company_id, c.name, r.author_user_id,
-	r.no_gtin_reason, r.no_gtin_confirmed_at IS NOT NULL, r.characteristics, r.template_version_id, ` + details.Columns("r") + `, ` + images.OfRequest.SQL("r.id")
+	r.no_gtin_reason, r.no_gtin_confirmed_at IS NOT NULL, r.characteristics, r.template_version_id, ` + details.Columns("r") + `, ` + images.OfRequest.SQL("r.id") + `,
+	r.kind, r.target_product_id, r.target_version`
 
 const from = ` FROM catalog_requests r
 	JOIN companies c ON c.id = r.company_id
 	LEFT JOIN categories cat ON cat.id = r.category_id
-	LEFT JOIN products p ON p.id = r.product_id `
+	LEFT JOIN products p ON p.id = COALESCE(r.product_id, r.target_product_id) `
 
 // conflictSQL: user $1 wrote the request, or is or was involved in its company.
 const conflictSQL = `(r.author_user_id = $1 OR ` + companies.InvolvedSQL + `)`
@@ -46,7 +48,7 @@ func dest(r *Request) []any {
 		&r.DescriptionKK, &r.DescriptionRU, &r.GTIN, &r.SourceKind, &r.Source,
 		&r.CategoryKK, &r.CategoryRU, &r.GTINConfirmed, &r.Comment,
 		&r.ProductID, &r.CatalogNo, &r.SubmittedAt, &r.DecidedAt, &r.UpdatedAt, &r.companyID, &r.companyName, &r.authorID,
-		r.NoGTINReason, &r.NoGTINConfirmed, &r.Characteristics, &r.version}, r.Details.Dest(), []any{&r.ImageIDs})
+		r.NoGTINReason, &r.NoGTINConfirmed, &r.Characteristics, &r.version}, r.Details.Dest(), []any{&r.ImageIDs, &r.Kind, &r.TargetProductID, &r.targetVersion})
 }
 
 func one(row *sql.Row) (*Request, error) {
@@ -140,8 +142,38 @@ func (r *Repository) companyGet(ctx context.Context, p auth.Principal, companyID
 		return nil, err
 	}
 	out.Offer = offer.V
+	if out.Target, out.CardChanged, err = target(ctx, r.db, req); err != nil {
+		return nil, err
+	}
 	out.Events, err = r.events(ctx, id, true)
 	return out, err
+}
+
+// target reads the card of a change request as it is now; changed: the card
+// changed after the request was written. Nil for a request for a new card.
+func target(ctx context.Context, q database.Querier, req *Request) (*Target, bool, error) {
+	if req.Kind != KindChange || req.TargetProductID == nil {
+		return nil, false, nil
+	}
+	t := &Target{}
+	var version *int64
+	err := q.QueryRowContext(ctx, `
+		SELECT p.id, p.catalog_no, p.category_id, cat.name_kk, cat.name_ru, p.name_kk, p.name_ru, p.brand, p.brand_id, p.unit,
+			p.description_kk, p.description_ru, p.gtin, p.version, p.template_version_id,
+			(SELECT count(*) FROM offers o WHERE o.product_id = p.id AND NOT o.is_demo), `+details.Columns("p")+`, `+images.OfProduct.SQL("p.id")+`
+		FROM products p JOIN categories cat ON cat.id = p.category_id WHERE p.id = $1`, *req.TargetProductID).Scan(
+		slices.Concat([]any{&t.ID, &t.CatalogNo, &t.CategoryID, &t.CategoryKK, &t.CategoryRU, &t.NameKK, &t.NameRU, &t.Brand, &t.BrandID, &t.Unit,
+			&t.DescriptionKK, &t.DescriptionRU, &t.GTIN, &t.Version, &version, &t.Offers}, t.Details.Dest(), []any{&t.ImageIDs})...)
+	if err != nil {
+		return nil, false, fmt.Errorf("change request card: %w", err)
+	}
+	if t.Characteristics, err = templates.ProductValues(ctx, q, t.ID); err != nil {
+		return nil, false, err
+	}
+	if t.Attributes, err = templates.Describe(ctx, q, version, &t.CategoryID, t.Characteristics); err != nil {
+		return nil, false, err
+	}
+	return t, req.targetVersion == nil || *req.targetVersion != t.Version, nil
 }
 
 // authorizeSupplier locks the company: only its owner, only while it is a supplier.
@@ -206,6 +238,24 @@ func checkCategory(ctx context.Context, tx *sql.Tx, id *int64) error {
 	return nil
 }
 
+// ownGTIN: another unfinished request of the company has the GTIN (K2A.2). A
+// supplier should finish that one: two would be two cards of one product.
+func ownGTIN(ctx context.Context, q database.Querier, companyID, id int64, gtin *string) error {
+	if gtin == nil {
+		return nil
+	}
+	var taken bool
+	if err := q.QueryRowContext(ctx, `
+		SELECT EXISTS (SELECT 1 FROM catalog_requests WHERE company_id = $1 AND gtin = $2 AND id <> $3
+			AND status IN ('draft', 'in_review', 'needs_changes'))`, companyID, *gtin, id).Scan(&taken); err != nil {
+		return err
+	}
+	if taken {
+		return errOwnGTIN
+	}
+	return nil
+}
+
 func gtinTaken(ctx context.Context, q database.Querier, gtin *string) error {
 	if gtin == nil {
 		return nil
@@ -233,10 +283,17 @@ func (r *Repository) create(ctx context.Context, p auth.Principal, companyID int
 		if open >= maxOpen {
 			return errTooMany
 		}
+		if f.TargetProductID != nil {
+			id, err = createChange(ctx, tx, p, companyID, *f.TargetProductID)
+			return err
+		}
 		if err := checkCategory(ctx, tx, f.CategoryID); err != nil {
 			return err
 		}
 		if err := gtinTaken(ctx, tx, f.GTIN); err != nil {
+			return err
+		}
+		if err := ownGTIN(ctx, tx, companyID, 0, f.GTIN); err != nil {
 			return err
 		}
 		if err := chooseBrand(ctx, tx, companyID, &f.Fields, nil); err != nil {
@@ -248,7 +305,7 @@ func (r *Repository) create(ctx context.Context, p auth.Principal, companyID int
 		if err := tx.QueryRowContext(ctx, `
 			INSERT INTO catalog_requests (company_id, author_user_id, category_id, name_kk, name_ru, brand, brand_id, unit, description_kk, description_ru, gtin, gtin_source_kind, gtin_source,
 				no_gtin_reason, characteristics, `+details.Names+`)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15::jsonb, $16, $17, $18, $19, $20, $21, $22, $23) RETURNING id`,
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15::jsonb, $16, $17, $18, $19, $20, $21, $22, $23, $24) RETURNING id`,
 			append([]any{companyID, p.UserID, f.CategoryID, f.NameKK, f.NameRU, f.Brand, f.BrandID, f.Unit, f.DescriptionKK, f.DescriptionRU, f.GTIN, f.SourceKind, f.Source,
 				f.noGTIN(), f.Characteristics}, f.Details.Args()...)...).Scan(&id); err != nil {
 			return fmt.Errorf("create catalog request: %w", err)
@@ -262,6 +319,62 @@ func (r *Repository) create(ctx context.Context, p auth.Principal, companyID int
 		return writeEvent(ctx, tx, &Request{ID: id, companyID: companyID}, p.UserID, "created", "", nil)
 	})
 	return id, err
+}
+
+// createChange starts a change request of card productID from the card as it
+// is now: its fields, characteristics, details and photos. Only a company that
+// offers the card or may sell its brand proposes changes (ChangeAllowedSQL).
+func createChange(ctx context.Context, tx *sql.Tx, p auth.Principal, companyID, productID int64) (int64, error) {
+	var allowed bool
+	err := tx.QueryRowContext(ctx, `SELECT `+selleroffers.ChangeAllowedSQL+` FROM products p WHERE p.id = $2 AND p.is_active`,
+		companyID, productID).Scan(&allowed)
+	if errors.Is(err, sql.ErrNoRows) {
+		return 0, errNotFound
+	}
+	if err != nil {
+		return 0, err
+	}
+	if !allowed {
+		return 0, errChangeDenied
+	}
+	values, err := templates.ProductValues(ctx, tx, productID)
+	if err != nil {
+		return 0, err
+	}
+	var id int64
+	err = tx.QueryRowContext(ctx, `
+		INSERT INTO catalog_requests (company_id, author_user_id, kind, target_product_id, target_version, category_id, name_kk, name_ru,
+			brand, brand_id, unit, description_kk, description_ru, characteristics, `+details.Names+`)
+		SELECT $1, $2, 'change', p.id, p.version, p.category_id, p.name_kk, p.name_ru,
+			COALESCE(p.brand, ''), p.brand_id, p.unit, p.description_kk, p.description_ru, $4::jsonb, `+details.Columns("p")+`
+		FROM products p WHERE p.id = $3 RETURNING id`, companyID, p.UserID, productID, values).Scan(&id)
+	if database.UniqueViolation(err) == "catalog_requests_one_open_change" {
+		return 0, errChangeOpen
+	}
+	if err != nil {
+		return 0, fmt.Errorf("create change request: %w", err)
+	}
+	if err := images.CopyToRequest(ctx, tx, productID, id); err != nil {
+		return 0, err
+	}
+	return id, writeEvent(ctx, tx, &Request{ID: id, companyID: companyID}, p.UserID, "created", "", map[string]any{"target_product_id": productID})
+}
+
+// change is a change request as cards applies it.
+func (r *Request) change() cards.Change {
+	f := cards.Fields{NameKK: r.NameKK, NameRU: r.NameRU, DescriptionKK: r.DescriptionKK, DescriptionRU: r.DescriptionRU,
+		BrandID: r.BrandID, Unit: r.Unit, Characteristics: r.Characteristics, Details: r.Details, ImageIDs: r.ImageIDs}
+	if r.CategoryID != nil {
+		f.CategoryID = *r.CategoryID
+	}
+	if f.ImageIDs == nil {
+		f.ImageIDs = images.IDs{}
+	}
+	var version int
+	if r.targetVersion != nil {
+		version = *r.targetVersion
+	}
+	return cards.Change{RequestID: r.ID, Company: r.companyName, Version: version, Fields: f}
 }
 
 func editable(ctx context.Context, tx *sql.Tx, p auth.Principal, companyID, id int64) (*Request, error) {
@@ -284,10 +397,24 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, companyID, id
 		if err != nil {
 			return err
 		}
+		if req.Kind == KindChange {
+			// The GTIN of a card changes only by a moderator's confirmation;
+			// an offer of an existing card is made in the offers section.
+			if f.GTIN != nil || f.noGTIN() != "" {
+				return httpx.Invalid("gtin", "a change request does not change the GTIN")
+			}
+			if len(f.Offer) > 0 && string(f.Offer) != "null" {
+				return errChangeNoOffer
+			}
+			f.SourceKind, f.Source, f.NoGTINReason, f.Offer = nil, "", new(string), nil
+		}
 		if err := checkCategory(ctx, tx, f.CategoryID); err != nil {
 			return err
 		}
 		if err := gtinTaken(ctx, tx, f.GTIN); err != nil {
+			return err
+		}
+		if err := ownGTIN(ctx, tx, companyID, id, f.GTIN); err != nil {
 			return err
 		}
 		if err := chooseBrand(ctx, tx, companyID, &f.Fields, &req.Fields); err != nil {
@@ -302,11 +429,12 @@ func (r *Repository) update(ctx context.Context, p auth.Principal, companyID, id
 		if f.Details == nil {
 			f.Details = req.Details
 		}
+		f.Details.KeepModel(*req.Details)
 		_, err = tx.ExecContext(ctx, `
 			UPDATE catalog_requests SET category_id = $2, name_kk = $3, name_ru = $4, brand = $5, brand_id = $6, unit = $7,
 				description_kk = $8, description_ru = $9, gtin = $10, gtin_source_kind = $11, gtin_source = $12,
 				no_gtin_reason = $13, characteristics = $14::jsonb, template_version_id = NULL,
-				(`+details.Names+`) = ROW($15, $16, $17, $18::bigint, $19::bigint, $20::integer, $21::integer, $22::integer)
+				(`+details.Names+`) = ROW($15, $16, $17, $18::bigint, $19::bigint, $20::integer, $21::integer, $22::integer, $23)
 			WHERE id = $1`,
 			append([]any{id, f.CategoryID, f.NameKK, f.NameRU, f.Brand, f.BrandID, f.Unit, f.DescriptionKK, f.DescriptionRU, f.GTIN, f.SourceKind, f.Source,
 				f.noGTIN(), f.Characteristics}, f.Details.Args()...)...)
@@ -401,8 +529,16 @@ func (r *Repository) submit(ctx context.Context, p auth.Principal, companyID, id
 		if err != nil {
 			return err
 		}
-		if err := req.Fields.complete(); err != nil {
+		if err := req.Fields.complete(req.Kind == KindChange); err != nil {
 			return err
+		}
+		if req.Kind == KindChange {
+			// The rules of the moderator's change, checked now so that the
+			// supplier learns of a refusal before the moderator does.
+			if err := cards.CheckChange(ctx, tx, *req.TargetProductID, req.change()); err != nil {
+				return err
+			}
+			return submitted(ctx, tx, p, req)
 		}
 		if err := req.Fields.completeNew(); err != nil {
 			return err
@@ -424,16 +560,23 @@ func (r *Repository) submit(ctx context.Context, p auth.Principal, companyID, id
 		if err := gtinTaken(ctx, tx, req.GTIN); err != nil {
 			return err
 		}
-		req.Characteristics, req.version = checked.Values, checked.Version
-		if _, err := tx.ExecContext(ctx, `
-			UPDATE catalog_requests SET status = 'in_review', submission_no = submission_no + 1,
-				submitted_at = now(), decided_at = NULL, comment = '', characteristics = $2::jsonb, template_version_id = $3
-			WHERE id = $1`, id, req.Characteristics, req.version); err != nil {
+		if err := ownGTIN(ctx, tx, companyID, id, req.GTIN); err != nil {
 			return err
 		}
-		req.SubmissionNo++
-		return writeEvent(ctx, tx, req, p.UserID, "submitted", "", submission{req.Fields, req.version})
+		req.Characteristics, req.version = checked.Values, checked.Version
+		return submitted(ctx, tx, p, req)
 	})
+}
+
+func submitted(ctx context.Context, tx *sql.Tx, p auth.Principal, req *Request) error {
+	if _, err := tx.ExecContext(ctx, `
+		UPDATE catalog_requests SET status = 'in_review', submission_no = submission_no + 1,
+			submitted_at = now(), decided_at = NULL, comment = '', characteristics = $2::jsonb, template_version_id = $3
+		WHERE id = $1`, req.ID, req.Characteristics, req.version); err != nil {
+		return err
+	}
+	req.SubmissionNo++
+	return writeEvent(ctx, tx, req, p.UserID, "submitted", "", submission{req.Fields, req.version})
 }
 
 func (r *Repository) list(ctx context.Context, p auth.Principal, status string, page int) (ListPage, error) {
@@ -510,6 +653,15 @@ func (r *Repository) review(ctx context.Context, p auth.Principal, id int64) (*R
 		return nil, err
 	}
 	v := &Review{Request: *req, CompanyName: req.companyName, Similar: []SimilarProduct{}}
+	if req.Kind == KindChange {
+		// The card exists: the moderator compares it with the change, not
+		// with similar cards.
+		if v.Target, v.CardChanged, err = target(ctx, r.db, req); err != nil {
+			return nil, err
+		}
+		v.Events, err = r.events(ctx, id, false)
+		return v, err
+	}
 	if err := r.db.QueryRowContext(ctx, `
 		SELECT confirmed_source_kind, confirmed_source,
 			(SELECT count(*) FROM catalog_requests o WHERE o.gtin = $2 AND o.status = 'in_review' AND o.id <> $1)
@@ -581,7 +733,7 @@ func (r *Repository) confirmGTIN(ctx context.Context, p auth.Principal, id int64
 		if err != nil {
 			return err
 		}
-		if req.GTIN == nil {
+		if req.Kind == KindChange || req.GTIN == nil {
 			return httpx.Invalid("gtin", "the request has no GTIN")
 		}
 		if err := gtinTaken(ctx, tx, req.GTIN); err != nil {
@@ -606,8 +758,8 @@ func (r *Repository) confirmNoGTIN(ctx context.Context, p auth.Principal, id int
 		if err != nil {
 			return err
 		}
-		if req.noGTIN() == "" {
-			return httpx.Invalid("no_gtin_reason", "the request has a GTIN")
+		if req.Kind == KindChange || req.noGTIN() == "" {
+			return httpx.Invalid("no_gtin_reason", "the request has no reason to confirm")
 		}
 		if _, err := tx.ExecContext(ctx, `
 			UPDATE catalog_requests SET no_gtin_confirmed_at = now(), no_gtin_confirmed_by = $2 WHERE id = $1`, id, p.UserID); err != nil {
@@ -626,11 +778,23 @@ func (r *Repository) decide(ctx context.Context, p auth.Principal, id int64, sub
 		if err != nil {
 			return err
 		}
-		if status == StatusApproved {
+		if status == StatusApproved && req.Kind == KindChange {
+			if err := req.Fields.complete(true); err != nil {
+				return err
+			}
+			reason := comment
+			if reason == "" {
+				reason = fmt.Sprintf("catalog request %d", req.ID)
+			}
+			if err := cards.ApplyChange(ctx, tx, p, *req.TargetProductID, req.change(), reason); err != nil {
+				return err
+			}
+			req.ProductID = req.TargetProductID
+		} else if status == StatusApproved {
 			if !req.GTINConfirmed && !req.NoGTINConfirmed {
 				return errUnconfirmed
 			}
-			if err := req.Fields.complete(); err != nil {
+			if err := req.Fields.complete(false); err != nil {
 				return err
 			}
 			if err := checkCategory(ctx, tx, req.CategoryID); err != nil {
@@ -679,6 +843,46 @@ func (r *Repository) decide(ctx context.Context, p auth.Principal, id int64, sub
 		}
 		return writeEvent(ctx, tx, req, p.UserID, action, comment, nil)
 	})
+}
+
+// gtinCheck tells the owner of a supplier, before submitting, where the GTIN
+// already is: a card (named only when a supplier can offer it) and the
+// company's own unfinished request. Other companies' requests stay private.
+func (r *Repository) gtinCheck(ctx context.Context, p auth.Principal, companyID int64, g string) (*GTINCheck, error) {
+	if _, err := companies.Authorize(ctx, r.db, p, companyID, true, false); err != nil {
+		return nil, err
+	}
+	out := &GTINCheck{GTIN: g}
+	var c GTINCard
+	var name struct{ kk, ru sql.NullString }
+	err := r.db.QueryRowContext(ctx, `
+		SELECT p.id, p.catalog_no, `+selleroffers.UsableCardSQL+`,
+			EXISTS (SELECT 1 FROM offers o WHERE o.product_id = p.id AND o.supplier_company_id = $2 AND NOT o.is_demo),
+			p.name_kk, p.name_ru
+		FROM products p JOIN categories cat ON cat.id = p.category_id WHERE p.gtin = $1`, g, companyID).Scan(
+		&c.ID, &c.CatalogNo, &c.Usable, &c.HasOffer, &name.kk, &name.ru)
+	switch {
+	case errors.Is(err, sql.ErrNoRows):
+	case err != nil:
+		return nil, err
+	default:
+		if c.Usable || c.HasOffer {
+			c.NameKK, c.NameRU = &name.kk.String, &name.ru.String
+		}
+		out.Card = &c
+	}
+	var q GTINRequest
+	err = r.db.QueryRowContext(ctx, `
+		SELECT id, status FROM catalog_requests WHERE company_id = $1 AND gtin = $2 AND status IN ('draft', 'in_review', 'needs_changes')
+		ORDER BY id LIMIT 1`, companyID, g).Scan(&q.ID, &q.Status)
+	switch {
+	case errors.Is(err, sql.ErrNoRows):
+	case err != nil:
+		return nil, err
+	default:
+		out.Request = &q
+	}
+	return out, nil
 }
 
 // allowedBrands lists the brands the company may choose; members read it.

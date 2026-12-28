@@ -1493,7 +1493,7 @@ abstract class AppLocalizations {
   /// No description provided for @newOffer.
   ///
   /// In kk, this message translates to:
-  /// **'Жаңа ұсыныс'**
+  /// **'Тауар қосу'**
   String get newOffer;
 
   /// No description provided for @editOffer.
@@ -2546,6 +2546,18 @@ abstract class AppLocalizations {
   /// **'Қаптамадағы немесе өндіруші каталогындағы модель коды. Өз артикулыңызды ұсыныста көрсетесіз.'**
   String get pfMpnHint;
 
+  /// No description provided for @pfModel.
+  ///
+  /// In kk, this message translates to:
+  /// **'Модель'**
+  String get pfModel;
+
+  /// No description provided for @pfModelHint.
+  ///
+  /// In kk, this message translates to:
+  /// **'Өндірушідегі модель атауы, мысалы «ПК 300». Толтырмауға болады.'**
+  String get pfModelHint;
+
   /// No description provided for @pfNetWeight.
   ///
   /// In kk, this message translates to:
@@ -3103,6 +3115,156 @@ abstract class AppLocalizations {
   /// In kk, this message translates to:
   /// **'Миллиметрмен бүтін сан енгізіңіз.'**
   String get errPackageSide;
+
+  /// No description provided for @kindChange.
+  ///
+  /// In kk, this message translates to:
+  /// **'Өзгерту'**
+  String get kindChange;
+
+  /// No description provided for @changeTitle.
+  ///
+  /// In kk, this message translates to:
+  /// **'{catalogNo} карточкасын өзгерту'**
+  String changeTitle(String catalogNo);
+
+  /// No description provided for @changeIntro.
+  ///
+  /// In kk, this message translates to:
+  /// **'Сіз жалпы каталог карточкасын өзгертуді ұсынасыз. Модератор мақұлдағаннан кейін өзгерістерді барлық жеткізушілер көреді.'**
+  String get changeIntro;
+
+  /// No description provided for @changeLinked.
+  ///
+  /// In kk, this message translates to:
+  /// **'Карточкада жеткізушілердің ұсыныстары бар: санат, бірлік, бренд және толтырылған мәндер өзгермейді, атаудағы сандар да өзгермейді. Бос өрістерді толтыруға болады.'**
+  String get changeLinked;
+
+  /// No description provided for @changeGtin.
+  ///
+  /// In kk, this message translates to:
+  /// **'Карточканың GTIN-і: {gtin}. Оны тек модератор өзгертеді.'**
+  String changeGtin(String gtin);
+
+  /// No description provided for @changeGtinNone.
+  ///
+  /// In kk, this message translates to:
+  /// **'Карточкада GTIN жоқ. Оны тек модератор растайды.'**
+  String get changeGtinNone;
+
+  /// No description provided for @cardChangedSupplier.
+  ///
+  /// In kk, this message translates to:
+  /// **'Өтінім жазылғаннан кейін карточка өзгерді. Бұл өтінім енді қолданылмайды: жаңа өзгерту өтінімін жасаңыз.'**
+  String get cardChangedSupplier;
+
+  /// No description provided for @gtinCardFound.
+  ///
+  /// In kk, this message translates to:
+  /// **'Осы GTIN-мен карточка бар: {catalogNo} · {name}.'**
+  String gtinCardFound(String catalogNo, String name);
+
+  /// No description provided for @gtinCardHidden.
+  ///
+  /// In kk, this message translates to:
+  /// **'Осы GTIN-мен карточка бар ({catalogNo}), бірақ қазір оған ұсыныс жасау мүмкін емес.'**
+  String gtinCardHidden(String catalogNo);
+
+  /// No description provided for @gtinOwnRequest.
+  ///
+  /// In kk, this message translates to:
+  /// **'Сізде осы GTIN-мен №{id} өтінім бар ({status}).'**
+  String gtinOwnRequest(int id, String status);
+
+  /// No description provided for @gtinFree.
+  ///
+  /// In kk, this message translates to:
+  /// **'Осы GTIN-мен карточка жоқ.'**
+  String get gtinFree;
+
+  /// No description provided for @openRequest.
+  ///
+  /// In kk, this message translates to:
+  /// **'Өтінімді ашу'**
+  String get openRequest;
+
+  /// No description provided for @proposeChange.
+  ///
+  /// In kk, this message translates to:
+  /// **'Өзгертуді ұсыну'**
+  String get proposeChange;
+
+  /// No description provided for @changeRequestN.
+  ///
+  /// In kk, this message translates to:
+  /// **'№{id} өзгерту өтінімі'**
+  String changeRequestN(int id);
+
+  /// No description provided for @createCard.
+  ///
+  /// In kk, this message translates to:
+  /// **'Жаңа тауар жасау'**
+  String get createCard;
+
+  /// No description provided for @pfLeftOverNames.
+  ///
+  /// In kk, this message translates to:
+  /// **'Жаңа санатта мына сипаттамалар жоқ: {names}. Олардың мәндері сақталмайды. Сақтағанға дейін бұрынғы санатқа қайтсаңыз, олар қайта шығады.'**
+  String pfLeftOverNames(String names);
+
+  /// No description provided for @errGtinInOwnRequest.
+  ///
+  /// In kk, this message translates to:
+  /// **'Сізде осы GTIN-мен аяқталмаған өтінім бар. Соны аяқтаңыз.'**
+  String get errGtinInOwnRequest;
+
+  /// No description provided for @errChangeNotAllowed.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бұл карточканы өзгертуді тек оған ұсынысы бар немесе бренді рұқсат етілген жеткізуші ұсына алады.'**
+  String get errChangeNotAllowed;
+
+  /// No description provided for @errChangeRequestOpen.
+  ///
+  /// In kk, this message translates to:
+  /// **'Бұл карточкаға аяқталмаған өзгерту өтініміңіз бар.'**
+  String get errChangeRequestOpen;
+
+  /// No description provided for @errCardChanged.
+  ///
+  /// In kk, this message translates to:
+  /// **'Өтінім жазылғаннан кейін карточка өзгерді. Жаңа өзгерту өтінімін жасаңыз.'**
+  String get errCardChanged;
+
+  /// No description provided for @errCardLocked.
+  ///
+  /// In kk, this message translates to:
+  /// **'Карточкада жеткізушілердің ұсыныстары бар: санат, бірлік, GTIN, бренд және толтырылған сипаттамалар өзгермейді.'**
+  String get errCardLocked;
+
+  /// No description provided for @errCardIdentity.
+  ///
+  /// In kk, this message translates to:
+  /// **'Ұсыныстары бар карточканың атауындағы сандар өзгермейді.'**
+  String get errCardIdentity;
+
+  /// No description provided for @errCardUnchanged.
+  ///
+  /// In kk, this message translates to:
+  /// **'Ештеңе өзгермеді.'**
+  String get errCardUnchanged;
+
+  /// No description provided for @pfCounter.
+  ///
+  /// In kk, this message translates to:
+  /// **'Сипаттамалар: {total}, міндетті: {required}, толтырылған міндетті: {required} ішінен {filled}'**
+  String pfCounter(int total, int required, int filled);
+
+  /// No description provided for @pfCounterMissing.
+  ///
+  /// In kk, this message translates to:
+  /// **'Толтырылмаған міндетті: {count}'**
+  String pfCounterMissing(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/app_providers.dart';
 import '../../../core/l10n.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/common.dart';
 import '../data/characteristics.dart';
 
 String problemText(AppLocalizations l, FieldProblem p) => switch (p) {
@@ -22,6 +23,7 @@ class CharacteristicFields extends StatelessWidget {
     required this.values,
     required this.showRequired,
     required this.onChanged,
+    this.locked = const {},
   });
 
   final CategoryTemplate template;
@@ -31,12 +33,36 @@ class CharacteristicFields extends StatelessWidget {
   final bool showRequired;
   final void Function(String code, String value) onChanged;
 
+  /// Codes a card with offers already has filled in: they are not changed (N3).
+  final Set<String> locked;
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    final counts = fieldCounts(template, values);
+    final missing = counts.required - counts.filled;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // How many characteristics, required and filled in; only visible fields count.
+        Semantics(
+          liveRegion: true,
+          child: Wrap(
+            key: const ValueKey('characteristics-counter'),
+            spacing: Space.sm,
+            runSpacing: Space.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                l.pfCounter(counts.total, counts.required, counts.filled),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Neutral.c700),
+              ),
+              if (missing > 0)
+                Pill(label: l.pfCounterMissing(missing), background: Gold.c100, foreground: Gold.goldInk),
+            ],
+          ),
+        ),
+        const SizedBox(height: Space.xs),
         Text(l.pfRequiredNote, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Neutral.c600)),
         for (final f in visibleFields(template, values))
           Padding(
@@ -48,8 +74,14 @@ class CharacteristicFields extends StatelessWidget {
     );
   }
 
-  Widget _field(BuildContext context, TemplateField f) =>
-      LayoutBuilder(builder: (context, c) => _input(context, f, c.maxWidth));
+  Widget _field(BuildContext context, TemplateField f) {
+    final input = LayoutBuilder(builder: (context, c) => _input(context, f, c.maxWidth));
+    if (!locked.contains(f.code)) return input;
+    // The same field, shown as the theme shows a disabled one.
+    return IgnorePointer(
+      child: ExcludeFocus(child: Opacity(opacity: 0.6, child: input)),
+    );
+  }
 
   Widget _input(BuildContext context, TemplateField f, double width) {
     final l = context.l;

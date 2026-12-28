@@ -53,6 +53,7 @@ export function OriginFields({ value: d, locked, branded, onChange }: Props & { 
         ) : null}
       </label>
       <Field label={p.mpn} hint={p.mpnHint} name="mpn" value={d.mpn} maxLength={64} disabled={locked.includes("mpn")} onChange={(e) => onChange({ ...d, mpn: e.target.value })} />
+      <Field label={p.model} hint={p.modelHint} name="model" value={d.model} maxLength={100} disabled={locked.includes("model")} onChange={(e) => onChange({ ...d, model: e.target.value })} />
     </>
   );
 }

@@ -9,7 +9,7 @@ import { useI18n } from "@/lib/i18n/client";
 import { format } from "@/lib/i18n";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import { useSubmit } from "@/hooks/useSubmit";
-import { GTIN_SOURCE_KINDS, type AllowedBrand, type CatalogRequestFields, type CatalogRequestInput, type GtinSourceKind, type SellerOfferInput } from "@/types/api";
+import { GTIN_SOURCE_KINDS, type AllowedBrand, type CatalogRequestFields, type CatalogRequestInput, type ChangeTarget, type GtinSourceKind, type ProductDetails, type SellerOfferInput } from "@/types/api";
 import { Button } from "@/components/ui/Button";
 import { Alert, Field } from "@/components/ui/Field";
 import { QueryState } from "@/features/account/QueryState";
@@ -17,6 +17,7 @@ import { GtinChoice } from "@/features/product-form/ProductFields";
 import { ProductSections } from "@/features/product-form/ProductSections";
 import { useProductForm } from "@/features/product-form/useProductForm";
 import { emptyOffer, OfferFields, offerInput, offerText } from "@/features/seller-offers/OfferForm";
+import { GtinNotice, useGtinCheck } from "./GtinNotice";
 import { controlClass } from "./parts";
 
 export const emptyFields: CatalogRequestFields = {
@@ -27,15 +28,29 @@ export const emptyFields: CatalogRequestFields = {
 
 type FormFields = Omit<CatalogRequestFields, "details"> & { details: DetailsText };
 
-/** Saves a draft; "submit" saves and then sends it to a moderator. */
+function sameValues(a: Record<string, string>, b: Record<string, string>): boolean {
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length && keys.every((k) => a[k] === b[k]);
+}
+
+/**
+ * Saves a draft; "submit" saves and then sends it to a moderator. With
+ * `target` it is a change of that card (K2A.3): the same sections without the
+ * GTIN and the offer, and with what the card's offers lock (N3).
+ */
 export function RequestForm({
   companyId,
+  requestId = null,
+  target,
   initial,
   initialOffer,
   onSave,
   onSubmit,
 }: {
   companyId: number;
+  /** The saved request, so that its own GTIN is not reported as a duplicate. */
+  requestId?: number | null;
+  target?: ChangeTarget;
   initial: CatalogRequestFields;
   /** The offer drafted with the request before. */
   initialOffer: SellerOfferInput | null;
@@ -54,13 +69,25 @@ export function RequestForm({
   const [noGtin, setNoGtin] = useState(noGtinChosen(initial));
   const [checked, setChecked] = useState(false);
   const form = useProductForm(f.category_id, f.unit, f.characteristics);
-  const wrong = problems(form.template, f.characteristics);
+  // A change that leaves the characteristics as they are is not held back by
+  // the template: the server checks them only when they change (as for MRX).
+  const kept = !!target && f.category_id === target.category_id && sameValues(form.values, target.characteristics);
+  const wrong = kept ? {} : problems(form.template, f.characteristics);
   const withoutGtin = noGtin && !!form.template?.gtin_optional;
+  const check = useGtinCheck(companyId, target ? null : f.gtin);
+  // A card with suppliers' offers: what is filled in stays (N3).
+  const linked = !!target && target.offer_count > 0;
+  const lockedCodes = linked ? Object.keys(target.characteristics).filter((k) => target.characteristics[k]) : undefined;
+  const lockedDetails = linked ? (Object.keys(target.details) as (keyof ProductDetails)[]).filter((k) => target.details[k]) : [];
   // What the category allows; the state keeps the rest in case it is chosen again.
   const packages = form.template?.packages ?? [];
   const input = (): CatalogRequestInput => {
     const details = parseDetails(f.details);
     if (details.wrong) throw new ApiError(400, `invalid_${details.wrong}`, "");
+    if (target) {
+      // The card keeps its GTIN; an offer of it is made in «Мои предложения».
+      return { ...f, details: details.value, unit: form.unit, characteristics: form.values, gtin: null, gtin_source_kind: null, gtin_source: "", no_gtin_reason: "" };
+    }
     // «GTIN нет» is kept only by its reason: a draft is saved with it too (lib/gtin.ts).
     const g = gtinFields(f, withoutGtin);
     if ("error" in g) throw new ApiError(400, g.error, "");
@@ -88,14 +115,25 @@ export function RequestForm({
             void run(async () => onSave(input())).then(setSaved);
           }}
         >
+          {target ? (
+            <div className="space-y-3">
+              <Alert tone="info">{c.changeIntro}</Alert>
+              {linked ? <Alert tone="info">{c.changeLinked}</Alert> : null}
+            </div>
+          ) : null}
           <fieldset disabled={pending}>
             <ProductSections
               value={f}
               nodes={nodes}
               form={form}
               brandName={f.brand}
-              brand={<BrandSelect companyId={companyId} initial={initial} value={f} onChange={(brand_id, brand) => set({ brand_id, brand })} />}
-              gtin={(
+              locked={linked}
+              lockedCodes={lockedCodes}
+              lockedDetails={lockedDetails}
+              brand={<BrandSelect companyId={companyId} initial={initial} value={f} disabled={linked && target.brand_id !== null} onChange={(brand_id, brand) => set({ brand_id, brand })} />}
+              gtin={target ? (
+                <p className="text-sm text-ink-600 wrap-anywhere">{target.gtin ? format(c.changeGtin, { gtin: target.gtin }) : c.changeGtinNone}</p>
+              ) : (
                   <GtinChoice
                     allowed={!!form.template?.gtin_optional}
                     none={noGtin}
@@ -129,11 +167,12 @@ export function RequestForm({
                       </label>
                       <Field label={c.source} name="gtin_source" value={f.gtin_source} maxLength={500} onChange={(e) => set({ gtin_source: e.target.value })} />
                     </div>
+                    {check.status === "success" ? <div className="mt-4"><GtinNotice check={check.data} self={requestId} offerLink /></div> : null}
                   </GtinChoice>
               )}
-              gtinText={withoutGtin ? f.no_gtin_reason : f.gtin ?? ""}
+              gtinText={target ? target.gtin ?? "" : withoutGtin ? f.no_gtin_reason : f.gtin ?? ""}
               problems={{ ...fields, ...(checked ? wrong : {}) }}
-              offer={(
+              offer={target ? undefined : (
                 <div className="space-y-4">
                   <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
                     <input type="checkbox" name="with_offer" checked={withOffer} onChange={(e) => { setSaved(false); setWithOffer(e.target.checked); }} className="h-5 w-5 accent-brand-700" />
@@ -181,11 +220,14 @@ function BrandSelect({
   companyId,
   initial,
   value,
+  disabled = false,
   onChange,
 }: {
   companyId: number;
   initial: CatalogRequestFields;
   value: Pick<CatalogRequestFields, "brand" | "brand_id">;
+  /** The card's brand while suppliers offer it (N3). */
+  disabled?: boolean;
   onChange: (brandId: number | null, brand: string) => void;
 }) {
   const { t } = useI18n();
@@ -204,7 +246,7 @@ function BrandSelect({
       <select
         name="brand_id"
         value={current}
-        disabled={allowed.status === "loading"}
+        disabled={disabled || allowed.status === "loading"}
         onChange={(e) => {
           const v = e.target.value;
           if (v === "") onChange(null, "");
