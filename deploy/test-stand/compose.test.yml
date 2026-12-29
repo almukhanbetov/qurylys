@@ -1,0 +1,163 @@
+# Closed test stand on the VPS (/opt/qurylys-test/compose.test.yml),
+# docs/test-stand.md. Separate from production in everything it owns: Compose
+# project, containers, network, volume, ports, env files, images.
+#
+# Images come only from GHCR and only from the test packages
+# (ghcr.io/almukhanbetov/qurylys-test-backend, qurylys-test-frontend), built by
+# .github/workflows/test-stand.yml; bin/test-stand.sh passes the references
+# through --env-file state/current.env. Production's deploy.sh accepts only
+# qurylys-backend/qurylys-frontend, so a test image can never reach production.
+#
+# Memory limits measured on a copy of the admin stand (29.12.2026): API peak
+# 58 MiB, Next.js 170 MiB RSS, PostgreSQL 215 MiB including reclaimable cache;
+# in these containers under load: API 47, web 99, PostgreSQL 166 MiB. CPU is
+# capped too: 1.5 of the 2 cores at most, so production always keeps half a core.
+
+name: qurylys-test
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "5m"
+    max-file: "3"
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  postgres:
+    # PostgreSQL 16, as production; the unchanged copy listed in ci/base-images/Dockerfile.
+    image: ghcr.io/almukhanbetov/qurylys-postgres:16.16-trixie@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
+    restart: unless-stopped
+    env_file:
+      - path: env/postgres.env
+        required: true
+    environment:
+      POSTGRES_DB: qurylys_test
+      # libc C.UTF-8, as production.
+      POSTGRES_INITDB_ARGS: "--locale=C.UTF-8 --encoding=UTF8"
+    command:
+      - postgres
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - effective_cache_size=160MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=32MB
+      - -c
+      - max_connections=30
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # No published port: only the API and the one-off tools reach it.
+    networks: [db]
+    mem_limit: 256m
+    cpus: 0.4
+    memswap_limit: 256m
+    shm_size: 96m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d qurylys_test -q"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 60s
+    logging: *logging
+
+  api:
+    image: ${BACKEND_IMAGE:?BACKEND_IMAGE is required (set by test-stand.sh)}
+    pull_policy: never # test-stand.sh pulls and verifies images first
+    restart: unless-stopped
+    <<: *hardening
+    env_file:
+      - path: env/api.env
+        required: true
+    environment:
+      # Secure __Host- session cookie and release mode, as production.
+      APP_ENV: production
+      HTTP_ADDR: ":8080"
+      APP_VERSION: ${APP_VERSION:-}
+      # No real mail or SMS: codes are not sent at all (docs/test-stand.md).
+      CONTACT_DELIVERY: disabled
+      GOMEMLIMIT: 96MiB
+      DB_MAX_OPEN_CONNS: "10"
+      DB_MAX_IDLE_CONNS: "5"
+    ports:
+      - "127.0.0.1:18200:8080"
+    networks: [db, app]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.4
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "3", "-O", "/dev/null", "http://127.0.0.1:8080/api/v1/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    stop_grace_period: 20s
+    logging: *logging
+
+  web:
+    image: ${FRONTEND_IMAGE:?FRONTEND_IMAGE is required (set by test-stand.sh)}
+    pull_policy: never
+    restart: unless-stopped
+    <<: *hardening
+    tmpfs:
+      - /app/.next/cache:size=64m,uid=10001,gid=10001,mode=0700
+      - /tmp:size=16m,mode=1777
+    environment:
+      API_INTERNAL_URL: http://api:8080/api/v1
+      APP_VERSION: ${APP_VERSION:-}
+      # The heap stays well below the container limit (measured peak 170 MiB RSS).
+      NODE_OPTIONS: --max-old-space-size=192
+    ports:
+      - "127.0.0.1:13200:3000"
+    networks: [app]
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 320m
+    cpus: 0.7
+    memswap_limit: 320m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "3", "-O", "/dev/null", "http://127.0.0.1:3000/icon.svg"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    stop_grace_period: 20s
+    logging: *logging
+
+  # One-off commands only (test-stand.sh): migrate, admin, seed. Never started by `up`.
+  tool:
+    image: ${BACKEND_IMAGE:?BACKEND_IMAGE is required (set by test-stand.sh)}
+    pull_policy: never
+    profiles: [tool]
+    <<: *hardening
+    env_file:
+      - path: env/api.env
+        required: true
+    environment:
+      # Test data only: the stand's own database (test-stand.sh checks its name).
+      APP_ENV: test
+      CONTACT_DELIVERY: disabled
+    networks: [db]
+    mem_limit: 128m
+    restart: "no"
+    logging: *logging
+
+networks:
+  # The database network has no way out: PostgreSQL talks only to the API and the tools.
+  db:
+    internal: true
+  app: {}
+
+volumes:
+  pgdata:
+    name: qurylys-test-pgdata
