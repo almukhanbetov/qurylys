@@ -1,0 +1,196 @@
+# The closed test stand test.qurylys-b2b.kz (docs/test-stand.md).
+#
+#   workflow_dispatch on a branch -> base images checked -> test images built
+#   and pushed to GHCR -> (deploy=true) the test stand runs exactly them.
+#
+# Separate from production in everything:
+#   - images go only to ghcr.io/almukhanbetov/qurylys-test-backend and
+#     qurylys-test-frontend; production's deploy.sh accepts only qurylys-backend
+#     and qurylys-frontend, so nothing built here can reach production;
+#   - the deploy job uses the environment test-stand and its own key
+#     (TEST_DEPLOY_SSH_KEY), whose forced command on the VPS can only run
+#     /opt/qurylys-test/bin/test-stand.sh deploy|status;
+#   - no trigger but a manual run: pull requests and pushes never start it.
+# Every image is from our GHCR (the same registry-preflight as ci.yml).
+name: test-stand
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy the built images to the test stand"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-stand
+  cancel-in-progress: false
+
+env:
+  BACKEND_IMAGE: ghcr.io/almukhanbetov/qurylys-test-backend
+  FRONTEND_IMAGE: ghcr.io/almukhanbetov/qurylys-test-frontend
+
+jobs:
+  registry-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      buildkit: ${{ steps.preflight.outputs.buildkit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Images come only from our GHCR
+        run: .github/scripts/check-image-sources.sh
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Base images are published in GHCR
+        id: preflight
+        run: .github/scripts/registry-preflight.sh
+
+  images:
+    needs: [registry-preflight]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      backend_ref: ${{ steps.refs.outputs.backend_ref }}
+      frontend_ref: ${{ steps.refs.outputs.frontend_ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Schema version (highest migration number)
+        id: schema
+        run: |
+          v=$(find backend/migrations -maxdepth 1 -name '*.sql' -printf '%f\n' | sed -E 's#^0*([0-9]+)_.*#\1#' | sort -n | tail -1)
+          [[ $v =~ ^[0-9]+$ ]] || { echo "cannot determine schema version"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          driver-opts: image=${{ needs.registry-preflight.outputs.buildkit }}
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push backend
+        id: backend
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: backend
+          platforms: linux/amd64
+          push: true
+          provenance: mode=min
+          tags: ${{ env.BACKEND_IMAGE }}:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            kz.qurylys.schema-version=${{ steps.schema.outputs.version }}
+            kz.qurylys.stand=test
+          cache-from: type=gha,scope=test-backend
+          cache-to: type=gha,scope=test-backend,mode=max
+      - name: Build and push frontend
+        id: frontend
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: frontend
+          platforms: linux/amd64
+          push: true
+          provenance: mode=min
+          # Same origin behind Nginx, as production: one image fits any domain.
+          build-args: NEXT_PUBLIC_API_BASE_URL=/api/v1
+          tags: ${{ env.FRONTEND_IMAGE }}:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            kz.qurylys.stand=test
+          cache-from: type=gha,scope=test-frontend
+          cache-to: type=gha,scope=test-frontend,mode=max
+      - name: Record image references
+        id: refs
+        env:
+          BACKEND_DIGEST: ${{ steps.backend.outputs.digest }}
+          FRONTEND_DIGEST: ${{ steps.frontend.outputs.digest }}
+        run: |
+          for d in "$BACKEND_DIGEST" "$FRONTEND_DIGEST"; do
+            [[ $d =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "unexpected digest '$d'"; exit 1; }
+          done
+          backend_ref="$BACKEND_IMAGE:$GITHUB_SHA@$BACKEND_DIGEST"
+          frontend_ref="$FRONTEND_IMAGE:$GITHUB_SHA@$FRONTEND_DIGEST"
+          echo "backend_ref=$backend_ref" >> "$GITHUB_OUTPUT"
+          echo "frontend_ref=$frontend_ref" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Test stand images (${GITHUB_REF_NAME})"
+            echo ""
+            echo "| image | reference |"
+            echo "|---|---|"
+            echo "| backend | \`$backend_ref\` |"
+            echo "| frontend | \`$frontend_ref\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    if: inputs.deploy
+    needs: [images]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # Secrets and variables of the test stand live only in this environment.
+    environment: test-stand
+    permissions: {}
+    steps:
+      - name: Configure SSH (test-stand key, pinned host key)
+        env:
+          TEST_DEPLOY_SSH_KEY: ${{ secrets.TEST_DEPLOY_SSH_KEY }}
+          TEST_DEPLOY_KNOWN_HOSTS: ${{ secrets.TEST_DEPLOY_KNOWN_HOSTS }}
+          TEST_DEPLOY_HOST: ${{ vars.TEST_DEPLOY_HOST }}
+          TEST_DEPLOY_PORT: ${{ vars.TEST_DEPLOY_PORT }}
+          TEST_DEPLOY_USER: ${{ vars.TEST_DEPLOY_USER }}
+        run: |
+          for v in TEST_DEPLOY_SSH_KEY TEST_DEPLOY_KNOWN_HOSTS TEST_DEPLOY_HOST TEST_DEPLOY_PORT TEST_DEPLOY_USER; do
+            [[ -n ${!v} ]] || { echo "::error::$v is not configured for the test-stand environment"; exit 1; }
+          done
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$TEST_DEPLOY_SSH_KEY" > ~/.ssh/test_deploy_key
+          printf '%s\n' "$TEST_DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/test_deploy_key ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host qurylys-test
+            HostName $TEST_DEPLOY_HOST
+            Port $TEST_DEPLOY_PORT
+            User $TEST_DEPLOY_USER
+            IdentityFile ~/.ssh/test_deploy_key
+            IdentitiesOnly yes
+            UserKnownHostsFile ~/.ssh/known_hosts
+            StrictHostKeyChecking yes
+            BatchMode yes
+            ConnectTimeout 15
+            ServerAliveInterval 30
+          EOF
+          chmod 600 ~/.ssh/config
+          ssh-keygen -F "[$TEST_DEPLOY_HOST]:$TEST_DEPLOY_PORT" -f ~/.ssh/known_hosts >/dev/null \
+            || { echo "::error::TEST_DEPLOY_KNOWN_HOSTS has no entry for [$TEST_DEPLOY_HOST]:$TEST_DEPLOY_PORT"; exit 1; }
+      - name: Deploy to the test stand
+        env:
+          BACKEND_REF: ${{ needs.images.outputs.backend_ref }}
+          FRONTEND_REF: ${{ needs.images.outputs.frontend_ref }}
+        run: |
+          [[ -n $BACKEND_REF && -n $FRONTEND_REF ]] || { echo "::error::missing image references"; exit 1; }
+          # The key's forced command (deploy/test-stand/bin/ssh-entry.sh) accepts
+          # only "deploy <backend-ref> <frontend-ref>" or "status".
+          # shellcheck disable=SC2029 # expanding the refs locally is intended
+          ssh qurylys-test deploy "$BACKEND_REF" "$FRONTEND_REF"
+          echo "Test stand runs \`$BACKEND_REF\` and \`$FRONTEND_REF\`" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/test_deploy_key
