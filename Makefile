@@ -144,7 +144,7 @@ check: check-backend check-frontend test ## Everything above
 # to .work/ (not in git); `make report` summarises them.
 .PHONY: check-fast check-all test-backend test-frontend test-flutter test-flutter-integration test-sa test-visual visual-compare \
 	test-flow test-migrations stand-up stand-down stand-status pg-up pg-down shots report clean-work \
-	acceptance-up acceptance-down acceptance-status acceptance-backup acceptance-templates stand-apk stand-phone k2a-up k2a-down k2a-status k2a-apk k2a-phone perf-load perf-bench perf-ab perf-down prod-diagnose prod-rehearsal prod-rehearsal-selftest prod-rollback-check
+	acceptance-up acceptance-down acceptance-status acceptance-backup acceptance-templates stand-apk stand-phone k2a-up k2a-down k2a-status k2a-apk k2a-phone admin-up admin-down admin-status admin-walk perf-load perf-bench perf-ab perf-down prod-diagnose prod-rehearsal prod-rehearsal-selftest prod-rollback-check
 PG ?= 17
 check-fast: ## Fast level: only what changed against origin/main (Go, frontend, Flutter)
 	scripts/check-fast.sh
@@ -228,6 +228,18 @@ k2a-apk: ## Android test app "QURYLYS K2A" (…stand.k2a) for it, beside the reg
 
 k2a-phone: ## Install "QURYLYS K2A" on the phone by USB and connect it to the K2A stand
 	STAND_NAME=k2a scripts/stand-phone.sh $(APK)
+
+admin-up: ## Catalog admin stand (variant B): site :3493/account/catalog-admin, API :8493, own database :55717, all templates
+	STAND=admin scripts/acceptance.sh up
+
+admin-down: ## Stop its API and site (the database keeps running)
+	STAND=admin scripts/acceptance.sh down
+
+admin-status: ## Its container and processes
+	STAND=admin scripts/acceptance.sh status
+
+admin-walk: ## Catalog admin editor in a browser, by real keys and clicks (frontend/e2e-admin); the stand DB is saved first
+	STAND=admin scripts/acceptance.sh walk $(GREP)
 
 stand-up: ## Start the automatic visual stand :3293 (FRESH=1: rebuild its database)
 	scripts/stand.sh up $(if $(FRESH),--fresh)

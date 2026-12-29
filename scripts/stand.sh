@@ -19,6 +19,10 @@
 #       stage under review while the acceptance stand keeps its data: container
 #       qurylys-k2a-pg17 on the volume qurylys-k2a-pg17-data (127.0.0.1:55617),
 #       API :8393 (the K2A test app), site :3393, files in WORK/k2a.
+#   STAND=admin  the stand of the catalog admin (variant B, stages B1–B6), built
+#       like the acceptance stand, with all templates: container
+#       qurylys-admin-pg17 on the volume qurylys-admin-pg17-data
+#       (127.0.0.1:55717), API :8493, site :3493, files in WORK/admin.
 #
 #   scripts/stand.sh up [--fresh]   build if needed and start (--fresh: new database)
 #   scripts/stand.sh down           stop API and web (the database stays)
@@ -41,7 +45,10 @@ case $KIND in
   k2a) S=$WORK/k2a API_PORT=8393 WEB_PORT=3393 PG_PORT=55617
     LABEL='qurylys-k2a-stand: manual acceptance of K2A only'
     ACC_N=qurylys-k2a-pg17 ACC_VOL=qurylys-k2a-pg17-data ;;
-  *) die "STAND is visual, accept or k2a" ;;
+  admin) S=$WORK/admin API_PORT=8493 WEB_PORT=3493 PG_PORT=55717
+    LABEL='qurylys-admin-stand: catalog admin development only'
+    ACC_N=qurylys-admin-pg17 ACC_VOL=qurylys-admin-pg17-data ;;
+  *) die "STAND is visual, accept, k2a or admin" ;;
 esac
 mkdir -p "$S" && chmod 700 "$S"
 
@@ -148,7 +155,9 @@ SQL
 # the same (the marker lives in .next, which any other build replaces).
 web_build() {
   local want
-  want=$( { echo "api=http://localhost:$API_PORT/api/v1"; cd "$ROOT" && git ls-files -s frontend; git diff HEAD -- frontend; } | sha256sum | cut -c1-16)
+  # New files not yet added to git count too (git ls-files -o).
+  want=$( { echo "api=http://localhost:$API_PORT/api/v1"; cd "$ROOT" && git ls-files -s frontend; git diff HEAD -- frontend
+    git ls-files -o --exclude-standard -z -- frontend | sort -z | xargs -0 -r sha256sum; } | sha256sum | cut -c1-16)
   if [[ -f $ROOT/frontend/.next/qurylys-stand && $(cat "$ROOT/frontend/.next/qurylys-stand") == "$want" ]]; then
     log "web build is current"; return 0
   fi

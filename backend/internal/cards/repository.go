@@ -309,52 +309,64 @@ func checkRefs(ctx context.Context, tx *sql.Tx, f Fields) error {
 	return nil
 }
 
-func (r *Repository) create(ctx context.Context, p auth.Principal, f Fields, g GTIN, noGTIN string) (id int64, err error) {
+func (r *Repository) create(ctx context.Context, p auth.Principal, n card) (id int64, err error) {
 	err = database.WithTx(ctx, r.db, func(tx *sql.Tx) error {
 		if err := editor(ctx, tx, p); err != nil {
 			return err
 		}
-		if err := checkRefs(ctx, tx, f); err != nil {
-			return err
-		}
-		checked, err := templates.CheckProduct(ctx, tx, templates.Product{CategoryID: f.CategoryID, Unit: f.Unit, Values: f.Characteristics, NoGTIN: noGTIN != ""})
-		if err != nil {
-			return err
-		}
-		f.Characteristics = checked.Values
-		err = tx.QueryRowContext(ctx, `
-			INSERT INTO products (category_id, slug, name_kk, name_ru, description_kk, description_ru, brand_id, unit,
-				gtin, gtin_source_kind, gtin_source, gtin_confirmed_at, gtin_confirmed_by,
-				no_gtin_reason, no_gtin_confirmed_at, no_gtin_confirmed_by, needs_review)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8,
-				NULLIF($9, ''), NULLIF($10, ''), NULLIF($11, ''), CASE WHEN $13 = '' THEN now() END, CASE WHEN $13 = '' THEN $12::bigint END,
-				NULLIF($13, ''), CASE WHEN $13 <> '' THEN now() END, CASE WHEN $13 <> '' THEN $12::bigint END, FALSE) RETURNING id`,
-			f.CategoryID, "p-"+strings.ToLower(rand.Text()), f.NameKK, f.NameRU, f.DescriptionKK, f.DescriptionRU, f.BrandID, f.Unit,
-			g.GTIN, g.SourceKind, g.Source, p.UserID, noGTIN).Scan(&id)
-		if database.UniqueViolation(err) == "products_gtin_key" {
-			return errGTINExists
-		}
-		if err != nil {
-			return err
-		}
-		if err := checked.Save(ctx, tx, id); err != nil {
-			return err
-		}
-		if err := saveDetails(ctx, tx, id, *f.Details); err != nil {
-			return err
-		}
-		if err := images.OfProduct.Set(ctx, tx, p.UserID, id, f.ImageIDs); err != nil {
-			return err
-		}
-		event := map[string]any{"new": f}
-		if noGTIN == "" {
-			event["gtin"] = g
-		} else {
-			event["no_gtin_reason"] = noGTIN
-		}
-		return writeEvent(ctx, tx, p, id, "card_created", "", event)
+		id, err = insert(ctx, tx, p, n, 0)
+		return err
 	})
 	return id, err
+}
+
+// insert adds a new card in tx; draft (0 = none) is the draft it is published
+// from, whose photos it may take.
+func insert(ctx context.Context, tx *sql.Tx, p auth.Principal, n card, draft int64) (int64, error) {
+	f, g, noGTIN := n.f, n.g, n.noGTIN
+	if err := checkRefs(ctx, tx, f); err != nil {
+		return 0, err
+	}
+	checked, err := templates.CheckProduct(ctx, tx, templates.Product{CategoryID: f.CategoryID, Unit: f.Unit, Values: f.Characteristics, NoGTIN: noGTIN != ""})
+	if err != nil {
+		return 0, err
+	}
+	f.Characteristics = checked.Values
+	var id int64
+	err = tx.QueryRowContext(ctx, `
+		INSERT INTO products (category_id, slug, name_kk, name_ru, description_kk, description_ru, brand_id, unit,
+			gtin, gtin_source_kind, gtin_source, gtin_confirmed_at, gtin_confirmed_by,
+			no_gtin_reason, no_gtin_confirmed_at, no_gtin_confirmed_by, needs_review)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8,
+			NULLIF($9, ''), NULLIF($10, ''), NULLIF($11, ''), CASE WHEN $13 = '' THEN now() END, CASE WHEN $13 = '' THEN $12::bigint END,
+			NULLIF($13, ''), CASE WHEN $13 <> '' THEN now() END, CASE WHEN $13 <> '' THEN $12::bigint END, FALSE) RETURNING id`,
+		f.CategoryID, "p-"+strings.ToLower(rand.Text()), f.NameKK, f.NameRU, f.DescriptionKK, f.DescriptionRU, f.BrandID, f.Unit,
+		g.GTIN, g.SourceKind, g.Source, p.UserID, noGTIN).Scan(&id)
+	if database.UniqueViolation(err) == "products_gtin_key" {
+		return 0, errGTINExists
+	}
+	if err != nil {
+		return 0, err
+	}
+	if err := checked.Save(ctx, tx, id); err != nil {
+		return 0, err
+	}
+	if err := saveDetails(ctx, tx, id, *f.Details); err != nil {
+		return 0, err
+	}
+	if err := images.OfProduct.SetFrom(ctx, tx, p.UserID, id, f.ImageIDs, images.OfDraft, draft); err != nil {
+		return 0, err
+	}
+	event := map[string]any{"new": f}
+	if noGTIN == "" {
+		event["gtin"] = g
+	} else {
+		event["no_gtin_reason"] = noGTIN
+	}
+	if draft != 0 {
+		event["draft_id"] = draft
+	}
+	return id, writeEvent(ctx, tx, p, id, "card_created", "", event)
 }
 
 func saveDetails(ctx context.Context, tx *sql.Tx, id int64, d details.Details) error {

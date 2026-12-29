@@ -469,7 +469,7 @@ var journalSQL = `
 // by users and prices are never among them.
 var auditDetailKeys = map[string]bool{
 	"role": true, "permission": true, "sessions": true, "hidden_offers": true, "type": true, "channel": true,
-	"source": true, "offer_id": true, "version": true, "product_id": true, "request_id": true, "submission_no": true,
+	"source": true, "offer_id": true, "version": true, "product_id": true, "request_id": true, "submission_no": true, "draft_id": true,
 	"brand_id": true, "category_id": true, "name": true, "is_published": true, "cards": true, "brand_names": true,
 	"from": true, "to": true, "document_id": true, "filters": true, "page": true,
 	// Logical deletion (00021): the reason is typed by the SA and is required by the customer.

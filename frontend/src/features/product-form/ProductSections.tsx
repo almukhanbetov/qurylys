@@ -123,17 +123,18 @@ export function ProductSections({ value: f, nodes, form, savedUnit, brandName, b
   );
 }
 
-/** The card as a buyer will read it; nothing is sent. */
-function Preview({ value: f, nodes, form, brandName, gtinText }: {
+/** The card as a buyer will read it; nothing is sent. The catalog admin shows it open in its own tab. */
+export function Preview({ value: f, nodes, form, brandName, gtinText, defaultOpen = false }: {
   value: ProductFields;
   nodes: CategoryNode[];
   form: ProductFormState;
   brandName: string | null;
   gtinText: string;
+  defaultOpen?: boolean;
 }) {
   const { t, locale } = useI18n();
   const p = t.productForm;
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const name = pick(locale, f.name_kk, f.name_ru);
   const description = pick(locale, f.description_kk, f.description_ru);
   const path = categoryPath(nodes, f.category_id).map((n) => pick(locale, n.name_kk, n.name_ru));

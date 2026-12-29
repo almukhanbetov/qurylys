@@ -893,6 +893,23 @@ export type CardFields = {
 
 export type GtinConfirmation = { gtin: string; source_kind: GtinSourceKind; source: string };
 
+/** An unfinished new card of the catalog admin (00029); any field may be empty. */
+export type CardDraftData = Omit<CardFields, "image_ids"> & { gtin: GtinConfirmation; no_gtin_reason: string };
+
+export type CardDraftItem = {
+  id: number;
+  version: number;
+  name: string;
+  category_id: number | null;
+  category_kk: string | null;
+  category_ru: string | null;
+  photo_count: number;
+  updated_by: string;
+  updated_at: string;
+};
+
+export type CardDraft = CardDraftItem & { data: CardDraftData; image_ids: number[]; created_by: string; created_at: string };
+
 export type CardEvent = {
   id: number;
   action: string;

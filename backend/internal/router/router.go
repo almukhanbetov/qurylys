@@ -14,6 +14,7 @@ import (
 	"github.com/qurylys/qurylys/backend/internal/brands"
 	"github.com/qurylys/qurylys/backend/internal/cards"
 	"github.com/qurylys/qurylys/backend/internal/catalog"
+	"github.com/qurylys/qurylys/backend/internal/catalogadmin"
 	"github.com/qurylys/qurylys/backend/internal/categories"
 	"github.com/qurylys/qurylys/backend/internal/companies"
 	"github.com/qurylys/qurylys/backend/internal/config"
@@ -96,6 +97,10 @@ func New(cfg config.Config, db *sql.DB, log *slog.Logger, sender delivery.Sender
 	roles.NewHandler(roles.NewRepository(db), log).Register(v1, authHandler.RequireUser, authHandler.RequireRole(auth.RoleSA))
 	cards.NewHandler(cards.NewService(cards.NewRepository(db), limiter), log).
 		Register(v1, authHandler.RequireUser, authHandler.RequirePermission(auth.PermCatalogModerate))
+	// Catalog admin taken from KASPIGOODS (variant B): read-only in stage B1, for
+	// the holders of any catalogue permission, as brands already allow.
+	catalogadmin.NewHandler(catalogadmin.NewRepository(db), log).Register(v1, authHandler.RequireUser,
+		authHandler.RequireAnyPermission(auth.PermCatalogModerate, auth.PermCatalogCategories, auth.PermCatalogBrands))
 
 	return r
 }

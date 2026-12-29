@@ -125,38 +125,55 @@ func (s *Service) hit(ctx context.Context, p auth.Principal) error {
 }
 
 func (s *Service) Create(ctx context.Context, p auth.Principal, f Fields, g GTIN, noGTIN string) (int64, error) {
-	f, err := f.clean()
+	n, err := newCard(f, g, noGTIN)
 	if err != nil {
 		return 0, err
+	}
+	if err := s.hit(ctx, p); err != nil {
+		return 0, err
+	}
+	return s.repo.create(ctx, p, n)
+}
+
+// card is a new card that passed the checks before the database.
+type card struct {
+	f      Fields
+	g      GTIN
+	noGTIN string
+}
+
+// newCard is everything a new card must have before the database checks the
+// template, the brand and the photos: the same for a form and a draft.
+func newCard(f Fields, g GTIN, noGTIN string) (card, error) {
+	f, err := f.clean()
+	if err != nil {
+		return card{}, err
 	}
 	if f.Details == nil {
 		f.Details = &details.Details{}
 	}
 	switch { // the same as catalog asks of a supplier
 	case f.DescriptionKK == "":
-		return 0, httpx.Invalid("description_kk", "is required")
+		return card{}, httpx.Invalid("description_kk", "is required")
 	case f.DescriptionRU == "":
-		return 0, httpx.Invalid("description_ru", "is required")
+		return card{}, httpx.Invalid("description_ru", "is required")
 	case f.BrandID != nil && f.Details.Manufacturer == "":
-		return 0, httpx.Invalid("manufacturer", "is required for a branded product")
+		return card{}, httpx.Invalid("manufacturer", "is required for a branded product")
 	case len(f.ImageIDs) == 0:
-		return 0, images.ErrRequired
+		return card{}, images.ErrRequired
 	}
 	if noGTIN, err = text("no_gtin_reason", noGTIN, 500, false, false); err != nil {
-		return 0, err
+		return card{}, err
 	}
 	switch {
 	case noGTIN == "":
 		if g, err = g.clean(); err != nil {
-			return 0, err
+			return card{}, err
 		}
 	case g != (GTIN{}):
-		return 0, httpx.Invalid("no_gtin_reason", "a product has either a GTIN or a reason why it has none")
+		return card{}, httpx.Invalid("no_gtin_reason", "a product has either a GTIN or a reason why it has none")
 	}
-	if err := s.hit(ctx, p); err != nil {
-		return 0, err
-	}
-	return s.repo.create(ctx, p, f, g, noGTIN)
+	return card{f, g, noGTIN}, nil
 }
 
 func (s *Service) Update(ctx context.Context, p auth.Principal, id int64, version int, f Fields, why string) error {

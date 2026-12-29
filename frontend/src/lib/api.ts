@@ -2,6 +2,9 @@ import type {
   Facets,
   AdminCard,
   AdminCardItem,
+  CardDraft,
+  CardDraftData,
+  CardDraftItem,
   AdminCategory,
   AdminCompanyCard,
   AdminCompanyFilter,
@@ -498,4 +501,16 @@ export const cardApi = {
     post(`/admin/products/${id}/gtin`, { ...g, version, reason }),
   block: (id: number, version: number, reason: string) => post(`/admin/products/${id}/block`, { version, reason }),
   unblock: (id: number, version: number, reason: string) => post(`/admin/products/${id}/unblock`, { version, reason }),
+};
+
+/** Drafts of new cards, kept for holders of catalog.moderate only (00029). */
+export const draftApi = {
+  list: (signal?: AbortSignal) => request<{ items: CardDraftItem[] }>("/admin/product-drafts", { signal }),
+  get: (id: number, signal?: AbortSignal) => request<CardDraft>(`/admin/product-drafts/${id}`, { signal }),
+  create: (data: CardDraftData, image_ids: number[]) =>
+    request<{ id: number; version: number }>("/admin/product-drafts", { method: "POST", body: { data, image_ids } }),
+  update: (id: number, version: number, data: CardDraftData, image_ids: number[]) =>
+    request<{ id: number; version: number }>(`/admin/product-drafts/${id}`, { method: "PUT", body: { version, data, image_ids } }),
+  remove: (id: number, version: number) => request<void>(`/admin/product-drafts/${id}`, { method: "DELETE", body: { version } }),
+  publish: (id: number, version: number) => request<{ id: number }>(`/admin/product-drafts/${id}/publish`, { method: "POST", body: { version } }),
 };

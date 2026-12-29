@@ -20,18 +20,21 @@
 #   scripts/acceptance.sh walk [GREP]  the site scenarios A–E, G of docs/testing/catalog-2.0-acceptance.md
 #                                    in a browser (frontend/e2e-accept); the database is saved first and
 #                                    the result, table and screenshots go to WORK/accept/walk/<time>
+#                                    (STAND=admin: the catalog admin editor, frontend/e2e-admin)
 #   scripts/acceptance.sh refresh-templates  load new or changed templates into the running stand
 #   scripts/acceptance.sh accounts   who signs in where (no passwords)
 #   scripts/acceptance.sh password   the stand password, for your own terminal
 #   scripts/acceptance.sh code EMAIL the last one-time code sent to EMAIL, for your own terminal
 #
 # STAND=k2a: the same for the second acceptance stand of scripts/stand.sh
-# (site :3393, API :8393, database :55617), the acceptance stand is not touched.
+# (site :3393, API :8393, database :55617); STAND=admin: the catalog admin stand
+# (site :3493, API :8493, database :55717). The acceptance stand is not touched.
 source "$(dirname "$0")/lib.sh"
 case ${STAND:-accept} in
   accept) S=$WORK/accept N=qurylys-accept-pg17 WEB_PORT=3193 PG_PORT=55517 ;;
   k2a) S=$WORK/k2a N=qurylys-k2a-pg17 WEB_PORT=3393 PG_PORT=55617 ;;
-  *) die "STAND is accept or k2a" ;;
+  admin) S=$WORK/admin N=qurylys-admin-pg17 WEB_PORT=3493 PG_PORT=55717 ;;
+  *) die "STAND is accept, k2a or admin" ;;
 esac
 export STAND=${STAND:-accept}
 stand() { "$SCRIPTS_DIR/stand.sh" "$@"; }
@@ -58,19 +61,7 @@ EOF
 # bricks, aerated-blocks, cement, drywall and metal its own way). Demo cards
 # keep their categories; only test categories of the flows are extra.
 site_tree() {
-  python3 - "$ROOT/docs/plans/product-templates/categories.tsv" <<'PY' | psql -q -v ON_ERROR_STOP=1 "$DATABASE_URL"
-import csv, sys
-rows = list(csv.DictReader(open(sys.argv[1]), delimiter='\t'))
-by = {r['id']: r for r in rows}
-q = lambda s: "'" + s.replace("'", "''") + "'"
-print("BEGIN;")
-for r in sorted(rows, key=lambda r: int(r['depth'])):
-    parent = f"(SELECT id FROM categories WHERE slug = {q(by[r['parent_id']]['slug'])})" if r['parent_id'] else 'NULL'
-    print(f"INSERT INTO categories (slug, name_ru, name_kk, parent_id) VALUES ({q(r['slug'])}, {q(r['name_ru'])}, {q(r['name_kk'])}, {parent}) "
-          "ON CONFLICT (slug) DO UPDATE SET parent_id = EXCLUDED.parent_id, name_ru = EXCLUDED.name_ru, name_kk = EXCLUDED.name_kk "
-          "WHERE (categories.parent_id, categories.name_ru, categories.name_kk) IS DISTINCT FROM (EXCLUDED.parent_id, EXCLUDED.name_ru, EXCLUDED.name_kk);")
-print("COMMIT;")
-PY
+  "$SCRIPTS_DIR/categories-sql.sh" site | psql -q -v ON_ERROR_STOP=1 "$DATABASE_URL"
 }
 
 # The approved categories not on the site yet (new-categories.tsv, T11) and
@@ -78,14 +69,7 @@ PY
 # the import as anywhere). Adds only: the stand data stays.
 templates_in() {
   site_tree
-  python3 - "$ROOT/docs/plans/product-templates/new-categories.tsv" <<'PY' | psql -q -v ON_ERROR_STOP=1 "$DATABASE_URL"
-import csv, sys
-q = lambda s: "'" + s.replace("'", "''") + "'"
-print("BEGIN;")
-for r in csv.DictReader(open(sys.argv[1]), delimiter='\t'):
-    print(f"INSERT INTO categories (slug, name_ru, name_kk, parent_id, sort_order) SELECT {q(r['slug'])}, {q(r['name_ru'])}, {q(r['name_kk'])}, id, {int(r['sort_order'])} FROM categories WHERE slug = {q(r['parent_slug'])} ON CONFLICT (slug) DO NOTHING;")
-print("COMMIT;")
-PY
+  "$SCRIPTS_DIR/categories-sql.sh" new | psql -q -v ON_ERROR_STOP=1 "$DATABASE_URL"
   codes=$(cd "$ROOT/backend/internal/templates/data" && python3 -c '
 import json, glob
 print(",".join(sorted(json.load(open(f))["code"] for f in glob.glob("[0-9]*.json"))))')
@@ -141,9 +125,11 @@ case ${1:-} in
     backup
     out=$S/walk/$(date +%Y%m%d-%H%M%S)
     mkdir -p "$out"
+    # The admin stand walks the catalog admin (frontend/e2e-admin), the others the acceptance scenarios.
+    cfg=playwright.accept.config.ts; [[ $STAND == admin ]] && cfg=playwright.admin.config.ts
     export ACCEPT_RESULTS=$out/results.json ACCEPT_STATE=$out/state.json ACCEPT_SHOTS=$out/shots ACCEPT_SESSIONS=$S/walk/sessions
     STEP_ARTIFACTS=$out step acceptance-walk playwright bash -c \
-      'cd frontend && npx playwright test -c playwright.accept.config.ts ${1:+--grep "$1"}' walk "${2:-}" || true
+      'cd frontend && npx playwright test -c "$1" ${2:+--grep "$2"}' walk "$cfg" "${2:-}" || true
     python3 - "$out/results.json" >"$out/table.md" <<'PY'
 import json, sys
 r = json.load(open(sys.argv[1]))

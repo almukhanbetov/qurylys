@@ -201,3 +201,6 @@ func Register(rg *gin.RouterGroup) {
 		c.JSON(http.StatusOK, gin.H{"data": countries})
 	})
 }
+
+// Countries is the list of the forms (ISO 3166-1), for other packages.
+func Countries() []Country { return countries }

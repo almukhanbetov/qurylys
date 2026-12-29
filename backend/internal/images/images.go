@@ -58,6 +58,7 @@ type Owner struct{ table, column string }
 var (
 	OfProduct = Owner{"product_image_links", "product_id"}
 	OfRequest = Owner{"catalog_request_images", "request_id"}
+	OfDraft   = Owner{"product_draft_images", "draft_id"} // drafts of the catalog admin (00029)
 )
 
 // SQL is the JSON list of photos of the row whose id is the expression id.
@@ -67,6 +68,12 @@ func (o Owner) SQL(id string) string {
 
 // Set replaces the photos. A photo must be uploaded by the user or already be here.
 func (o Owner) Set(ctx context.Context, tx *sql.Tx, userID, id int64, ids IDs) error {
+	return o.SetFrom(ctx, tx, userID, id, ids, o, id)
+}
+
+// SetFrom is Set that also accepts the photos of another row: a published
+// draft gives its card the photos any editor added to it.
+func (o Owner) SetFrom(ctx context.Context, tx *sql.Tx, userID, id int64, ids IDs, from Owner, fromID int64) error {
 	bad := httpx.Invalid("images", "unknown photo or too many of them")
 	sorted := slices.Sorted(slices.Values(ids))
 	if len(ids) > Max || len(slices.Compact(sorted)) != len(ids) {
@@ -76,7 +83,8 @@ func (o Owner) Set(ctx context.Context, tx *sql.Tx, userID, id int64, ids IDs) e
 		var ok bool
 		err := tx.QueryRowContext(ctx, `
 			SELECT i.uploaded_by = $2 OR EXISTS (SELECT 1 FROM `+o.table+` l WHERE l.image_id = i.id AND l.`+o.column+` = $3)
-			FROM product_images i WHERE i.id = $1 FOR KEY SHARE`, image, userID, id).Scan(&ok)
+				OR EXISTS (SELECT 1 FROM `+from.table+` l WHERE l.image_id = i.id AND l.`+from.column+` = $4)
+			FROM product_images i WHERE i.id = $1 FOR KEY SHARE`, image, userID, id, fromID).Scan(&ok)
 		if errors.Is(err, sql.ErrNoRows) || (err == nil && !ok) {
 			return bad
 		}
@@ -214,6 +222,7 @@ func (h *Handler) purge(ctx context.Context) {
 			SELECT i.id FROM product_images i WHERE i.created_at < now() - interval '24 hours'
 				AND NOT EXISTS (SELECT 1 FROM product_image_links l WHERE l.image_id = i.id)
 				AND NOT EXISTS (SELECT 1 FROM catalog_request_images l WHERE l.image_id = i.id)
+				AND NOT EXISTS (SELECT 1 FROM product_draft_images l WHERE l.image_id = i.id)
 			ORDER BY i.id LIMIT 50 FOR UPDATE SKIP LOCKED)`); err != nil {
 		h.log.Warn("purge product images", "error", err)
 	}

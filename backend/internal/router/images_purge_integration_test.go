@@ -3,12 +3,14 @@ package router
 import (
 	"fmt"
 	"testing"
+
+	"github.com/qurylys/qurylys/backend/internal/auth"
 )
 
 // The cleaner of photos that were uploaded but never saved with a form
 // (images.purge, run on each upload): only photos without any link and older
 // than 24 hours go, at most 50 at a time; photos of drafts, of requests in
-// review and of cards stay at any age (stage 9, F-4; stage 10).
+// review, of cards and of card drafts stay at any age (stage 9, F-4; stage 10; 00029).
 func TestPhotoPurge(t *testing.T) {
 	clearDetails(t)
 	t.Cleanup(func() { clearDetails(t) })
@@ -34,10 +36,14 @@ func TestPhotoPurge(t *testing.T) {
 	review := owner.photo()
 	id := owner.newRequest(company, with(cardFields(t), "image_ids", []int64{review}))
 	owner.do("POST", fmt.Sprintf("%s/%d/submit", cr(company), id), nil, 204, "", nil)
+	// A draft of the catalog admin (00029) keeps its photos as well.
+	editor := withPermission(t, auth.PermCatalogModerate)
+	cardDraft := editor.photo()
+	editor.do("POST", "/admin/product-drafts", m{"data": m{"name_ru": "Черновик"}, "image_ids": []int64{cardDraft}}, 201, "", nil)
 	card := owner.photo()
 	_, err := testDB.Exec(`INSERT INTO product_image_links (product_id, image_id, position) SELECT min(id), $1, 1 FROM products`, card)
 	must(err)
-	for _, x := range []int64{draft, review, card} {
+	for _, x := range []int64{draft, review, card, cardDraft} {
 		age(x, "30 days")
 	}
 
@@ -61,7 +67,7 @@ func TestPhotoPurge(t *testing.T) {
 	if n := forgotten(); n != 0 {
 		t.Fatalf("after two uploads %d forgotten photos are left", n)
 	}
-	for name, x := range map[string]int64{"young": young, "23:59": edge, "draft": draft, "in review": review, "card": card} {
+	for name, x := range map[string]int64{"young": young, "23:59": edge, "draft": draft, "in review": review, "card": card, "card draft": cardDraft} {
 		if !exists(x) {
 			t.Errorf("the %s photo was removed", name)
 		}
@@ -73,7 +79,7 @@ func TestPhotoPurge(t *testing.T) {
 	if exists(edge) {
 		t.Error("an unlinked photo older than 24 hours stays")
 	}
-	if !exists(young) || !exists(draft) || !exists(review) || !exists(card) {
+	if !exists(young) || !exists(draft) || !exists(review) || !exists(card) || !exists(cardDraft) {
 		t.Error("a young or linked photo was removed")
 	}
 }

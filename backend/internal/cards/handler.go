@@ -11,6 +11,7 @@ import (
 
 	"github.com/qurylys/qurylys/backend/internal/auth"
 	"github.com/qurylys/qurylys/backend/internal/httpx"
+	"github.com/qurylys/qurylys/backend/internal/images"
 )
 
 type Handler struct {
@@ -30,6 +31,61 @@ func (h *Handler) Register(rg *gin.RouterGroup, requireUser, requireEditor gin.H
 	g.POST("/:id/gtin", h.gtin)
 	g.POST("/:id/block", func(c *gin.Context) { h.block(c, true) })
 	g.POST("/:id/unblock", func(c *gin.Context) { h.block(c, false) })
+
+	// Drafts of new cards (00029): the catalog admin saves an unfinished card.
+	d := rg.Group("/admin/product-drafts", httpx.NoStore, requireUser, requireEditor)
+	d.GET("", func(c *gin.Context) {
+		v, err := h.svc.Drafts(c.Request.Context())
+		h.respond(c, http.StatusOK, gin.H{"items": v}, err)
+	})
+	d.POST("", func(c *gin.Context) { h.saveDraft(c, 0) })
+	d.GET("/:id", func(c *gin.Context) {
+		if id, ok := httpx.PathID(c, "id"); ok {
+			v, err := h.svc.Draft(c.Request.Context(), id)
+			h.respond(c, http.StatusOK, v, err)
+		}
+	})
+	d.PUT("/:id", func(c *gin.Context) {
+		if id, ok := httpx.PathID(c, "id"); ok {
+			h.saveDraft(c, id)
+		}
+	})
+	d.DELETE("/:id", func(c *gin.Context) {
+		id, ok := httpx.PathID(c, "id")
+		var b struct {
+			Version int `json:"version"`
+		}
+		if ok && httpx.BindJSON(c, &b) {
+			h.respond(c, 0, nil, h.svc.DeleteDraft(c.Request.Context(), auth.Current(c), id, b.Version))
+		}
+	})
+	d.POST("/:id/publish", func(c *gin.Context) {
+		id, ok := httpx.PathID(c, "id")
+		var b struct {
+			Version int `json:"version"`
+		}
+		if ok && httpx.BindJSON(c, &b) {
+			product, err := h.svc.PublishDraft(c.Request.Context(), auth.Current(c), id, b.Version)
+			h.respond(c, http.StatusCreated, gin.H{"id": product}, err)
+		}
+	})
+}
+
+func (h *Handler) saveDraft(c *gin.Context, id int64) {
+	var b struct {
+		Version  int        `json:"version"`
+		Data     DraftData  `json:"data"`
+		ImageIDs images.IDs `json:"image_ids"`
+	}
+	if !httpx.BindJSON(c, &b) {
+		return
+	}
+	id, version, err := h.svc.SaveDraft(c.Request.Context(), auth.Current(c), id, b.Version, b.Data, b.ImageIDs)
+	status := http.StatusOK
+	if c.Request.Method == http.MethodPost {
+		status = http.StatusCreated
+	}
+	h.respond(c, status, gin.H{"id": id, "version": version}, err)
 }
 
 func (h *Handler) respond(c *gin.Context, status int, data any, err error) {

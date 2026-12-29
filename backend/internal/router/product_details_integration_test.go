@@ -44,7 +44,7 @@ func (c *client) photo() (id int64) {
 	return
 }
 
-// clearDetails removes what only migrations 00025 and 00028 can hold, so a test may go
+// clearDetails removes what only migrations 00025, 00028 and 00029 can hold, so a test may go
 // down to an older schema; the refusal itself is tested in TestRequestForm.
 func clearDetails(t *testing.T) {
 	t.Helper()
@@ -55,6 +55,8 @@ func clearDetails(t *testing.T) {
 			WHERE manufacturer <> '' OR mpn <> '' OR num_nonnulls(country_code, net_weight_g, gross_weight_g, package_length_mm, package_width_mm, package_height_mm) > 0`,
 		`UPDATE catalog_requests SET manufacturer = '', mpn = '', country_code = NULL, net_weight_g = NULL, gross_weight_g = NULL, package_length_mm = NULL, package_width_mm = NULL, package_height_mm = NULL
 			WHERE manufacturer <> '' OR mpn <> '' OR num_nonnulls(country_code, net_weight_g, gross_weight_g, package_length_mm, package_width_mm, package_height_mm) > 0`,
+		// 00029: drafts of the catalog admin hold photos; a test may be below it.
+		`DO $$ BEGIN IF to_regclass('product_drafts') IS NOT NULL THEN DELETE FROM product_drafts; END IF; END $$`,
 		`DELETE FROM catalog_request_images`, `DELETE FROM product_image_links`, `DELETE FROM product_images`, `DELETE FROM catalog_request_offers`,
 		// 00028: change requests and models.
 		`DELETE FROM catalog_requests WHERE kind = 'change'`, `UPDATE products SET model = '' WHERE model <> ''`, `UPDATE catalog_requests SET model = '' WHERE model <> ''`,
